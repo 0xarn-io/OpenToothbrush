@@ -1,6 +1,6 @@
 # OpenToothbrush
 
-An open source electric toothbrush, designed from zero. The aims are brush heads from more than one vendor, cheap parts, easy printing, and a handle that is waterproof and safe.
+An open source electric toothbrush, designed from zero. The aims are to use Oral-B classic heads first and other brands after that, cheap parts, easy printing, and a handle that is waterproof and safe.
 
 **Status:** design definition. Nothing has been built or tested yet.
 

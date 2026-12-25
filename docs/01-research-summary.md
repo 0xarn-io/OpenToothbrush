@@ -17,7 +17,7 @@ The decisions that follow from this are in the [design brief](02-design-brief.md
 2. There is no universal head interface. Heads fall into families that differ in both shape **and motion**, so a printed adapter alone cannot make every head work.
 3. Cheap sonic motors are sold with the output shaft already fitted (from $5). The shaft belongs to the motor, so the practical way to change head family is to change the motor cartridge.
 4. Water entering at the shaft is the recurring failure in the commercial teardowns we read. The shaft seal is the hardest part of the design.
-5. We found only second-hand shaft dimensions for Sonicare and none for Oral-B. **Calliper measurements are needed before the interface CAD can be final.** Details are in [head interface](03-head-interface.md).
+5. We found only second-hand shaft dimensions for Sonicare and rough estimates for Oral-B. **Calliper measurements are needed before the interface CAD can be final.** Details are in [head interface](03-head-interface.md).
 
 ## Earlier open projects
 
