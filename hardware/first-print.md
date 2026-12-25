@@ -57,6 +57,9 @@ First measure the motor, and rebuild if it differs
 ([step 3 of the build guide](build-guide.md#3-measure-then-rebuild)). Its shaft may stand up to 8.6 mm out of
 the flat face. It needs no cutting.
 
+**Gluing:** epoxy in a bearing ruins it. Use very little, roughen and degrease the steel with alcohol, and let each
+joint cure fully, as long as the pack says, before the next step and before running the motor.
+
 ### Make the crank
 
 1. Turn a 2 mm drill by hand through both holes in the crank's faces, and a 1.6 mm drill through the small
@@ -90,11 +93,13 @@ Cut 78 mm of 3 mm rod and round the ends, so that they do not scratch the bearin
    Its hub has a thin raised ring that faces the bearings.
 4. Slide the motor **forward** so that the bearing enters the slot. Drop in the two shims behind it, one on each
    side of the terminals. Tie the motor down through the groove under the base.
-5. Roughen the shaft's flat end. Put a little epoxy inside the hub, on the motor side. Push the shaft in from the front, through
-   the bearings and into the hub, flat against flat, until it stops. Air and spare glue leave through the
-   small side hole. **No glue may reach the bearings.**
-6. Slide a printed collar over the shaft from the front. Glue it to the shaft with a strip of paper between it and
-   the block, and pull the paper out when the glue has set. The shaft now cannot move in or out.
+5. Smear a little grease on the faces of the bearings at both ends of the block, but keep it off the shaft. Roughen and
+   degrease the shaft's flat end. Put a little epoxy deep inside the hub, on the motor side. Push the shaft in from
+   the front, through the bearings and into the hub, flat against flat, until it stops. Air and spare glue leave
+   through the small side hole. Stand the rig upright with the **brush end up** until it has cured, so that glue runs
+   away from the bearings.
+6. Slide a printed collar over the shaft from the front, with a strip of paper between it and the block. Glue it to
+   the shaft and let it cure with the **brush end down**. Then pull the paper out. The shaft now cannot move in or out.
 7. Put a little grease in the slot. Turn the crank by hand. It must go right round.
 8. Draw a pen line across both glued joints, crank to shaft and rocker to shaft. A broken line later means
    that the glue slipped.
