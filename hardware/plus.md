@@ -82,8 +82,9 @@ good enough.
 | Size | 15 x **56** mm. The extra 6 mm uses free space in front of the tail plug |
 | Controller | PY32F030F28U6 (LCSC C3018717), 3 x 3 mm, 20 pins, 64 KB. Same family as today |
 | Joystick sensor | TMAG5273A1QDBVR (C3716049). Replaces the Hall sensor, 45 mm from the front edge |
-| Sensor and display logic | 3.0 V regulator ME6211C30M5G (C403651), switched by the existing sensor switch. The sensor allows 3.6 V at most and our cell reaches 3.65 V on the dock |
-| Display supply | TPS610995DRVR, 3.6 V (C2071098), with a 2.2 uH coil |
+| 3.0 V supply, always on | TPS7A0230PDBVR (C3747031, 12,868 in stock, $0.34). Feeds the joystick sensor, the display's logic and the I2C pull-ups. It draws [0.025 uA](https://www.ti.com/lit/ds/symlink/tps7a02.pdf) by itself. The sensor allows 3.6 V at most and our cell reaches 3.65 V on the dock |
+| Display supply | TPS610995DRVR, 3.6 V (C2071098), with a 2.2 uH coil. Its enable pin hangs on the sensor supply that PA0 switches, so it is off in standby. Firmware blanks the display by command |
+| Cartridge ID and thermistor pull-ups | Stay on the supply that PA0 switches |
 | Added parts cost | About $6 plus the display |
 
 Room, from the parts' outlines: they fill about 75 % of the usable area today. The new parts
@@ -93,18 +94,24 @@ tall, and 1.7 mm under its frame's ends.
 
 | Pin | Signal | Pin | Signal |
 |---|---|---|---|
-| PA0 | Sensor supply, low = on | PB5 | Bridge awake |
-| PA1 | IN2, TIM1_CH4 | PB6 | I2C clock |
-| PA2 | Charger state | PB7 | I2C data |
+| PA0 | Sensor supply and display booster, low = on | PB5 | Bridge awake, with a pull-down |
+| PA1 | IN2, TIM1_CH4 | PB6 | I2C clock (AF6) |
+| PA2 | Charger state | PB7 | I2C data (AF6) |
 | PA3 | IN1, TIM1_CH1 | PF0 | Dock present |
 | PA4 | Motor current | PF1 | Status light |
 | PA5 | Cartridge ID | PF2 | Reset |
-| PA6 | Joystick interrupt, or spare | PF4 | Display on. Low at reset, as the chip needs to start |
+| PA6 | Joystick interrupt | PF4 | **Nothing.** Tied low through a resistor |
 | PA7 | Cell thermistor | PA13, PA14 | Debug |
 | PA12 | Charger off | | |
 
-Every pin is used. Pin positions and the two timer outputs come from the PY32F030 datasheet, pages 19 and
-31. PF1 and PF4 in these roles still need checking with the firmware.
+**PF4 must stay low.** The chip reads it at every reset, and if it is high it starts the built-in
+loader or memory instead of our firmware. The brush could then hang, or charge with nothing watching.
+
+No pin is left over. Functions come from the PY32F030 datasheet, pages 31 and 32. PF1 is free for the
+light because there is no crystal, and PF0 can wake the chip from the dock.
+
+**Standby, estimated:** about 4 uA for the sensor at 20 looks a second, plus 1 uA typical and 5 uA at
+most for the display's logic, on top of the controller. To be measured.
 
 ## Printing
 
