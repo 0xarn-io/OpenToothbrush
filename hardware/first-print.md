@@ -25,6 +25,8 @@ Sonicare-type pins, read the holes as the [mechanical notes](mechanical/README.m
 
 ## 2. Seals and holes
 
+> The [handle we are building](plus.md) has a printed body instead of the tube. **Skip the tube test below** and print the [test cup](plus.md#printing) instead. The screw and shaft tests still count.
+
 1. **Tube.** Cut 40 mm of the 25 x 21 mm tube and round its ends inside. Put two greased
    18 x 1.5 mm O-rings on each seal plug. Push a dry paper towel and the plugs in. They
    should need a firm push and turn stiffly.

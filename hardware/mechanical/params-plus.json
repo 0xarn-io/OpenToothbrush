@@ -1,35 +1,266 @@
 {
-  "pcb_fwd": ["4 mm", "The board starts this much further forward, so that the display's tail reaches it"],
-  "plus_pcb_len": ["71.5 mm", "Handle board plus, length"],
-  "oled_l": ["29 mm", "0.87 inch 128 x 32 OLED panel ER-OLED0.87-1W, glass length (drawing p. 6)"],
-  "oled_w": ["8.7 mm", "OLED panel, width"],
-  "oled_t": ["1.35 mm", "OLED panel, thickness, upper tolerance"],
-  "oled_y": ["motor_a_t/2+0.2 mm", "Back of the OLED panel: motor's flat side and 0.2 mm of tape"],
-  "oled_tail": ["10.2 mm", "Reach of the panel's tail beyond the glass, sloping down to the board"],
-  "oled_lit0": ["1.83 mm", "Dark border before the lit area, at the end away from the tail"],
-  "oled_lit": ["21.36 mm", "Length of the lit area; it is 5.32 mm wide"],
-  "oled_win": ["9.6 mm", "Width of the opening in the grip behind the dark strip"],
-  "z_oled": ["-36.7 mm", "Head end of the OLED panel"],
-  "z_stick": ["z_pcb+pcb_fwd-7.2 mm", "Joystick centre and 3-axis magnetic sensor"],
-  "z_grip_p": ["-tube_len+0.3 mm", "Rear end of the grip, just before the tail cap"],
-  "face_y": ["16.2 mm", "Flat face of the grip and dark strip"],
-  "strip_w": ["12.6 mm", "Dark strip, width"],
-  "strip_t": ["1 mm", "Dark strip, thickness: smoked acrylic or polycarbonate sheet"],
-  "z_strip_f": ["-33 mm", "Head end of the dark strip"],
-  "z_strip_r": ["z_stick-8 mm", "Rear end of the dark strip"],
-  "stick_y": ["13.8 mm", "Underside of the joystick; the tube surface is at 12.5, so it presses in by about 1.2"],
-  "stick_t": ["1.2 mm", "Thickness of the joystick's spring arms and flange"],
-  "stick_h": ["3.4 mm", "Height of the joystick stem; its top stands 1 mm above the strip"],
-  "stick_travel": ["0.8 mm", "Slide in every direction"],
-  "stick_od": ["15 mm", "Joystick flange, diameter"],
-  "stick_id": ["12.8 mm", "Joystick flange, inside"],
-  "hub_d": ["7.2 mm", "Joystick stem; holds the magnet"],
-  "mag6_d": ["6 mm", "Joystick magnet diameter"],
-  "mag6_t": ["2 mm", "Joystick magnet thickness"],
-  "mag6_y": ["stick_y+0.4 mm", "Inner face of the joystick magnet, behind 0.4 mm of epoxy"],
-  "ntc_a": ["30 deg", "Thermistor pocket: angle around the cell"],
-  "ntc_d": ["4 mm", "Thermistor pocket, diameter"],
-  "ntc_t": ["2.6 mm", "Thermistor bead, thickness; measure yours"],
-  "ntc_plug": ["1.1 mm", "Soft plug between bead and tube, drawn just touching; print it 0.4 mm longer so that it presses"],
-  "z_ntc": ["z_cell-28 mm", "Thermistor pocket, at the middle of the cell"]
+  "axis_y": [
+    "-1.8 mm",
+    "Motor axis below the middle, so that the board fits over the motor's flat side"
+  ],
+  "shaft_y": [
+    "ob_y+axis_y",
+    "Brush shaft"
+  ],
+  "wall": [
+    "2.5 mm",
+    "Body wall"
+  ],
+  "in_gap": [
+    "0.15 mm",
+    "Play between the body and the parts that slide into it, on every side"
+  ],
+  "groove_in": [
+    "1.2 mm",
+    "O-ring groove: from the body's inside to the groove's floor. For two 23 x 1.5 mm rings, squeezed by 20 % and stretched by 2 %"
+  ],
+  "in_a_x": [
+    "10.8 mm",
+    "Inside of the body in front of the battery, half width: motor 20.5 mm"
+  ],
+  "in_a_bot": [
+    "-12 mm",
+    "Same, lowest point: the rocker and the rear bearing"
+  ],
+  "in_a_top": [
+    "oled_y+oled_t+0.25 mm",
+    "Same, highest point: the display module"
+  ],
+  "in_a_r": [
+    "6.3 mm",
+    "Same, corner radius"
+  ],
+  "in_b_x": [
+    "9.9 mm",
+    "Inside of the body around the battery, half width: board and its rails"
+  ],
+  "in_b_bot": [
+    "cell_y-cell_d/2-0.45 mm",
+    "Same, lowest point"
+  ],
+  "in_b_top": [
+    "pcb_y+2.4 mm",
+    "Same, highest point: the wires over the board's parts, 1.75 mm high"
+  ],
+  "in_b_r": [
+    "4 mm",
+    "Same, corner radius"
+  ],
+  "strip_y": [
+    "shaft_y+4 mm",
+    "Underside of the force strip"
+  ],
+  "bar_w": [
+    "10 mm",
+    "Force strip: aluminium flat bar 10 x 2 mm, width"
+  ],
+  "bar_t": [
+    "2 mm",
+    "Force strip, thickness"
+  ],
+  "z_bar_f": [
+    "0.5 mm",
+    "Head end of the force strip, glued into the plug"
+  ],
+  "z_bar_free": [
+    "-5 mm",
+    "From here to the rear the strip is free to bend"
+  ],
+  "z_bar_r": [
+    "z_plug_a",
+    "Rear end of the force strip"
+  ],
+  "z_plug_r": [
+    "z_plug_a-0.5 mm",
+    "Rear end of the cartridge's plug"
+  ],
+  "block_play": [
+    "0.15 mm",
+    "Play of the bearing block towards the bristles; its stop when the head is pushed from behind"
+  ],
+  "side_in": [
+    "9 mm",
+    "Inside of the two arms beside the drive"
+  ],
+  "under_y": [
+    "axis_y-motor_a_t/2-0.1 mm",
+    "Top of the arm under the motor"
+  ],
+  "vent_y": [
+    "4.2 mm",
+    "Pressure vent in the plug's face, under the neck"
+  ],
+  "z_board": [
+    "-22 mm",
+    "Head end of the board"
+  ],
+  "plus_pcb_len": [
+    "105.5 mm",
+    "Board, length"
+  ],
+  "oled_l": [
+    "36 mm",
+    "Waveshare 0.91 inch OLED module, length (maker's size drawing)"
+  ],
+  "oled_w": [
+    "12.5 mm",
+    "OLED module, width (maker's size drawing)"
+  ],
+  "oled_t": [
+    "4.8 mm",
+    "OLED module, thickness without its plug. ESTIMATE: measure yours"
+  ],
+  "oled_y": [
+    "pcb_y+0.2 mm",
+    "Back of the OLED module's small parts, on thin tape on the board"
+  ],
+  "z_oled": [
+    "-28 mm",
+    "Head end of the OLED module"
+  ],
+  "ntc_a": [
+    "20 deg",
+    "Thermistor pocket: angle around the cell"
+  ],
+  "ntc_d": [
+    "4 mm",
+    "Thermistor pocket, diameter"
+  ],
+  "ntc_t": [
+    "2.4 mm",
+    "Thermistor bead, thickness; measure yours"
+  ],
+  "ntc_plug": [
+    "0.6 mm",
+    "Soft plug between bead and body, drawn just touching; print it 0.4 mm longer so that it presses"
+  ],
+  "z_ntc": [
+    "z_cell-28 mm",
+    "Thermistor pocket, at the middle of the cell"
+  ],
+  "z_tail": [
+    "z_rear-3.9 mm",
+    "Outside of the tail: room for the coil's wires, and the floor"
+  ],
+  "flat_y": [
+    "15.5 mm",
+    "Flat face of the body, with window and pad"
+  ],
+  "z_led": [
+    "-26.9 mm",
+    "The two LEDs, beside the antenna"
+  ],
+  "win_x": [
+    "7.85 mm",
+    "Window pocket, half width"
+  ],
+  "win_t": [
+    "2 mm",
+    "Clear window, thickness: printed, or cut from sheet"
+  ],
+  "win_r": [
+    "4 mm",
+    "Window and pad, corner radius"
+  ],
+  "win_ledge": [
+    "1.4 mm",
+    "Ledge the window is glued to. Narrow enough that the display module (12.5 mm wide) goes in through the opening"
+  ],
+  "z_win_f": [
+    "-24.4 mm",
+    "Window pocket, head end"
+  ],
+  "z_win_r": [
+    "-82.2 mm",
+    "Window pocket, rear end: the window also covers the touch area"
+  ],
+  "z_ok": [
+    "-70.3 mm",
+    "Middle of the touch area"
+  ],
+  "in_c_top": [
+    "oled_y+oled_t-1.35 mm",
+    "Inside of the body over the rear end of the display module's own board. Not final until a real module is measured"
+  ],
+  "core_x": [
+    "in_b_x+2.2 mm",
+    "Rear half of the body, inside the grip: half width"
+  ],
+  "core_bot": [
+    "in_b_bot-2.5 mm",
+    "Same, lowest point: 1.3 mm of wall over the coil's pocket"
+  ],
+  "core_top": [
+    "12.6 mm",
+    "Same, highest point"
+  ],
+  "core_r": [
+    "7 mm",
+    "Same, corner radius"
+  ],
+  "z_seam": [
+    "-84.4 mm",
+    "Joint between body and grip"
+  ],
+  "core_rb": [
+    "2 mm",
+    "Same, corner radius at the back"
+  ],
+  "tail_floor": [
+    "2.2 mm",
+    "Wall at the tail"
+  ],
+  "coil_d": [
+    "22 mm",
+    "Charging coil TDK WR222230-26M8-G, diameter"
+  ],
+  "coil_t": [
+    "0.87 mm",
+    "Charging coil with its shield, thickness"
+  ],
+  "coil_pocket": [
+    "1.2 mm",
+    "Coil pocket in the back of the body, depth. The rest is filled with epoxy"
+  ],
+  "z_coil": [
+    "-98 mm",
+    "Middle of the charging coil: under the cell, as far forward as the grip allows, so that the brush lies still on a pad"
+  ],
+  "z_wires": [
+    "z_rear-0.9 mm",
+    "Hole for the coil's two wires, behind the cell. Filled with epoxy"
+  ],
+  "touch_deep": [
+    "0.75 mm",
+    "Hollow for the thumb, depth. It leaves 1.25 mm of clear resin over the sensor, 1.6 mm under the middle mark"
+  ],
+  "touch_r": [
+    "27.7 mm",
+    "Hollow, radius of its curve: 12.8 mm wide"
+  ],
+  "touch_len": [
+    "4.8 mm",
+    "Hollow, straight part, lengthwise"
+  ],
+  "touch_w": [
+    "19 mm",
+    "Touch board, width"
+  ],
+  "touch_l": [
+    "24.4 mm",
+    "Touch board, length"
+  ],
+  "touch_t": [
+    "0.8 mm",
+    "Touch board, thickness"
+  ],
+  "touch_up": [
+    "11.5 mm",
+    "Touch board: from the middle of its pads to its edge at the head end"
+  ]
 }

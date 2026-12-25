@@ -9,17 +9,17 @@ Nothing here has been checked on physical parts.
 
 | [Handle with a display](plus.md) | Value |
 |---|---|
-| Board | 15.0 x 71.5 mm, 1.0 mm thick, 2 layers, Z = -73.3 to -144.8, parts at Y = +5.6 and up |
-| Joystick sensor (U4) | 7.2 mm from the front edge, on the centre line. Pin 1 at the lower left, seen from the front with the head up |
-| Display tail pads (J9) | 2.1 mm from the front edge, 14 pads |
-| Cartridge plug (J1) | 7 pins, 1 mm apart, 14 mm from the front edge |
-| Rear joint of the cartridge | One arm below the motor and one M2 screw from below at Z = -68.3, instead of two filament pins |
-| Room above the motor | Y = 7.95 to 9.3 mm, X = +-4.45 mm, Z = -36.7 to -65.7, for the display |
+| Main board | 17 x 105.5 mm, 1.0 mm thick, 2 layers, Z = -22 to -127.5, parts at Y = +7.25 and up |
+| Touch board | 19 x 24.4 mm, 0.8 mm thick, 2 layers, Z = -58.8 to -83.2, touch side at Y = +13.35. Middle of the pads at Z = -70.3 |
+| Touch pads | Up and down 15 x 5.5 mm, middle row 4.5, 5 and 4.5 mm wide and 7 mm high, gaps 0.5 mm |
+| Wires between the boards | J11 on the main board to J1 on the touch board, same names: INT, RST, SDA, SCL, GND, 3V3 |
+| Display module | 36 x 12.5 mm, Z = -28 to -64. Its thickness, 4.8 mm, is a guess |
+| Charging coil | Round, 22 mm, in the back of the body at Z = -98 |
 
 ## Handle position reference
 
 Tube axis is Z. Z = 0 is the front (head) end of the tube, and the handle runs
-towards negative Z. +Y is the button side.
+towards negative Z. +Y is the side of the button, or of the display.
 
 ## Handle board
 

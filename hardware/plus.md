@@ -1,30 +1,77 @@
-# The handle with a display and five buttons
+# The handle with a display and a touch surface
 
 This is the version we are building. **It exists as drawings only.** Nothing has been printed, built or tested, and
 the shape can still change.
 
-**The case files in `mechanical` still show the earlier handle with a joystick.** The new body, neck and grip are being drawn.
+![The handle](img/plus-angle.png)
+
+![Cut open, with the names of the parts](img/plus-section.png)
+
+## Case
+
+| Item | Choice |
+|---|---|
+| Size | 143 mm long without the neck, 28.8 mm wide, 31.7 mm thick |
+| Body and neck | Printed in resin. The colour in the pictures is Formlabs Tough 1500 |
+| Window | One clear resin part, 15.5 x 57.6 x 2 mm, over display and touch surface. Black from behind, except over the display and the light |
+| Grip | Printed in TPU and pushed on from the rear. Choose one whose maker shows skin contact tests |
+| Inside parts | Motor holder ("cartridge") and chassis in PETG |
+| Main seal | Two 23 x 1.5 mm O-rings between body and motor holder |
+
+The body is one closed cup. It is open at the head end, under the window, and at one small hole for the charging coil's wires. The window
+and that hole are glued shut.
+
+**Not solved or not tested**
+
+- Water can stay between grip and body. Pull the grip off to dry it.
+- Four neck screws and two side screws can be seen from outside.
+- The body is a deep cup, so check in the slicer that it does not trap resin or stick by suction.
+- Tough 1500 and the clear resin have maker's tests for skin, not for the mouth. The neck needs its own check.
+- The Sonicare-type cartridge does not fit this handle yet.
+- Our print check still finds thin spots: 0.4 to 0.5 mm in two small places of the motor holder, and 0.7 mm at the lips that hold the board in the chassis. The motor holder may also need support.
+
+## Charging
+
+The brush lies on its back on a **bought Qi charging pad**. There is no dock to build. The coil, a round 22 mm TDK
+WR222230-26M8-G, sits in a pocket in the back of the body under the grip. This place is a proposal and can still change.
+
+**Unproven:** we do not know which pads work. Charging will be slow, and the coil, cell and pad may get warm. Fill the pocket and the wire hole with epoxy. Measure the cell's
+temperature on the first charges and stay with them.
 
 ## Display
 
 A ready-made [Waveshare 0.91 inch module](https://www.waveshare.com/wiki/0.91inch_OLED_Module), 128 x 32 dots, white on black, 36 x 12.5 mm. Text stands
 upright when the head points up.
 
-- Take off its plug. It lies on the board over the motor, on thin tape, and four short wires join it to the pads of J9.
+- Take off its plug. It lies on the board over the motor, on thin tape. Four wires, about 60 mm long, join it to the pads of J9, so that it can go in through the window's opening.
 - **Its thickness is a guess:** 4.8 mm, one setting (`oled_t`). The maker's drawing does not give it. Measure yours before printing the body. The
   space behind the module's rear end is not final until then.
 - Board parts below it must stay under 0.9 mm high.
 - **Supply.** It gets the board's steady 3.3 V, but its own small regulator sits in between and loses some of it. The display may be dimmer. **To
   test:** measure the voltage behind the regulator (U2 on the module) with every dot lit. If it is too low, bridge the regulator's input and output.
 
-## Buttons
+## Touch surface
 
-Five small switches (Panasonic EVPAA102K) sit on the board: OK in the middle, and up, down, left and right. A black rubber pad printed
-in Formlabs Flexible 80A covers them. The [firmware notes](../firmware/plus/README.md) say what each button does.
+![Front of the window with the hollow for the thumb](img/plus-front.png)
 
-**The pad is the seal.** The body has holes under it for the switches. Two ribs around the pad's edge press sideways on the wall of its pocket. A
-frame with a hook at one end and one M2 x 4 screw at the other keeps it in, so a worn pad can be changed. The rubber keeps only part of its spring when it is squeezed for long, so test the seal again after some days.
-Flexible 80A has not been tested for skin contact.
+There are no buttons and no holes. A small board with five touch pads (up, down, left, right, middle) is glued behind the window, below the
+display. A shallow hollow with raised marks lets the thumb find them. The [firmware notes](../firmware/plus/README.md) say what
+each touch does.
+
+![The touch board, front and back](img/plus-touch-board.png)
+
+- **Chip:** Microchip MTCH2120, I2C address 0x20. Files: [`electronics/touch`](electronics/touch).
+- **Resin over the pads:** 1.25 mm in the hollow, 1.6 mm at the middle mark, 2 mm at the edges. Use thin tape or clear glue between board and window, without air bubbles.
+- A ring and a mesh around and behind the pads work as a shield against water and against the motor.
+
+| Channel | Pad | | Channel | Pad |
+|---|---|---|---|---|
+| 0 | Up | | 4 | Right |
+| 2 | Down | | 5 | Middle |
+| 3 | Left | | 11 | Shield |
+
+**Nothing about touch has been tested.** Try it before printing a whole handle: behind a 1.25 and a 2 mm piece of clear resin, wet, with foam, and next to
+the running motor.
 
 ## Force and light
 
@@ -51,7 +98,7 @@ One chip runs everything: an **ESP8684H4X** (ESP32-C2) with Bluetooth and Wi-Fi.
 **Do not order it yet.** Nobody has reviewed the layout, built it or tested it. The [order notes](electronics/handle-plus/ORDER.md) are
 ready for that review.
 
-![The board, front and back](img/plus-board.png)
+![The main board, front and back](img/plus-board.png)
 
 **For the reviewer:** the layout was made by scripts, not by a person. Look first at the radio trace from U7 to AE1 and the ground below it, the motor and cell copper, the
 supply around U8 and L1, and the charging part around U5 and U6. The antenna has not been tuned. The clock lines run on the front, and one short 3.3 V
@@ -66,29 +113,29 @@ track crosses below them on the back.
 | Motor bridge | HR8833MTE |
 | Force amplifier | NAU7802SGI (C2614351) |
 | Lights | Two WS2812B-2020-V6 (C52917434) |
-| Plugs | **None.** Motor, cell, charging coil, display and force gauge are soldered on, because plugs are too tall |
+| Touch board | Six wires to the pads of J11 |
+| Plugs | **None.** Motor, cell, charging coil, display, touch board and force gauge are soldered on, because plugs are too tall |
 
 | Pin | Signal | Pin | Signal |
 |---|---|---|---|
 | GPIO0 | Motor current | GPIO7 | Motor bridge IN2 |
-| GPIO1 | Up, down, left, right, by level | GPIO8 | I2C data |
+| GPIO1 | Touch chip reset, low = reset | GPIO8 | I2C data |
 | GPIO2 | Drive ID | GPIO9 | I2C clock, and BOOT pad |
 | GPIO3 | Cell voltage, halved by two 1 Mohm resistors | GPIO10 | Awake, see below |
-| GPIO4 | Dock present, low = on the dock | GPIO18 | Charger off, high = off |
-| GPIO5 | OK, low = pressed | GPIO19 | Serial in, RXD pad |
+| GPIO4 | Charging power present, low = on the pad (DOCK_N) | GPIO18 | Charger off, high = off |
+| GPIO5 | Touch chip signal, low = something changed | GPIO19 | Serial in, RXD pad |
 | GPIO6 | Motor bridge IN1 | GPIO20 | Serial out, TXD pad, and the lights |
 
 No pin is left over.
 
-- **The four directions share GPIO1.** It has 100k to 3.3 V. Up joins it to ground directly, down through 5.1k, left through 12k and right
-  through 22k. OK has its own pin with 10k to 3.3 V, so that a little moisture does not count as a press.
+- **GPIO1 and GPIO5** each have 10k to 3.3 V on the main board. The touch chip shares the I2C lines with the force amplifier and the display.
 - **R51 names the drive:** 10k is drive A (Oral-B classic), 3.3k is drive B (Sonicare-type). The drive is soldered in, so the board cannot notice a
   change by itself. **Swap R51 when you swap the drive.** The value is printed on the board.
 - **GPIO10, awake.** High wakes the motor bridge and feeds the drive ID resistor. A resistor holds it low while the chip starts, so the motor is
-  off. The dock also forces the bridge off in hardware.
+  off. Charging power also forces the bridge off in hardware.
 - **GPIO8 and GPIO9 must be high at a normal start.** The I2C pull-ups do that.
-- **The buttons always work.** The chip normally rests in light sleep. By default it goes into deep sleep only when the cell is nearly
-  empty, and you can [change that](../firmware/plus/README.md#settings) to never or always. The buttons wake it from both.
+- **The touch surface stays awake.** The main chip normally rests in light sleep, and the touch chip wakes it through GPIO5. By default it goes into deep sleep only when the cell is
+  nearly empty, and you can [change that](../firmware/plus/README.md#settings) to never or always.
 - **Flashing.** A 3.3 V serial adapter goes on the pads. Hold BOOT to ground, touch RESET to ground,
   then release BOOT. Later updates can go over Bluetooth if the firmware supports it.
 
@@ -101,10 +148,10 @@ stop and its temperature input work without firmware. The chip can only turn the
 body holds the plug in place. **Not settled:** what the charger does when the thermistor's wires touch each other.
 Test that on the bench before fitting a cell.
 
-The joystick sensor used to give the board temperature for the 50 C motor stop. That sensor is gone, and the firmware now reads the main chip's own
+For the 50 C motor stop the firmware reads the main chip's own
 temperature. The chip sits at the head end, far from the motor bridge, so check the stop against a thermometer.
 
-**Standby, estimated:** about 0.2 mA, nearly all of it the ESP in light sleep (140 uA typical). A stuck OK button adds about 0.33 mA. To be measured.
+**Standby, estimated:** about 0.2 mA, nearly all of it the ESP in light sleep (140 uA typical). The touch chip adds to this. To be measured.
 
 **Radio.** Keep Bluetooth off while the motor starts, because both load the cell. The case, display, cell
 and charging coil will shift the antenna, so range must be measured in a closed handle.
@@ -112,9 +159,28 @@ and charging coil will shift the antenna, so range must be measured in a closed 
 ### To measure on the first board
 
 1. The display's voltage and brightness, as described above.
-2. Current asleep, with nothing pressed and with OK held.
+2. Current asleep, with nothing touched and with a finger resting on the pads.
 3. Motor current at the start and jammed, and how warm the bridge and its tracks get.
 4. Charging current and cell temperature. Do not leave a cell charging alone.
 5. Bluetooth range, first open on the bench and then in the closed handle.
 6. The two lights at 3.3 V, the lowest voltage they are rated for: every colour, with the motor starting and with the cell nearly empty.
 7. The charging coil's capacitors C16, C17 and C19. Their values are calculated, not measured.
+8. The 3.3 V supply when the motor starts, with a nearly empty cell. **Below 3.0 V the touch chip restarts.**
+9. Touch, dry, wet and with foam, with the motor off and running.
+
+## Printing
+
+Files are in [`mechanical/stl`](mechanical/stl). Nobody has printed them yet, so start with the test cup.
+
+| Part | Material | Note |
+|---|---|---|
+| `test-cup`, `test-window-0.1`, `test-window-0.2` | Same resins as body and window | The real window joint with two gaps. Glue it, fill the cup with water and look for leaks |
+| `body`, `neck-plus`, `seal-bush` | Tough resin | |
+| `window`, `light-bar` | Clear resin | |
+| `cartridge-plus`, `chassis-plus`, `bearing-block`, `shaft-stop`, `slotted-rocker`, `slot-crank-plus`, `motor-shim`, `motor-shim-2` | PETG | The crank is 1.5 mm shorter than the one for the bench rig |
+| `grip-plus`, `thermistor-plug` | TPU | |
+
+**Idea for the window, untested:** wash and dry both parts, join them with a little liquid clear resin and cure them together. The black colour behind it goes on last, because it stops the
+curing light. The backup is epoxy.
+
+Assembly is in the [build guide](build-guide.md).

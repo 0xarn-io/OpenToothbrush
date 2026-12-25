@@ -1,0 +1,10 @@
+Designator,Mid X,Mid Y,Layer,Rotation
+C1,113.300mm,-121.430mm,Top,180
+C2,115.400mm,-121.450mm,Top,0
+R1,103.100mm,-121.450mm,Top,180
+R2,105.700mm,-121.450mm,Top,180
+R3,103.100mm,-122.550mm,Top,180
+R4,105.700mm,-123.550mm,Top,180
+R5,105.700mm,-122.550mm,Top,180
+R6,113.300mm,-123.550mm,Top,180
+U1,109.500mm,-122.100mm,Top,270
