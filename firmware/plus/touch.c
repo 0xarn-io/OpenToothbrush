@@ -7,7 +7,7 @@
 #define UNREADY_MS    500u   /* it answers, but only that it is adjusting itself */
 #define FROZEN_MS     10000u /* not one count of change on any pad */
 #define SAY_LOST_MS   1000u  /* a start takes about 0.3 s, which needs no message */
-#define TAP_MIN_MS    30u
+#define TAP_MIN_MS    15u    /* the touch chip has already asked for two readings that agree */
 #define TAP_MAX_MS    500u
 #define SWIPE_MAX_MS  900u
 #define PAIR_MIN_MS   60u    /* shorter gaps are a flickering contact */
@@ -21,9 +21,9 @@
 /* In 0.1 mm. The pads cover 15 x 20 mm. */
 #define SWIPE_Y       30
 #define SWIPE_X       18     /* a wide thumb covers both sides, and seems to move less */
-#define TAP_MOVE_Y    20
+#define TAP_MOVE_Y    25
 #define PAIR_APART    50
-#define TAP_SIGNAL    (2u * TOUCH_LEVEL) /* all pads together. Two taps that start must be a finger, not a drop */
+#define TAP_SIGNAL    34u /* counts, all pads together. Two taps that start must be a finger, not a drop */
 static const int8_t place_x[PADS] = { 0, 0, -53, 53, 0 };
 static const int8_t place_y[PADS] = { 70, -70, 0, 0, 0 };
 const uint8_t touch_scale[PADS] = { 150, 150, 150, 150, 100 };

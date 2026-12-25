@@ -238,7 +238,7 @@ static bool run(wake_t *wake, bool *press)
         }
         if (!out.sleep) {
             dock_at_sleep = in.dock;
-        } else if (start) {
+        } else if (press_ms) { /* also if core/ fell asleep in the middle of it */
             *wake = WAKE_BUTTON;
             *press = true;
             return false;

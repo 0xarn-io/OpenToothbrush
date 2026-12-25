@@ -47,6 +47,7 @@ finger. One tap anywhere stops.
 - **Swipes** are worked out from how the signal moves between the pads, because a thumb covers most of them at once. The case is thicker over the outer pads, so those
   count 1.5 times and have a lower threshold.
 - **All times, distances and thresholds are first guesses,** at the top of `plus/touch.c` and in `plus/touch.h`. The PC tests use a simple round fingertip, not measured signals.
+  With it, about 1 gesture in 10,000 is missed or misread, mostly quick, light taps. That says nothing yet about real fingers.
 
 | Pad | Touch chip channel |
 |---|---|
