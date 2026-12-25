@@ -89,18 +89,24 @@ class Design {
 }
 
 // ---------- the parts, placed as assembled ----------
-// Cartridge B, Sonicare-type: front plug, motor sleeve and shaft seals in one print.
+// Cartridge B, Sonicare-type. The motor bay (plug and motor sleeve) stays the same for every
+// sonic brand. The front, the shaft end and the boot change with the brush head.
 function cartridgeB(d) {
   const C = "Cartridge B";
   d.cyl(C, "new", "plug_d", "z_sleeve", "0 mm")
     .cyl(C, "join", "tube_od", "0 mm", "collar_h")
-    .cone(C, "join", "tube_od", "boot_d", "collar_h", "z_boss")
-    .cyl(C, "join", "boss_d", "z_boss", "z_nose")
-    .ring(C, "cut", "boss_d+2 mm", "boss_d-2*bead", "z_boss+1.2 mm", "z_boss+2.4 mm")
     .cyl(C, "cut", "motor_d+motor_gap", "z_sleeve-1 mm", "z_motor")
-    .cyl(C, "cut", "coupler_d+1 mm", "z_motor-1 mm", "z_seal")
-    .cyl(C, "cut", "shaft_seal_bore", "z_seal-1 mm", "z_seal+shaft_seal_w")
-    .cyl(C, "cut", "rod_d+1 mm", "z_seal", "z_nose+1 mm");
+    .cyl(C, "cut", "coupler_d+1 mm", "z_motor-1 mm", "collar_h+1 mm");
+  for (const [x, y] of frontScrews) d.cyl(C, "cut", "screw_pilot", "collar_h-7 mm", "collar_h+1 mm", x, y);
+  const F = "Front B";
+  d.cone(F, "new", "tube_od", "boot_d", "collar_h", "z_boss")
+    .cyl(F, "join", "boss_d", "z_boss-0.5 mm", "z_nose")
+    .cyl(F, "join", "coupler_d+0.9 mm", "z_seal", "collar_h+0.5 mm") // centres it in the motor bay
+    .ring(F, "cut", "boss_d+2 mm", "boss_d-2*bead", "z_boss+1.2 mm", "z_boss+2.4 mm")
+    .ring(F, "cut", "face_ring_id+3.2 mm", "face_ring_id-0.1 mm", "collar_h-0.5 mm", "collar_h+face_ring_depth")
+    .cyl(F, "cut", "shaft_seal_bore", "z_seal-1 mm", "z_seal+shaft_seal_w")
+    .cyl(F, "cut", "rod_d+1 mm", "z_seal", "z_nose+1 mm");
+  for (const [x, y] of frontScrews) d.cyl(F, "cut", "2.3 mm", "collar_h-1 mm", "z_boss+1 mm", x, y).cyl(F, "cut", "4.2 mm", "collar_h+1.6 mm", "z_boss", x, y);
   for (const z of ["z_ring1", "z_ring2"]) d.ring(C, "cut", "plug_d+2 mm", "groove_d", `${z}-groove_w/2`, `${z}+groove_w/2`);
   for (const s of [1, -1]) d.rod(C, "cut", "screw_pilot", [`${s}*(plug_d/2+1 mm)`, 0, "z_screw_f"], [-s, 0, 0], "screw_grip+1 mm");
   for (const s of [1, -1]) d.rod(C, "cut", "pin_d+0.15 mm", ["-tube_od/2", `${s}*pin_y`, "z_pin"], [1, 0, 0], "tube_od");
@@ -153,6 +159,8 @@ function cartridgeA(d) {
   return driveA(d);
 }
 
+// Three M2 screws hold the front of either cartridge.
+const frontScrews = [["0 mm", "8.6 mm"], ["8.2 mm", "-3 mm"], ["-8.2 mm", "-3 mm"]];
 const neckScrews = [["0 mm", "-8.6 mm*ob_y/abs(ob_y)"], ["8.2 mm", "3 mm*ob_y/abs(ob_y)"], ["-8.2 mm", "3 mm*ob_y/abs(ob_y)"]];
 function neckA(d) {
   const y = "ob_y";
@@ -504,7 +512,7 @@ export const designs = {
 };
 export const prints = {
   "handle-a": { "Cartridge A": down, "Neck A": up, Rocker: up, Link: up, "Motor shim": up, ...shared },
-  "handle-b": { "Cartridge B": down, "Seal retainer": up, "Motor spacer": up },
+  "handle-b": { "Cartridge B": down, "Front B": down, "Seal retainer": up, "Motor spacer": up },
   dock: { Dock: up, "Dock lid": up },
   "charger-ring": { "Charger ring": up },
   "bench-rig": { "Bench rig": [0, 1, 0] },

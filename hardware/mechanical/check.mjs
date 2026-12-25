@@ -13,9 +13,9 @@ const run = async (file, commands) => {
 };
 let failed = 0;
 const check = (ok, what) => { if (!ok) failed++; console.log(`${ok ? "pass" : "FAIL"}  ${what}`); };
-const bodiesWanted = { "handle-a": 19, "handle-b": 14, dock: 5, "charger-ring": 1, "bench-rig": 11, "fit-tests": 3, "mould-a": 2, "mould-b": 2, "gauge-a": 5, "gauge-b": 9 };
+const bodiesWanted = { "handle-a": 19, "handle-b": 15, dock: 5, "charger-ring": 1, "bench-rig": 11, "fit-tests": 3, "mould-a": 2, "mould-b": 2, "gauge-a": 5, "gauge-b": 9 };
 // Silicone is modelled unstretched, so it overlaps what it grips.
-const meant = new Set(["Boot B (silicone)|Cartridge B", "Boot B (silicone)|Shaft end", "Boot A (silicone)|Neck A", "Boot A (silicone)|Shaft A"]);
+const meant = new Set(["Boot B (silicone)|Front B", "Boot B (silicone)|Shaft end", "Boot A (silicone)|Neck A", "Boot A (silicone)|Shaft A"]);
 const box = {}, tubes = {};
 const files = Object.keys(prints);
 const results = await Promise.all(files.map((file) => run(file, [
@@ -40,6 +40,8 @@ if (!process.argv.includes("--no-sizes")) {
   // O-ring: 1.5 mm section in a (21 - 18.6) / 2 = 1.2 mm gland is 20 % squeeze.
   check(near(size("Tube (bought)", 0), 25) && JSON.stringify(tubes["handle-a"]) === JSON.stringify(tubes["handle-b"]), `same tube for both cartridges, ${size("Tube (bought)", 2).toFixed(1)} mm long`);
   for (const n of ["Cartridge A", "Cartridge B", "Tail plug"]) check(near(size(n, 0), 25), `${n} flush with the tube at 25 mm`);
+  // The space every cartridge must keep to, as in interface.md.
+  for (const n of ["Cartridge A", "Cartridge B"]) check(near(box[n].min[2], -67.5) && size(n, 0) <= 25.001 && size(n, 1) <= 25.001, `${n} ends at Z = -67.5 and is at most 25 mm wide`);
   check(near(size("Handle board", 0), 15) && near(size("Handle board", 2), 50), "handle board 15 x 50 mm");
   check(near(box["Handle board"].max[1], 5.6), "board height as in interface.md");
   console.log(`info  board front edge at Z = ${box["Handle board"].max[2].toFixed(1)}`);

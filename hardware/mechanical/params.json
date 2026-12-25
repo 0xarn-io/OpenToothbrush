@@ -22,8 +22,8 @@
   "groove_w": ["2 mm", "O-ring groove width"],
   "chassis_d": ["20.5 mm", "Chassis, 0.25 mm clear of the bore all round"],
 
-  "collar_h": ["0.8 mm", "Straight part of the front collar"],
-  "nose_in": ["12 mm", "Nose inside the tube, ahead of the motor; holds the metal collar"],
+  "collar_h": ["0.8 mm", "Cartridge B motor bay: height of its front face, where the changeable front screws on"],
+  "nose_in": ["13.3 mm", "Nose inside the tube, ahead of the motor; holds the metal collar"],
   "cap_len": ["6 mm", "Overlap of cartridge sleeve and chassis"],
   "boss_d": ["13 mm", "Boss the boot fits on"],
   "boot_d": ["17 mm", "Boot base diameter"],
@@ -33,6 +33,8 @@
   "shaft_seal_bore": ["5.7 mm", "Inner shaft O-ring seat, 3 x 1.5 mm ring"],
   "shaft_seal_w": ["2 mm", "Inner shaft O-ring seat depth"],
 
+  "face_ring_id": ["10 mm", "O-ring between motor bay B and its front, 10 x 1.5 mm"],
+  "face_ring_depth": ["1.15 mm", "Groove depth for it, 23 % squeeze"],
   "retainer_t": ["1.2 mm", "Seal retainer thickness"],
 
   "ob_shaft_d": ["2.8 mm", "DRAFT, low confidence: Oral-B classic shaft diameter (docs/03-head-interface.md)"],

@@ -133,12 +133,15 @@ electronics, and run
 
 ### Cartridge B instead, for Sonicare-type heads
 
-1. Shorten the motor shaft to 6 mm. Join the 3 mm steel shaft end to it with the
-   8 mm metal collar.
-2. Put a 3 x 1.5 mm O-ring and the seal retainer in the cartridge. Slide the motor
-   in from behind, then the motor spacer. Tape or glue the motor so it cannot turn.
-3. Stretch boot B over the nose and the shaft.
-4. Wire the plug as above, but with a **3.3 kohm 1%** resistor.
+1. Shorten the motor shaft to 6 mm. Join the 3 mm steel shaft end, 47.8 mm long, to it
+   with the 8 mm metal collar.
+2. Put a greased 10 x 1.5 mm O-ring in the groove of `front-b` and a greased 3 x 1.5 mm
+   one in its centre. Screw it to the cartridge with three M2 x 8 screws. Fill the screw
+   heads with silicone, so no water stays under the boot.
+3. From behind, slide in the seal retainer, then the motor, then the motor spacer. Tape or
+   glue the motor so it cannot turn.
+4. Stretch boot B over the nose and the shaft.
+5. Wire the plug as above, but with a **3.3 kohm 1%** resistor.
 
 ## 7. Boards
 

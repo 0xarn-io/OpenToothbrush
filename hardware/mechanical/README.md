@@ -21,6 +21,9 @@ Print the gauge pins and measure a real head before anything else.
 Left to right: shaft, boot (red), cartridge (orange) and motor, chassis (blue)
 with cell and board (green), tail plug (orange). The grip is grey.
 
+Another sonic brand needs only a new front, shaft end and boot for cartridge B. The
+space every cartridge must fit is in [interface.md](../interface.md#cartridge-space).
+
 ## Files
 
 | Path | What it is |
@@ -59,7 +62,8 @@ for a Bambu X1 Carbon, strength profile, generic PETG:
 | Motor shim | 3 min | 0.7 g |
 | Neck A | 8 min | 2.1 g |
 | Rocker and link | 3 min | 0.9 g |
-| Cartridge B | 1 h 17 | 14.4 g |
+| Cartridge B, motor bay | 1 h 13 | 13.0 g |
+| Front B | 10 min | 2.3 g |
 | Seal retainer and motor spacer | 8 min | 1.5 g |
 | Chassis | 1 h 05 | 8.4 g |
 | Tail plug | 25 min | 5.7 g |
@@ -108,6 +112,7 @@ for a Bambu X1 Carbon, strength profile, generic PETG:
 | Motor A bearing | The crank loads it sideways, which it may not like. Life is unknown |
 | Linkage wear and strength | [Calculated](drive-check.md) with assumed wear rates. The link and rocker should be metal. Noise is not analysed |
 | Sonicare shaft: 3.0 mm, 2.2 mm flats, 22 mm long | Draft, low confidence |
+| Joint between motor bay B and its front | One more seal that could leak. Include it in the first leak test |
 | Head locking on B | **No detent is modelled**, because none is documented. A head may pull off |
 | Motor B: 16 x 40 mm, 4 mm shaft | Listed body size; shaft is from a similar motor. It needs tape or adhesive so it cannot turn |
 | Boot shapes and stiffness | Guesses. Test them first |

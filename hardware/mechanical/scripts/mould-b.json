@@ -157,14 +157,14 @@
    "params": {
     "name": "collar_h",
     "expression": "0.8 mm",
-    "comment": "Straight part of the front collar"
+    "comment": "Cartridge B motor bay: height of its front face, where the changeable front screws on"
    }
   },
   {
    "command": "parameters.add",
    "params": {
     "name": "nose_in",
-    "expression": "12 mm",
+    "expression": "13.3 mm",
     "comment": "Nose inside the tube, ahead of the motor; holds the metal collar"
    }
   },
@@ -230,6 +230,22 @@
     "name": "shaft_seal_w",
     "expression": "2 mm",
     "comment": "Inner shaft O-ring seat depth"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "face_ring_id",
+    "expression": "10 mm",
+    "comment": "O-ring between motor bay B and its front, 10 x 1.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "face_ring_depth",
+    "expression": "1.15 mm",
+    "comment": "Groove depth for it, 23 % squeeze"
    }
   },
   {

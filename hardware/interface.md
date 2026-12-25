@@ -52,14 +52,51 @@ resting level and looks for a rise.
 | Field at the sensor, calculated | 6.1 to 7.3 mT at rest, 10.2 to 12.6 mT pressed |
 | Assumes | Sensing plane 0.9 to 1.45 mm above the board, 1.2 T magnet, on its axis |
 
+## Cartridge space
+
+**Fixed.** Every cartridge, now and later, must fit this, so that the tube, chassis, grip,
+board and cell never change. `mechanical/check.mjs` checks the length and width.
+
+| Item | Value |
+|---|---|
+| Room inside the tube | Z = 0 to **-67.5 mm**, in a 21.0 mm bore |
+| Plug and sleeve | 20.7 mm diameter |
+| Front collar | At most 25 mm diameter, flush with the tube. It rests on the tube end at Z = 0 |
+| O-rings | Two 18 x 1.5 mm, in 18.6 mm grooves 2 mm wide, centred at Z = -9.5 and -13 |
+| Front screws | Two M2 along X, one on each side, at Z = -3.5. 1.6 mm pilot holes, 4 mm deep |
+| Rear joint | Socket 16.2 mm diameter and 6 mm deep, open to the rear. Takes the chassis spigot |
+| Joint pins | Two of 1.75 mm filament along X, at Y = +5.8 and -5.8, Z = -64.5 |
+| Wires | Leave through the socket to the 4-pin plug. No fifth wire, so no position sensor |
+| Ahead of Z = 0 | Free. **Neck, shaft, boot and front opening always belong to the cartridge**, never to the handle |
+
+Sonic heads share cartridge B's **motor bay**. Only three parts change with the head: the
+front, the shaft end and the boot.
+
+| Joint between motor bay and front | Value |
+|---|---|
+| Face | Flat, at Z = +0.8, 25 mm diameter |
+| Screws | Three M2 x 8, at X, Y = 0, +8.6 and +8.2, -3 and -8.2, -3 mm |
+| Seal | One 10 x 1.5 mm O-ring in the front, in a groove 1.15 mm deep, inside the screws |
+| Centring | 8.9 mm spigot in the bay's 9 mm bore. It also holds the shaft O-ring |
+| Shaft | Shaft end up to the 8 mm metal collar on the motor shaft |
+
 ## Cartridge ID
 
 A 1% resistor in the cartridge, between ID and GND. The board pulls ID up with 10 kohm.
 
-| Cartridge | Resistor |
-|---|---|
-| A, Oral-B classic | 10 kohm |
-| B, Sonicare-type | 3.3 kohm |
+| Cartridge | Resistor | Code expected | State |
+|---|---:|---:|---|
+| Spare | 1 kohm | 372 | Free |
+| B, Sonicare-type | 3.3 kohm | 1016 | In use |
+| C, Xiaomi and Soocas-type | 5.6 kohm | 1470 | Reserved |
+| A, Oral-B classic | 10 kohm | 2048 | In use |
+| D, Oral-B iO | 18 kohm | 2633 | Reserved |
+| E, one more sonic shaft | 33 kohm | 3143 | Reserved |
+| Spare | 68 kohm | 3570 | Free |
+
+The firmware accepts a code within 200 of the expected one, and must refuse reserved and
+spare values until that cartridge exists. The reasons for C, D and E are in
+[head compatibility](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/09-head-compatibility.md). None of them is designed.
 
 The connector must be keyed so it cannot be fitted backwards.
 

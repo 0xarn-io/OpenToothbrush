@@ -51,7 +51,7 @@ function standing(name, up, stand, looks, middle) {
 }
 const rig = ["Bench rig", "Neck A", "Rocker", "Link", "Rocker pin", "Motor A (bought)", "Motor shim", "Crank (bought)", "Shaft A", "Bush front", "Bush rear"];
 // Cut along the middle, head to the left, button side up.
-const colorsB = { "Cartridge B": "#e8833a", "Boot B (silicone)": "#d64541", "Motor B (bought)": "#9aa5ad", "Shaft end": "#dfe6ea", "Metal collar": "#c9a227", "Seal retainer": "#f2d16b", "Motor spacer": "#8e6bbf",
+const colorsB = { "Cartridge B": "#e8833a", "Front B": "#f4b27a", "Boot B (silicone)": "#d64541", "Motor B (bought)": "#9aa5ad", "Shaft end": "#dfe6ea", "Metal collar": "#c9a227", "Seal retainer": "#f2d16b", "Motor spacer": "#8e6bbf",
   ...Object.fromEntries(["Chassis", "Tail plug", "Tube (bought)", "Grip", "Cell 14500 (bought)", "Handle board", "Receiver coil (bought)"].map((b) => [b, colors[b]])) };
 const section = (letter, looks, middle) => [`../mechanical/img/section-${letter}`, `handle-${letter}`, [cmd("solid.move", { bodies: Object.keys(looks), axis: [1, 0, 0], origin: [0, 0, 0], angle: 90 })],
   Object.fromEntries(Object.entries(looks).map(([b, c]) => [b, `color=${c}`])), ["--width", "2000", "--height", "640", "--section", "x=0", "--camera", JSON.stringify({ target: [0, middle, 0], yaw: -Math.PI / 2, pitch: 0, distance: 105 })]];
