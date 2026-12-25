@@ -13,7 +13,7 @@ import drive, mj
 from run import CASES, load
 
 
-def slot(d, f, gap, k, hz=70.0, ms=400, dt=0.002, volts=None, plain=None):
+def slot(d, f, gap, k, hz=70.0, ms=400, dt=0.002, volts=None, plain=None, jam_at=None, jam_angle=0.0):
     """Crank and slotted rocker as two MuJoCo bodies that touch only through the slot walls.
     plain: friction figure for a bare 2 mm pin sliding in the slot, instead of a ball bearing."""
     p, i = d.p, d.i; r, g, t = p["slot_r"], -p["ob_y"], p["slot_t"]; rb = i["rocker_density"]
@@ -31,6 +31,8 @@ def slot(d, f, gap, k, hz=70.0, ms=400, dt=0.002, volts=None, plain=None):
     wf, integ, V, N = w, 2.6, 2.6, 0.0; n = int(ms / dt); log = np.empty((n, 9)); hits = []
     for q in range(n):
         th, ps = x.qpos; wc, wr = x.qvel
+        if jam_at is not None and q * dt > jam_at and (th - jam_angle) % (2 * math.pi) < 1.5 * wc * dt:
+            m.dof_frictionloss[1] = 1e5; jam_at = None  # the brush stops dead
         wf += (wc - wf) * dt / 15; e = w - wf; integ += 0.15 * e * dt; V = volts or integ + 2 * e; amp = (V - d.kt * wc) / d.Rt
         Cx, Cy = r * math.cos(th), r * math.sin(th); vx, vy = -Cy * wc, Cx * wc
         ux, uy = -math.sin(ps), math.cos(ps)  # along the slot

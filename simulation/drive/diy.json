@@ -1,0 +1,62 @@
+{
+ "forces": {
+  "normal": 8.769132647222222,
+  "hard": 12.169728737387885,
+  "jam, printed parts": 53.625776841767156,
+  "jam, stiff parts": 102.15571242820567
+ },
+ "stress": {
+  "as drawn: 2.6 mm plate, 8 mm wide, pin 2 mm deep": {
+   "normal": {
+    "slot_wall": 15.46408830498897,
+    "pin_hole": 18.963249349618053,
+    "rolling": 33.414377832710684,
+    "shaft_glue": 1.3770421300014817
+   },
+   "hard": {
+    "slot_wall": 21.460932045809784,
+    "pin_hole": 26.3170383946013,
+    "rolling": 39.36366329134292,
+    "shaft_glue": 1.9110475181808682
+   },
+   "jam, printed parts": {
+    "slot_wall": 94.56736280154308,
+    "pin_hole": 115.96574242032146,
+    "rolling": 82.63078100325632,
+    "shaft_glue": 8.421010028689995
+   },
+   "jam, stiff parts": {
+    "slot_wall": 180.14837058591468,
+    "pin_hole": 220.91172812599476,
+    "rolling": 114.04766231018714,
+    "shaft_glue": 16.04180544338279
+   }
+  },
+  "stronger: 4 mm plate, 8.5 mm wide, pin 6 mm deep": {
+   "normal": {
+    "slot_wall": 7.312667709275278,
+    "pin_hole": 4.055723849340278,
+    "rolling": 33.414377832710684,
+    "shaft_glue": 1.3770421300014817
+   },
+   "hard": {
+    "slot_wall": 10.14845891249301,
+    "pin_hole": 5.628499541041896,
+    "rolling": 39.36366329134292,
+    "shaft_glue": 1.9110475181808682
+   },
+   "jam, printed parts": {
+    "slot_wall": 44.71907342168125,
+    "pin_hole": 24.80192178931731,
+    "rolling": 82.63078100325632,
+    "shaft_glue": 8.421010028689995
+   },
+   "jam, stiff parts": {
+    "slot_wall": 85.18867368580473,
+    "pin_hole": 47.247016998045126,
+    "rolling": 114.04766231018714,
+    "shaft_glue": 16.04180544338279
+   }
+  }
+ }
+}

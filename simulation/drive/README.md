@@ -107,6 +107,33 @@ In the CAD it fits the cartridge at 24 crank angles, 0.66 mm inside the window a
 makes the front bush easy to seat. That adds one part to make. In the handle, the flat for the brush head must be filed about 31 degrees round,
 because the middle of the swing moves.
 
+## Made at home
+
+The rule is: printed parts, common bought parts and hand tools only. That favours the slotted rocker. In the link drive a steel pin turns inside a
+printed hole and wears it, which is why that link has to be metal. In the slotted drive the only parts moving against
+plastic roll on a ball bearing.
+
+| Printed | Bought | Cut from rod by hand |
+|---|---|---|
+| Crank, slotted rocker, spacer | Motor, one MR52ZZ bearing, two 3 x 6 x 5 mm bronze bushes, M2 screw and nut, epoxy | 3 mm brush shaft, 2 mm crank pin |
+
+The rig's parts need to be stronger for daily use. Rough stresses from `diy.py`, in N/mm2, for PETG that yields near 45 (assumed):
+
+| | Force | Slot wall | Pin's hole in the crank | Bearing rolling on the slot |
+|---|---:|---:|---:|---:|
+| As drawn for the rig, normal brushing | 9 N | 15 | 19 | 33 |
+| As drawn, sudden jam | 54 N | **95** | **116** | 83 |
+| Stronger, normal brushing | 9 N | 7 | 4 | 33 |
+| Stronger, hard pressing | 12 N | 10 | 6 | 39 |
+| Stronger, sudden jam | 54 N | **45** | 25 | 83 |
+
+"Stronger" means a 4 mm plate that is 8.5 mm wide, and the crank pin glued 6 mm deep instead of 2 mm, beside the motor shaft. A hard jam may
+still crack the rocker or dent the slot. If the parts turn out stiffer than assumed, the jam force could be about twice as high.
+
+- **No holes drilled in steel:** glue the rocker to a flat filed on the brush shaft, instead of the 1 mm cross-pin. The glue carries
+  about 2 N/mm2 in use and 8 in a jam.
+- **Unknown: wear of the slot.** The bearing passes over the same plastic millions of times a year. Only a long run on the rig can show how long it lasts.
+
 ## What to measure first
 
 On the [bench rig](../../hardware/first-print.md), measure current at 70 swings a second in this order: motor alone, with the
@@ -125,6 +152,7 @@ linkage, then with a wet brush at 100, 150 and 250 g. The rig has no shaft seal,
 | `improve.py` | Compares changes to the first drive and writes `improve.json` |
 | `knock.py` | Compares knocking in the link and the slotted rocker, writes `knock.json` |
 | `simplify.py` | Compares drives with fewer parts, writes `simplify.json` |
+| `diy.py` | Rough strength of printed parts, writes `diy.json` |
 | `charts.py`, `animate.py`, `compare.py` | Draw the pictures |
 | `params-used.json` | Copy of the CAD sizes behind these results (`params.json` of commit 99bacb2) |
 
@@ -135,7 +163,7 @@ mechanics, not the assumptions.
 ```bash
 pip install -r requirements.txt
 python run.py && python charts.py && python animate.py
-python improve.py && python compare.py && python knock.py && python simplify.py
+python improve.py && python compare.py && python knock.py && python simplify.py && python diy.py
 ```
 
 Sizes come from `hardware/mechanical/params.json` when it is there, otherwise from the saved copy.
