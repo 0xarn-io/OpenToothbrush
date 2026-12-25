@@ -5,7 +5,7 @@
  *   A  Oral-B classic round head   10k    code 2048
  *   B  Sonicare-type               3.3k   code 1016
  *   spare for the next one         33k    code 3143
- * The driver limits the current by itself from 1.95 A. While it does, the reading
+ * The driver limits the current by itself from 2.0 A. While it does, the reading
  * is too low, so every limit here must be well below that.
  * All voltages, currents and times are MEASURE values: no motor has been tested. */
 static const cartridge_t table[] = {

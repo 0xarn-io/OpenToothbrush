@@ -193,7 +193,7 @@ static void expect_stop(fault_t f, uint32_t ms)
 static void stops_when_driver_limits(void)
 {
     for (int cell = 3100; cell <= 3400; cell += 100)
-        for (int limit = 1950; limit <= 2900; limit += 190)
+        for (int limit = 2000; limit <= 3000; limit += 200)
             for (int ohm = 800; ohm <= 2000; ohm += 100) {
                 sim_init(&s, WAKE_BUTTON);
                 s.cell_mv = cell; s.limit_ma = limit;

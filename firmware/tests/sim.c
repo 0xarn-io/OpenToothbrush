@@ -10,7 +10,7 @@ uint16_t sim_ntc_code(double c)
 
 void sim_init(sim_t *s, wake_t wake)
 {
-    *s = (sim_t){ .cell_mv = 3300, .cell_mohm = 150, .temp_c = 25, .motor_ma = 400, .limit_ma = 1950 };
+    *s = (sim_t){ .cell_mv = 3300, .cell_mohm = 150, .temp_c = 25, .motor_ma = 400, .limit_ma = 2000 };
     s->in.id_code = ID_ORALB;
     app_init(&s->app, wake);
 }

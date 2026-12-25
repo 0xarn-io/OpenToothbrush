@@ -66,7 +66,7 @@ class Chip:
         assert self.rd(PA) >> 2 * ch & 3 == 3 or ch == 12, "ADC pin %d not in analog mode" % ch
         if ch == 4:                    # filtered, so the average over whole cycles
             on, duty = self.bridge()
-            return 5 + volts(self.load_ma * abs(duty) * 0.082 if on else 0)
+            return 5 + volts(self.load_ma * abs(duty) * 0.080 if on else 0)
         if ch == 12:
             assert self.rd(ADC + 0x308) >> 22 & 1, "reference off"
             return volts(1200)
@@ -172,11 +172,17 @@ class Chip:
         uc.reg_write(UC_ARM_REG_SP, sp)
         self.pc = pc
 
+    def power_or_watchdog(self):
+        power = self.why == "power"
+        self.flags = 1 << (27 if power else 29)
+        self.ram = b"\xA5" * 0x1000 if power else bytes(uc_ram(self))
+
     def tick(self):
         """One millisecond passes. Returns False if the chip reset."""
         self.ms += 1
         before = self.pins()
         for t, fn in [e for e in self.script if e[0] == self.ms]: fn(self)
+        if self.why: return False      # power cut
         now = self.pins()
         if self.rd(0xE000ED10) & 4:                       # Stop mode
             self.asleep = True
@@ -232,7 +238,7 @@ class Chip:
                 pc = self.uc.reg_read(UC_ARM_REG_PC)
             while self.ms < end and not self.tick():
                 if self.why:
-                    self.resets.append((self.ms, self.why)); self.flags = 1 << 29; self.ram = bytes(uc_ram(self)); self.boot(); pc = self.pc - 0; break
+                    self.resets.append((self.ms, self.why)); self.power_or_watchdog(); self.boot(); pc = self.pc - 0; break
                 self.note()
             else:
                 self.note()
@@ -286,6 +292,19 @@ def cartridge_b(elf):
     assert signs == {True, False} and 900 < n < 1050, (signs, n)
     return "ok   B: %d reversals in about 1.95 s" % n
 
+def power_cut_while_running(elf):
+    # A jam trips the cell protection with a finger still on the button. The motor
+    # must stay off until the button is released and pressed again.
+    c = Chip(elf)
+    c.run([(500, put("button", True)), (650, put("button", False)), (1900, put("button", True)),
+           (1920, put("why", "power")), (4000, put("button", False)),
+           (6000, put("button", True)), (6150, put("button", False))], 8000)
+    at = {r[0]: r for r in c.log}
+    assert at[1900][1] and ("power" in [w for _, w in c.resets]), "should be running before the cut"
+    assert not any(r[1] for r in c.log if 1920 < r[0] < 6000), "motor restarted by itself"
+    assert at[7500][1], "should run again on a new press"
+    return "ok   power cut while running: motor stays off, runs again on a new press"
+
 def hung_main_loop(elf):
     # Main loop hangs with the motor on: the guard cuts it, then the watchdog resets.
     c = Chip(elf)
@@ -301,5 +320,5 @@ def hung_main_loop(elf):
 
 if __name__ == "__main__":
     with ProcessPoolExecutor() as pool:
-        for job in [pool.submit(t, sys.argv[1]) for t in (cartridge_a, dock_and_undock_asleep, cartridge_b, hung_main_loop)]:
+        for job in [pool.submit(t, sys.argv[1]) for t in (cartridge_a, dock_and_undock_asleep, cartridge_b, power_cut_while_running, hung_main_loop)]:
             print(job.result())
