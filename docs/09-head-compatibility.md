@@ -25,7 +25,7 @@ Which brush heads our handle could drive, now or with another cartridge. Desk re
 | **happybrush V3** | Its own; also a [separate version](https://www.truemorrow.de/products/aufsteckbuersten-fuer-schallzahnbuersten-hbv3) | Sonic; frequency not checked | B variant | Medium | None |
 | **Philips One** | [Philips One only](https://www.documents.philips.com/assets/20211007/deef5acc827c441bbeb8adba01213e13.pdf) | Gentle vibration, about 110 Hz | Possible, not worth it | High | None |
 | **Foreo ISSA** | [ISSA only](https://foreo.com/node/792). Silicone head pushed onto the handle | Pulsing vibration, about 90 Hz | Possible, not worth it | High | None |
-| **Cheap generic sonic:** Fairywill, Bitvae and others | Usually one brand each. Fairywill says its heads [do not fit Philips or Oral-B](https://www.fairywill.com/pages/faq) | Twist, usually 250 to 350 Hz (our estimate) | B variant, one per shaft | Medium | One generic motor shaft measured, 4 mm with one flat; brand unknown |
+| **Cheap generic sonic:** Fairywill, Bitvae and others | Usually one brand each. Fairywill says its heads [do not fit Philips or Oral-B](https://www.fairywill.com/pages/faq) | Twist, usually 250 to 350 Hz (our estimate) | B variant, one per shaft | Medium | Low: a supplier lists one generic motor with a 4 mm shaft and one flat; matching brands unknown |
 | **Laifen, Curaprox, Waterpik, SURI** | [Their own only](https://www.bestelectricbrush.com/guides/electric-toothbrush-heads/) | Sonic; Laifen's motion not checked | No plan | Medium | None |
 | **Mercadona Deliplus** | A [price site](https://radarsuper.com/mercadona/p/recambios-cepillo-dental-electrico-sensitive-deliplus-cabezal-pequeno-paquete) says Deliplus only | Unknown | Unknown | Low | None |
 
