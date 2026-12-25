@@ -14,7 +14,7 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 
 | # | Part | Qty | Share € | You pay € | Where | Basis |
 |---:|---|---:|---:|---:|---|---|
-| 1 | Motor FF-180SH-2282 with brass crank | 1 | 6.09 | 6.09 | [AliExpress](https://es.aliexpress.com/item/1005006113128843.html) | Listed |
+| 1 | Plain motor FF-180SH-**2290**, 2 mm shaft, no crank | 1 | 4.19 | 4.19 | [AliExpress](https://es.aliexpress.com/item/1005005239476385.html). [How to choose](10-first-order.md#4-aliexpress-the-motor). The self-made crank is not priced yet | Listed |
 | 2 | 14500 LiFePO4 cell, 600 mAh, **button top** | 1 | 3.60 | 3.60 | [Akkuteile, Germany](https://www.akkuteile.de/en/ifr-14500j-aa-600mah-3-2v-lifepo4-battery-button-top-unprotected_100111_1128) | Listed |
 | 3 | Clear acrylic tube, 25 x 21 mm, 20 cm. Cut 145.5 mm for the handle and 40 mm for the first leak test | 1 | 2.18 | 2.18 | [Evolution Shop, Catalonia](https://evolutionshop.cat/es/72-tubo-metacrilato-25x21-mm.html) | Listed |
 | 4 | O-ring 18 x 1.5 mm, 70 Shore | 4 | 4.12 | 4.12 | [123Rodamiento, NBR](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-18x1.50-nbr70) or [EPDM](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-18x1.50-epdm70) | Listed |
@@ -32,15 +32,15 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 | 16 | M2 screws, 4 x 2 mm magnet, cell contacts | 1 set | 0.50 | 8.00 | [Supermagnete](https://www.supermagnete.es/) and any hardware shop | Estimate |
 | 17 | PETG or ASA filament, about 87 g of parts by the slicer | 100 g | 2.00 | 20.00 | Any | Estimate |
 | 18 | Silicone grease | 1 g | 0.10 | 5.00 | Any | Estimate |
-| | **Total** | | **44.12** | **200.33** | | |
+| | **Total** | | **42.22** | **198.43** | | |
 
 ## What this means for the $25 goal
 
-**We miss it.** €44.12 with VAT is €36.46, or $39.00, without VAT. The previous version said €48.51, with our own dock. A brush with that dock would now cost about €50, if its chip can be bought at the price of the unconfirmed one.
+**We miss it.** €42.22 with VAT is €34.89, or $37.32, without VAT. Metal for the crank, link and rocker is not included. The previous version said €48.51, with our own dock. A brush with that dock would now cost about €48, if its chip can be bought at the price of the unconfirmed one.
 
-[Ways to lower the cost](#ways-to-lower-the-cost) could bring it to about €35, or $31 without VAT.
+[Ways to lower the cost](#ways-to-lower-the-cost) could bring it to about €34, or $30 without VAT.
 
-**A first build costs far more than the share.** You pay about €200 because silicone, bushes, filament, boards and small electronic parts come in packs. Shipping from six or more shops comes on top.
+**A first build costs far more than the share.** You pay about €198 because silicone, bushes, filament, boards and small electronic parts come in packs. Shipping from six or more shops comes on top.
 
 ## Ways to lower the cost
 
@@ -52,8 +52,8 @@ Value of the parts in one brush, with VAT, before shipping, import charges and a
 
 | Version | 1 brush | Without VAT |
 |---|---:|---:|
-| First prototype, as listed | €44.12 | $39.00 |
-| With the cheaper cell, O-rings and coil in the [cost recommendation](10-first-order.md#our-cost-recommendation) | about €35 | about $31 |
+| First prototype, as listed | €42.22 | $37.32 |
+| With the cheaper cell, O-rings and coil in the [cost recommendation](10-first-order.md#our-cost-recommendation) | about €34 | about $30 |
 
 Making ten saves little on parts, because we found few volume discounts at this size. It mainly spreads the packs, parcels and assembly fees:
 
@@ -63,7 +63,7 @@ Making ten saves little on parts, because we found few volume discounts at this 
 | Shipping, our estimate of €40 in total | €40 | €4 |
 | Factory assembly of the handle board | €46 | €5 |
 
-Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price): $8.18 setup, $1.53 stencil and $3.07 per special part type. We assumed ten special types. Hand assembly avoids it, but the board has chips with hidden pads, so it needs a hot plate or hot air. **A realistic figure for ten brushes with those three changes and one assembled board each is about €44 with VAT, plus import charges.** Factory assembly also avoids most left-over electronic parts.
+Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price): $8.18 setup, $1.53 stencil and $3.07 per special part type. We assumed ten special types. Hand assembly avoids it, but the board has chips with hidden pads, so it needs a hot plate or hot air. **A realistic figure for ten brushes with those three changes and one assembled board each is about €42 with VAT, plus import charges.** Factory assembly also avoids most left-over electronic parts.
 
 ### Step 1: small changes
 
@@ -115,7 +115,7 @@ For prototypes we suggest the sheet. For anything used in water every day, use a
 
 ### Motor without the crank
 
-Similar 180-size motors without a crank cost [€3.09 to €4.79](https://es.aliexpress.com/w/wholesale-ff-180sh-motor.html), so the saving is only €1.30 to €3.00. **We would not do this yet.** The winding must match the firmware's speed setting, and the crank must be made and fixed to a 2 mm round shaft. A press-fitted printed crank is likely to slip.
+**Adopted.** Arnau chose a plain motor on 2026-12-25. It saves €1.90 against the €6.09 motor with a crank. In return, a crank must be made and must not slip on the 2 mm shaft. The case work is designing one that can be made at home.
 
 ### Rejected, because they weaken safety or sealing
 
@@ -161,7 +161,7 @@ The dock coil had only 6 in stock.
 
 ## Order in this sequence
 
-1. **Now, about €26 plus delivery:** the [first order](10-first-order.md#first-order-by-shop), grouped by shop. It covers the seal test and the bench rig: tube, O-rings, bushes, rod, clip and one motor. With the [first print](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md), these also allow the head-size test.
+1. **Now, about €24 plus delivery:** the [first order](10-first-order.md#first-order-by-shop), grouped by shop. It covers the seal test and the bench rig: tube, O-rings, bushes, rod, clip and one motor. With the [first print](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md), these also allow the head-size test.
 2. **For the bench rig,** from a local shop: steel pins, grease and a cable tie. You also need a bench supply with an adjustable current limit. Printed links are fine here.
 3. **After the shaft and neck are measured, and the rig has run:** silicone, and metal for the link and rocker.
 4. **After the leak test:** handle board, its parts, receiver coil and charger. Test charging before anything else. Do not order the dock board.
@@ -182,6 +182,6 @@ Use the main list, but leave out items 1, 5, 7 and 8. Keep the rod, item 6. Add:
 | M2 x 8 screws, which hold the front | 3 | 0.10 | Any hardware shop | Estimate |
 | ID resistor, 3.3 kohm 1%, instead of 10 kohm | 1 | under 0.01 | LCSC | Estimate |
 
-A brush with only cartridge B comes to about **€42**, against €44.12 with cartridge A.
+A brush with only cartridge B comes to about **€42**, the same as with cartridge A.
 
 The front of cartridge B now comes off its [motor bay](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/interface.md#cartridge-space). Another sonic brand would need only a new front, shaft end and boot. The extra joint is one more place to leak, so include it in the leak test.

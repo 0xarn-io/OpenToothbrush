@@ -13,7 +13,7 @@ A sealed handle made from a plastic tube and printed ends, with a drive **cartri
 | Goal | Where it stands |
 |---|---|
 | Oral-B classic heads first, other brands after | Drive chosen. **The real shaft and neck have not been measured** |
-| Cheap: $25 in parts | About $39 without VAT now, and perhaps $31 with untested changes. See the [parts list](docs/05-bill-of-materials.md) |
+| Cheap: $25 in parts | About $37 without VAT now, and perhaps $30 with untested changes. See the [parts list](docs/05-bill-of-materials.md) |
 | Easy to print | Case files exist and slice without supports on sealing faces. Not printed |
 | Waterproof | Designed for 30 min at 1 m. Not tested |
 | Safe | Hazards and tests are [written down](docs/04-safety-and-waterproofing.md). Not carried out |
@@ -47,7 +47,7 @@ Then read the documents in this order:
 This is the intended path. **Nobody has finished it yet.** The Oral-B shaft and neck are unmeasured, the handle board is ready only as a bare board for bench tests, and the dock board should not be ordered.
 
 1. **Measure and try.** Print the [first print set](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md): gauge pins, seal test and bench rig on one plate. Take the [listed sizes](docs/03-head-interface.md#calliper-list) from an Oral-B classic handle or head. Find the gauge pin that fits.
-2. **Buy the cheap parts first:** the [first order](docs/10-first-order.md), about €26 plus delivery.
+2. **Buy the cheap parts first:** the [first order](docs/10-first-order.md), about €24 plus delivery.
 3. **Print** the case parts in PETG or ASA, upright, with a 0.4 mm nozzle. Coat the sealing faces.
 4. **Test for leaks with no electronics inside.** Fix this before spending more.
 5. **Build the crank drive** and run it on a bench supply for 10 hours.

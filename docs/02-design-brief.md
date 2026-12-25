@@ -61,10 +61,10 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 
 | Item | Starting value | Notes |
 |---|---:|---|
-| Motor | [FF-180SH-2282](https://lampatronics.com/product/dc-motor-ff-180sh-2282-2-4-4-5vdc-9300rpm-with-swing-arm-for-electric-toothbrush-electric-hair-clipper-electric-shaver) | Body 20.2 x 15.3 x 31.6 mm. Sold for toothbrushes with a brass crank already on its shaft |
+| Motor | [FF-180SH-2290](10-first-order.md#4-aliexpress-the-motor), plain 2 mm shaft | Body about 20 x 15 x 32 mm, about 6,200 rpm at 3 V by a seller's figures. The crank is self-made |
 | Motor speed, no load | 6,300 rpm at 3 V | Seller's figure. About 6,700 rpm at 3.2 V by scaling, so there is margin under load |
 | Motor axis to output shaft axis | 5.5 mm | Puts the shaft off-centre in the nose |
-| Crank throw `crank_r` | 1.2 mm | **The bought crank's throw is not stated.** Measure it, then set the rocker |
+| Crank throw `crank_r` | 1.2 mm | The crank is now self-made, so its throw is our choice. The case work is redrawing it |
 | Rocker arm `rocker_r` | 3.0 mm | About 2.5 times the throw gives 50 degrees. Shorter gives more |
 | Link, centre to centre | 5.5 mm | 2 mm steel pins |
 | Output shaft | 3.0 mm stainless rod | At the top of the estimated range, so the tip can be filed down to fit. It cannot be made larger |
