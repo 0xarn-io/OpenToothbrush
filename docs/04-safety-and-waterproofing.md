@@ -51,9 +51,18 @@ The earlier board had two thermistors on the cell. The display version keeps onl
 |---|---|
 | loses a wire | Charging stops [S] |
 | shorts | Charging should stop, because of a 1 kΩ resistor. Calculated, not tested: the datasheet says that a grounded pin turns the check off, but not at what voltage [S] |
-| **comes loose from the cell** | **Not covered.** It then measures the air, and the cell can be hotter |
+| **comes loose from the cell** | **Still open.** It reads too cool, so the charger can go on while the cell is too hot. The lower stop temperature does not fix this |
 
-The controller reads only the temperature inside the joystick sensor, on the board. Its present limit there is 55 °C, so it is no substitute. **Fix the thermistor firmly to the cell.** Until stages 3 and 4 have passed, also put a separate thermometer on the cell for every charge. Charging stays watched after that too, as the [stop rules](#stop-rules) say.
+**What limits the danger of a loose thermistor today.** None of these detects it:
+
+- **Fixing.** The [build guide](../hardware/build-guide.md) only tapes the thermistor to the middle of the cell. Tape can lift with heat and age, and it has to be done again whenever the cell is changed.
+- **Time.** The firmware stops charging after 5 hours. A normal charge takes 3 to 4, so a cell can be hot for hours first. The charger chip has no timer of its own that we found.
+- **Current and voltage.** Charging is limited to about 0.2 A, and ends at 3.65 V at most, whatever the thermistor says.
+- **Board temperature.** The controller reads the temperature inside the joystick sensor. Its present limit is 55 °C, and that is not the cell, so it helps only when the whole handle is hot.
+
+*Suggested [J]:* hold the thermistor against the cell with a printed clip or spring in the chassis, so that closing the handle presses it on, with tape only to keep it in place. **This is not drawn yet.** Then do the loose thermistor test in [stage 4](#stage-4-real-cell).
+
+Until that is solved, **put a separate thermometer on the cell for every charge, and stop at 45 °C.** Charging stays watched after that too, as the [stop rules](#stop-rules) say.
 
 **Charger settings** for the CN3058E [C, from the datasheet]:
 
@@ -171,8 +180,9 @@ Use a supply with a resistor load across it, so it can absorb charge current. Li
 
 1. **Open tube, outdoors or on a tile, watched.** Full charge. Log cell temperature and voltage every 5 min. Pass: cell stays under 40 °C, ends at 3.55 to 3.65 V, finishes within 5 h. Stop at 45 °C.
 2. **Closed handle, vent fitted, watched.** Same limits. The outside stays under 40 °C.
-3. **Run time.** Full charge, then 2 min on and 2 min off until it stops. Pass: at least 28 minutes of running, or a week at two sessions a day. The estimate is 60 to 100 minutes.
-4. **Hot run.** Run 10 min without a break in a 25 °C room, with the time limit removed. Outside under 40 °C, motor case under 60 °C.
+3. **Loose thermistor, open tube, watched.** Only after steps 1 and 2 pass. Lift the thermistor about 2 mm off the cell and charge again with a separate thermometer on the cell. Note the difference between the two. Stop at 45 °C. This shows how much a loose thermistor hides. It does not make one safe.
+4. **Run time.** Full charge, then 2 min on and 2 min off until it stops. Pass: at least 28 minutes of running, or a week at two sessions a day. The estimate is 60 to 100 minutes.
+5. **Hot run.** Run 10 min without a break in a 25 °C room, with the time limit removed. Outside under 40 °C, motor case under 60 °C.
 
 ### Stage 5. Before first mouth use
 
@@ -205,5 +215,5 @@ Changes marked "brief" are already written into the [design brief](02-design-bri
 2. How long the boot lasts at ±25 degrees.
 3. Whether printed crank parts last beyond a few hours.
 4. The real grip of an Oral-B head on our shaft and neck.
-5. Whether the charger really stops when its thermistor shorts.
+5. Whether the charger really stops when its thermistor shorts, and how to notice one that has come loose from the cell.
 6. How long the flexible joystick lasts before it tears.
