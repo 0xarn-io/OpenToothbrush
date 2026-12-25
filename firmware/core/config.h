@@ -27,8 +27,8 @@
 
 /* Linear Hall sensor (DRV5053RA), mV. A press is calculated to give at least 82,
  * typically 200. MEASURE. */
-#define CFG_HALL_PRESS_MV         45
-#define CFG_HALL_RELEASE_MV       22
+#define CFG_HALL_PRESS_MV         40
+#define CFG_HALL_RELEASE_MV       20
 #define CFG_HALL_AGREE             2   /* samples in a row */
 #define CFG_HALL_LEARN_MS         50u
 #define CFG_HALL_STUCK_MS      10000u

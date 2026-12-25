@@ -20,7 +20,7 @@ It follows the [design brief](../docs/02-design-brief.md) (D6, D7) and the [safe
 
 ### Button
 
-The button is a magnet and a linear Hall sensor, which gives a voltage rather than on or off. The firmware learns the resting level and looks for a rise of 45 mV. Asleep, the controller wakes 20 times a second, powers the sensor for a fraction of a millisecond and looks. A button held for 10 s is treated as stuck and ignored until released.
+The button is a magnet and a linear Hall sensor, which gives a voltage rather than on or off. The firmware learns the resting level and looks for a rise of 40 mV. Asleep, the controller wakes 20 times a second, powers the sensor for a fraction of a millisecond and looks. A button held for 10 s is treated as stuck and ignored until released.
 
 ### Lights
 
@@ -100,7 +100,7 @@ For the bench tests in the safety plan, add for example `-DCMAKE_C_FLAGS=-DCFG_C
 - **Button:** a press raises the sensor output by at least 82 mV, with the magnet's north pole facing the board. If it is fitted the other way round, change `CFG_HALL_RISING`.
 - **Cartridge ID:** 10k for A, 3.3k for B, each against a 10k pull-up.
 - **Cartridge A speed:** calculated from the seller's 6,300 rpm at 3 V and an estimated 2 A stall current: about 70 Hz lightly loaded and 64 Hz at 0.5 A.
-- **Current limits:** 1.25 A stops within about 15 ms, below the 1.33 A at which the driver starts to limit by itself; 0.9 A for A or 0.8 A for B stops after 0.3 s. These are guesses until a motor is measured.
+- **Current limits:** 1.2 A stops within about 15 ms, below the 1.33 A at which the driver starts to limit by itself; 0.9 A for A or 0.8 A for B stops after 0.3 s. These are guesses until a motor is measured.
 - **Cell limits:** starts above 3.0 V, warns below 3.15 V, stops below 2.8 V under load, because the driver needs 2.7 V.
 
 ## What needs a board

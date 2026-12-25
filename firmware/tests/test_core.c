@@ -153,6 +153,19 @@ static void hall_ignores_drift_and_spikes(void)
         CHECK(!hall_update(&h, i % 20 ? 1200 : 1500, true, 50));
 }
 
+/* The motor pulls the cell down 300 mV, at the worst moment: between the supply
+ * reading and the button reading. The sensor's own output doesn't change. */
+static void hall_ignores_supply_sag(void)
+{
+    hall_t h = { 0 };
+    for (int i = 0; i < 2000; i++) {
+        int cell_ref = i / 100 % 2 ? 3000 : 3300;
+        int cell_hall = (i + 1) / 100 % 2 ? 3000 : 3300;
+        uint16_t vref = (uint16_t)(1200L * 4095 / cell_ref), code = (uint16_t)(1020L * 4095 / cell_hall);
+        CHECK(!hall_update(&h, sense_mv(code, vref), true, 24));
+    }
+}
+
 static void hall_recovers(void)
 {
     hall_t h = { 0 };
@@ -197,6 +210,7 @@ void test_core(void)
     RUN(guard_limits);
     RUN(hall_learns_and_detects);
     RUN(hall_ignores_drift_and_spikes);
+    RUN(hall_ignores_supply_sag);
     RUN(hall_recovers);
     RUN(charger_levels);
     RUN(tune_finds_dip);

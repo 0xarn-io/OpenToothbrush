@@ -16,12 +16,12 @@ static const cartridge_t table[] = {
          is used. */
       .id_code = 2048, .mode = DRIVE_DC, .motor_mv = 2100,
       .r_comp_mohm = 1400, .boost_max_mv = 800,
-      .i_hard_ma = 1250, .i_stall_ma = 900, .stall_ms = 300, .i_min_ma = 20,
+      .i_hard_ma = 1200, .i_stall_ma = 900, .stall_ms = 300, .i_min_ma = 40,
       .i_press_ma = 0 },
     { /* B: sonic motor, reversed at the head's frequency. */
       .id_code = 1016, .mode = DRIVE_AC, .motor_mv = 2900, .freq_hz = 260,
       .sweep_lo_hz = 0, .sweep_hi_hz = 0, /* 220 to 360 once proven on a bench */
-      .i_hard_ma = 1250, .i_stall_ma = 800, .stall_ms = 300, .i_min_ma = 30,
+      .i_hard_ma = 1200, .i_stall_ma = 800, .stall_ms = 300, .i_min_ma = 40,
       .i_press_ma = 0 },
 };
 #define ID_TOLERANCE 200u /* 1 % resistors move the code by about 20 */
