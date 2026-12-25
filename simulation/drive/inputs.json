@@ -1,0 +1,33 @@
+{
+  "_note": "[value, kind, where it comes from]. Sizes are not here: they are read from hardware/mechanical/params.json. Units: mm, g, N, N mm (= mN m), V, A, ohm.",
+  "motor_volts": [3.0, "seller", "FF-180SH-2290: voltage the figures below are for"],
+  "motor_rpm": [6223, "seller", "No-load speed"],
+  "motor_i0": [0.08, "seller", "No-load current"],
+  "motor_ohm": [1.67, "derived", "Winding: 3 V over the seller's 1.8 A stall current"],
+  "rotor_inertia": [150, "assumed", "g mm2. Middle of 1e-7 to 2e-7 kg m2"],
+  "driver_ohm": [0.4, "estimate", "Bridge, shunt and wires, from the firmware's comments"],
+  "cell_volts": [3.2, "nominal", "LiFePO4 cell; the firmware stops at 2.8"],
+
+  "fw_volts": [2.1, "firmware", "cartridge.c, cartridge A: motor_mv"],
+  "fw_comp_ohm": [1.4, "firmware", "r_comp_mohm"],
+  "fw_boost_max": [0.8, "firmware", "boost_max_mv"],
+  "fw_stop_amps": [0.9, "firmware", "Stops after 0.3 s above this"],
+  "fw_hard_amps": [1.2, "firmware", "Stops at once above this"],
+
+  "brush_radius": [4.3, "assumed", "Radius where bristle friction acts, 2/3 of a 6.5 mm brush"],
+  "brush_mu_light": [0.1, "assumed", "Bristle friction, light case (1.0 N)"],
+  "brush_mu": [0.3, "assumed", "Bristle friction, normal case (1.5 N)"],
+  "brush_mu_hard": [0.5, "assumed", "Bristle friction, hard case (2.5 N)"],
+  "head_inertia": [12, "assumed", "g mm2. Brush head turning with the shaft one to one"],
+  "seal_torque": [1.0, "assumed", "N mm. Friction of the greased 3 x 1 mm O-ring on the shaft. Could be 0.3 to 2"],
+  "boot_modulus": [0.4, "assumed", "N/mm2. Shear modulus of soft silicone"],
+
+  "link_density": [0.0085, "material", "Brass, g/mm3"],
+  "rocker_density": [0.0085, "material", "Brass"],
+  "steel_density": [0.0079, "material", "Crank, pins and shaft"],
+  "pin_mu": [0.15, "assumed", "Greased steel pin in brass"],
+  "bush_mu": [0.12, "assumed", "Oiled sintered bronze"],
+  "pin_play": [0.1, "CAD", "Hole minus pin, on diameter: build.mjs draws the link holes 0.1 mm larger"],
+  "pin_stiffness": [200, "assumed", "N/mm. Link, rocker and motor shaft together; 100 to 300"],
+  "motor_span": [25, "assumed", "mm between the motor's two bearings"]
+}
