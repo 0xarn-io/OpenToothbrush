@@ -1,0 +1,52 @@
+# Ordering the display board
+
+**Do not order this board yet.** The order files are ready so that they can be reviewed. Nobody has built this board,
+and a second pair of eyes has not checked it. When it is reviewed, start with a few boards for bench tests only.
+
+## Boards
+
+Upload [`fab/handle-plus-gerbers.zip`](fab/handle-plus-gerbers.zip) and choose:
+
+| Option | Value |
+|---|---|
+| Size, layers | 17 x 104 mm, **2 layers**, single boards |
+| Thickness | **1.0 mm.** 1.6 mm does not fit the case |
+| Copper | 1 oz |
+| Smallest via | 0.3 mm hole, 0.5 mm pad |
+| Smallest track and gap | 0.13 mm |
+| Finish | ENIG (gold), flatter for the small chips. Lead-free solder finish also works |
+| Order number on the board | On the empty back, or removed |
+| Stencil | Top side, if you solder it yourself. Several chips have pads underneath |
+
+## Assembly by the factory
+
+Upload [`fab/bom.csv`](fab/bom.csv) and [`fab/cpl.csv`](fab/cpl.csv). There are 111 parts of 52 kinds, all on the top
+side. The board has no fiducial marks.
+
+**Check every direction in the factory's preview** against [`fab/assembly.png`](fab/assembly.png), where pin 1 is red. `cpl.csv` holds KiCad's
+angles, and factories often count from another start position. A
+[public table](https://github.com/matthewlai/JLCKicadTools) suggests that these need turning at JLCPCB: Q1 and Q5 (SOT-23), Q2 and U1 (SOT-23-6),
+U5 and U9 (SOIC), U2 (HTSSOP), U6 and U7 (QFN). We could not check it against the factory's own drawings. Look hardest at those, and at
+AE1, D1, D10, D11, Q4, Q6, U8 and Y1.
+
+- **AE1, the antenna:** its marked end goes to the red pad, the one with the track. Its size drawing is symmetrical, so the preview may not show a mistake.
+- **C41 and C42 stay empty.** They are for tuning the antenna.
+
+## Soldered by hand afterwards
+
+| Pads | What | |
+|---|---|---|
+| J1 | Motor | Either way round. It only changes the direction |
+| J2, J3 | Cell + and - | **Marked on the board.** Only after the [first power-up](../../../firmware/bring-up.md) passes |
+| J4, J5 | Cell thermistor | |
+| J6 | Charging coil | |
+| J9 | Display module: clock, data, ground, 3.3 V | Four flat pads, short wires. The module lies on the board |
+| J10 | Force gauge, 4 wires | |
+
+**R51 tells the firmware which drive is fitted:** 10k is drive A (Oral-B classic), 3.3k is drive B (Sonicare-type). The board comes
+with 10k. The drive is soldered in, so the board cannot notice a change by itself: swap R51 when you swap the drive.
+
+## Checked
+
+On 2026-12-25: KiCad's electrical and board checks find no errors, no open connections and no difference between
+circuit and board. The parts list and the placement list name the same 111 parts, and each has an LCSC code.
