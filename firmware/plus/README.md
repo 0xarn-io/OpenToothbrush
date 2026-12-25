@@ -32,11 +32,11 @@ OK always starts or stops the motor, also from inside the menu.
 | Left | GPIO1 | 12k | 0.35 V |
 | Right | GPIO1 | 22k | 0.60 V |
 
-Each pin has 100k to 3.3 V and 10 nF to ground, and the resistors are 1 %. Every level counts as low, so each button also wakes the chip.
+OK has 10k to 3.3 V, against moisture, and GPIO1 has 100k. Both have 10 nF to ground, and the resistors on GPIO1 are 1 %. Every level counts as low, so each button also wakes the chip.
 
 - **OK depends on nothing else.** It doesn't use the I2C bus, and the directions are ignored while it is held.
 - **A button that is stuck down,** by a leak or a trapped pad, is ignored after 10 seconds, so the brush can sleep. It works again once it has been
-  released for 0.2 seconds. Until then the brush stays in light sleep, never deep sleep.
+  released for 0.2 seconds. Until then the brush stays in light sleep, never deep sleep. A stuck OK also draws about 0.33 mA.
 - **A stuck OK can't start the motor again.** One press gives one session at most. If OK is already down at power-on, it doesn't count.
 - **A stuck direction doesn't affect OK,** but the other three directions stop working.
 - **Two limits don't depend on the buttons:** the brushing time and the 3 minute motor guard.
