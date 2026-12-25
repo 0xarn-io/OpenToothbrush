@@ -13,9 +13,13 @@ const run = async (file, commands) => {
 };
 let failed = 0;
 const check = (ok, what) => { if (!ok) failed++; console.log(`${ok ? "pass" : "FAIL"}  ${what}`); };
-const bodiesWanted = { "handle-a": 22, "handle-b": 15, "handle-plus": 29, dock: 5, "charger-ring": 1, "bench-rig": 15, "bench-rig-slot": 14, "crank-gauge": 1, "metal-parts": 3, "fit-tests": 3, "mould-a": 2, "mould-b": 2, "gauge-a": 5, "gauge-b": 9 };
+const bodiesWanted = { "handle-a": 22, "handle-b": 15, "handle-plus": 31, "test-cup": 3, dock: 5, "charger-ring": 1, "bench-rig": 15, "bench-rig-slot": 14, "crank-gauge": 1, "metal-parts": 3, "fit-tests": 3, "mould-a": 2, "mould-b": 2, "gauge-a": 5, "gauge-b": 9 };
 // Silicone is modelled unstretched, so it overlaps what it grips.
-const meant = new Set(["Boot B (silicone)|Front B", "Boot B (silicone)|Shaft end", "Boot A (silicone)|Neck A", "Boot A (silicone)|Shaft A"]);
+const meant = new Set(["Boot B (silicone)|Front B", "Boot B (silicone)|Shaft end", "Boot A (silicone)|Neck A", "Boot A (silicone)|Shaft A", "Boot A (silicone)|Neck plus",
+  // The body presses on the thermistor's plug.
+  "Body|Thermistor plug",
+  // Two sizes of the same part, to choose from.
+  "Test window 0.1|Test window 0.2"]);
 const box = {}, tubes = {};
 const files = Object.keys(prints);
 const results = await Promise.all(files.map((file) => run(file, [
@@ -49,6 +53,13 @@ if (!process.argv.includes("--no-sizes")) {
   check(near(box["Shaft end"].max[2] - box["Boot B (silicone)"].max[2], 22), "cartridge B: 22 mm of shaft above the head seat");
   check(near(box["Shaft A"].max[2] - box["Neck A"].max[2], 39), "cartridge A: 39 mm of shaft beyond the neck");
   check(near(box["Shaft A"].min[1] + 1.5, -5.5), "cartridge A: shaft 5.5 mm off the motor axis");
+  // The display handle: body, neck and grip printed, no bought tube.
+  check(near(size("Handle board plus", 0), 17) && near(size("Handle board plus", 2), 105.5), "display handle: board 17 x 105.5 mm");
+  check(near(box["Display module (bought)"].max[1], 12.25) && near(box["Window"].min[1], 13.4), "display handle: 1.15 mm between display and window");
+  check(near(box["Shaft A"].max[2] - box["Neck A"].max[2], 39) && near(box["Neck plus"].max[2], box["Neck A"].max[2]), "display handle: same shaft beyond the neck");
+  check(near(box["Window"].max[1], 15.4) && near(box["Body"].max[1], 15.5), "display handle: the window lies just below the face, so nothing sticks out");
+  check(box["Touch board"].max[1] < 15.4 - 2, "display handle: the touch sensor is behind the window");
+  console.log(`info  display handle ${(-box["Grip plus"].min[2]).toFixed(1)} mm without the neck, ${size("Grip plus", 0).toFixed(1)} mm wide, ${size("Grip plus", 1).toFixed(1)} mm thick at the grip`);
   const length = box["Cartridge A"].max[2] - box["Tail plug"].min[2];
   console.log(`info  tube with both ends ${length.toFixed(1)} mm, neck A adds ${(box["Neck A"].max[2] - box["Cartridge A"].max[2]).toFixed(1)} mm`);
   check(files.every((f) => Object.keys(prints[f]).every((n) => [0, 1, 2].every((a) => size(n, a) < 180))), "every print fits a 180 mm bed");
@@ -64,10 +75,10 @@ if (!process.argv.includes("--no-sizes")) {
 }
 
 // Assembly: with the shims out and the chassis not yet fitted, the motor and crank must slide back far enough to free the link.
-for (const file of ["handle-a", "bench-rig", "bench-rig-slot"]) {
-  const slot = file === "bench-rig-slot", pinOf = slot ? "Slot crank pin" : "Crank pin", linkOf = slot ? "Slotted rocker" : "Link";
+for (const file of ["handle-a", "bench-rig", "bench-rig-slot", "handle-plus"]) {
+  const slot = file === "bench-rig-slot" || file === "handle-plus", pinOf = slot ? "Slot crank pin" : "Crank pin", linkOf = slot ? "Slotted rocker" : "Link";
   const moved = ["Motor A (bought)", ...(slot ? ["Slot crank", "Crank bearing (bought)"] : [file === "bench-rig" ? "Glued crank" : "Crank"]), pinOf];
-  const [, , i, m] = await run(file, [{ command: "solid.remove", params: { bodies: ["Motor shim", "Motor shim 2", ...(file === "handle-a" ? ["Chassis"] : [])] } }, { command: "solid.move", params: { bodies: moved, translate: [0, 0, -2.5] } },
+  const [, , i, m] = await run(file, [{ command: "solid.remove", params: { bodies: ["Motor shim", "Motor shim 2", ...(file === "handle-a" ? ["Chassis"] : file === "handle-plus" ? ["Chassis plus", "Handle board plus"] : [])] } }, { command: "solid.move", params: { bodies: moved, translate: [0, 0, -2.5] } },
     { command: "inspect.interference", params: { bodies: moved, against: "*" } }, { command: "inspect.measure", params: { bodies: [pinOf, linkOf] } }]);
   const [c, l] = [pinOf, linkOf].map((n) => m.bodies.find((b) => b.name === n).bbox);
   check(!i.interferences.length && c.max[2] < l.min[2], `${file}: motor slides back and its crank pin clears the link by ${(l.min[2] - c.max[2]).toFixed(1)} mm ${i.interferences.map((x) => `${x.a}|${x.b}`)}`);
@@ -76,8 +87,8 @@ for (const file of ["handle-a", "bench-rig", "bench-rig-slot"]) {
 // the linkage worked out here on its own.
 const angles = Array.from({ length: 24 }, (_, i) => i * 15);
 const moving = ["Rocker", "Link", "Rocker pin", "Crank", "Crank pin"];
-for (const [file, what] of [["handle-a", "cartridge A"], ["bench-rig", "bench rig"], ["bench-rig-slot", "slotted bench rig"]]) {
-const slot = file === "bench-rig-slot", parts = slot ? ["Slotted rocker", "Slot crank", "Slot crank pin", "Crank bearing (bought)"] : file === "bench-rig" ? moving.map((n) => n === "Rocker" || n === "Crank" ? `Glued ${n.toLowerCase()}` : n) : moving, turning = slot ? "Slot crank pin" : "Rocker pin";
+for (const [file, what] of [["handle-a", "cartridge A"], ["bench-rig", "bench rig"], ["bench-rig-slot", "slotted bench rig"], ["handle-plus", "display handle"]]) {
+const slot = file === "bench-rig-slot" || file === "handle-plus", parts = slot ? ["Slotted rocker", "Slot crank", "Slot crank pin", "Crank bearing (bought)"] : file === "bench-rig" ? moving.map((n) => n === "Rocker" || n === "Crank" ? `Glued ${n.toLowerCase()}` : n) : moving, turning = slot ? "Slot crank pin" : "Rocker pin";
 const pairs = await Promise.all([0, 1, 2, 3].map(async (part) => {
   const found = [];
   for (const a of angles.filter((_, i) => i % 4 === part)) {
@@ -85,7 +96,7 @@ const pairs = await Promise.all([0, 1, 2, 3].map(async (part) => {
       { command: "inspect.interference", params: { bodies: parts, against: "*" } }, { command: "inspect.measure", params: { bodies: [turning] } }]);
     const c = m.bodies[0].bbox;
     found.push({ a, clash: i.interferences.map((x) => [x.a, x.b].sort().join("|")).filter((p) => !/^(Glued rocker|Rocker)\|Rocker pin$/.test(p) && p !== "Link|Rocker pin"), complete: !(i.unchecked ?? []).length,
-      swing: Math.atan2((c.min[0] + c.max[0]) / 2, (c.min[1] + c.max[1]) / 2 + 5.5) * 180 / Math.PI });
+      swing: Math.atan2((c.min[0] + c.max[0]) / 2, (c.min[1] + c.max[1]) / 2 + (file === "handle-plus" ? 7.3 : 5.5)) * 180 / Math.PI });
   }
   return found;
 }));

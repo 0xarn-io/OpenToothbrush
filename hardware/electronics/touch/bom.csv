@@ -1,0 +1,6 @@
+"reference","quantity","value","footprint","lcsc"
+"C1","1","100n","Capacitor_SMD:C_0402_1005Metric","C307331"
+"C2","1","2.2u","Capacitor_SMD:C_0402_1005Metric","C12530"
+"R1-R5","5","100k","Resistor_SMD:R_0402_1005Metric","C25741"
+"R6","1","10k","Resistor_SMD:R_0402_1005Metric","C25744"
+"U1","1","MTCH2120-V/REB","Package_DFN_QFN:VQFN-20-1EP_3x3mm_P0.4mm_EP1.7x1.7mm","C45606479"

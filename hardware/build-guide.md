@@ -1,12 +1,10 @@
 # Build guide, v0.1
 
-One path from an empty table to a sealed, tested handle with cartridge A
-(Oral-B classic): the [handle with a display and joystick](plus.md). Nobody has followed it yet. Expect to correct it as you go.
+One path from an empty table to a sealed, tested handle for Oral-B classic heads: the [handle with a display and a touch surface](plus.md).
+**Nobody has followed it yet.** Expect to correct it as you go.
 
 > ## Circuit boards: read before ordering
-> **Handle board: do not order yet.** The new board has had no review and nobody has built it.
-> **Dock board: do not order.** Its main chip has no confirmed source. Use a
-> [bought charger](#a-bought-charger-for-the-first-prototype) first.
+> **Do not order the main board or the touch board yet.** Neither has been reviewed, and nobody has built one.
 >
 > You can do steps 1 to 6 without any board.
 
@@ -14,12 +12,11 @@ One path from an empty table to a sealed, tested handle with cartridge A
 > [safety plan](../docs/04-safety-and-waterproofing.md)
 > has the stop rules and every test. This guide says when to run each stage.
 
-![The handle with display and joystick](img/plus-front.png)
+![The handle](img/plus-angle.png)
 
-![Cut open](img/plus-section.png)
+![Cut open, with the names of the parts](img/plus-section.png)
 
-**Start with the [first print](first-print.md)**: one plate that covers step 1, tests the
-seals and runs the Oral-B drive on the bench, with no electronics.
+**Start with the [first print](first-print.md)**: one plate that covers step 1 and runs the Oral-B drive on the bench, with no electronics.
 
 ## Order of work
 
@@ -29,8 +26,8 @@ seals and runs the Oral-B drive on the bench, with no electronics.
 | 2 | Buy the parts | No | |
 | 3 | Measure the parts and rebuild the model | No | `check.mjs` fails |
 | 4 | Print | No | |
-| 5 | Cut the shaft and tube, cast the boot | No | The boot has a bubble or tear |
-| 6 | Build the cartridge; **test stages 1 and 2** with a dummy cell | No | Water gets in |
+| 5 | Make the shaft and the force strip, cast the boot | No | The boot has a bubble or tear |
+| 6 | Build the drive and glue the window; **test stages 1 and 2** with a dummy cell | No | Water gets in |
 | 7 | Boards; **test stage 3** on a bench supply | **Yes** | Any fault test fails |
 | 8 | Final assembly; **test stages 4 and 5** | Yes | Anything gets hot, wet or loose |
 
@@ -47,22 +44,19 @@ seals and runs the Oral-B drive on the bench, with no electronics.
 ## 2. Buy
 
 - Everything except the boards' parts: [parts list](../docs/05-bill-of-materials.md).
-- Boards' parts and coils: [electronics/bom.csv](electronics/bom.csv). Read the
+- Boards' parts: [main board](electronics/handle-plus/bom.csv) and [touch board](electronics/touch/bom.csv). Read the
   box above first.
 - The cell must be a **button-top 14500 LiFePO4, 3.2 V**. Not an ordinary 3.7 V one.
 
 ## 3. Measure, then rebuild
 
-| Measure | Set in `params.json` |
+| Measure | Set in `params.json`, unless another file is named |
 |---|---|
-| Tube bore, two directions at both ends | `tube_id`, and `groove_d` to 2.4 mm less |
 | Motor body width, thickness, length | `motor_a_w`, `motor_a_t`, `motor_a_len` |
 | Display thickness, and thermistor bead | `oled_t` and `ntc_t` in `params-plus.json`. **The display has only 0.2 to 0.3 mm to spare** |
+| Parts on the back of the display module, height | **At most about 1.1 mm**, because the main chip lies below. Check this on a real module before ordering boards |
 | Motor's raised ring around the shaft, height | At most 1.6 mm, or raise `crank_gap` |
 | Bearing outside diameter, and the length of two together | `bush_od`, `bush_l` |
-
-A bore 0.3 mm larger than modelled halves the O-ring squeeze. One 0.3 mm smaller
-leaves the plugs no clearance.
 
 ```bash
 cd hardware/mechanical
@@ -71,147 +65,90 @@ node build.mjs && node check.mjs
 
 ## 4. Print
 
-Print the [new handle's parts](plus.md#printing), and from the [print table](mechanical/README.md#printing) the neck,
-motor shims, bearing spacer and tail plug, in PETG or ASA. The joystick and the thermistor plug are TPU.
-**Only the dock needs support.** Print the chassis lying on
-its flat board side. For the first prototype, print the charger
-ring instead of the dock.
+1. Print the test cup first and check the window joint with water.
+2. Then print the [parts of the handle](plus.md#printing).
 
-Smooth or coat the O-ring grooves, the whole tail plug, and the neck. The plug's
-1.2 mm floor is the only wall in front of the charging coil.
+## 5. Make the shaft, the force strip and the boot
 
-## 5. Make the shaft, tube and boot
+**Shaft.** 3 mm stainless rod, cut to 82.8 mm. File a flat 8 mm long and 0.6 mm deep at the rear end, for the rocker. The flat for the
+brush head, the first 12 mm at the front, comes last, in step 6.
 
-**Shaft.** 3 mm stainless rod. The lengths below are for the unchanged model and
-measured from the head end.
-
-| Feature | Position |
-|---|---|
-| Cut length | 73.3 mm |
-| Head flat | First 12 mm. **File it last**, in step 6 |
-| Groove for a 2.3 mm E-clip | 51.2 to 51.9 mm |
-| 1 mm cross-pin hole | 71.5 mm |
-
-**Tube.** Clear, 25 x 21 mm. Cut to 160.8 mm.
-
-| Holes | Position |
-|---|---|
-| Two, 2.2 mm, opposite each other | 3.5 mm from the front end |
-| Three, 1.6 mm, 120 degrees apart. Cut an M2 thread | 3.5 mm from the rear end |
-
-Round both ends inside and deburr every hole, because the O-rings slide past them.
-Do not use threadlocker on the tube. It can crack plastic.
+**Force strip.** Aluminium flat bar, 10 x 2 mm, cut to 21 mm. Glue the strain gauge on its upper side. It starts 5.8 mm from the front end
+and ends 15 mm from it.
 
 **Boot.** Mix food- or skin-grade platinum silicone. Fill `mould-a-cup`, press in
 `mould-a-core`, and let it cure. Test a drop on a scrap of the same print first,
 because some plastics stop it curing. Make several and look for bubbles.
 
-## 6. Build the cartridge
+## 6. Build the drive and close a dummy
 
-1. Put a greased 3 x 1 mm O-ring into its seat at the front of the shaft bore. Behind it push in, from
-   the motor side and always by the outer ring: two **MR63ZZ ball bearings**, the printed bearing spacer,
-   and two more bearings, until they are flush. The stainless kind, SMR63ZZ, is better here.
-2. **This step is waiting for a new drive** that can be made at home, see [the review](home-build.md). As drawn, use a **metal crank, link and rocker** for a brush you will use. Printed ones wear
-   ([why](mechanical/drive-check.md)). Press the 2 mm pin into the rocker and put the link on it.
-3. Slide the motor with its crank in from the rear, flat side up, but not fully forward yet. Hold rocker and
-   link in the gap. Clip on the E-clip and push the shaft in from the front, through the
-   rocker, until the clip meets the face. Drive in the 1 mm cross-pin.
-   Grease the pins, lead the crank pin into the link while sliding the motor forward, and
-   put the two motor shims in behind it, one on each side of the terminals. Keep the motor wires clear of the linkage.
-4. Turn the crank by hand. It must go right round without touching, and the shaft
-   should swing about 49 degrees.
-5. Find both ends of the swing. File the head flat so it faces the way your head
-   needs **at the middle of the swing**.
-6. Pull the boot over the shaft. Clamp its flange under the neck with three M2
-   screws. Check that the drain slots are open.
-7. Wire the motor to the 7-pin plug: pin 1 M+, pin 2 M-, pin 3 ID, pin 4 GND. Pins 5 to 7 stay empty.
-   Solder a **10 kohm 1%** resistor between pins 3 and 4.
-8. Tape the display to the motor's flat side with 0.2 mm tape, its tail to the rear.
+This follows the drawing. Nobody has tried the order yet, so first put everything together **without glue**.
+
+1. Make the crank as for the [bench rig](first-print.md#3-bench-rig), but from `slot-crank-plus`, which is shorter.
+2. Push two **MR63ZZ ball bearings** into the bearing block. Push the force strip into the block's slot and glue it.
+3. Glue the front 5.5 mm of the strip into the motor holder, from behind. The rest must move freely.
+4. Push two more bearings into the motor holder from the front. Slide the shaft in from the front, through these bearings, the shaft stop and the
+   bearing block. Glue the rocker on behind the block, flat against flat, and the stop in front of it. Keep glue out of the bearings.
+5. Put a greased 3 x 1 mm O-ring into the seal bush, and glue the bush into the front.
+6. Slide in the motor with its crank from behind and put the two shims behind it. Turn the crank by hand. It must go right round.
+7. Turn an M2 screw into the hole above the bearing block until it touches, then back an eighth of a turn. It stops the strip when someone presses too hard.
+8. Find both ends of the swing. File the head flat so that it faces the way your head needs **at the middle of the swing**.
+9. Stick the vent patch on the front face. Pull the boot over the shaft and clamp its flange under the neck with four M2 screws. Check that the
+   drain slots are open.
+10. Glue the light bar and the window into the body. For this test, also close the hole for the coil's wires with epoxy, and let it cure.
 
 **Now run [test stage 1](../docs/04-safety-and-waterproofing.md#stage-1-parts-alone-no-cell).**
-Then close a handle with a dummy cell weight, following step 8 without the
-electronics, and run
+Then grease the two 23 x 1.5 mm O-rings, close a body with a dummy cell weight and no electronics, and run
 **[test stage 2](../docs/04-safety-and-waterproofing.md#stage-2-sealed-handle-dummy-cell-no-electronics).**
+Look at the **window joint and the coil's wire hole** as well as the O-rings.
 
-### Cartridge B instead, for Sonicare-type heads
+This test body stays closed. The real one is glued in step 8, so print two.
 
-1. Shorten the motor shaft to 6 mm. Join the 3 mm steel shaft end, 47.8 mm long, to it
-   with the 8 mm metal collar.
-2. Put a greased 10 x 1.5 mm O-ring in the groove of `front-b` and a greased 3 x 1.5 mm
-   one in its centre. Screw it to the cartridge with three M2 x 8 screws. Fill the screw
-   heads with silicone, so no water stays under the boot.
-3. From behind, slide in the seal retainer, then the motor, then the motor spacer. Tape or
-   glue the motor so it cannot turn.
-4. Stretch boot B over the nose and the shaft.
-5. Wire the plug as above, but with a **3.3 kohm 1%** resistor.
+### Sonicare-type heads
 
-**Cartridge B does not fit the new handle yet.** It still has the old two-pin joint and no place for the display.
+**Cartridge B does not fit this handle yet.** Its drawings are in [mechanical](mechanical/README.md).
 
 ## 7. Boards
 
-1. Handle board: **wait.** Its [layout](plus.md#board) needs a review before anyone orders it.
-2. When you have one, follow the [first power-up procedure](../firmware/bring-up.md)
-   from start to end, including loading the firmware. A current-limited supply, **no cell**.
-3. Use a bought charger (below). **Later**, once the dock's chip has a source, build the dock:
-   - Trim the USB socket tabs flush with the back of the board. The pocket has no
-     room for them.
-   - Glue the coil to the floor of the cup, ferrite side away from the handle.
-     Solder it to the two pads.
-   - Glue the thin thermistor in the open centre of the coil, against the cup floor,
-     before the coil goes in. Wire it to J4 and J5.
-   - Insulate the thermal switch's metal case and glue it in its pocket, touching the
-     coil. Wire it to J6 and J7. Without it the dock has no power.
-   - Lay the board in with its parts facing down. Test it. Then cover it with potting
-     compound, keeping the USB socket clear.
-   - Fit the lid with three M2 screws.
-
-![The real dock board in its pocket, seen from below](img/dock-board-in-case.png)
-
-The thermal switch is red. The USB socket is a simplified model.
-
-### A bought charger for the first prototype
-
-![The brush on a bought round charger, held by the printed ring](img/on-charger.png)
-
-The suggestion is the [IKEA LIVBOJ](https://www.ikea.com/es/es/p/livboj-cargador-inalambrico-blanco-50457488/),
-€4.99. The [third review](../docs/08-design-review-3.md#charger-for-the-first-prototype) has the reasons.
-**Nobody has tried it with this handle, and it may not charge at all:** its coil size is
-not published, and ours is only 15 mm wide.
-
-1. Measure the charger. Set `chg_d` and `chg_h` in `params.json` if it is not 91 x 10 mm,
-   and rebuild.
-2. Print `stl/charger-ring.stl` and stand it over the charger, cable through the opening.
-   The handle's tail rests on the charger itself.
-3. Test the charger with the receiver coil and board on a bench load, **no cell**. Measure
-   the receiver's voltage in the centre and 2, 4 and 6 mm to the side. It must never pass 6.5 V.
-4. Do the coin test in the safety plan. The charger's manual does not promise metal detection.
-5. Look through the windows before each charge: nothing may lie on the charger. IKEA says to
-   charge only Qi-certified devices, and this handle is not one. Watch every charge.
+1. **Wait** until someone has reviewed the [main board](electronics/handle-plus/ORDER.md) and the [touch board](electronics/touch/ORDER.md). Order the
+   touch board assembled, because its chip has its contacts underneath.
+2. Follow the [first power-up procedure](../firmware/bring-up.md) from start to end, including loading the firmware. A current-limited
+   supply, **no cell**.
+3. Join the touch board to J11 with six thin wires, about 35 mm long. **The pads are not in the same order on both boards.** Go by the printed names.
+   Then cover its parts side with thin polyimide tape. It slides in lying on the main board, with the cell already fitted.
+4. Try the touch board behind a piece of the window, dry, wet and with foam.
+5. Solder the coil to J6 for a bench test on your charging pad, with a load and **no cell**. The receiver's voltage must never pass 6.5 V.
+   Do the coin test in the safety plan.
 
 **Now run [test stage 3](../docs/04-safety-and-waterproofing.md#stage-3-electronics-on-the-bench-supply-instead-of-a-cell).**
 Do not fit a cell until it passes.
 
 ## 8. Close the handle
 
+Everything slides in from the head end. The display and the window come last, through the window's opening. The movements fit in the model, with
+little room to spare. **Try them first with an unglued body and no cell.**
+
 1. Fit the cell contacts in the chassis, the spring at the rear. Solder the front one to CELL+ and
    the rear one to CELL-. **Keep the CELL+ wire short and insulate all of it.** It comes before the fuse.
 2. Put the charger's thermistor (**MF52A103F3950, C13879**, no other) in its pocket at the side of the cell, wires
    forward, and the soft plug behind it. It must touch the cell. Solder its wires to the board's two NTC pads.
-3. Push the chassis into the back of the motor holder. Lock it with one M2 x 5 screw from below.
-4. Slide in the board from the rear. **The insulating film between it and the cell is mandatory**,
-   at least 0.1 mm thick. The cell's metal can is its negative side.
-5. Solder the display's tail to its 14 pads. Plug in the cartridge. Fit the cell with its button at the + mark.
-   Check that the display lights up.
-6. Glue the receiver coil to the floor of the tail plug, ferrite side away from the
-   dock. The glue must stay under 0.5 mm or it blocks the vent hole.
-7. Grease and fit the O-rings. Slide everything into the tube from the front, slowly, and watch the display: it
-   has very little room. The tube also presses the thermistor's plug in.
-8. Glue the 6 x 2 mm magnet into the joystick and cover it with epoxy. Put joystick and seat into the grip from the
-   inside. Glue the dark strip into the grip.
-9. Slide on the grip from the rear and fit two M2 x 6 screws through grip and tube into the cartridge.
-10. Plug in the coil. Push in the tail plug and lock it with three M2 x 3 grub screws.
-11. Stick the vent patch into its recess.
-12. **Place the handle on the charger once**, and watch it. The protection chip may keep a
+3. Join chassis and motor holder with one M2 x 5 screw from below.
+4. Slide in the board. **The insulating film between it and the cell is mandatory**, at least 0.1 mm thick. The cell's metal can is its
+   negative side.
+5. Solder the motor and the force gauge. Solder two 60 mm wires to J6 for the coil, and four 60 mm wires to J9 for the display.
+6. Glue the light bar into the body. Fit the cell with its button at the + mark.
+7. Check that the tape covers all parts of the touch board. Keep every wire away from U9 and U5: there is only about 0.65 mm above them.
+   Lay the touch board flat on the main board, pads up and about 5 mm further forward than its final place. Grease the O-rings. Slide everything into the body together. Guide the
+   coil's wires out through the hole at the tail, and the display's wires out through the window's opening. Do not use force.
+8. Fix the motor holder with two M2 screws from the sides.
+9. Lift the touch board from outside, for example with a piece of tape, push it back into its recess, and glue it under the edge of the body.
+10. Solder the display outside the body and check that it lights up and that touch works. Slide its rear end under the touch board, then lower the front end. Fix it with
+    thin tape.
+11. Glue in the window. No air may stay between it and the touch board.
+12. Solder the coil to its wires in the groove at the back of the body. Lay it in its pocket, **shield side towards the cell**. Fill hole, groove and pocket with epoxy, flush with the body.
+13. Repeat **[test stage 2](../docs/04-safety-and-waterproofing.md#stage-2-sealed-handle-dummy-cell-no-electronics)** on this handle before charging it, because window and wire hole were glued anew.
+14. Push on the grip.
+15. **Lay the handle on the charging pad once**, and watch it. The protection chip may keep a
     new cell switched off until it first sees a charger.
 
 **Now run [test stage 4](../docs/04-safety-and-waterproofing.md#stage-4-real-cell),

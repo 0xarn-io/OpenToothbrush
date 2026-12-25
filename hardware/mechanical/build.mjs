@@ -26,6 +26,7 @@ const installed = "C:/Program Files/SolidCraft/solidcraft-cli.exe";
 const cli = process.env.SOLIDCRAFT_CLI ?? (existsSync(installed) ? installed : "solidcraft-cli");
 const params = JSON.parse(readFileSync(join(here, "params.json"), "utf8"));
 const plusParams = JSON.parse(readFileSync(join(here, "params-plus.json"), "utf8"));
+const shape = JSON.parse(readFileSync(join(here, "shape.json"), "utf8")).stations;
 for (const o of overrides) {
   const at = o.indexOf("=");
   const name = o.slice(0, at).trim();
@@ -42,11 +43,21 @@ export function solidcraft(argv, input) {
 }
 
 // ---------- small command builder ----------
+// Overrides may use parameters that come later in the files, so each one goes after those it names.
+function order(all, own) {
+  const out = {}, visit = (n) => {
+    if (n in out || !(n in all)) return;
+    for (const m of String(own[n] ?? all[n][0]).match(/[a-z_][a-z_0-9]*/gi) ?? []) if (m !== n) visit(m);
+    out[n] = all[n];
+  };
+  Object.keys(all).forEach(visit);
+  return out;
+}
 class Design {
-  constructor(own = {}) {
+  constructor(own = {}, more = {}) {
     this.commands = [];
     this.n = 0;
-    for (const [name, [expression, comment]] of Object.entries(params))
+    for (const [name, [expression, comment]] of Object.entries(order({ ...params, ...more }, own)))
       this.add("parameters.add", { name, expression: String(own[name] ?? expression), comment });
   }
   add(command, p) { this.commands.push({ command, params: p }); return this; }
@@ -94,6 +105,30 @@ class Design {
     this.add("sketch.finish", {});
     return this.add("solid.extrude", { sketch: name, distance: `(${z1})-(${z0})`, ...this.how(body, op) });
   }
+  // Rounded rectangle about x = 0: half width, bottom, top, corner radius. Without z1 it only draws the outline.
+  rrect(body, op, [x, y0, y1, r], z0, z1) {
+    const name = `${body} outline ${++this.n}`;
+    this.add("sketch.create", { plane: "XY", offset: z0, name }).add("sketch.rectangle.rounded", { p0: [`-(${x})`, y0], p1: [x, y1], radius: r }).add("sketch.finish", {});
+    if (z1 !== undefined) this.add("solid.extrude", { sketch: name, distance: `(${z1})-(${z0})`, ...this.how(body, op) });
+    return z1 === undefined ? name : this;
+  }
+  // Rounded rectangle in the front face: half width, rear end, head end, corner radius, from y0 to y1.
+  face(body, op, [x, z0, z1, r], y0, y1) {
+    const name = `${body} face ${++this.n}`;
+    this.add("sketch.create", { plane: "XZ", offset: y0, name }).add("sketch.rectangle.rounded", { p0: [`-(${x})`, `-(${z1})`], p1: [x, `-(${z0})`], radius: r }).add("sketch.finish", {});
+    return this.add("solid.extrude", { sketch: name, distance: `(${y1})-(${y0})`, ...this.how(body, op) });
+  }
+  // The curved outside of the resin handle between the given heights (numbers, in mm), cut flat at the front.
+  outside(body, op, zs) {
+    const T = op === "new" ? body : `outside${++this.n}`, sections = zs.map((z, i) => {
+      const name = `${T} section ${++this.n}`;
+      this.add("sketch.create", { plane: "XY", offset: z, name }).add("sketch.spline.fit_point", { points: section(z), periodic: true }).add("sketch.finish", {});
+      return { sketch: name };
+    });
+    this.add("solid.loft", { sections, operation: "new", body_name: T, name: `${T} outside` });
+    this.box(T, "cut", "-30 mm", "30 mm", "flat_y", "40 mm", `${zs[0] - 1} mm`, `${zs.at(-1) + 1} mm`);
+    return op === "new" ? this : this.add("solid.combine", { target: body, tools: [T], operation: op, name: `${body} outside` });
+  }
   // O-ring groove. The side that would print as a ledge in mid-air gets a 45 degree chamfer;
   // the other side stays square, because pushing the part into the tube presses the ring on it.
   // Side: -1 for parts printed upside down, 1 for the others.
@@ -113,6 +148,28 @@ class Design {
     writeFileSync(script, JSON.stringify({ commands: this.commands }, null, 1) + "\n");
     return solidcraft(["run", script, ...extra]);
   }
+}
+
+// Cross-section of the outside at height z: 48 points, evenly spaced, from shape.json.
+const between = (z, c) => { // smooth curve through the stations that never overshoots them
+  const x = shape.map((s) => s[0]), y = shape.map((s) => s[c]), n = x.length, h = [], s = [], m = [];
+  for (let i = 0; i < n - 1; i++) { h.push(x[i + 1] - x[i]); s.push((y[i + 1] - y[i]) / h[i]); }
+  for (let i = 0; i < n; i++) {
+    if (i === 0 || i === n - 1) { m.push(s[Math.min(i, n - 2)]); continue; }
+    const a = 2 * h[i] + h[i - 1], b = h[i] + 2 * h[i - 1];
+    m.push(s[i - 1] * s[i] > 0 ? (a + b) / (a / s[i - 1] + b / s[i]) : 0);
+  }
+  const i = Math.max(0, Math.min(n - 2, x.findIndex((v) => v >= z) - 1)), t = (z - x[i]) / h[i];
+  return (2 * t ** 3 - 3 * t ** 2 + 1) * y[i] + (t ** 3 - 2 * t ** 2 + t) * h[i] * m[i] + (3 * t ** 2 - 2 * t ** 3) * y[i + 1] + (t ** 3 - t ** 2) * h[i] * m[i + 1];
+};
+function section(z, count = 48) {
+  const [a, front, back, mid, nf, nb] = [1, 2, 3, 4, 5, 6].map((c) => between(z, c)), fine = [];
+  for (let i = 0; i <= 2880; i++) {
+    const t = i / 1440 * Math.PI, c = Math.cos(t), s = Math.sin(t), e = 2 / (s >= 0 ? nf : nb);
+    fine.push([a * Math.sign(c) * Math.abs(c) ** e, mid + (s >= 0 ? front - mid : mid - back) * Math.sign(s) * Math.abs(s) ** e]);
+  }
+  const at = [0]; for (let i = 1; i < fine.length; i++) at.push(at[i - 1] + Math.hypot(fine[i][0] - fine[i - 1][0], fine[i][1] - fine[i - 1][1]));
+  return Array.from({ length: count }, (_, k) => { const p = fine[at.findIndex((l) => l >= at.at(-1) * k / count)]; return p.map((v) => +v.toFixed(4)); });
 }
 
 // ---------- the parts, placed as assembled ----------
@@ -164,17 +221,13 @@ function cartridgeB(d) {
 // Cartridge A, Oral-B classic: a motor turns a crank, and a link rocks the shaft.
 // The shaft sits off the tube axis. Motor and linkage go in from the open sides;
 // the tube then closes them in.
-// With plus, the motor is turned by 90 degrees so that the display fits over its flat side. The motor
-// then lies on one arm and goes in from the rear.
-function cartridgeA(d, plus = false) {
-  const C = plus ? "Cartridge plus" : "Cartridge A", y = "ob_y";
+function cartridgeA(d) {
+  const C = "Cartridge A", y = "ob_y";
   const wx = "(motor_a_t/2+0.1 mm)", wn = "5.6 mm", wh = "(crank_od/2+0.5 mm)", ze = "z_sleeve+cap_len";
   const mirrored = (half) => [...half, ...[...half].reverse().map(([x, z]) => [`-${x}`, z])];
   d.cyl(C, "new", "plug_d", "z_sleeve", "0 mm")
     .cyl(C, "join", "tube_od", "0 mm", "ob_face");
-  if (plus) d.prism(C, "cut", "XZ", mirrored([[wx, "z_plug_a"], [wx, `z_motor_a+2 mm+(${wx}-${wh})`], [wh, "z_motor_a+2 mm"]]), "-tube_od", "tube_od")
-    .box(C, "cut", "-tube_od", "tube_od", "-motor_a_t/2-0.1 mm", "tube_od", "z_sleeve-1 mm", "z_motor_a");
-  else d
+  d
     // Window for motor and linkage, open at both sides and at the rear. The two arms thicken at
     // 45 degrees towards their ends, where the chassis collar and its pins sit: no support needed.
     .prism(C, "cut", "XZ", mirrored([[wx, "z_plug_a"], [wx, ze], [wn, `${ze}-(${wx}-${wn})`], [wn, "z_sleeve-1 mm"]]), "-tube_od", "tube_od")
@@ -183,21 +236,18 @@ function cartridgeA(d, plus = false) {
     .prism(C, "cut", "XZ", mirrored([[wx, `z_motor_a+2 mm+(${wx}-${wh})`], [wh, "z_motor_a+2 mm"]]), "-6.5 mm", "6.5 mm")
     .cyl(C, "cut", "crank_od+1 mm", "z_motor_a-1 mm", "z_motor_a+3 mm")
     .box(C, "cut", "-crank_od/2-0.5 mm", "crank_od/2+0.5 mm", "0 mm", "tube_od", "z_motor_a-1 mm", "z_motor_a+3 mm");
-  if (plus) d.cyl(C, "cut", "crank_od+1 mm", "z_motor_a-1 mm", "z_motor_a+3 mm")
-    .rod(C, "cut", "2.3 mm", [0, "-7 mm", "z_pin"], [0, -1, 0], "6 mm");
   d.cyl(C, "cut", "motor_d+motor_gap", "z_sleeve-1 mm", "z_sleeve+cap_len+1 mm")
     .cyl(C, "cut", "rod_a_d+0.4 mm", "z_plug_a-1 mm", "ob_face+1 mm", 0, y)
     .cyl(C, "cut", "seal_a_bore", "ob_face-3 mm", "ob_face-1.5 mm", 0, y)
     .cyl(C, "cut", "bush_od+0.05 mm", "z_plug_a-1 mm", "ob_face-3 mm", 0, y);
   for (const z of ["z_ring1", "z_ring2"]) d.groove(C, z, -1);
   for (const s of [1, -1]) d.rod(C, "cut", "screw_pilot", [`${s}*(plug_d/2+1 mm)`, 0, "z_screw_f"], [-s, 0, 0], "screw_grip+1 mm");
-  if (!plus) for (const s of [1, -1]) d.rod(C, "cut", "pin_d+0.15 mm", ["-tube_od/2", `${s}*pin_y`, "z_pin"], [1, 0, 0], "tube_od");
+  for (const s of [1, -1]) d.rod(C, "cut", "pin_d+0.15 mm", ["-tube_od/2", `${s}*pin_y`, "z_pin"], [1, 0, 0], "tube_od");
   for (const [x, yy] of neckScrews) d.cyl(C, "cut", "screw_pilot", "ob_face-7 mm", "ob_face+1 mm", x, yy);
 
   neckA(d);
   bootA(d, "Boot A (silicone)");
   driveA(d);
-  if (plus) d.add("solid.move", { bodies: ["Motor A (bought)", "Motor shim", "Motor shim 2"], axis: [0, 0, 1], origin: [0, 0, 0], angle: 90, name: "Turn the motor" });
   return d;
 }
 
@@ -428,9 +478,9 @@ export function gaugeA() {
 }
 
 // Everything both cartridges share.
-function common(d, plus = false) {
+function common(d) {
   // Chassis: carries the cell and board, plugs into the cartridge behind the motor.
-  const H = plus ? "Chassis plus" : "Chassis", front = plus ? "z_pcb+pcb_fwd" : "z_pcb";
+  const H = "Chassis", front = "z_pcb";
   d.cyl(H, "new", "chassis_d", "z_rear", "z_sleeve-0.2 mm")
     .cyl(H, "join", "motor_d+motor_gap-0.2 mm", "z_sleeve-1 mm", "z_sleeve+cap_len-0.1 mm")
     .cyl(H, "cut", "cell_d+0.3 mm", "z_bay_r", "z_bay_f", 0, "cell_y")
@@ -450,21 +500,7 @@ function common(d, plus = false) {
   // Raised ring: a cell put in backwards cannot reach the front contact.
   d.add("solid.cylinder", { diameter: "12 mm", base: [0, "cell_y", "z_bay_f-guard_h"], axis: "Z", height: "guard_h+0.5 mm", ...d.how(H, "join") })
     .add("solid.cylinder", { diameter: "7 mm", base: [0, "cell_y", "z_bay_f-guard_h-1 mm"], axis: "Z", height: "guard_h+1 mm", ...d.how(H, "cut") });
-  if (!plus) for (const s of [1, -1]) d.rod(H, "cut", "pin_d+0.15 mm", ["-tube_od/2", `${s}*pin_y`, "z_pin"], [1, 0, 0], "tube_od");
-  else {
-    // One M2 screw from the cartridge's arm. Behind the cell the chassis is hollow, which keeps plastic away from the antenna.
-    d.rod(H, "cut", "screw_pilot", [0, "-tube_od/2", "z_pin"], [0, 1, 0], "tube_od/2-3.4 mm")
-      .cyl(H, "cut", "cell_d+0.3 mm", "z_rear+2.5 mm", "z_bay_r-2.5 mm", 0, "cell_y")
-      .box(H, "cut", "-tube_od/2", "tube_od/2", "-tube_od/2", "-5.5 mm", "z_rear+2.5 mm", "z_bay_r-2.5 mm")
-      .box(H, "cut", "-cell_d/2-0.15 mm", "cell_d/2+0.15 mm", "-6 mm", "cell_y", "z_rear+2.5 mm", "z_bay_r-2.5 mm");
-    d.box(H, "cut", "-5 mm", "5 mm", "pcb_y-0.1 mm", "tube_od", "z_pcb-1 mm", "z_sleeve+2.5 mm"); // the display tail comes down here
-    // Pocket for the charger's thermistor. A soft plug behind it is held in by the tube, so it cannot come loose.
-    const on = (r) => [`(${r})*cos(ntc_a)`, `cell_y+(${r})*sin(ntc_a)`, "z_ntc"], out = ["cos(ntc_a)", "sin(ntc_a)", 0];
-    d.rod(H, "cut", "ntc_d", on("cell_d/2-1 mm"), out, "8 mm")
-      .box(H, "cut", "6 mm", "tube_od/2", "0.2 mm", "2.4 mm", "z_ntc", "z_ntc+12 mm"); // its wires run forward
-    d.rod("Thermistor (bought)", "new", "2.4 mm", on("cell_d/2+0.02 mm"), out, "ntc_t");
-    d.rod("Thermistor plug", "new", "ntc_d-0.3 mm", on("cell_d/2+ntc_t+0.05 mm"), out, "ntc_plug");
-  }
+  for (const s of [1, -1]) d.rod(H, "cut", "pin_d+0.15 mm", ["-tube_od/2", `${s}*pin_y`, "z_pin"], [1, 0, 0], "tube_od");
 
   // Tail plug: seals the rear and holds the charging coil behind a thin floor.
   const T = "Tail plug";
@@ -480,7 +516,7 @@ function common(d, plus = false) {
     .rod(T, "cut", "vent_hole_d", [0, "-tube_od/2-1 mm", "z_vent"], [0, 1, 0], "tube_od/2-coil_rx_d/2+2 mm");
 
   // Tube: bought, only cut to length and drilled.
-  const U = plus ? "Tube plus (bought)" : "Tube (bought)";
+  const U = "Tube (bought)";
   d.ring(U, "new", "tube_od", "tube_id", "-tube_len", "0 mm")
     .rod(U, "cut", "2.2 mm", ["-tube_od", 0, "z_screw_f"], [1, 0, 0], "2*tube_od");
   for (const [cx, cy] of [["1", "0"], ["cos(120 deg)", "sin(120 deg)"], ["cos(240 deg)", "sin(240 deg)"]])
@@ -488,7 +524,6 @@ function common(d, plus = false) {
 
   d.cyl("Cell 14500 (bought)", "new", "cell_d", "z_cell-cell_len+1 mm", "z_cell-1 mm", 0, "cell_y").cyl("Cell 14500 (bought)", "join", "5.5 mm", "z_cell-1.5 mm", "z_cell", 0, "cell_y");
   d.cyl("Receiver coil (bought)", "new", "coil_rx_d", "-tube_len-tail_cap+floor_t", "-tube_len-tail_cap+floor_t+coil_rx_t");
-  if (plus) return d;
 
   // Grip: outside the sealed tube, so it needs no seal. Carries the button magnet.
   const G = "Grip";
@@ -509,70 +544,217 @@ function common(d, plus = false) {
   d.box("Handle board", "new", "-pcb_w/2", "pcb_w/2", "pcb_y-pcb_t", "pcb_y", "z_pcb-pcb_len", "z_pcb");
   return d;
 }
-
 export const handleA = () => common(cartridgeA(new Design()));
 export const handleB = () => common(cartridgeB(new Design()));
 
-// Version with a display and a joystick. The display lies over the turned motor, on the head side of the
-// joystick, so the thumb does not cover it. Both sit behind one dark strip in the grip.
+// ---------- the handle with display, joystick, light and force strip ----------
+// The body is one resin print, closed at the tail. Everything else slides in from the head end on the
+// cartridge, and one pair of O-rings on its plug seals the body. Sizes are here and in params-plus.json.
+const plusSizes = {
+  tube_od: "28 mm", // only a size larger than every part here, for cuts that go right through
+  // The home-made drive: slotted rocker and glued joints, as on the bench rig but with a shorter crank.
+  rocker_t: "8 mm", crank_t: "8.9 mm", crank_grip: "6.75 mm",
+  z_plug_a: "-20.5 mm", // rear bearing, at the end of the force strip
+  z_sleeve: "z_motor_a-motor_a_len-motor_a_slide-0.3 mm", z_bay_f: "z_sleeve-3.4 mm", z_pin: "z_sleeve-1.7 mm",
+  z_ring1: "-8 mm", z_ring2: "-11.5 mm",
+  cell_y: "-1.1 mm", pcb_w: "17 mm", pcb_y: "axis_y+motor_a_t/2+1.3 mm", z_rear: "z_bay_r-1.5 mm",
+};
+// Outlines, all offsets of the two inside shapes: in front of the battery (a) and around it (b).
+const outline = (s, by = "0 mm") => [`in_${s}_x-(${by})`, `in_${s}_bot+(${by})`, `in_${s}_top-(${by})`, `in_${s}_r-(${by})`];
+const steps = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => +(a + (b - a) * i / n).toFixed(3));
+const plusNeckScrews = [["7.6 mm", "-6 mm"], ["-7.6 mm", "-6 mm"], ["7 mm", "5.9 mm"], ["-7 mm", "5.9 mm"]];
+
 export function handlePlus() {
-  const d = new Design({ z_rear: "z_bay_r-2.5 mm-11.5 mm" });
-  for (const [name, [expression, comment]] of Object.entries(plusParams)) d.add("parameters.add", { name, expression, comment });
-  common(cartridgeA(d, true), true);
-  d.box("Handle board plus", "new", "-pcb_w/2", "pcb_w/2", "pcb_y-pcb_t", "pcb_y", "z_pcb+pcb_fwd-plus_pcb_len", "z_pcb+pcb_fwd");
-  const O = "Display (bought)"; // glass on the motor's flat side with thin foam tape, tail towards the board
-  d.box(O, "new", "-oled_w/2", "oled_w/2", "oled_y", "oled_y+oled_t", "z_oled-oled_l", "z_oled")
-    .prism(O, "join", "YZ", [["oled_y", "z_oled-oled_l+0.5 mm"], ["oled_y+0.1 mm", "z_oled-oled_l+0.5 mm"], ["pcb_y+0.2 mm", "z_oled-oled_l-oled_tail"], ["pcb_y+0.1 mm", "z_oled-oled_l-oled_tail"]], "-4.5 mm", "4.5 mm");
-
-  // Grip: round, with a flat face for the strip. It covers the whole clear tube.
-  const G = "Grip plus", R = 14.75, [ex, ey, er] = [6.5, 13.7, 2.5], mm = (v) => `${v.toFixed(4)} mm`;
-  const a0 = Math.atan2(ey, ex) - Math.acos((R - er) / Math.hypot(ex, ey)); // where the edge radius runs into the round
-  const half = [[R * Math.cos(a0), R * Math.sin(a0)], ...Array.from({ length: 9 }, (_, i) => a0 + (Math.PI / 2 - a0) * i / 8).map((a) => [ex + er * Math.cos(a), ey + er * Math.sin(a)])];
-  d.cyl(G, "new", "grip_od", "z_grip_p", "0 mm")
-    .prism(G, "join", "XY", [...half, ...[...half].reverse().map(([x, y]) => [-x, y])].map((p) => p.map(mm)), "z_grip_p", "0 mm");
-  const pill = (body, op, w, y0, y1, zr, zf) => { // rounded slot along the handle
-    const T = `${body} pill ${++d.n}`;
-    d.box(T, "new", `-(${w})/2`, `(${w})/2`, y0, y1, `(${zr})+(${w})/2`, `(${zf})-(${w})/2`);
-    for (const z of [`(${zr})+(${w})/2`, `(${zf})-(${w})/2`]) d.rod(T, "join", w, [0, y0, z], [0, 1, 0], `(${y1})-(${y0})`);
-    return op === "new" ? d.add("body.rename", { body: T, name: body }) : d.add("solid.combine", { target: body, tools: [T], operation: op, name: T });
-  };
-  d.cyl(G, "cut", "tube_od+0.3 mm", "z_grip_p-1 mm", "1 mm");
-  pill(G, "cut", "strip_w+0.2 mm", "face_y-strip_t", "face_y+1 mm", "z_strip_r-0.1 mm", "z_strip_f+0.1 mm");
-  pill(G, "cut", "oled_win", "5 mm", "face_y", "z_oled-oled_lit0-oled_lit-1.5 mm", "z_oled-oled_lit0+1.5 mm");
-  d.rod(G, "cut", "stick_od+0.4 mm", [0, "5 mm", "z_stick"], [0, 1, 0], "face_y-strip_t-5 mm")
-    .box(G, "cut", "-1.5 mm", "1.5 mm", "5 mm", "tube_od/2+0.9 mm", "z_grip_p-1 mm", "z_stick"); // drain from the joystick to the rear
-  for (const s of [1, -1])
-    d.rod(G, "cut", "2.2 mm", [`${s}*tube_od/4`, 0, "z_screw_f"], [s, 0, 0], "tube_od")
-      .rod(G, "cut", "4.2 mm", [`${s}*(tube_od/2+0.15 mm+0.8 mm)`, 0, "z_screw_f"], [s, 0, 0], "tube_od");
-  for (const [cx, cy] of [["1", "0"], ["cos(120 deg)", "sin(120 deg)"], ["cos(240 deg)", "sin(240 deg)"]])
-    d.rod(G, "cut", "4.2 mm", ["0 mm", "0 mm", "z_screw_r"], [cx, cy, "0"], "tube_od");
-
-  // Dark strip, tinted clear sheet: the display shines through it and the rest looks black.
-  const S = "Dark strip";
-  pill(S, "new", "strip_w", "face_y-strip_t", "face_y", "z_strip_r", "z_strip_f");
-  d.rod(S, "cut", "hub_d+2*stick_travel+0.2 mm", [0, "5 mm", "z_stick"], [0, 1, 0], "tube_od");
-
-  // Joystick, TPU: slides any way and presses in on three curved arms.
-  const J = "Joystick", at = (y) => [0, y, "z_stick"], Y = [0, 1, 0];
-  d.rod(J, "new", "hub_d", at("stick_y"), Y, "stick_h");
-  for (const b0 of [0, 120, 240]) {
-    const p = (r, a) => { const t = (b0 + a) * Math.PI / 180; return [`${(r * Math.cos(t)).toFixed(3)} mm`, `z_stick+(${(r * Math.sin(t)).toFixed(3)} mm)`]; };
-    const arc = (r, from, to) => Array.from({ length: 9 }, (_, i) => p(r, from + (to - from) * i / 8));
-    // From the stem outwards, round by about 85 degrees, then out to the flange.
-    d.prism(J, "join", "XZ", [p(3, 0), ...arc(4.5, 13, 95), p(6.6, 95), p(6.6, 84), ...arc(5.5, 82, 0), p(5.5, -3), p(3, -20)], "stick_y", "stick_y+stick_t");
-  }
-  const K = "Joystick flange";
-  d.rod(K, "new", "stick_od", at("stick_y"), Y, "stick_t").rod(K, "cut", "stick_id", at("stick_y-1 mm"), Y, "stick_t+2 mm")
-    .add("solid.combine", { target: J, tools: [K], operation: "join", name: K })
-    .rod(J, "cut", "mag6_d+0.1 mm", at("stick_y-1 mm"), Y, "mag6_y+mag6_t-stick_y+1 mm")
-    .add("solid.sphere", { diameter: "30 mm", center: at("stick_y+stick_h+14.6 mm"), operation: "cut", targets: [J], name: "Thumb dish" });
-  d.rod("Joystick magnet (bought)", "new", "mag6_d", at("mag6_y"), Y, "mag6_t");
-
-  // Fills the gap between the round tube and the flat joystick flange. Trapped by the grip.
-  const A = "Joystick seat";
-  d.rod(A, "new", "stick_od", at("8 mm"), Y, "stick_y-0.05 mm-8 mm").rod(A, "cut", "stick_id", at("7 mm"), Y, "tube_od")
-    .cyl(A, "cut", "tube_od+0.1 mm", "z_stick-10 mm", "z_stick+10 mm");
+  const d = new Design(plusSizes, plusParams);
+  plusCartridge(d);
+  plusChassis(d);
+  plusBody(d);
   return d;
+}
+
+// Sealed front: plug with the shaft, the force strip and the motor holder.
+function plusCartridge(d) {
+  const drive = d.commands.length;
+  driveA(d, true, true);
+  d.add("solid.remove", { bodies: ["Bearing spacer", "Shaft collar"] });
+  const moved = [...new Set(d.commands.slice(drive).map((c) => c.params.body_name).filter(Boolean))].filter((n) => n !== "Bearing spacer" && n !== "Shaft collar" && !/^tool|clip/.test(n));
+  d.add("solid.move", { bodies: ["Motor A (bought)", "Motor shim", "Motor shim 2"], axis: [0, 0, 1], origin: [0, 0, 0], angle: 90, name: "Turn the motor" })
+    .add("solid.move", { bodies: moved, translate: [0, "axis_y", 0], name: "Lower the drive" });
+
+  const C = "Cartridge plus", y = "shaft_y", R = "tube_od", fit = outline("a", "in_gap");
+  d.rrect(C, "new", fit, "z_sleeve-3.2 mm", "0.5 mm").outside(C, "join", [0, 1, 2])
+    // Room for the drive between two side arms. They close in at 45 degrees to the plate that the motor's
+    // face rests on, so it prints without support.
+    .prism(C, "cut", "XZ", [["side_in", "z_plug_r"], ["side_in", "z_motor_a+2 mm+side_in-crank_od/2-0.6 mm"], ["crank_od/2+0.6 mm", "z_motor_a+2 mm"], ["-crank_od/2-0.6 mm", "z_motor_a+2 mm"], ["-side_in", "z_motor_a+2 mm+side_in-crank_od/2-0.6 mm"], ["-side_in", "z_plug_r"]], `-${R}`, R)
+    .cyl(C, "cut", "crank_od+1.4 mm", "z_motor_a-1 mm", "z_motor_a+3 mm", 0, "axis_y")
+    .box(C, "cut", `-${R}`, R, "pcb_y-pcb_t-0.1 mm", R, "z_sleeve-5 mm", "z_plug_r") // the board
+    .box(C, "cut", `-${R}`, R, "under_y", R, "z_sleeve-5 mm", "z_motor_a") // behind the plate only the arm under the motor stays
+    .box(C, "cut", "8 mm", R, `-${R}`, R, "z_sleeve-5 mm", "z_motor_a-3 mm").box(C, "cut", `-${R}`, "-8 mm", `-${R}`, R, "z_sleeve-5 mm", "z_motor_a-3 mm") // no sharp edges on it
+    .rod(C, "cut", "2.3 mm", [0, "-8 mm", "z_pin"], [0, -1, 0], "8 mm").rod(C, "cut", "4.2 mm", [0, "in_a_bot+1.4 mm", "z_pin"], [0, -1, 0], "8 mm")
+    // Shaft: bearings go in from the front, and the seal bush glued in after them closes the hole.
+    .cyl(C, "cut", "bush_od+0.05 mm", "ob_face-3 mm-bush_l", "ob_face+1 mm", 0, y)
+    .cyl(C, "cut", "4.4 mm", "z_plug_r-1 mm", "ob_face", 0, y).cyl(C, "cut", "5.3 mm", "z_plug_r-1 mm", "z_plug_a+bush_l+5.6 mm", 0, y)
+    // Force strip: glued in at the front, free behind.
+    .box(C, "cut", "-bar_w/2-0.1 mm", "bar_w/2+0.1 mm", "strip_y-0.08 mm", "strip_y+bar_t+0.08 mm", "z_plug_r-1 mm", "z_bar_f+0.1 mm")
+    .box(C, "cut", "-bar_w/2-0.4 mm", "bar_w/2+0.4 mm", "strip_y-0.5 mm", "strip_y+bar_t+3 mm", "z_plug_r-1 mm", "z_bar_free")
+    // Bearing block at the end of the strip. Its two ears catch on the ledges below them.
+    .cyl(C, "cut", "9.2 mm", "z_plug_r-1 mm", "z_plug_a+5.8 mm", 0, y)
+    .box(C, "cut", "-2 mm", "2 mm", `-${R}`, y, "z_plug_r-1 mm", "z_plug_a+5.8 mm") // the bore comes out below, behind the rings
+    .box(C, "cut", "-4.6 mm", "4.6 mm", y, "strip_y", "z_plug_r-1 mm", "z_plug_a+5.8 mm")
+    .box(C, "cut", "-7 mm", "7 mm", "strip_y-0.8 mm-block_play", "strip_y+bar_t+3 mm", "z_plug_r-1 mm", "z_plug_a+5.8 mm")
+    // Screw from above: the stop when the brush is pressed too hard. Turned down until it touches, then back an eighth of a turn.
+    .rod(C, "cut", "screw_pilot", [0, "strip_y+bar_t", "z_plug_a+2.75 mm"], [0, 1, 0], R)
+    // Pressure vent, hidden under the neck. Its membrane sticks to the plug's face.
+    .cyl(C, "cut", "vent_patch_d", "ob_face-0.8 mm", "ob_face+1 mm", 0, "vent_y")
+    .cyl(C, "cut", "2 mm", "z_plug_r-1 mm", "ob_face", "2.6 mm", "vent_y+0.6 mm");
+  for (const z of ["z_ring1", "z_ring2"]) {
+    const T = `${C} ring ${z}`;
+    d.box(T, "new", `-${R}`, R, `-${R}`, R, `${z}-groove_w/2`, `${z}+groove_w/2`).rrect(T, "cut", outline("a", "groove_in"), `${z}-3 mm`, `${z}+3 mm`)
+      .add("solid.combine", { target: C, tools: [T], operation: "cut", name: T });
+  }
+  for (const s of [1, -1]) d.rod(C, "cut", "screw_pilot", [`${s}*(in_a_x+1 mm)`, "2.5 mm", "z_screw_f"], [-s, 0, 0], "screw_grip+1 mm");
+  for (const [x, yy] of plusNeckScrews) d.cyl(C, "cut", "screw_pilot", "ob_face-7 mm", "ob_face+1 mm", x, yy);
+
+  const S = "Seal bush"; // holds the 3 x 1 mm O-ring against the front bearing
+  d.cyl(S, "new", "bush_od-0.05 mm", "ob_face-3 mm", "ob_face", 0, y).cyl(S, "cut", "rod_a_d+0.4 mm", "ob_face-4 mm", "ob_face+1 mm", 0, y)
+    .cyl(S, "cut", "seal_a_bore", "ob_face-4 mm", "ob_face-1.5 mm", 0, y);
+
+  const B = "Force strip (cut from bar)", K = "Bearing block", b0 = "z_plug_a", b1 = "z_plug_a+5.5 mm";
+  d.box(B, "new", "-bar_w/2", "bar_w/2", "strip_y", "strip_y+bar_t", "z_bar_r", "z_bar_f");
+  d.cyl(K, "new", "8.6 mm", b0, b1, 0, y)
+    .box(K, "join", "-4.3 mm", "4.3 mm", y, "strip_y", b0, b1)
+    .box(K, "join", "-6.7 mm", "6.7 mm", "strip_y-0.8 mm", "strip_y+bar_t+1.3 mm", b0, b1)
+    .box(K, "cut", "-bar_w/2-0.05 mm", "bar_w/2+0.05 mm", "strip_y-0.03 mm", "strip_y+bar_t+0.05 mm", `${b0}-1 mm`, `${b1}+1 mm`)
+    .cyl(K, "cut", "bush_od+0.05 mm", `${b0}-1 mm`, `${b1}-0.5 mm`, 0, y).cyl(K, "cut", "5.2 mm", b0, `${b1}+1 mm`, 0, y);
+  // Glued on the shaft in front of the rear bearing: with the rocker behind it, the shaft can move neither way.
+  d.cyl("Shaft stop", "new", "4.8 mm", "z_plug_a+bush_l+0.1 mm", "z_plug_a+bush_l+5.1 mm", 0, y).cyl("Shaft stop", "cut", "rod_a_d+0.1 mm", "z_plug_a+bush_l", "z_plug_a+bush_l+6 mm", 0, y);
+  d.box("Strain gauge (bought)", "new", "-3.85 mm", "3.85 mm", "strip_y+bar_t", "strip_y+bar_t+0.1 mm", "z_bar_free-9.5 mm", "z_bar_free-0.3 mm");
+
+  const N = "Neck plus";
+  d.outside(N, "new", [2.05, 3, 4, 5.2, 6.5, 8, 9.5, 11, 12.5, 15])
+    .cyl(N, "cut", "boot_a_flange+0.4 mm", "ob_face-1 mm", "ob_face+boot_a_t-boot_a_nip", 0, y)
+    .cyl(N, "cut", "ob_neck_d-2*neck_wall", "ob_face", "z_neck+1 mm", 0, y)
+    // Air way from the vent to the front edge.
+    .cyl(N, "cut", "vent_patch_d", "ob_face-1 mm", "ob_face+0.8 mm", 0, "vent_y").box(N, "cut", "-1.5 mm", "1.5 mm", "vent_y", R, "ob_face-1 mm", "ob_face+0.8 mm");
+  for (const [x, yy] of plusNeckScrews) d.cyl(N, "cut", "2.3 mm", "ob_face-1 mm", "ob_face+neck_base+1 mm", x, yy).cyl(N, "cut", "4.2 mm", "ob_face+neck_base-1.4 mm", "z_neck+1 mm", x, yy);
+  // Drain slots at the foot of the neck, so water does not stay around the boot.
+  d.box(N, "cut", "-1 mm", "1 mm", "-tube_od", y, "ob_face+neck_base-0.6 mm", "ob_face+neck_base+3 mm")
+    .box(N, "cut", "-ob_neck_d", "ob_neck_d", "shaft_y-1 mm", "shaft_y+1 mm", "ob_face+neck_base", "ob_face+neck_base+3 mm");
+  bootA(d, "Boot A (silicone)", 0, y);
+}
+
+// Carries the cell and the board, with the display module on the board.
+function plusChassis(d) {
+  const H = "Chassis plus", bay = (z0, z1) => d.cyl(H, "cut", "cell_d+0.3 mm", z0, z1, 0, "cell_y")
+    .box(H, "cut", "-cell_d/2-0.15 mm", "cell_d/2+0.15 mm", "-tube_od", "cell_y", z0, z1);
+  d.rrect(H, "new", outline("b", "in_gap"), "z_rear", "z_sleeve").rrect(H, "join", outline("a", "in_gap"), "z_bay_f+0.2 mm", "z_sleeve");
+  bay("z_bay_r", "z_bay_f");
+  d.box(H, "cut", "-tube_od/2", "tube_od/2", "-tube_od", "under_y", "z_bay_f+0.1 mm", "z_sleeve+1 mm") // the cartridge's arm
+    .rod(H, "cut", "screw_pilot", [0, "-tube_od/2", "z_pin"], [0, 1, 0], "tube_od/2-3.6 mm")
+    // Board slot with two narrow lips, and an opening below it for wires.
+    .box(H, "cut", "-pcb_w/2-0.1 mm", "pcb_w/2+0.1 mm", "pcb_y-pcb_t-0.1 mm", "pcb_y+0.1 mm", "z_bay_r-0.1 mm", "z_sleeve+1 mm")
+    .box(H, "cut", "-pcb_w/2+0.8 mm", "pcb_w/2-0.8 mm", "pcb_y-0.1 mm", "tube_od", "z_rear-1 mm", "z_sleeve+1 mm")
+    .box(H, "cut", "-tube_od/2", "tube_od/2", "pcb_y+0.8 mm", "tube_od", "z_rear-1 mm", "z_sleeve+1 mm")
+    .prism(H, "cut", "XY", [["-7 mm", "pcb_y"], ["-7 mm", "pcb_y-pcb_t-0.1 mm"], ["-5 mm", "pcb_y-pcb_t-2.1 mm"], ["5 mm", "pcb_y-pcb_t-2.1 mm"], ["7 mm", "pcb_y-pcb_t-0.1 mm"], ["7 mm", "pcb_y"]], "z_bay_r", "z_bay_f")
+    .box(H, "cut", "-4.5 mm", "4.5 mm", "3.6 mm", "tube_od", "z_bay_f+1.6 mm", "z_sleeve+1 mm") // motor wires
+    // Plus sign at the button end of the cell bay.
+    .box(H, "cut", "-10 mm", "-7 mm", "-4 mm", "-3.4 mm", "z_bay_f-3 mm", "z_bay_f-2 mm");
+  // Raised ring: a cell put in backwards cannot reach the front contact.
+  d.cyl(H, "join", "12 mm", "z_bay_f-guard_h", "z_bay_f+0.5 mm", 0, "cell_y")
+    .cyl(H, "cut", "7 mm", "z_bay_f-guard_h-1 mm", "z_bay_f", 0, "cell_y");
+  // Pocket for the charger's thermistor. A soft plug behind it is held in by the body, so it cannot come loose.
+  const on = (r) => [`(${r})*cos(ntc_a)`, `cell_y+(${r})*sin(ntc_a)`, "z_ntc"], out = ["cos(ntc_a)", "sin(ntc_a)", 0];
+  d.rod(H, "cut", "ntc_d", on("cell_d/2-1 mm"), out, "9 mm")
+    .box(H, "cut", "8 mm", "tube_od/2", "0.6 mm", "2.8 mm", "z_ntc", "z_ntc+12 mm"); // its wires run forward
+  d.rod("Thermistor (bought)", "new", "2.4 mm", on("cell_d/2+0.02 mm"), out, "ntc_t");
+  d.rod("Thermistor plug", "new", "ntc_d-0.3 mm", on("cell_d/2+ntc_t+0.05 mm"), out, "ntc_plug");
+  d.cyl("Cell 14500 (bought)", "new", "cell_d", "z_cell-cell_len+1 mm", "z_cell-1 mm", 0, "cell_y").cyl("Cell 14500 (bought)", "join", "5.5 mm", "z_cell-1.5 mm", "z_cell", 0, "cell_y");
+
+  d.box("Handle board plus", "new", "-pcb_w/2", "pcb_w/2", "pcb_y-pcb_t", "pcb_y", "z_board-plus_pcb_len", "z_board");
+  // The bought display module, its plug taken off. Its small parts face the board, on foam tape.
+  const O = "Display module (bought)", face = "oled_y+oled_t";
+  d.box(O, "new", "-oled_w/2", "oled_w/2", `${face}-2.9 mm`, `${face}-1.65 mm`, "z_oled-oled_l", "z_oled")
+    .box(O, "join", "-5.75 mm", "5.75 mm", `${face}-1.7 mm`, face, "z_oled-33.2 mm", "z_oled-3.2 mm")
+    .box(O, "join", "-5 mm", "5 mm", "oled_y", `${face}-2.85 mm`, "z_oled-20 mm", "z_oled-4 mm");
+}
+
+// What the outside carries: the room inside the body, and the clear window over display and touch sensor.
+// Outline of the window's pocket, made smaller by the given amount all round.
+const inWindow = (by) => [`win_x-(${by})`, `z_win_r+(${by})`, `z_win_f-(${by})`, `win_r-(${by})`];
+
+// Clear window, cured into its pocket. The pockets are tools that the body is cut with.
+// One clear sheet over the display and the touch area, dark from behind. Nothing passes through it. A hollow and
+// raised marks let the thumb find the touch area without looking. The touch sensor is glued to its back.
+function clearWindow(d, W, gap) {
+  const R = "touch_r", y = "flat_y-0.1 mm-touch_deep+touch_r";
+  d.face(W, "new", inWindow(gap), "flat_y-0.1 mm-win_t", "flat_y-0.1 mm")
+    .add("solid.cylinder", { diameter: `2*${R}`, base: [0, y, "z_ok-touch_len/2"], axis: "Z", height: "touch_len", ...d.how(W, "cut") });
+  for (const s of ["+", "-"]) d.add("solid.sphere", { diameter: `2*${R}`, center: [0, y, `z_ok${s}touch_len/2`], ...d.how(W, "cut") });
+  const up = (x0, z0, dia, top) => d.rod(W, "join", dia, [x0, "flat_y-win_t+0.4 mm", z0], [0, 1, 0], `win_t-0.5 mm-(${top})`);
+  up(0, "z_ok", "2 mm", "touch_deep-0.35 mm");
+  for (const [x, z, down] of [[0, 1, 0.46], [0, -1, 0.46], [1, 0, 0.35], [-1, 0, 0.35]]) {
+    const at = (k) => [x ? `${x}*4.7 mm` : `${k} mm`, x ? `z_ok+${k} mm` : `z_ok+(${z})*6.4 mm`], top = `${down} mm-0.22 mm`;
+    for (const k of [-1, 1]) up(...at(k), "0.7 mm", top);
+    d.box(W, "join", x ? `${x}*4.7 mm-0.35 mm` : "-1 mm", x ? `${x}*4.7 mm+0.35 mm` : "1 mm", "flat_y-win_t+0.4 mm", `flat_y-0.1 mm-(${top})`, x ? "z_ok-1 mm" : `z_ok+(${z})*6.4 mm-0.35 mm`, x ? "z_ok+1 mm" : `z_ok+(${z})*6.4 mm+0.35 mm`);
+  }
+}
+function windowPocket(d) {
+  d.face("Window pocket", "new", inWindow("0 mm"), "flat_y-0.1 mm-win_t", "flat_y+4 mm")
+    // An opening for the display, and a recess for the touch board. That board is wider than the window: it is glued
+    // under the edge of the body, and the window is glued on it.
+    .face("Window pocket", "join", ["win_x-win_ledge", "z_ok", "z_win_f-win_ledge", "win_r-win_ledge+0.5 mm"], "in_a_top-1 mm", "flat_y-win_t")
+    .face("Window pocket", "join", ["touch_w/2+0.2 mm", "z_ok+touch_up-touch_l-0.2 mm", "z_ok+touch_up+0.2 mm", "0.4 mm"], "in_b_top-4 mm", "flat_y-0.1 mm-win_t");
+}
+function windowParts(d) { clearWindow(d, "Window", "0.1 mm"); windowPocket(d); }
+
+// Open cup with the real window joint, to find leaks before a whole body is printed.
+export function testCup() {
+  const d = new Design(plusSizes, plusParams), C = "Test cup", f = "z_win_f+4 mm", r = "z_win_r-4 mm";
+  d.box(C, "new", "-12 mm", "12 mm", "-14.5 mm", "flat_y", r, f)
+    .box(C, "cut", "-10 mm", "10 mm", "-15 mm", "in_b_top", `${r}+2 mm`, `${f}-2 mm`).box(C, "cut", "-10 mm", "10 mm", "0 mm", "in_a_top", "z_oled-33.4 mm", `${f}-2 mm`);
+  windowPocket(d);
+  d.add("solid.combine", { target: C, tools: ["Window pocket"], operation: "cut", name: "Pocket" });
+  clearWindow(d, "Test window 0.1", "0.1 mm"); clearWindow(d, "Test window 0.2", "0.2 mm");
+  return d;
+}
+
+function plusBody(d) {
+  // Room inside the body: high over the display's glass, lower over the rear end of its board, lowest under the pad.
+  const V = "Room";
+  d.rrect(V, "new", outline("a"), "z_oled-33.4 mm", "1 mm");
+  for (const [top, z0, z1] of [["in_c_top", "z_oled-oled_l-2.3 mm", "z_oled-33.4 mm"], ["in_b_top", "z_bay_f-0.3 mm", "z_oled-oled_l-2.3 mm"]]) {
+    const T = `Room up to ${top}`;
+    d.rrect(T, "new", outline("a"), z0, z1).box(T, "cut", "-tube_od", "tube_od", top, "tube_od", `${z0}-1 mm`, `${z1}+1 mm`)
+      .add("solid.combine", { target: V, tools: [T], operation: "join", name: T });
+  }
+  d.rrect(V, "join", outline("b"), "z_tail+tail_floor", "z_bay_f-0.3 mm");
+  // Charging coil in a shallow pocket in the back of the body, under the grip. The brush charges lying down.
+  d.rod("Receiver coil (bought)", "new", "coil_d", [0, "core_bot+coil_pocket-0.05 mm-coil_t", "z_coil"], [0, 1, 0], "coil_t");
+  windowParts(d);
+  // Light bar: spreads the light of the two LEDs beside the display.
+  d.face("Light bar", "new", ["5 mm", "z_led-3.1 mm", "z_led-0.5 mm", "1.29 mm"], "in_a_top-0.9 mm", "flat_y-0.15 mm-win_t");
+  d.box("Light bar", "join", "-7.4 mm", "7.4 mm", "in_a_top-1.8 mm", "in_a_top-0.8 mm", "z_led-3.1 mm", "z_led+1 mm");
+  for (const s of [1, -1]) d.box("LEDs (bought)", s > 0 ? "new" : "join", `${s}*6.9 mm-1 mm`, `${s}*6.9 mm+1 mm`, "pcb_y", "pcb_y+0.85 mm", "z_led-1 mm", "z_led+1 mm");
+  // Touch board, with its chip on the back.
+  d.box("Touch board", "new", "-touch_w/2", "touch_w/2", "flat_y-0.15 mm-win_t-touch_t", "flat_y-0.15 mm-win_t", "z_ok+touch_up-touch_l", "z_ok+touch_up");
+
+  // Body: one closed resin part, open only at the head end, and under the window.
+  const B = "Body", G = "Grip plus", core = (by) => [`core_x+(${by})`, `core_bot-(${by})`, `core_top+(${by})`, `core_r+(${by})`],
+    back = (by) => [`core_x+(${by})`, `core_bot-(${by})`, `core_bot+7 mm+(${by})`, `core_rb+(${by})`];
+  d.outside(B, "new", [-84.3, -76, -66, -56, -45, -34, -24, -15, -9, -4.5, -2, -0.05]).rrect(B, "join", core("0 mm"), "z_tail", "z_seam+2 mm")
+    .rrect(B, "join", back("0 mm"), "z_tail", "z_seam+1 mm") // squarer at the back, so that the coil's pocket fits
+    .rrect(B, "join", core("0.3 mm"), "z_tail+6 mm", "z_tail+8 mm") // low ridge that keeps the grip on
+    .add("solid.combine", { target: B, tools: ["Room", "Window pocket"], operation: "cut", name: "Hollow the body" });
+  // Coil pocket, filled with epoxy, and a groove for its two wires. They enter the body through one hole behind the cell.
+  d.rod(B, "cut", "coil_d+0.6 mm", [0, "core_bot-1 mm", "z_coil"], [0, 1, 0], "coil_pocket+1 mm")
+    .box(B, "cut", "-core_x-1 mm", "core_x+1 mm", "core_bot-1 mm", "core_bot+coil_pocket", "z_coil-5 mm", "z_coil+5 mm") // open at both sides, instead of a paper-thin rim
+    .box(B, "cut", "-1.5 mm", "1.5 mm", "core_bot-1 mm", "core_bot+coil_pocket", "z_wires-0.8 mm", "z_coil")
+    .rod(B, "cut", "1.6 mm", [0, "core_bot-1 mm", "z_wires"], [0, 1, 0], "in_b_bot-core_bot+2 mm");
+  for (const s of [1, -1]) d.rod(B, "cut", "2.2 mm", [`${s}*8 mm`, "2.5 mm", "z_screw_f"], [s, 0, 0], "12 mm").rod(B, "cut", "4.2 mm", [`${s}*(in_a_x+1.3 mm)`, "2.5 mm", "z_screw_f"], [s, 0, 0], "12 mm");
+  // Soft grip, printed in TPU and pushed on from the rear.
+  d.outside(G, "new", [-143.2, -140, -137, -131, -124, -114, -103, -94, -88, -84.5]).rrect(G, "cut", core("0.05 mm"), "z_tail-2 mm", "z_seam+1 mm").rrect(G, "cut", back("0.05 mm"), "z_tail-2 mm", "z_seam+1 mm")
+    .rrect(G, "cut", core("0.35 mm"), "z_tail+5.8 mm", "z_tail+8.2 mm");
+  d.add("solid.fillet", { body: G, edges: [[...section(-143.2)[0], -143.2]], radius: "0.8 mm", name: "Soft edge at the tail" });
 }
 
 function boot(d, B) {
@@ -656,8 +838,8 @@ export function gaugeB() {
 
 // Centres the handle on a bought round charger. It stands on the table around the charger,
 // and its 45 degree walls print without support. The tail rests directly on the charger.
-export function chargerRing() {
-  const d = new Design(), G = "Charger ring", w = "2*ring_wall";
+export function chargerRing(G = "Charger ring", own = {}) {
+  const d = new Design(own), w = "2*ring_wall";
   d.cyl(G, "new", `chg_d+1 mm+${w}`, "0 mm", "chg_h+2 mm")
     .cone(G, "join", `chg_d+1 mm+${w}`, `tube_od+0.8 mm+${w}`, "chg_h+2 mm", "z_ring_top")
     .cyl(G, "join", `tube_od+0.8 mm+${w}`, "z_ring_top", "z_ring_top+7 mm")
@@ -697,7 +879,7 @@ function writePlate() {
 const up = [0, 0, 1], down = [0, 0, -1];
 const shared = { Chassis: [0, -1, 0], "Tail plug": up, Grip: up };
 export const designs = {
-  "handle-a": handleA, "handle-b": handleB, "handle-plus": handlePlus, dock, "charger-ring": chargerRing, "bench-rig": () => benchRig(), "bench-rig-slot": benchRigSlot, "crank-gauge": crankGauge, "metal-parts": metalParts, "fit-tests": fitTests,
+  "handle-a": handleA, "handle-b": handleB, "handle-plus": handlePlus, "test-cup": testCup, dock, "charger-ring": () => chargerRing(), "bench-rig": () => benchRig(), "bench-rig-slot": benchRigSlot, "crank-gauge": crankGauge, "metal-parts": metalParts, "fit-tests": fitTests,
   "mould-a": mouldA, "mould-b": mouldB, "gauge-a": gaugeA, "gauge-b": gaugeB,
 };
 export const prints = {
@@ -709,7 +891,8 @@ export const prints = {
   "crank-gauge": { "Crank gauge": up },
   "bench-rig-slot": { "Slotted rocker": up, "Slot crank": up },
   "metal-parts": {},
-  "handle-plus": { "Cartridge plus": down, "Chassis plus": [0, -1, 0], "Grip plus": up, Joystick: [0, 1, 0], "Joystick seat": [0, -1, 0], "Thermistor plug": [Math.cos(Math.PI / 6), 0.5, 0] },
+  "handle-plus": { Body: up, "Neck plus": up, "Cartridge plus": down, "Chassis plus": up, "Seal bush": up, "Bearing block": up, "Shaft stop": up, "Slot crank": up, "Grip plus": up, Window: [0, 1, 0], "Light bar": [0, 1, 0], "Thermistor plug": up },
+  "test-cup": Object.fromEntries(["Test cup", "Test window 0.1", "Test window 0.2"].map((n) => [n, [0, 1, 0]])),
   "fit-tests": { "Seal plug 1": up, "Seal plug 2": up, "Fit block": up },
   "mould-a": { "Mould A core": up, "Mould A cup": down },
   "mould-b": { "Mould B core": up, "Mould B cup": down },
@@ -717,6 +900,8 @@ export const prints = {
   "gauge-b": Object.fromEntries(gaugeBNames.map(([n]) => [n, up])),
 };
 const mesh = { chord: 0.02, flat_faces: "compact", curved_faces: "chord" };
+// The handle's crank is shorter than the bench rig's, so its file has its own name. Rocker and shims are the same as the rig's.
+const fileName = (file, body) => file === "handle-plus" && body === "Slot crank" ? "slot-crank-plus" : slug(body);
 const slug = (s) => s.toLowerCase().replace(/ /g, "-");
 
 if (isMain) {
@@ -733,7 +918,7 @@ if (isMain) {
       if (dir[2] < 0) steps.push({ command: "solid.move", params: { bodies: [body], axis: [1, 0, 0], angle: 180, name: `Turn ${body}` } });
       if (dir[1] < 0) steps.push({ command: "solid.move", params: { bodies: [body], axis: [1, 0, 0], angle: -90, name: `Turn ${body}` } });
       if (dir[1] > 0) steps.push({ command: "solid.move", params: { bodies: [body], axis: [1, 0, 0], angle: 90, name: `Turn ${body}` } });
-      steps.push({ command: "file.export", params: { path: join(out, "stl", `${slug(body)}.stl`), bodies: [body], ...mesh } });
+      steps.push({ command: "file.export", params: { path: join(out, "stl", `${fileName(file, body)}.stl`), bodies: [body], ...mesh } });
     }
     if (file === "metal-parts") for (const body of ["Crank", "Link", "Rocker"]) steps.push({ command: "file.export", params: { path: join(out, "step", `${slug(body)}.step`), bodies: [body] } });
     if (!steps.length) return;
