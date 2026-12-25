@@ -34,6 +34,13 @@ uint32_t settings_value(const settings_t *s, setting_t item)
     return setting_defs[item].value[s->chosen[item]];
 }
 
+bool settings_deep_sleep(const settings_t *s, bool docked, uint16_t rest_mv)
+{
+    uint32_t when = settings_value(s, SET_DEEP_SLEEP);
+    if (docked || when == DEEP_NEVER) return false;
+    return when == DEEP_ALWAYS || (rest_mv && rest_mv < NEARLY_EMPTY_MV);
+}
+
 void settings_apply(const settings_t *s, app_t *a)
 {
     app_set_level(a, (uint8_t)settings_value(s, SET_SPEED));

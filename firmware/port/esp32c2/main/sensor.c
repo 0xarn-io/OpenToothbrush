@@ -101,7 +101,15 @@ static void poll(void *arg)
     }
 }
 
-i2c_master_bus_handle_t sensor_init(void)
+static bool restore(void)
+{
+    uint8_t level[3], d[6];
+    if (!get(X_THR, level, sizeof level) || !get(T_RESULT + 2, d, sizeof d)) return false;
+    joystick_restore(&joy, level, word(d), word(d + 2));
+    return joystick_woke_by_press(&joy, word(d + 4));
+}
+
+i2c_master_bus_handle_t sensor_init(bool from_deep_sleep, bool *press)
 {
     i2c_master_bus_config_t b = {
         .i2c_port = I2C_NUM_0, .sda_io_num = PIN_SDA, .scl_io_num = PIN_SCL,
@@ -112,6 +120,7 @@ i2c_master_bus_handle_t sensor_init(void)
         .dev_addr_length = I2C_ADDR_BIT_LEN_7, .device_address = ADDRESS, .scl_speed_hz = 400000,
     };
     ESP_ERROR_CHECK(i2c_master_bus_add_device(bus, &d, &dev));
+    *press = from_deep_sleep && restore();
     busy = xSemaphoreCreateMutex();
     moves = xQueueCreate(4, sizeof(joy_dir_t));
     assert(busy && moves);

@@ -1,7 +1,8 @@
 /* ESP8684H4X (ESP32-C2) version. NOT YET RUN ON HARDWARE.
  *
  * One task runs core/ every millisecond, as on the simple board. Between uses the chip
- * is in light sleep: it keeps its memory, and the joystick sensor or the dock wakes it. */
+ * is in light sleep: it keeps its memory, and the joystick sensor or the dock wakes it.
+ * Deep sleep forgets everything and starts through app_main() again. */
 #include "analog.h"
 #include "app.h"
 #include "board.h"
@@ -23,9 +24,12 @@
 #define PRESS_MS    (CFG_BTN_MS + 15u) /* a press that woke the chip counts for at least this long */
 #define BLIND_SLEEP_US 1000000         /* sensor not answering: look again every second */
 
+#define CELL_CHECK_US (3600ull * 1000000u) /* asleep, look at the cell once an hour */
+
 static const char *TAG = "control";
 static settings_t settings;
 static bool unsaved;
+static uint16_t rest_mv;    /* cell voltage when it last went to sleep */
 
 static bool docked(void) { return !gpio_get_level(PIN_DOCK_N); }
 
@@ -48,6 +52,8 @@ static wake_t reset_reason(void)
     switch (esp_reset_reason()) {
     case ESP_RST_PANIC: case ESP_RST_INT_WDT: case ESP_RST_TASK_WDT: case ESP_RST_WDT:
         return WAKE_WATCHDOG;
+    case ESP_RST_DEEPSLEEP:
+        return docked() ? WAKE_DOCK : WAKE_BUTTON;
     default:
         return WAKE_POWER_ON;
     }
@@ -55,7 +61,7 @@ static wake_t reset_reason(void)
 
 static void pins_init(void)
 {
-    /* The charger pin keeps its state from the board's resistor until the first step. */
+    ESP_ERROR_CHECK(gpio_hold_dis(PIN_SCREEN_RST)); /* held through deep sleep */
     gpio_set_level(PIN_CHG_OFF, 0);
     gpio_set_level(PIN_SCREEN_RST, 0); /* display.c ends the reset */
     gpio_config_t out = { .pin_bit_mask = BIT64(PIN_CHG_OFF) | BIT64(PIN_SCREEN_RST), .mode = GPIO_MODE_OUTPUT };
@@ -67,6 +73,17 @@ static void pins_init(void)
                                        PIN_AWAKE, PIN_CHG_OFF };
     for (unsigned i = 0; i < sizeof keep / sizeof keep[0]; i++)
         ESP_ERROR_CHECK(gpio_sleep_sel_dis(keep[i]));
+}
+
+/* The motor is off and the display dark. Every other pin lets go: the board's resistors
+ * keep the bridge off, and the charger has no input away from the dock. */
+static void deep_sleep(void)
+{
+    ESP_ERROR_CHECK(gpio_hold_en(PIN_SCREEN_RST)); /* keep it asleep, not in reset */
+    ESP_ERROR_CHECK(esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_ALL));
+    ESP_ERROR_CHECK(esp_sleep_enable_gpio_wakeup_on_hp_periph_powerdown(
+        BIT64(PIN_DOCK_N) | BIT64(PIN_JOY_N), ESP_GPIO_WAKEUP_GPIO_LOW));
+    esp_deep_sleep_start(); /* wakes at once if a pin is low already */
 }
 
 /* Returns when the user or the dock wants something. */
@@ -84,6 +101,7 @@ static wake_t sleep_until_wanted(bool *press)
     else gpio_wakeup_disable(PIN_JOY_N);
     ESP_ERROR_CHECK(esp_sleep_enable_gpio_wakeup());
 
+    if (can_wake && settings_deep_sleep(&settings, was_docked, rest_mv)) deep_sleep();
     while (docked() == was_docked && !(can_wake && !gpio_get_level(PIN_JOY_N))) {
         if (!can_wake) {
             esp_sleep_enable_timer_wakeup(BLIND_SLEEP_US);
@@ -92,7 +110,12 @@ static wake_t sleep_until_wanted(bool *press)
             if (sensor_answers()) break; /* wake up fully, to learn its resting level */
         } else {
             /* Refused if a wake-up is already waiting; the loop condition sees it. */
+            if (!was_docked) esp_sleep_enable_timer_wakeup(CELL_CHECK_US);
             esp_light_sleep_start();
+            if (was_docked) continue;
+            esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_TIMER);
+            if (settings_deep_sleep(&settings, docked(), analog_cell_mv())
+                && gpio_get_level(PIN_JOY_N)) deep_sleep();
         }
     }
     bool dock_changed = docked() != was_docked;
@@ -158,6 +181,7 @@ static bool run(wake_t *wake, bool *press)
             *press = false;
             return false;
         } else if (!s.moved && !ui.view.on) {
+            rest_mv = app.batt_mv;
             return true;
         }
         was_pressed = s.pressed;
@@ -168,10 +192,10 @@ static void control(void *arg)
 {
     (void)arg;
     wake_t wake = reset_reason();
-    bool press = false;
+    bool press;
     store_load(&settings);
     analog_init();
-    display_init(sensor_init());
+    display_init(sensor_init(esp_reset_reason() == ESP_RST_DEEPSLEEP, &press));
     motor_init(xTaskGetCurrentTaskHandle());
     watchdog_start();
     motor_awake();

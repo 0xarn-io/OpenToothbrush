@@ -137,9 +137,11 @@ static void the_menu(void)
     CHECK(!one(JOY_RIGHT));
     CHECK(shows("Screen stays on", "10 s"));
     CHECK(one(JOY_DOWN));
+    one(JOY_RIGHT);
+    CHECK(shows("Deep sleep", "Nearly empty"));
     one(JOY_RIGHT);                  /* round to the start */
     CHECK(shows("Speed", "Normal"));
-    one(JOY_LEFT);
+    one(JOY_LEFT); one(JOY_LEFT);
     CHECK(shows("Screen stays on", "5 s"));
     wait(4900);
     CHECK(ui.view.on);

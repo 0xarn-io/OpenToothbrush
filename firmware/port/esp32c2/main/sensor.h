@@ -12,7 +12,9 @@ typedef struct {
     int16_t temp_c;
 } sensor_t;
 
-i2c_master_bus_handle_t sensor_init(void); /* the bus is shared with the display */
+/* The bus is shared with the display. After deep sleep, `press` tells whether it was
+ * ended by a press. */
+i2c_master_bus_handle_t sensor_init(bool from_deep_sleep, bool *press);
 void sensor_read(sensor_t *s);        /* call every ms */
 joy_dir_t sensor_direction(void);     /* one queued movement, or JOY_NONE */
 bool sensor_sleep(void);              /* it watches by itself and pulls PIN_JOY_N low.

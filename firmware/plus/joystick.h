@@ -27,6 +27,10 @@ joy_dir_t joystick_update(joystick_t *j, int16_t x, int16_t y, int16_t z, uint16
  * apply to both field directions. False: no resting field is known yet. */
 bool joystick_wake_levels(const joystick_t *j, uint8_t level[3]);
 
+/* After deep sleep the chip has forgotten everything, but the sensor still has its wake-up
+ * levels and last measurement. This learns the resting field back from them. */
+void joystick_restore(joystick_t *j, const uint8_t level[3], int16_t x, int16_t y);
+
 /* Was the sample that woke the chip a press? */
 bool joystick_woke_by_press(const joystick_t *j, int16_t z);
 #endif

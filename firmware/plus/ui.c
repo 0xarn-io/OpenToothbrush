@@ -5,8 +5,8 @@
 
 #define NOTE_MS 1500u
 
-/* Bluetooth and deep sleep join when they exist. */
-static const uint8_t menu[] = { SET_SPEED, SET_SESSION, SET_SCREEN };
+/* Bluetooth joins when it exists. */
+static const uint8_t menu[] = { SET_SPEED, SET_SESSION, SET_SCREEN, SET_DEEP_SLEEP };
 #define MENU_COUNT ((int)sizeof menu)
 
 static const char *const fault_text[] = {
@@ -25,7 +25,7 @@ static const char *const fault_text[] = {
 /* A LiFePO4 cell stays near 3.3 V for most of its charge, so this is coarse. MEASURE. */
 uint8_t ui_bars(uint16_t mv)
 {
-    static const uint16_t at[BARS] = { 3100, CFG_BATT_LOW_MV + 50u, 3270, 3310 };
+    static const uint16_t at[BARS] = { NEARLY_EMPTY_MV, CFG_BATT_LOW_MV + 50u, 3270, 3310 };
     uint8_t n = 0;
     while (n < BARS && mv >= at[n]) n++;
     return n;

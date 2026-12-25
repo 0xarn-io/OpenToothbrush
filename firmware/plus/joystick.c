@@ -68,6 +68,16 @@ bool joystick_wake_levels(const joystick_t *j, uint8_t level[3])
     return true;
 }
 
+/* A joystick still held to one side must not be taken for one at rest. */
+static int32_t rest_side(uint8_t level, int16_t v) { return size(v) >= level * WAKE_UNIT ? 0 : v * 64; }
+
+void joystick_restore(joystick_t *j, const uint8_t level[3], int16_t x, int16_t y)
+{
+    int32_t z = level[2] * WAKE_UNIT * 10 / PER_MT - CFG_HALL_PRESS_MV;
+    *j = (joystick_t){ .rest_x = rest_side(level[0], x), .rest_y = rest_side(level[1], y) };
+    if (z > 0) j->press = (hall_t){ .rest_x64 = z * 64, .primed = true };
+}
+
 bool joystick_woke_by_press(const joystick_t *j, int16_t z)
 {
     return j->press.primed && tenth_mt(z) * 64 >= j->press.rest_x64 + CFG_HALL_PRESS_MV * 64;

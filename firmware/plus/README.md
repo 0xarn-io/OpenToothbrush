@@ -3,7 +3,7 @@
 One **ESP8684H4X** (ESP32-C2, 4 MB flash) runs the motor, charging, joystick, display and Bluetooth.
 The board is described in `hardware/plus.md`. The simple board and its firmware stay as they are.
 
-**State on 2026-12-25:** everything below is written except Bluetooth and deep sleep. The shared code, settings, menu and
+**State on 2026-12-25:** everything below is written except Bluetooth. The shared code, settings, menu and
 joystick are tested on a PC. The chip layer compiles on GitHub. **Nothing has run on a chip.**
 
 ![What the display shows](screens.png)
@@ -22,8 +22,8 @@ A press always starts or stops the motor, also from inside the menu.
 
 ## Settings
 
-Changed from the joystick menu, and later over Bluetooth. Standard choices are in bold. **Bluetooth and deep sleep don't exist yet,**
-so the menu doesn't show those two.
+Changed from the joystick menu, and later over Bluetooth. Standard choices are in bold. **Bluetooth doesn't exist yet,**
+so the menu doesn't show it.
 
 | Setting | Choices | Effect on the battery |
 |---|---|---|
@@ -50,7 +50,7 @@ All battery figures are estimates for a 600 mAh cell and brushing twice a day. T
 | Settings and conversion of readings | `plus/` | No |
 | Menu and drawing | `plus/` | No |
 | Chip layer | `port/esp32c2/` | No |
-| Bluetooth, updates, deep sleep | planned | No |
+| Bluetooth, updates | planned | No |
 
 The joystick, menu and Bluetooth can ask for a speed level or a session length. They can't drive the motor or change a limit.
 Bluetooth can't start the motor. Pairing needs a joystick press.
@@ -67,6 +67,9 @@ The brush works the same if the display is missing or fails.
 ## Differences from the simple board
 
 - **Sleep:** light sleep, which keeps memory and wakes on the joystick or the dock.
+- **Deep sleep:** forgets everything and starts the program again. The joystick sensor still holds its wake-up levels and the
+  measurement that woke the chip, so a press still counts. Never used on the dock. In light sleep the chip looks at the cell once an hour, and moves to
+  deep sleep when it is nearly empty (below 3.1 V), if the setting allows it.
 - **A press is never lost:** the joystick sensor looks every 20 ms and holds its signal until the chip reads it.
 - **Joystick failure:** if the sensor stops answering, the motor stops.
 - **Motor guard:** the same guard, in a timer interrupt that keeps running while flash is written.

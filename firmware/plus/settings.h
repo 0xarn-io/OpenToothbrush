@@ -9,6 +9,7 @@ typedef enum { SET_SPEED, SET_SESSION, SET_BLUETOOTH, SET_SCREEN, SET_DEEP_SLEEP
 enum { BT_OFF, BT_AFTER_BRUSHING, BT_ALWAYS };
 enum { DEEP_NEVER, DEEP_WHEN_EMPTY, DEEP_ALWAYS };
 #define SET_OPTIONS 3u
+#define NEARLY_EMPTY_MV 3100u  /* at rest. MEASURE. Just above CFG_BATT_START_MV */
 
 typedef struct {
     const char *key;                /* name in storage; never change one */
@@ -26,5 +27,8 @@ void settings_init(settings_t *s);                                 /* all standa
 bool settings_put(settings_t *s, unsigned item, unsigned option);  /* false: refused, unchanged */
 bool settings_step(settings_t *s, unsigned item, int direction);   /* false: already at the end */
 uint32_t settings_value(const settings_t *s, setting_t item);
+/* Should the chip go into deep sleep now? `rest_mv` is the cell voltage with the motor
+ * off, 0 if unknown. Never on the dock: the pin that holds the charger off lets go then. */
+bool settings_deep_sleep(const settings_t *s, bool docked, uint16_t rest_mv);
 void settings_apply(const settings_t *s, app_t *a);
 #endif
