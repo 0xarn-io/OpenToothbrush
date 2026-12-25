@@ -2,7 +2,7 @@
 
 Status: proposal for the first prototype. Nothing has been built or tested.
 
-**Changed in v0.3:** Arnau dropped the simple version on 2026-12-25. Every brush now has a display, a joystick and Bluetooth, with the screen above the thumb and the joystick mid-handle. The circuit and pins are in the [display version](../hardware/plus.md), which wins where this page differs. The case and board for this layout are drawn, but not reviewed or built.
+**Changed in v0.3:** Arnau dropped the simple version on 2026-12-25. Every brush now has a display, a joystick and Bluetooth, with the screen above the thumb and the joystick mid-handle. The circuit and pins are in the [display version](../hardware/plus.md), which wins where this page differs. The case and board for this layout are drawn, but not built. The board [cannot be ordered yet](05-bill-of-materials.md#before-ordering-the-board).
 
 **Changed in v0.2:** the Oral-B classic round head is now the main head and the first cartridge. Other brands follow through further cartridges. The cartridge letters have swapped: **A is now Oral-B classic, B is Sonicare-type.**
 
@@ -142,7 +142,7 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 | Joystick | TMAG5273A1 magnetic sensor, read through the wall | $3.39. It also gives the board's temperature |
 | Temperature | 10k NTC on the cell | $0.02 |
 
-- Board: 15 x 71.5 mm on 2 layers, parts on one side, 2 mm maximum height. Beside a 14.5 mm cell in a 21 mm bore, the space is 17.4 mm wide at the board's top face and 13.8 mm wide 2 mm above it, so keep tall parts near the centre line.
+- Board: 15 x 71.5 mm on 2 layers, parts on one side. Most parts stay under 2 mm. The two cable plugs are 2.95 mm high, and J6 has only about 0.3 mm to the tube wall. Beside a 14.5 mm cell in a 21 mm bore, the space is 17.4 mm wide at the board's top face and 13.8 mm wide 2 mm above it, so keep tall parts near the centre line.
 - Put insulating film between the cell and the board.
 - Fit a 100 nF capacitor across cartridge A's motor terminals, inside the cartridge. Brushed motors are electrically noisy.
 - Add test pads for programming, a cartridge ID input and a motor current shunt.
@@ -170,7 +170,7 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 
 The priced list, with shops that deliver to Spain, is the [bill of materials](05-bill-of-materials.md). It is the only place prices are kept.
 
-Parts for one brush come to €56.63 with VAT, or about $50 without. **That misses the $25 goal.** The list shows [options](05-bill-of-materials.md#ways-to-lower-the-cost) that could bring it to about $42. A first build costs much more, because many parts come in packs.
+Parts for one brush come to €56.96 with VAT, or about $50 without. **That misses the $25 goal.** The list shows [options](05-bill-of-materials.md#ways-to-lower-the-cost) that could bring it to about $43. A first build costs much more, because many parts come in packs.
 
 ## Main risks
 

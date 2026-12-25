@@ -16,35 +16,36 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 |---:|---|---:|---:|---:|---|---|
 | 1 | Plain motor FF-180SH-**2290**, 2 mm shaft, no crank | 1 | 4.19 | 4.19 | [AliExpress](https://es.aliexpress.com/item/1005005239476385.html). [How to choose](10-first-order.md#4-aliexpress-the-motor). You print the crank | Listed |
 | 2 | 14500 LiFePO4 cell, 600 mAh, **button top** | 1 | 3.60 | 3.60 | [Akkuteile, Germany](https://www.akkuteile.de/en/ifr-14500j-aa-600mah-3-2v-lifepo4-battery-button-top-unprotected_100111_1128) | Listed |
-| 3 | Clear acrylic tube, 25 x 21 mm, 20 cm. **You need both pieces:** one for the handle, about 161 mm by the current layout, and 40 mm of the other for the first leak test. Do not cut the handle tube until the case is final | 1, buy 2 | 2.18 | 4.36 | [Evolution Shop, Catalonia](https://evolutionshop.cat/es/72-tubo-metacrilato-25x21-mm.html) | Listed |
+| 3 | Clear acrylic tube, 25 x 21 mm, 20 cm. **You need both pieces:** one for the handle, 160.8 mm in the drawing, and 40 mm of the other for the first leak test. Do not cut the handle tube until the printed parts have been tried | 1, buy 2 | 2.18 | 4.36 | [Evolution Shop, Catalonia](https://evolutionshop.cat/es/72-tubo-metacrilato-25x21-mm.html) | Listed |
 | 4 | O-ring 18 x 1.5 mm, 70 Shore | 4 | 4.12 | 4.12 | [123Rodamiento, NBR](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-18x1.50-nbr70) or [EPDM](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-18x1.50-epdm70) | Listed |
 | 5 | O-ring 3 x 1 mm for the shaft | 1 | 1.03 | 1.03 | [Same shop](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-3x1-nbr70) | Listed |
 | 6 | Stainless rod, 3 mm, 1 m | 0.1 | 0.15 | 1.50 | Local shop, or [Leroy Merlin](https://www.leroymerlin.es/productos/varilla-hierro-redondo-acero-inoxidable-3mm-longitud-1-metro-88312428.html). Not Comment Fer: about €37 delivery | Search |
 | 7 | Ball bearing **MR63ZZ**, 3 x 6 x 2.5 mm | 4 | 7.80 | 11.52 | Share: [Tormodel, Spain](https://www.tormodel.com/rodamientos/2945-rodamiento-3x6x25-mr63zz.html), €1.95. You pay: [123Rodamiento](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/mr63-zz), €2.88, in the same parcel as the O-rings. Stainless [SMR63ZZ](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/smr63-zz-inox), €6.52, is better for a brush in use | Listed |
 | 8 | For the crank: one MR52ZZ ball bearing, 2 x 5 x 2.5 mm, and one steel dowel pin, 2 x 8 mm | 1 set | 2.34 | 5.93 | Bearing: [NoSoloRodamientos](https://nosolorodamientos.com/1-hilera-de-bolas/570-rodamiento-dep-mr52-zz-2x5x25-.html), €1.99, or [123Rodamiento](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/mr52-zz), €3.93. Pin: [about €0.35](10-first-order.md#3-a-hardware-or-metal-shop), smallest order not checked | Bearing listed, pin estimate |
 | 9 | Charging: [IKEA LIVBOJ charger](https://www.ikea.com/es/es/p/livboj-cargador-inalambrico-blanco-50457488/) 4.99, [15 mm receiver coil](https://www.digikey.fi/en/products/detail/wurth-electronics-inc/760308101219/732-9675-ND/5870482) 7.99. **Not yet tried together**, see the [review](08-design-review-3.md#charger-for-the-first-prototype) | 1 set | 12.98 | 12.98 | IKEA Spain and DigiKey | Listed; receiver coil from search |
-| 10 | Handle board parts, with one 10k B3950 1% thermistor: see [below](#board-parts) | 1 set | 10.20 | 31.19 | LCSC. Small parts come in packs of 20 to 100 | Listed |
+| 10 | Handle board parts, with one 10k B3950 1% thermistor: see [below](#board-parts) | 1 set | 10.23 | 31.48 | LCSC. Small parts come in packs of 20 to 100 | Listed |
 | 11 | Cable plugs and wire for the cartridge, coil and cell | 1 set | 0.50 | 5.00 | LCSC | Estimate |
-| 12 | Bare handle board, 2 layers. **Not ready to order:** nobody has reviewed the layout | 1 | 1.00 | 5.00 | JLCPCB, five boards | Estimate |
+| 12 | Bare handle board, 15 x 71.5 mm, 1 mm thick, 2 layers. **Not ready to order:** [two things are missing](#before-ordering-the-board) | 1 | 1.00 | 5.00 | JLCPCB, five boards | Estimate |
 | 13 | Platinum silicone, food grade, 20 Shore A, 2 kg kit | 10 g | 0.60 | 58.08 | [Feroca, Spain](https://feroca.com/es/92-siliconas-de-platino-adicion), Easyl 925-FDA | Listed |
 | 14 | Adhesive ePTFE vent patch, **10 mm**, IP67 or better | 1 | 0.60 | 10.00 | **No small pack found.** The case work found a [pack of 100](https://www.aliexpress.us/item/3256808954606325.html) listed as IP67 | Estimate |
 | 15 | Insulating film between board and cell | 1 | 0.10 | 2.00 | Any | Estimate |
 | 16 | M2 screws, cell contacts | 1 set | 0.40 | 5.00 | Any hardware shop | Estimate |
-| 17 | PETG or ASA filament, about 95 g of parts by the slicer | 100 g | 2.00 | 20.00 | Any | Estimate |
+| 17 | PETG or ASA filament, about 72 g for the brush and 30 g for the charger ring, by the slicer | 100 g | 2.00 | 20.00 | Any | Estimate |
 | 18 | Silicone grease | 1 g | 0.10 | 5.00 | Any | Estimate |
 | 19 | Slow epoxy and fine sandpaper, for the [printed crank](../hardware/first-print.md#make-the-crank) and glued joints. An M2 x 3 mm set screw is only a spare | 1 set | 0.30 | 8.00 | Any hardware shop | Estimate |
 | 20 | Display: bare 0.87 inch OLED panel, white on black, [ER-OLED0.87-1W](https://www.buydisplay.com/white-0-87-inch-oled-display-panel-128x32-iic-i2c-ssd1316). [Details](11-display-version-parts.md#display) | 1 | 2.07 | 2.07 | BuyDisplay, $1.83 without VAT | Listed |
 | 21 | Joystick magnet, 6 x 2 mm, N45 | 1 | 0.32 | 3.20 | [Supermagnete](https://www.supermagnete.es/imanes-disco-neodimio/disco-magnetico-6mm-2mm_S-06-02-N), pack of 10 | Listed |
-| 22 | TPU filament for the joystick, about 1 g | 1 g | 0.05 | 12.00 | Any. A small spool or a sample is enough | Estimate |
-| | **Total** | | **56.63** | **215.77** | | |
+| 22 | TPU filament for the joystick and the thermistor's plug, 1 g | 1 g | 0.05 | 12.00 | Any. A small spool or a sample is enough | Estimate |
+| 23 | Dark strip over the display, 12.6 x 55.5 x 1 mm, smoked acrylic or polycarbonate, and 0.2 mm double-sided tape. **We found no 1 mm smoked sheet for sale in Spain in a small size.** [Another way](#the-dark-strip) | 1 | 0.30 | 10.00 | Not found yet | Estimate |
+| | **Total** | | **56.96** | **226.06** | | |
 
 ## What this means for the $25 goal
 
-**We miss it.** One brush costs **€56.63 with VAT**. That is €46.80, or about $50, without VAT, so twice the goal. The largest new cost is the joystick sensor, at €3.83. The total counts the slotted drive that is [being tested on the bench rig](../hardware/home-build.md), not the older linkage with metal parts still drawn in the handle. The ball bearings added €5.60. Four stainless ones from the same shop as the O-rings would cost €26.08, so €14.56 more than steel ones from there. You print the crank and rocker yourself. The dropped version without a display came to €48.76. Our own dock would add about €5, if its chip can be bought at the price of the unconfirmed one.
+**We miss it.** One brush costs **€56.96 with VAT**. That is €47.07, or about $50, without VAT, so twice the goal. The largest new cost is the joystick sensor, at €3.83. The total counts the slotted drive that is [being tested on the bench rig](../hardware/home-build.md), not the metal crank still drawn in the handle. The ball bearings added €5.60. Four stainless ones from the same shop as the O-rings would cost €26.08, so €14.56 more than steel ones from there. You print the crank and rocker yourself. The dropped version without a display came to €48.76. Our own dock would add about €5, if its chip can be bought at the price of the unconfirmed one.
 
-[Ways to lower the cost](#ways-to-lower-the-cost) could bring it to about €48, or $42 without VAT.
+[Ways to lower the cost](#ways-to-lower-the-cost) could bring it to about €48, or $43 without VAT.
 
-**A first build costs far more than the share.** You pay about €216 because silicone, filament, boards and small electronic parts come in packs. Shipping from six or more shops comes on top.
+**A first build costs far more than the share.** You pay about €226 because silicone, filament, boards and small electronic parts come in packs. Shipping from six or more shops comes on top.
 
 ## Ways to lower the cost
 
@@ -56,18 +57,18 @@ Value of the parts in one brush, with VAT, before shipping, import charges and a
 
 | Version | 1 brush | Without VAT |
 |---|---:|---:|
-| First prototype, as listed | €56.63 | $50.05 |
-| With the cheaper cell, O-rings and coil in the [cost recommendation](10-first-order.md#our-cost-recommendation) | about €48 | about $42 |
+| First prototype, as listed | €56.96 | $50.35 |
+| With the cheaper cell, O-rings and coil in the [cost recommendation](10-first-order.md#our-cost-recommendation) | about €48 | about $43 |
 
 Making ten saves little on parts, because we found few volume discounts at this size. It mainly spreads the packs, parcels and assembly fees:
 
 | Extra cost per brush | 1 brush | 10 brushes |
 |---|---:|---:|
-| Left-over packs, as listed | about €160 | small |
+| Left-over packs, as listed | about €170 | small |
 | Shipping, our estimate of €40 in total | €40 | €4 |
-| Factory assembly of the handle board, current parts | about €91 | about €9 |
+| Factory assembly of the handle board, current parts | about €94 | about €9 |
 
-Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price): $8.18 setup, $1.53 stencil and $3.07 per special part type. **23 of the current part types count as special.** We checked them on 2026-12-25. Our earlier figure of €46 assumed ten. Hand assembly avoids it, but the board has chips with hidden pads, so it needs a hot plate or hot air. **A realistic figure for ten brushes with those three changes and one assembled board each is about €61 with VAT, plus import charges.** Factory assembly also avoids most left-over electronic parts. **The plan is to buy boards assembled** once five hand-built ones have passed their tests, because the hidden pads are hard to solder at home. For a single brush that adds about €91. The display is soldered on by hand afterwards.
+Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price): $8.18 setup, $1.53 stencil and $3.07 per special part type. **24 of the current part types count as special.** We checked them on 2026-12-25. Our earlier figure of €46 assumed ten. Hand assembly avoids it, but the board has chips with hidden pads, so it needs a hot plate or hot air. **A realistic figure for ten brushes with those three changes and one assembled board each is about €62 with VAT, plus import charges.** Factory assembly also avoids most left-over electronic parts. **The plan is to buy boards assembled** once five hand-built ones have passed their tests, because the hidden pads are hard to solder at home. For a single brush that adds about €94. The display is soldered on by hand afterwards.
 
 ### Step 1: small changes
 
@@ -86,6 +87,12 @@ Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price
 | Boot cut from [3 x 5 mm food-grade silicone tube](https://serveiestacio.com/es/tubo-de-silicona-alimentaria.html), sold by the metre in Barcelona, from €0.56 | €0.50, and **€57 on the first build** | No mould or casting. The wall is 1.0 mm, not 0.8. Hardness is not stated. The case work now calculates 0.4 to 2.0 N mm to twist it, close to the 1.1 of the cast boot. That replaces our earlier estimate of 5 to 7 times more. The sealing flange is lost, so the lower end needs a nipple and clamp | Case: new boot joint, and a longer free sleeve if it fits. Repeat the boot life and leak tests |
 
 There is also a [Qi transmitter and receiver kit sold for toothbrushes](https://es.aliexpress.com/item/1005013585144901.html), 3 W at 5 V, for €9.71. It would replace both coils, the dock board and the receiver chip. Its sizes and safety functions are not stated, so ask the seller before planning around it.
+
+### The dark strip
+
+The [grip](../hardware/plus.md#printing) needs a 1 mm dark strip over the display. Our two searches on 2026-12-25 found clear sheet in Spanish shops, but no smoked sheet of 1 mm in a small size.
+
+*Suggested, not tried:* cut the strip from clear 1 mm acrylic or polycarbonate, and stick dark car window film on its inner side. Test how bright the display looks through it before cutting more.
 
 ### Receiver chip: now the IP6831
 
@@ -131,14 +138,22 @@ For prototypes we suggest the sheet. For anything used in water every day, use a
 
 ## Board parts
 
-Taken from the [display version's circuit](../hardware/plus.md#board) as drawn on 2026-12-25, with the resistor, capacitor and transistor changes chosen that day. The layout has not been reviewed, so the list can still change. **There is no order file for this board yet.** Prices are for the smallest pack at LCSC on 2026-12-25, in dollars without VAT. One coil, C74301, was listed only at JLCPCB.
+Counted from the finished board's [parts list](../hardware/electronics/handle-plus/bom.csv): 94 parts of 48 types, plus the display. It can still change before the first order. Prices are for the smallest pack at LCSC on 2026-12-25, in dollars without VAT. One coil, C74301, was listed only at JLCPCB.
 
 | Group | Per brush | If bought in the listed packs |
 |---|---:|---:|
-| Handle board, 47 part types | $8.96 | $27.05 |
+| Handle board, 48 part types | $8.99 | $27.31 |
 | One thermistor for the cell, [C13879](https://www.lcsc.com/product-detail/C13879.html) | $0.05 | $0.52 |
 
 **Do not swap the thermistor for another type.** The [charging limits](04-safety-and-waterproofing.md#one-thermistor-on-the-cell) depend on it.
+
+### Before ordering the board
+
+We checked the finished board on 2026-12-25 against the parts' datasheets. The pins and the pads of the main chips match, and KiCad's checks find no errors. This was a check on a computer, by Claude. No person has reviewed the board, and nobody has built it.
+
+- **Redraw the radio trace.** It is 15 mm long and runs around the back of the crystal, although its two ends are 2.7 mm apart. The board should still start, but Bluetooth range may be poor.
+- **Make the order files.** The board has no production files, no placement file and no parts list in the assembler's format. The direction of each part must be checked in the assembler's preview.
+- **Better to change at the same time:** the coil plug J6 has only about 0.3 mm to the tube wall, and the antenna has 1.9 mm of clear space where its maker asks for 3 mm.
 
 Our own dock is [not ready to order](08-design-review-3.md). Its parts are in the older [bom.csv](../hardware/electronics/bom.csv).
 
@@ -172,7 +187,7 @@ Backups for the new parts are in [parts for the display version](11-display-vers
 1. **Now, about €32 plus delivery:** the [first order](10-first-order.md#first-order-by-shop), grouped by shop. It covers the seal test and the bench rig: tube, O-rings, ball bearings, rod, dowel pin and one motor. With the [first print](../hardware/first-print.md), these also allow the head-size test.
 2. **For the bench rig,** from a local shop: steel pins, grease and a cable tie. You also need a bench supply with an adjustable current limit. Printed links are fine here.
 3. **After the shaft and neck are measured, and the rig has run:** silicone, and metal for the link and rocker.
-4. **After the leak test:** handle board, its parts, the display, receiver coil and charger, once the board has been reviewed. Test charging before anything else. Do not order the dock board.
+4. **After the leak test:** handle board, its parts, the display, receiver coil and charger, once the [board is ready](#before-ordering-the-board). Test charging before anything else. Do not order the dock board.
 5. **Last:** the cell. It is not needed until [stage 4](04-safety-and-waterproofing.md#stage-4-real-cell) of the test plan.
 
 Not included: the brush head, a certified USB supply, tools, and test equipment. To program the board you also need a [3.3 V serial adapter](10-first-order.md#programming-the-handle-board).

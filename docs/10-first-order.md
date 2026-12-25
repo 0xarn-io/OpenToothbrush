@@ -38,7 +38,7 @@ All were in stock on 2026-12-25.
 |---|---:|---:|
 | [Clear acrylic tube, 25 x 21 mm](https://evolutionshop.cat/es/72-tubo-metacrilato-25x21-mm.html), 20 cm | 2 | €4.36 |
 
-In stock. **You need both.** The handle with the display needs about 161 mm by the current layout, and the leak test takes 40 mm, so one tube is too short. Use one for the leak test and keep the other whole until the case is final. Tubes never ship free, and the cost only shows in the basket. **Near Barcelona?** [Servei Estació](https://serveiestacio.com/es/tubo-de-metacrilato-transparente.html) lists 1 m of the same size for €6.07. It also sells silicone tube. Its online delivery starts at €6.90.
+In stock. **You need both.** The handle with the display needs 160.8 mm in the drawing, and the leak test takes 40 mm, so one tube is too short. Use one for the leak test and keep the other whole until the printed parts have been tried. Tubes never ship free, and the cost only shows in the basket. **Near Barcelona?** [Servei Estació](https://serveiestacio.com/es/tubo-de-metacrilato-transparente.html) lists 1 m of the same size for €6.07. It also sells silicone tube. Its online delivery starts at €6.90.
 
 ### 3. A hardware or metal shop
 
@@ -104,7 +104,7 @@ About 60 g of PETG, an Oral-B classic head, a caliper, and a bench supply with a
 | Part | When |
 |---|---|
 | Silicone tube, 3 x 5 mm, for the boot | After the neck is measured and redrawn |
-| Handle board, chips, receiver coil, charger and [serial adapter](#programming-the-handle-board) | After the leak test, and once the new board has been reviewed. **The older board without a display is no longer the one to order** |
+| Handle board, chips, receiver coil, charger and [serial adapter](#programming-the-handle-board) | After the leak test, and once the new board is [ready to order](05-bill-of-materials.md#before-ordering-the-board). **The older board without a display is no longer the one to order** |
 | Cell | Last |
 | Our own dock | Not now. Its main chip has no confirmed seller |
 
@@ -127,7 +127,7 @@ Nobody has tried this on our board, because it does not exist yet.
 |---|---:|---|
 | Buy the cell from [Enerprof](https://enerprof.de/en/products/enerpower-14500-aa-3-2v-600-mah-2c-iec-button-top-nuppel), €1.99 instead of €3.60 | €1.61 | Low, if its datasheet and size match. Delivery to Spain is not checked |
 
-The first build then costs **about €214** before delivery, or **about €157** if the silicone tube replaces the casting kit. A brush holds about €55 of parts.
+The first build then costs **about €224** before delivery, or **about €167** if the silicone tube replaces the casting kit. A brush holds about €55 of parts.
 
 **Do these when making about ten:**
 
@@ -136,11 +136,11 @@ The first build then costs **about €214** before delivery, or **about €157**
 | O-rings from [SEIN](https://www.sein.es/neum%C3%A1tica-hidr%C3%A1ulica-y-conducci%C3%B3n-de-fluidos/estanqueidad/juntas-t%C3%B3ricas/junta-t%C3%B3rica-18x1-5-28or15001800), €0.19 before VAT | €3.20 | Low. Same size and hardness. Delivery not checked |
 | TDK receiver coil instead of Würth | €3.85 | Medium. It is thicker and needs different tuning parts. First prove charging with the Würth coil |
 
-**With these three, a brush comes to about €48 with VAT, or $42 without.** That still misses the $25 goal. Leaving the €4.99 charger out of the price, for people who already own a suitable Qi pad, would bring it to about $38. We have not proved that any bought pad works with our small coil.
+**With these three, a brush comes to about €48 with VAT, or $43 without.** That still misses the $25 goal. Leaving the €4.99 charger out of the price, for people who already own a suitable Qi pad, would bring it to about $38. We have not proved that any bought pad works with our small coil.
 
 **Planned, not proven: a boot cut from [silicone tube](https://serveiestacio.com/es/tubo-de-silicona-alimentaria.html).** It saves €57 on the first build and €0.53 per brush, and nobody has to cast silicone at home. The case work now calculates that it twists about as easily as the cast boot. Earlier we said 5 to 7 times stiffer. It needs a new neck and a test in water.
 
-**Extra cost to expect: assembled handle boards.** Soldering chips with hidden pads is hard at home, so the plan is to buy boards assembled once five hand-built ones have passed. That is [about €91 more for a single brush](05-bill-of-materials.md#cost-per-brush), or €9 each for ten.
+**Extra cost to expect: assembled handle boards.** Soldering chips with hidden pads is hard at home, so the plan is to buy boards assembled once five hand-built ones have passed. That is [about €94 more for a single brush](05-bill-of-materials.md#cost-per-brush), or €9 each for ten.
 
 **Do not save on** the number of O-rings, the fuse, the vent, the thermistor or a branded cell. Those protect the user.
 
@@ -181,6 +181,7 @@ Stock was read from LCSC on 2026-12-25.
 | HR8833 motor driver | Easy | 8,100 at LCSC | **Second source:** TI's DRV8833PWPR (C50506), about $1.59, sold by many shops |
 | **ESP8684H4X controller** | **Medium** | Only 86 at LCSC and 215 at JLCPCB. Search results showed thousands at Mouser and DigiKey, not confirmed | Buy it with the first board, with a spare |
 | TPS63900 3.3 V supply | Medium | 3,603 at LCSC. One maker | The same part at Mouser or DigiKey |
+| Dark strip over the display, 1 mm smoked sheet | **Hard** | No small piece found in Spain | Clear sheet with [dark window film](05-bill-of-materials.md#the-dark-strip), not tried |
 | Crystal and antenna | Easy | 18,420 and 420 at LCSC, both with a [backup](11-display-version-parts.md#picks) | The backup antenna must be tuned again |
 | CN3058E charger | Medium | 4,185 at LCSC | **Second source:** CN3158 (C559032). Same maker, and charges 2.5% slower |
 | R4, 0.080 ohm, 1 W, 1206 | Easy | 2,890 of the first choice | **Second sources:** C48579210 and C50314688. Keep the value at 0.080 ohm |

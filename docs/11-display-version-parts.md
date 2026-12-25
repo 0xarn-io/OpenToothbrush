@@ -31,12 +31,13 @@ Arnau chose the layout with the **screen above the thumb and the joystick mid-ha
 | Charge pump supply, panel datasheet | 3.5 to 4.2 V | 3.3 V in one place, 3.5 V in another, up to 4.2 V | 3.3 to 4.2 V |
 | Sleep current | 3 uA typical, 15 uA at most | Not given | 2 uA typical, 10 uA at most |
 | Current from the pump supply, every dot lit | 13 mA typical, 18 mA at most | Not given | 22 mA typical, 27 mA at most |
-| Brightness resistor (IREF) | 560k | 560k | 390k |
+| Brightness resistor (IREF), panel datasheet | 560k | 560k | 390k |
 | Datasheet | [EastRising](https://www.buydisplay.com/download/manual/ER-OLED0.87-1_Datasheet.pdf) | [DisplayModule](https://cdn.shopify.com/s/files/1/0264/7629/files/DM-OLED069-642.pdf) | [EastRising](https://www.buydisplay.com/download/manual/ER-OLED0.91-7_Series_Datasheet.pdf), [Univision original](https://cdn-shop.adafruit.com/datasheets/UG-2832HSWEG02.pdf) |
 
 - **The fit is tight.** The CAD work finds only 0.2 mm to spare in the worst case, over a motor turned by 90 degrees. Peel off the shipping film, then measure your panel before closing the tube.
 - **Keeping it black.** The dark film covers only 7.7 of the 8.7 mm glass, and about 25 of the 29 mm length. The window must be no larger than the film, or have a black edge.
 - **It may be dim.** The panel's datasheet asks for 3.5 V, and the board gives 3.3 V. The controller's own datasheet allows 3.0 V. Test one panel before ordering more.
+- **Our board uses 220k, not 560k,** because it runs the panel's supply lower than the datasheet does. By calculation that gives about 11 uA, and the controller wants 8 to 12 uA.
 - **Check the controller.** Shops also sell this size with an SSD1312. The firmware must be set up for the SSD1316, not for the SSD1306 of the bench module below.
 - **Solder it by hand after the board is assembled.** We found no bare panel at LCSC.
 - **The backup** has the same tail and pads, but only 96 x 16 dots, so the screens would have to be drawn again.
@@ -65,7 +66,7 @@ Three parts were changed to ones that JLCPCB fits without an extra fee, and the 
 
 | Part | Now | Watch for |
 |---|---|---|
-| 10 uF capacitor, 0603 | [C19702](https://www.lcsc.com/product-detail/C19702.html), 10 V instead of 25 V | Only for the 5 V and battery lines. Never use it on the charging coil side, which can reach 18 V |
+| 10 uF capacitor, 0603 | [C19702](https://www.lcsc.com/product-detail/C19702.html), 10 V instead of 25 V, for C15, C29 and C31 | Only on the battery and 3.3 V lines. C14 and C26, between the receiver and the charger, stay 25 V parts ([C7393892](https://www.lcsc.com/product-detail/C7393892.html)). Never use the 10 V part on the charging coil side, which can reach 18 V |
 | 100 nF capacitor, 50 V, 0603 | [C14663](https://www.lcsc.com/product-detail/C14663.html) | |
 | Power transistor AO3401A | [C15127](https://www.lcsc.com/product-detail/C15127.html), from AOS | |
 | Charger temperature resistors | Two 15 kohm 1%, [C25756](https://www.lcsc.com/product-detail/C25756.html) | Must match the [thermistor](04-safety-and-waterproofing.md#one-thermistor-on-the-cell) |

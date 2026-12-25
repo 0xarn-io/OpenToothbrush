@@ -20,7 +20,7 @@ Tags: **[S]** source read by us, **[R]** seen only in search results or a summar
 | Hazard | Control | Still open |
 |---|---|---|
 | Overcharge | Charger stops at 3.55 to 3.65 V [S]. A separate protection chip disconnects above that | Pick the right chip suffix, below |
-| Charging too cold or too hot | The cell allows 0 to 45 °C [S]. The charger watches a thermistor on the cell and stops by itself at about 3 and 41 °C [C] | A cell at down to -1 °C could still charge at worst, so the firmware should refuse below 5 °C. That is not written yet. There is only [one thermistor on the cell](#one-thermistor-on-the-cell) |
+| Charging too cold or too hot | The cell allows 0 to 45 °C [S]. The charger watches a thermistor on the cell and stops by itself at about 3 and 41 °C [C] | A cell at down to -1 °C could still charge at worst, so the firmware also pauses charging below 5 °C. It measures the board, not the cell, so this is only a rough second check. Not tested yet. There is only [one thermistor on the cell](#one-thermistor-on-the-cell) |
 | Charging that never ends | We found no safety timer in the charger datasheet [S]. Firmware counts time and can switch the charger off | Test it on the board |
 | Too much voltage from the receiver | The charger's absolute limit is 6.5 V [S] | The receiver must be regulated, or clamped below that |
 | Short circuit | Protection chip, then a resettable fuse at the cell contact | Fuse is in the circuit. Test it on the bench |
@@ -55,7 +55,7 @@ The earlier board had two thermistors on the cell. The display version keeps onl
 
 **What limits the danger of a loose thermistor today.** None of these detects it:
 
-- **Fixing.** A soft printed plug presses the thermistor on the middle of the cell, and the closed tube holds the plug in place. It is drawn, but not printed or tested. It has to be put back whenever the cell is changed.
+- **Fixing.** A soft printed plug presses the thermistor on the middle of the cell, and the closed tube holds the plug in place. **Print the plug 0.4 mm longer than drawn,** or it only touches and does not press. It is drawn, but not printed or tested. It has to be put back whenever the cell is changed.
 - **Time.** The firmware stops charging after 5 hours. A normal charge takes 3 to 4, so a cell can be hot for hours first. The charger chip has no timer of its own that we found.
 - **Current and voltage.** Charging is limited to about 0.2 A, and ends at 3.65 V at most, whatever the thermistor says.
 - **Board temperature.** The controller reads the temperature inside the joystick sensor. Its present limit is 55 °C, and that is not the cell, so it helps only when the whole handle is hot.
@@ -165,7 +165,7 @@ Use a supply with a resistor load across it, so it can absorb charge current. Li
 | Protection | Bypass the charger and raise the voltage slowly to 3.8 V | Disconnects between 3.72 and 3.78 V |
 | Low cell | Lower the voltage | Motor stops near 2.8 V; protection opens near 2.1 V |
 | Thermistor hot, cold, open, **shorted** | Swap in fixed resistors | The charger stops in all four **by itself**, with the controller held in reset |
-| Controller's own cold limit | Cool its sensor below 5 °C | No charging. **Not in the firmware yet** |
+| Controller's own cold limit | Cool its sensor below 5 °C | No charging. In the firmware, but not tested on a board |
 | Timer | Shorten it in a test build | Charging stops |
 | Receiver overvoltage | Move the dock coil as close as possible with no load | Charger input stays below 6 V |
 | Stall | Hold the shaft | Stops within 0.5 s; protection does not trip; supply does not collapse |
