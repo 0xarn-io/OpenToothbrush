@@ -581,7 +581,23 @@
    "params": {
     "name": "slot_t",
     "expression": "2.6 mm",
-    "comment": "Slotted plate thickness"
+    "comment": "Slotted version: depth of the slot"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_floor",
+    "expression": "1.4 mm",
+    "comment": "Slotted version: closed side of the slot, which ties its two walls together"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_w",
+    "expression": "8.5 mm",
+    "comment": "Slotted version: plate width"
    }
   },
   {
@@ -628,7 +644,7 @@
    "command": "parameters.add",
    "params": {
     "name": "crank_t",
-    "expression": "6.5 mm",
+    "expression": "10.4 mm",
     "comment": "Crank length: grip on the motor shaft, then the pin hole"
    }
   },
@@ -636,7 +652,7 @@
    "command": "parameters.add",
    "params": {
     "name": "crank_grip",
-    "expression": "4 mm",
+    "expression": "6.9 mm",
     "comment": "Depth of the motor shaft hole in the crank"
    }
   },
@@ -654,6 +670,22 @@
     "name": "motor_shaft_a_d",
     "expression": "2 mm",
     "comment": "FF-180SH motor shaft"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_shaft_a_l",
+    "expression": "8.55 mm",
+    "comment": "Its length from the motor face, uncut (Weizhen WFF-180SH drawing); sellers list 7 to 8.4"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shaft_flat",
+    "expression": "0.6 mm",
+    "comment": "Depth of the flat filed on the brush shaft for a glued rocker"
    }
   },
   {
@@ -684,7 +716,7 @@
    "command": "parameters.add",
    "params": {
     "name": "rocker_t",
-    "expression": "3.5 mm",
+    "expression": "8 mm",
     "comment": "Rocker thickness"
    }
   },
@@ -1899,13 +1931,13 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": "8 mm",
+    "diameter": "slot_w",
     "base": [
      0,
      "ob_y",
-     "z_rocker-slot_t"
+     "z_rocker-slot_floor-slot_t"
     ],
-    "height": "(z_rocker)-(z_rocker-slot_t)",
+    "height": "(z_rocker)-(z_rocker-slot_floor-slot_t)",
     "axis": "Z",
     "operation": "new",
     "body_name": "Slotted rocker",
@@ -1915,13 +1947,13 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": "8 mm",
+    "diameter": "slot_w",
     "base": [
      "sp_x/sp_d*(-ob_y+slot_r)",
      "ob_y+(sp_y-ob_y)/sp_d*(-ob_y+slot_r)",
-     "z_rocker-slot_t"
+     "z_rocker-slot_floor-slot_t"
     ],
-    "height": "(z_rocker)-(z_rocker-slot_t)",
+    "height": "(z_rocker)-(z_rocker-slot_floor-slot_t)",
     "axis": "Z",
     "operation": "join",
     "targets": [
@@ -1934,7 +1966,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": "z_rocker-slot_t",
+    "offset": "z_rocker-slot_floor-slot_t",
     "name": "Slotted rocker outline 33"
    }
   },
@@ -1943,20 +1975,20 @@
    "params": {
     "points": [
      [
-      "(0 mm)+(ob_y-(ob_y+(sp_y-ob_y)/sp_d*(-ob_y+slot_r)))/(-ob_y+slot_r)*(8 mm)/2",
-      "(ob_y)+((sp_x/sp_d*(-ob_y+slot_r))-(0 mm))/(-ob_y+slot_r)*(8 mm)/2"
+      "(0 mm)+(ob_y-(ob_y+(sp_y-ob_y)/sp_d*(-ob_y+slot_r)))/(-ob_y+slot_r)*(slot_w)/2",
+      "(ob_y)+((sp_x/sp_d*(-ob_y+slot_r))-(0 mm))/(-ob_y+slot_r)*(slot_w)/2"
      ],
      [
-      "(sp_x/sp_d*(-ob_y+slot_r))+(ob_y-(ob_y+(sp_y-ob_y)/sp_d*(-ob_y+slot_r)))/(-ob_y+slot_r)*(8 mm)/2",
-      "(ob_y+(sp_y-ob_y)/sp_d*(-ob_y+slot_r))+((sp_x/sp_d*(-ob_y+slot_r))-(0 mm))/(-ob_y+slot_r)*(8 mm)/2"
+      "(sp_x/sp_d*(-ob_y+slot_r))+(ob_y-(ob_y+(sp_y-ob_y)/sp_d*(-ob_y+slot_r)))/(-ob_y+slot_r)*(slot_w)/2",
+      "(ob_y+(sp_y-ob_y)/sp_d*(-ob_y+slot_r))+((sp_x/sp_d*(-ob_y+slot_r))-(0 mm))/(-ob_y+slot_r)*(slot_w)/2"
      ],
      [
-      "(sp_x/sp_d*(-ob_y+slot_r))-(ob_y-(ob_y+(sp_y-ob_y)/sp_d*(-ob_y+slot_r)))/(-ob_y+slot_r)*(8 mm)/2",
-      "(ob_y+(sp_y-ob_y)/sp_d*(-ob_y+slot_r))-((sp_x/sp_d*(-ob_y+slot_r))-(0 mm))/(-ob_y+slot_r)*(8 mm)/2"
+      "(sp_x/sp_d*(-ob_y+slot_r))-(ob_y-(ob_y+(sp_y-ob_y)/sp_d*(-ob_y+slot_r)))/(-ob_y+slot_r)*(slot_w)/2",
+      "(ob_y+(sp_y-ob_y)/sp_d*(-ob_y+slot_r))-((sp_x/sp_d*(-ob_y+slot_r))-(0 mm))/(-ob_y+slot_r)*(slot_w)/2"
      ],
      [
-      "(0 mm)-(ob_y-(ob_y+(sp_y-ob_y)/sp_d*(-ob_y+slot_r)))/(-ob_y+slot_r)*(8 mm)/2",
-      "(ob_y)-((sp_x/sp_d*(-ob_y+slot_r))-(0 mm))/(-ob_y+slot_r)*(8 mm)/2"
+      "(0 mm)-(ob_y-(ob_y+(sp_y-ob_y)/sp_d*(-ob_y+slot_r)))/(-ob_y+slot_r)*(slot_w)/2",
+      "(ob_y)-((sp_x/sp_d*(-ob_y+slot_r))-(0 mm))/(-ob_y+slot_r)*(slot_w)/2"
      ]
     ],
     "closed": true
@@ -1970,7 +2002,7 @@
    "command": "solid.extrude",
    "params": {
     "sketch": "Slotted rocker outline 33",
-    "distance": "slot_t",
+    "distance": "slot_floor+slot_t",
     "operation": "join",
     "targets": [
      "Slotted rocker"
@@ -2017,7 +2049,7 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": "rod_a_d",
+    "diameter": "rod_a_d+0.1 mm",
     "base": [
      0,
      "ob_y",
@@ -2033,21 +2065,61 @@
    }
   },
   {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "rod_a_d/2-shaft_flat+0.05 mm",
+     "ob_y-1.4 mm",
+     "z_rocker"
+    ],
+    "length": "(rod_a_d/2+0.3 mm)-(rod_a_d/2-shaft_flat+0.05 mm)",
+    "width": "(ob_y+1.4 mm)-(ob_y-1.4 mm)",
+    "height": "(z_rocker+rocker_t)-(z_rocker)",
+    "operation": "join",
+    "targets": [
+     "Slotted rocker"
+    ],
+    "name": "Slotted rocker join 38"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "1.2 mm",
+    "base": [
+     0,
+     "ob_y",
+     "z_rocker+0.8 mm"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "height": "5 mm",
+    "operation": "cut",
+    "targets": [
+     "Slotted rocker"
+    ],
+    "name": "Slotted rocker cut 39"
+   }
+  },
+  {
    "command": "solid.cylinder",
    "params": {
     "diameter": "slot_brg_d+slot_gap",
     "base": [
      "sp_x/sp_d*(-ob_y-slot_r)",
      "ob_y+(sp_y-ob_y)/sp_d*(-ob_y-slot_r)",
-     "z_rocker-slot_t-1 mm"
+     "z_rocker-slot_floor-slot_t-1 mm"
     ],
-    "height": "(z_rocker)-(z_rocker-slot_t-1 mm)",
+    "height": "(z_rocker-slot_floor)-(z_rocker-slot_floor-slot_t-1 mm)",
     "axis": "Z",
     "operation": "cut",
     "targets": [
      "Slotted rocker"
     ],
-    "name": "Slotted rocker cut 38"
+    "name": "Slotted rocker cut 40"
    }
   },
   {
@@ -2057,23 +2129,23 @@
     "base": [
      "sp_x/sp_d*(-ob_y+slot_r)",
      "ob_y+(sp_y-ob_y)/sp_d*(-ob_y+slot_r)",
-     "z_rocker-slot_t-1 mm"
+     "z_rocker-slot_floor-slot_t-1 mm"
     ],
-    "height": "(z_rocker)-(z_rocker-slot_t-1 mm)",
+    "height": "(z_rocker-slot_floor)-(z_rocker-slot_floor-slot_t-1 mm)",
     "axis": "Z",
     "operation": "cut",
     "targets": [
      "Slotted rocker"
     ],
-    "name": "Slotted rocker cut 39"
+    "name": "Slotted rocker cut 41"
    }
   },
   {
    "command": "sketch.create",
    "params": {
     "plane": "XY",
-    "offset": "z_rocker-slot_t-1 mm",
-    "name": "Slotted rocker outline 40"
+    "offset": "z_rocker-slot_floor-slot_t-1 mm",
+    "name": "Slotted rocker outline 42"
    }
   },
   {
@@ -2107,35 +2179,13 @@
   {
    "command": "solid.extrude",
    "params": {
-    "sketch": "Slotted rocker outline 40",
+    "sketch": "Slotted rocker outline 42",
     "distance": "slot_t+1 mm",
     "operation": "cut",
     "targets": [
      "Slotted rocker"
     ],
-    "name": "Slotted rocker cut 41"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "cross_pin_d+0.05 mm",
-    "base": [
-     0,
-     "ob_y-5 mm",
-     "z_rocker+rocker_t/2"
-    ],
-    "axis": [
-     0,
-     1,
-     0
-    ],
-    "height": "10 mm",
-    "operation": "cut",
-    "targets": [
-     "Slotted rocker"
-    ],
-    "name": "Slotted rocker cut 42"
+    "name": "Slotted rocker cut 43"
    }
   },
   {
@@ -2147,11 +2197,11 @@
      0,
      "z_crank"
     ],
-    "height": "(z_rocker-slot_t-0.5 mm)-(z_crank)",
+    "height": "(z_rocker-slot_floor-slot_t-0.5 mm)-(z_crank)",
     "axis": "Z",
     "operation": "new",
     "body_name": "Slot crank",
-    "name": "Slot crank new 43"
+    "name": "Slot crank new 44"
    }
   },
   {
@@ -2161,21 +2211,87 @@
     "base": [
      "sp_x",
      "sp_y",
-     "z_rocker-slot_t-0.5 mm-0.1 mm"
+     "z_rocker-slot_floor-slot_t-0.5 mm-0.1 mm"
     ],
-    "height": "(z_rocker-slot_t-0.5 mm+0.3 mm)-(z_rocker-slot_t-0.5 mm-0.1 mm)",
+    "height": "(z_rocker-slot_floor-slot_t-0.5 mm+0.3 mm)-(z_rocker-slot_floor-slot_t-0.5 mm-0.1 mm)",
     "axis": "Z",
     "operation": "join",
     "targets": [
      "Slot crank"
     ],
-    "name": "Slot crank join 44"
+    "name": "Slot crank join 45"
    }
   },
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": "motor_shaft_a_d",
+    "diameter": "link_pin_d",
+    "base": [
+     "sp_x",
+     "sp_y",
+     "z_rocker-slot_floor-0.3 mm-8 mm"
+    ],
+    "height": "(z_rocker)-(z_rocker-slot_floor-0.3 mm-8 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Slot crank"
+    ],
+    "name": "Slot crank cut 46"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "z_rocker-slot_floor-0.3 mm-8 mm",
+    "name": "Slot crank outline 47"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(0 mm)+(0 mm-(sp_y))/(slot_r)*(1 mm)/2",
+      "(0 mm)+((sp_x)-(0 mm))/(slot_r)*(1 mm)/2"
+     ],
+     [
+      "(sp_x)+(0 mm-(sp_y))/(slot_r)*(1 mm)/2",
+      "(sp_y)+((sp_x)-(0 mm))/(slot_r)*(1 mm)/2"
+     ],
+     [
+      "(sp_x)-(0 mm-(sp_y))/(slot_r)*(1 mm)/2",
+      "(sp_y)-((sp_x)-(0 mm))/(slot_r)*(1 mm)/2"
+     ],
+     [
+      "(0 mm)-(0 mm-(sp_y))/(slot_r)*(1 mm)/2",
+      "(0 mm)-((sp_x)-(0 mm))/(slot_r)*(1 mm)/2"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Slot crank outline 47",
+    "distance": "z_crank+crank_grip-(z_rocker-slot_floor-0.3 mm-8 mm)",
+    "operation": "cut",
+    "targets": [
+     "Slot crank"
+    ],
+    "name": "Slot crank cut 48"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "motor_shaft_a_d+0.1 mm",
     "base": [
      0,
      0,
@@ -2187,25 +2303,7 @@
     "targets": [
      "Slot crank"
     ],
-    "name": "Slot crank cut 45"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "link_pin_d",
-    "base": [
-     "sp_x",
-     "sp_y",
-     "z_crank+crank_grip"
-    ],
-    "height": "(z_rocker)-(z_crank+crank_grip)",
-    "axis": "Z",
-    "operation": "cut",
-    "targets": [
-     "Slot crank"
-    ],
-    "name": "Slot crank cut 46"
+    "name": "Slot crank cut 49"
    }
   },
   {
@@ -2215,7 +2313,7 @@
     "base": [
      0,
      0,
-     "z_crank+crank_grip/2"
+     "z_crank+crank_grip*0.6"
     ],
     "axis": [
      "-cos(crank_a)",
@@ -2227,7 +2325,7 @@
     "targets": [
      "Slot crank"
     ],
-    "name": "Slot crank cut 47"
+    "name": "Slot crank cut 50"
    }
   },
   {
@@ -2237,13 +2335,13 @@
     "base": [
      "sp_x",
      "sp_y",
-     "z_crank+crank_grip"
+     "z_rocker-slot_floor-0.3 mm-8 mm"
     ],
-    "height": "(z_rocker-0.3 mm)-(z_crank+crank_grip)",
+    "height": "(z_rocker-slot_floor-0.3 mm)-(z_rocker-slot_floor-0.3 mm-8 mm)",
     "axis": "Z",
     "operation": "new",
     "body_name": "Slot crank pin",
-    "name": "Slot crank pin new 48"
+    "name": "Slot crank pin new 51"
    }
   },
   {
@@ -2253,13 +2351,13 @@
     "base": [
      "sp_x",
      "sp_y",
-     "z_rocker-slot_t-0.5 mm+0.3 mm"
+     "z_rocker-slot_floor-slot_t-0.5 mm+0.3 mm"
     ],
-    "height": "(z_rocker-slot_t-0.5 mm+0.3 mm+slot_brg_t)-(z_rocker-slot_t-0.5 mm+0.3 mm)",
+    "height": "(z_rocker-slot_floor-slot_t-0.5 mm+0.3 mm+slot_brg_t)-(z_rocker-slot_floor-slot_t-0.5 mm+0.3 mm)",
     "axis": "Z",
     "operation": "new",
     "body_name": "Crank bearing (bought)",
-    "name": "Crank bearing (bought) new 49"
+    "name": "Crank bearing (bought) new 52"
    }
   },
   {
@@ -2269,15 +2367,15 @@
     "base": [
      "sp_x",
      "sp_y",
-     "z_rocker-slot_t-0.5 mm-1 mm"
+     "z_rocker-slot_floor-slot_t-0.5 mm-1 mm"
     ],
-    "height": "(z_rocker+1 mm)-(z_rocker-slot_t-0.5 mm-1 mm)",
+    "height": "(z_rocker+1 mm)-(z_rocker-slot_floor-slot_t-0.5 mm-1 mm)",
     "axis": "Z",
     "operation": "cut",
     "targets": [
      "Crank bearing (bought)"
     ],
-    "name": "Crank bearing (bought) cut 50"
+    "name": "Crank bearing (bought) cut 53"
    }
   },
   {
@@ -2293,7 +2391,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Motor shim",
-    "name": "Motor shim new 51"
+    "name": "Motor shim new 54"
    }
   },
   {
@@ -2311,7 +2409,7 @@
     "targets": [
      "Motor shim"
     ],
-    "name": "Motor shim cut 52"
+    "name": "Motor shim cut 55"
    }
   },
   {
@@ -2329,7 +2427,7 @@
     "targets": [
      "Motor shim"
     ],
-    "name": "Motor shim cut 53"
+    "name": "Motor shim cut 56"
    }
   },
   {
@@ -2345,7 +2443,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Motor shim 2",
-    "name": "Motor shim 2 new 54"
+    "name": "Motor shim 2 new 57"
    }
   },
   {
@@ -2363,7 +2461,7 @@
     "targets": [
      "Motor shim 2"
     ],
-    "name": "Motor shim 2 cut 55"
+    "name": "Motor shim 2 cut 58"
    }
   },
   {
@@ -2381,7 +2479,7 @@
     "targets": [
      "Motor shim 2"
     ],
-    "name": "Motor shim 2 cut 56"
+    "name": "Motor shim 2 cut 59"
    }
   },
   {
@@ -2397,7 +2495,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Motor A (bought)",
-    "name": "Motor A (bought) new 57"
+    "name": "Motor A (bought) new 60"
    }
   },
   {
@@ -2415,7 +2513,7 @@
     "targets": [
      "Motor A (bought)"
     ],
-    "name": "Motor A (bought) cut 58"
+    "name": "Motor A (bought) cut 61"
    }
   },
   {
@@ -2433,7 +2531,7 @@
     "targets": [
      "Motor A (bought)"
     ],
-    "name": "Motor A (bought) cut 59"
+    "name": "Motor A (bought) cut 62"
    }
   },
   {
@@ -2451,7 +2549,7 @@
     "targets": [
      "Motor A (bought)"
     ],
-    "name": "Motor A (bought) join 60"
+    "name": "Motor A (bought) join 63"
    }
   },
   {
@@ -2469,7 +2567,7 @@
     "targets": [
      "Motor A (bought)"
     ],
-    "name": "Motor A (bought) join 61"
+    "name": "Motor A (bought) join 64"
    }
   },
   {
@@ -2481,13 +2579,13 @@
      0,
      "z_motor_a-0.5 mm"
     ],
-    "height": "(z_crank+crank_grip-0.2 mm)-(z_motor_a-0.5 mm)",
+    "height": "(z_motor_a+motor_shaft_a_l)-(z_motor_a-0.5 mm)",
     "axis": "Z",
     "operation": "join",
     "targets": [
      "Motor A (bought)"
     ],
-    "name": "Motor A (bought) join 62"
+    "name": "Motor A (bought) join 65"
    }
   },
   {
@@ -2505,7 +2603,7 @@
     "targets": [
      "Motor A (bought)"
     ],
-    "name": "Motor A (bought) join 63"
+    "name": "Motor A (bought) join 66"
    }
   },
   {
@@ -2523,7 +2621,7 @@
     "targets": [
      "Motor A (bought)"
     ],
-    "name": "Motor A (bought) join 64"
+    "name": "Motor A (bought) join 67"
    }
   },
   {
@@ -2539,7 +2637,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Shaft A",
-    "name": "Shaft A new 65"
+    "name": "Shaft A new 68"
    }
   },
   {
@@ -2557,7 +2655,7 @@
     "targets": [
      "Shaft A"
     ],
-    "name": "Shaft A join 66"
+    "name": "Shaft A join 69"
    }
   },
   {
@@ -2575,74 +2673,59 @@
     "targets": [
      "Shaft A"
     ],
-    "name": "Shaft A cut 67"
+    "name": "Shaft A cut 70"
    }
   },
   {
-   "command": "solid.cylinder",
+   "command": "solid.box",
    "params": {
-    "diameter": "cross_pin_d",
-    "base": [
-     0,
-     "ob_y-5 mm",
-     "z_rocker+rocker_t/2"
+    "corner": [
+     "rod_a_d/2-shaft_flat",
+     "ob_y-rod_a_d",
+     "z_rocker-1 mm"
     ],
-    "axis": [
-     0,
-     1,
-     0
-    ],
-    "height": "10 mm",
+    "length": "(rod_a_d)-(rod_a_d/2-shaft_flat)",
+    "width": "(ob_y+rod_a_d)-(ob_y-rod_a_d)",
+    "height": "(z_rocker+rocker_t)-(z_rocker-1 mm)",
     "operation": "cut",
     "targets": [
      "Shaft A"
     ],
-    "name": "Shaft A cut 68"
+    "name": "Shaft A cut 71"
    }
   },
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": "6 mm",
+    "diameter": "5.8 mm",
     "base": [
      0,
      "ob_y",
      "ob_face+0.1 mm"
     ],
-    "height": "(ob_face+0.8 mm)-(ob_face+0.1 mm)",
+    "height": "(ob_face+6.1 mm)-(ob_face+0.1 mm)",
     "axis": "Z",
     "operation": "new",
-    "body_name": "clip tool",
-    "name": "clip tool new 69"
+    "body_name": "Shaft collar",
+    "name": "Shaft collar new 72"
    }
   },
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": "2.3 mm",
+    "diameter": "rod_a_d+0.1 mm",
     "base": [
      0,
      "ob_y",
-     "ob_face-1 mm"
+     "ob_face"
     ],
-    "height": "(ob_face+2 mm)-(ob_face-1 mm)",
+    "height": "(ob_face+7 mm)-(ob_face)",
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "clip tool"
+     "Shaft collar"
     ],
-    "name": "clip tool cut 70"
-   }
-  },
-  {
-   "command": "solid.combine",
-   "params": {
-    "target": "Shaft A",
-    "tools": [
-     "clip tool"
-    ],
-    "operation": "cut",
-    "name": "E-clip groove"
+    "name": "Shaft collar cut 73"
    }
   },
   {
@@ -2658,7 +2741,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Bearings front",
-    "name": "Bearings front new 71"
+    "name": "Bearings front new 74"
    }
   },
   {
@@ -2676,7 +2759,7 @@
     "targets": [
      "Bearings front"
     ],
-    "name": "Bearings front cut 72"
+    "name": "Bearings front cut 75"
    }
   },
   {
@@ -2692,7 +2775,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Bearings rear",
-    "name": "Bearings rear new 73"
+    "name": "Bearings rear new 76"
    }
   },
   {
@@ -2710,7 +2793,7 @@
     "targets": [
      "Bearings rear"
     ],
-    "name": "Bearings rear cut 74"
+    "name": "Bearings rear cut 77"
    }
   },
   {
@@ -2726,7 +2809,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Bearing spacer",
-    "name": "Bearing spacer new 75"
+    "name": "Bearing spacer new 78"
    }
   },
   {
@@ -2744,7 +2827,7 @@
     "targets": [
      "Bearing spacer"
     ],
-    "name": "Bearing spacer cut 76"
+    "name": "Bearing spacer cut 79"
    }
   }
  ]

@@ -3,17 +3,17 @@
 **The rule, from Arnau (2026-12-25):** a DIY user can build it at home. Every part is printed, bought
 as a standard part, or made with hand tools: saw, file, hand drill, pliers, soldering iron.
 
-**Today it is not met.** This page lists what fails and what we propose. Nothing below is drawn yet
-unless it says so.
+**Today the handle does not meet it.** This page lists what fails and what we propose. The new crank, rocker
+and shaft are drawn for the [bench rig](first-print.md#3-bench-rig) only. Nothing has been tested.
 
 ## What fails, and the proposal
 
 | Part today | Why it fails | Proposal |
 |---|---|---|
-| Metal crank | Needs a lathe or drill press | **Printed crank, longer, glued on.** With a 6.6 mm grip the motor shaft need not be cut or filed, and there is no set screw. The motor's strongest pull loads the glue to only about 0.2 MPa; epoxy holds many times that. Costs about 3 mm of handle length |
-| Metal link and rocker | Need accurate holes in thin metal | **Slotted rocker, printed.** A bought MR52ZZ ball bearing rolls in the slot, so nothing rubs in a plastic hole. No link. Already drawn for the bench rig, and it fits the handle |
+| Metal crank | Needs a lathe or drill press | **Printed crank, longer, glued on.** With a 6.6 mm grip the motor shaft need not be cut or filed, and there is no set screw. The motor's strongest pull loads the glue to only about 0.2 MPa, but a sudden jam to about 3 to 6 MPa. So the shaft is roughened, and a side hole takes a set screw if the glue slips |
+| Metal link and rocker | Need accurate holes in thin metal | **Slotted rocker, printed.** A bought MR52ZZ ball bearing rolls in the slot, so nothing rubs in a plastic hole. No link. Its slot is closed on one side, which ties the walls together. On screen it fits the handle's cartridge |
 | Loose 2 mm pins, cut from rod | Short cuts are fiddly | One bought **2 x 8 mm steel dowel pin**, a standard size |
-| Shaft: 1 mm cross hole | Stainless this thin is very hard to drill by hand | File a flat on the shaft's end and glue it into a D-shaped hole in a longer rocker hub |
+| Shaft: 1 mm cross hole | Stainless this thin is very hard to drill by hand | File a flat on the shaft's end and glue it into a D-shaped hole in an 8 mm long rocker hub |
 | Shaft: E-clip groove | Needs a lathe | A stop that needs no groove. To be designed, see below |
 | Shaft: tip thinned from 3 to 2.8 mm, with a flat | The flat is fine with a file. Thinning is slow | **Wait for the gauge pins.** If the head takes 3 mm or 2.5 mm, use rod of that size as it is |
 | Cast silicone boot | Mould, mixing, bubbles, curing | **A piece of bought 3 x 5 mm silicone tube**, pushed over the shaft and over a printed nipple on the neck |
@@ -34,12 +34,16 @@ bushes, O-rings, gluing the coil, magnet and vent, and wiring.
 - **Silicone tube as boot:** by calculation it takes 0.4 to 2.0 N mm to twist, close to the cast boot's 1.1,
   and it fits inside the neck. Its life, and the seal at the nipple, need a test in water. The O-ring
   behind it stays.
-- **Printed crank and rocker in daily use:** heat, creep and a sudden jam. By calculation a jam loads the
-  rocker's glue to about 7 MPa, so the filed flat has to carry it.
+- **Printed crank and rocker in daily use:** heat, creep and a sudden jam. By estimate a jam puts about
+  420 N mm on the rocker's joint. The flat alone holds about 260, so glue and flat must share it. The rig's
+  last test is a jam on purpose.
+
+- **Handle length:** the longer crank and hub, as drawn for the rig, would make the handle 8.4 mm longer. A version for
+  the slotted rocker only can save about 1 mm of that.
 
 ## Order of work
 
-1. Bench rig with the slotted rocker, as already drawn.
-2. Redraw the crank and rocker for glue and the dowel pin, for the rig first.
+1. Bench rig with the slotted rocker and glued joints. **Drawn, ready to print.**
+2. If it works, the same drive in the handle.
 3. Tube boot and shaft stop in a new neck, once a real neck has been measured.
 4. Tube screws.

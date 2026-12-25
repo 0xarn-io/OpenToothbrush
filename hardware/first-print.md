@@ -5,15 +5,15 @@ It tells you which head sizes fit, whether the seals fit your tube, and how much
 the Oral-B drive really takes.
 
 Print [`mechanical/stl/first-print.stl`](mechanical/stl/first-print.stl) in PETG, 0.2 mm
-layers, no support. About **2 h 25 and 52 g**, on a bed of at least 180 x 180 mm. If your
+layers, no support. About **2 h 35 and 56 g**, on a bed of at least 180 x 195 mm. If your
 slicer allows it, split it into objects first, so that one bad part does not spoil the rest.
 
 | On the plate | For |
 |---|---|
 | 5 + 9 gauge pins | Head sizes, Oral-B classic and Sonicare-type |
 | 2 seal plugs, 1 fit block | O-rings, bearings, shaft seal and screws |
-| Bench rig, neck, 2 motor shims, 2 bearing spacers, 2 rockers, 2 links, 2 cranks | Running the Oral-B drive in the open |
-| Slotted rocker and its crank | [An optional second drive](#optional-the-slotted-rocker) for the same rig |
+| Bench rig, neck, 2 motor shims, 2 slotted rockers, 2 cranks, crank gauge, 2 shaft collars, 2 bearing spacers | Running the Oral-B drive in the open |
+| Glued rocker, link and glued crank | [An optional second drive](#optional-the-linkage) for the same rig |
 
 You can do parts 1 and 2 today with a head, a caliper, the tube and O-rings. Part 3
 needs the motor.
@@ -38,49 +38,68 @@ Sonicare-type pins, read the holes as the [mechanical notes](mechanical/README.m
 
 ## 3. Bench rig
 
-![The bench rig with motor, crank, link and rocker](img/bench-rig.png)
+![The bench rig with motor, crank and slotted rocker](img/bench-rig-slot.png)
 
-Also needed: a plain FF-180SH motor with a 2 mm shaft, **about 6,200 rpm at 3 V**, four **MR63ZZ ball
-bearings, 3 x 6 x 2.5 mm** (or two 3 x 6 x 5 mm bronze bushes), 3 mm steel rod, 2 mm steel rod for two pins, a 1 mm steel pin, an M2 x 3 set screw
-(headless), epoxy, a 2.3 mm E-clip, a cable tie, grease, and a **bench supply with an
-adjustable current limit**. Do not run it from a lithium cell.
+A small ball bearing on the crank pin runs in a slot in the rocker, and swings the brush shaft. Everything
+here can be made with a saw, a file, a hand drill and epoxy.
+
+| Buy | For |
+|---|---|
+| Plain FF-180SH motor, round 2 mm shaft, **about 6,200 rpm at 3 V** | |
+| Four **MR63ZZ ball bearings, 3 x 6 x 2.5 mm** (or two 3 x 6 x 5 mm bronze bushes) | Brush shaft |
+| One **MR52ZZ ball bearing, 2 x 5 x 2.5 mm** | Crank pin |
+| One **2 x 8 mm steel dowel pin** (DIN 7 or ISO 2338) | Crank pin |
+| 3 mm stainless rod, 78 mm | Brush shaft |
+| Slow epoxy, fine sandpaper, a cable tie, grease | |
+| **Bench supply with an adjustable current limit** | Do not run it from a lithium cell |
 
 First measure the motor, and rebuild if it differs
-([step 3 of the build guide](build-guide.md#3-measure-then-rebuild)).
+([step 3 of the build guide](build-guide.md#3-measure-then-rebuild)). Its shaft may stand up to 8.6 mm out of
+the flat face. It needs no cutting.
 
 ### Make the crank
 
-The plate has two, so there is a spare. It holds on with a screw against a flat on the motor
-shaft. A plain push fit would slip.
+1. Turn a 2 mm drill by hand through both holes in the crank's faces, and a 1.6 mm drill through the small
+   side hole. The two larger holes meet inside. That is intended.
+2. Roughen the dowel pin and glue it into the off-centre hole in the front, so that **2.8 mm sticks out** of
+   the flat face. Keep glue out of the centre hole. Let it set.
+3. Roughen the motor shaft with sandpaper and wipe it with alcohol. Cover the motor's opening around the
+   shaft so that no dust gets in.
+4. Lay the crank gauge flat on the motor's front face, around the raised ring. Put a little epoxy **inside the
+   crank's hole, not on the shaft**, and push the crank on until it touches the gauge. Air and spare
+   glue leave through the side hole. Wipe it.
+5. Let it set with the **shaft pointing down**, so that no glue runs into the motor. Then pull the gauge out.
+6. Hold the motor and try to turn the crank with your fingers. It must not slip. If it ever does, file a flat
+   on the motor shaft and turn an M2 x 3 set screw into the side hole.
+7. Slide the MR52ZZ bearing onto the pin. It rests on the small raised ring and must spin freely.
 
-1. Turn a 2 mm drill through both holes by hand, and a 1.6 mm drill through the small side hole.
-2. Cut 4.8 mm of 2 mm steel rod and round its ends. Roughen it and glue it into the off-centre
-   hole, so that **2.3 mm sticks out**. Wipe away any glue inside the centre hole.
-3. Shorten the motor shaft to **5.7 mm, measured from the motor's flat face**. Hold the shaft, not
-   the motor, and cover the motor with tape so that no filings get in.
-4. File a flat about 0.4 mm deep along the last 3.5 mm of the shaft. Remove the tape.
-5. Push the crank on until its back is **1.9 mm from the motor's flat face**. It must not touch the
-   raised ring around the shaft. Turn the M2 x 3 screw in from the side, onto the flat. The plastic
-   thread is weak, so stop when it is snug, and put a drop of epoxy on the screw's end.
-6. Hold the motor and try to turn the crank with your fingers. It must not slip.
+### Make the shaft
+
+Cut 78 mm of 3 mm rod and round the ends, so that they do not scratch the bearings. At one end, file a flat
+**8 mm long and 0.6 mm deep**: 2.4 mm must be left. The flat for the brush head comes last, at the other end.
 
 ### Assemble
 
 1. Push the bearings into the shaft block from the motor side, always by their outer ring: two
    bearings, then the printed spacer, then the other two, until they are flush. The spacer drives the
-   front pair home. Leave the shaft's O-ring out for now. Make the shaft as in [step 5](build-guide.md#5-make-the-shaft-tube-and-boot).
-2. Cut 5.8 mm of 2 mm rod and press it into the rocker. The thin raised ring on the rocker faces the
-   bearings. Put the link on it.
-3. Lay the motor in the cradle, pushed fully **back**.
-4. Hold rocker and link in the gap. Push the shaft in from the front, through the rocker, up
-   to its E-clip. Drive in the 1 mm cross-pin.
-5. Lead the crank pin into the link while sliding the motor **forward**. Drop the two
-   shims in behind it, one on each side of the terminals. Tie the motor down through the groove under the base.
-6. Grease the pins. Turn the crank by hand. It must go right round.
-7. Fit the neck with M2 screws if you want to run a head. Its real key is unknown, so hold
+   front pair home. Leave the shaft's O-ring out for now.
+2. Try everything once **without glue**.
+3. Lay the motor in the cradle, pushed fully **back**. Put the rocker in the gap, slot towards the motor.
+   Its hub has a thin raised ring that faces the bearings.
+4. Slide the motor **forward** so that the bearing enters the slot. Drop in the two shims behind it, one on each
+   side of the terminals. Tie the motor down through the groove under the base.
+5. Roughen the shaft's flat end. Put a little epoxy inside the hub, on the motor side. Push the shaft in from the front, through
+   the bearings and into the hub, flat against flat, until it stops. Air and spare glue leave through the
+   small side hole. **No glue may reach the bearings.**
+6. Slide a printed collar over the shaft from the front. Glue it to the shaft with a strip of paper between it and
+   the block, and pull the paper out when the glue has set. The shaft now cannot move in or out.
+7. Put a little grease in the slot. Turn the crank by hand. It must go right round.
+8. Draw a pen line across both glued joints, crank to shaft and rocker to shaft. A broken line later means
+   that the glue slipped.
+9. Fit the neck with M2 screws if you want to run a head. Its real key is unknown, so hold
    the head's collar still.
 
-Wear glasses and keep fingers and hair off the linkage. **Do not put it in your mouth.**
+Wear glasses and keep fingers and hair off the drive. **Do not put it in your mouth.**
 
 ### Measure
 
@@ -92,35 +111,33 @@ brush. The higher figures include the drag we assume for the seal and bearings.
 
 | Case | Voltage at 70 Hz | Current | Expected on paper |
 |---|---|---|---|
-| Motor alone, link off, at 3.0 V | | | about 0.08 A, 6,200 rpm |
-| With the linkage | | | under 0.2 A |
+| Motor alone, before step 4 of the assembly, at 3.0 V | | | about 0.08 A, 6,200 rpm |
+| With the drive, no brush | | | under 0.2 A |
 | The same with the shaft seal: neck off, fit block with its greased O-ring and two bearings slid onto the shaft and held still | | | about 0.2 A |
 | Brush at 100 g | | | 0.2 to 0.3 A |
 | Brush at 150 g | | | 0.25 to 0.35 A |
-| Brush at 250 g | | | 0.55 to 0.65 A, may not reach 70 Hz at 3 V |
-| Shaft held with pliers, 3.0 V, **under 1 second** | | | 1.8 to 2.0 A |
+| Brush at 250 g | | | 0.5 to 0.65 A, may not reach 70 Hz at 3 V |
+| **Do this last:** shaft held with pliers, 3.0 V, under 1 second | | | 1.8 to 2.0 A |
 
 Please send these numbers back. They set the firmware's stop limits and may change one
 resistor on the board. If 250 g takes more than 0.9 A, the firmware would stop the brush.
 
-Then let it run at 150 g for an hour, watching it, and measure the link's crank hole again,
-and check that the crank has not worked loose. The
-[calculation](mechanical/drive-check.md) expects printed links to wear, but cannot say how fast.
+**Listen for knocking**, with and without the brush, and note it. That is the open question with this drive.
 
-### Optional: the slotted rocker
+Then let it run at 150 g for several hours, watching it. Measure the slot's width before and after: it is drawn
+5.1 mm wide. Look at the pen lines.
 
-![The rig with the slotted rocker](img/bench-rig-slot.png)
+Last, jam it on purpose, because that breaks things: hold the shaft with pliers for under a second at 1.5 V, then
+at 3 V. Check the pen lines, the slot and the bearings again. In a handle, a joint that slips must be redesigned.
 
-A second way to drive the same shaft: a small ball bearing on the crank pin runs in a slot, with no
-link. In the [simulation](https://github.com/0xarn-io/OpenToothbrush/tree/claude/project-thread-mysyok/simulation/drive#a-better-drive) it wastes the
-least power, but it may knock, and only a real part shows that. **It is for the rig only.** The handle
-uses the linkage.
+### Optional: the linkage
 
-Extra part: one **MR52ZZ ball bearing, 2 x 5 x 2.5 mm**.
+![The rig with the linkage](img/bench-rig.png)
 
-1. Prepare the slotted version's crank like the other one. The same motor shaft and a 4.8 mm pin fit,
-   but here **2.8 mm** of the pin sticks out of the flat face.
-2. Slide the bearing onto the pin. It rests on the small raised ring and must spin freely.
-3. Take the linkage off. Pin the slotted rocker to the shaft with the 1 mm cross-pin.
-4. Slide the motor forward so that the bearing enters the slot, and put the shims in.
-5. Turn it by hand, then measure the same cases. Note the noise and any knocking next to the current.
+The handle is still drawn with this older drive: crank, link and rocker. Try it only if the slotted rocker
+knocks. It needs a second motor and shaft, because the first ones are glued. Extra parts: dowel pins 2 x 8 mm for the
+rocker and 2 x 5 mm for the crank.
+
+1. Glue the 5 mm pin into the crank so that 2.3 mm sticks out. Glue the crank to the motor as above.
+2. Press the 8 mm pin into the rocker so that 2.3 mm sticks out on the motor side. Put the link on it.
+3. Assemble as above. The crank pin goes into the link instead of the slot.

@@ -49,7 +49,7 @@ function standing(name, up, stand, looks, middle) {
   ], { ...painted, Head: "color=#f4f6f8", "Head disc": "color=#f4f6f8", Bristles: "color=#7fb8e6", ...looks },
   ["--width", "1000", "--height", "1500", "--camera", '{"target":[0,0,'+middle+'],"yaw":2.3,"pitch":0.35,"distance":420}']];
 }
-const rig = ["Bench rig", "Neck A", "Rocker", "Link", "Rocker pin", "Motor A (bought)", "Motor shim", "Motor shim 2", "Crank", "Crank pin", "Shaft A", "Bearings front", "Bearings rear", "Bearing spacer"];
+const rig = ["Bench rig", "Neck A", "Shaft collar", "Glued rocker", "Link", "Rocker pin", "Motor A (bought)", "Motor shim", "Motor shim 2", "Glued crank", "Crank pin", "Shaft A", "Bearings front", "Bearings rear", "Bearing spacer"];
 // Cut along the middle, head to the left, button side up.
 const colorsB = { "Cartridge B": "#e8833a", "Front B": "#f4b27a", "Boot B (silicone)": "#d64541", "Motor B (bought)": "#9aa5ad", "Shaft end": "#dfe6ea", "Metal collar": "#c9a227", "Seal retainer": "#f2d16b", "Motor spacer": "#8e6bbf",
   ...Object.fromEntries(["Chassis", "Tail plug", "Tube (bought)", "Grip", "Cell 14500 (bought)", "Handle board", "Receiver coil (bought)"].map((b) => [b, colors[b]])) };
@@ -106,10 +106,10 @@ const shots = {
     cmd("solid.remove", { bodies: ["Tube (bought)", "Grip", "Handle board"] }), layDown(Object.keys(colors).filter((b) => !["Tube (bought)", "Grip", "Handle board"].includes(b))), handleBoard,
   ], Object.fromEntries(Object.entries(painted).filter(([b]) => !["Tube (bought)", "Grip", "Handle board"].includes(b))),
   ["--width", "2000", "--height", "760", "--camera", '{"target":[-80,0,0],"yaw":3.0,"pitch":0.45,"distance":128}']],
-  "bench-rig": () => ["bench-rig", "bench-rig", [cmd("solid.move", { bodies: rig, axis: [1, 0, 0], origin: [0, 0, 0], angle: 90 })], { "Bench rig": "color=#4a90d9", ...Object.fromEntries(rig.slice(1).map((b) => [b, painted[b]])) },
+  "bench-rig": () => ["bench-rig", "bench-rig", [cmd("solid.move", { bodies: rig, axis: [1, 0, 0], origin: [0, 0, 0], angle: 90 })], { "Bench rig": "color=#4a90d9", ...Object.fromEntries(rig.slice(1).map((b) => [b, painted[b] ?? { "Shaft collar": "color=#8e6bbf", "Glued rocker": "color=#f2c94c", "Glued crank": "color=#c9a227" }[b]])) },
     ["--width", "1600", "--height", "1000", "--camera", '{"target":[0,18,0],"yaw":0.95,"pitch":1.0,"distance":120}']],
-  "bench-rig-slot": () => { const b = ["Bench rig", ...rig.slice(1).filter((n) => !["Rocker", "Link", "Rocker pin", "Crank", "Crank pin"].includes(n)), "Slotted rocker", "Slot crank", "Slot crank pin", "Crank bearing (bought)"];
-    return ["bench-rig-slot", "bench-rig-slot", [cmd("parameters.change", { name: "crank_a", expression: "60 deg" }), cmd("solid.move", { bodies: b, axis: [1, 0, 0], origin: [0, 0, 0], angle: 90 })], { "Bench rig": "color=#4a90d9", ...Object.fromEntries(b.slice(1).map((n) => [n, `color=${{ ...colors, "Slotted rocker": "#f2c94c", "Slot crank": "#c9a227", "Slot crank pin": "#dfe6ea", "Crank bearing (bought)": "#c3ccd2" }[n]}`])) },
+  "bench-rig-slot": () => { const b = ["Bench rig", ...rig.slice(1).filter((n) => !["Glued rocker", "Link", "Rocker pin", "Glued crank", "Crank pin"].includes(n)), "Slotted rocker", "Slot crank", "Slot crank pin", "Crank bearing (bought)"];
+    return ["bench-rig-slot", "bench-rig-slot", [cmd("parameters.change", { name: "crank_a", expression: "60 deg" }), cmd("solid.move", { bodies: b, axis: [1, 0, 0], origin: [0, 0, 0], angle: 90 })], { "Bench rig": "color=#4a90d9", ...Object.fromEntries(b.slice(1).map((n) => [n, `color=${{ ...colors, "Shaft collar": "#8e6bbf", "Slotted rocker": "#f2c94c", "Slot crank": "#c9a227", "Slot crank pin": "#dfe6ea", "Crank bearing (bought)": "#c3ccd2" }[n]}`])) },
     ["--width", "1600", "--height", "1000", "--camera", '{"target":[0,18,0],"yaw":0.95,"pitch":1.0,"distance":100}']]; },
   "dock-board-in-case": () => ["dock-board-in-case", "dock", [cmd("solid.remove", { bodies: ["Dock board", "Dock lid"] }), dockBoard],
     { Dock: "color=#5b6770", "Transmitter coil (bought)": "color=#b5651d", "Thermal switch (bought)": "color=#d64541" },

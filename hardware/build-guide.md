@@ -111,7 +111,7 @@ because some plastics stop it curing. Make several and look for bubbles.
 1. Put a greased 3 x 1 mm O-ring into its seat at the front of the shaft bore. Behind it push in, from
    the motor side and always by the outer ring: two **MR63ZZ ball bearings**, the printed bearing spacer,
    and two more bearings, until they are flush. The stainless kind, SMR63ZZ, is better here.
-2. [Make the crank](first-print.md#make-the-crank). Use a **metal crank, link and rocker** for a brush you will use. Printed ones wear
+2. **This step is waiting for a new drive** that can be made at home, see [the review](home-build.md). As drawn, use a **metal crank, link and rocker** for a brush you will use. Printed ones wear
    ([why](mechanical/drive-check.md)). Press the 2 mm pin into the rocker and put the link on it.
 3. Lay the motor with its crank in from the side or the rear, pushed fully back. Hold rocker and
    link in the gap. Clip on the E-clip and push the shaft in from the front, through the

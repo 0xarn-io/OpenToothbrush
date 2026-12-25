@@ -43,11 +43,11 @@ export function solidcraft(argv, input) {
 
 // ---------- small command builder ----------
 class Design {
-  constructor() {
+  constructor(own = {}) {
     this.commands = [];
     this.n = 0;
     for (const [name, [expression, comment]] of Object.entries(params))
-      this.add("parameters.add", { name, expression: String(expression), comment });
+      this.add("parameters.add", { name, expression: String(own[name] ?? expression), comment });
   }
   add(command, p) { this.commands.push({ command, params: p }); return this; }
   how(body, op) {
@@ -209,62 +209,73 @@ function neckA(d) {
     .box(K, "cut", "-ob_neck_d", "ob_neck_d", "ob_y-1 mm", "ob_y+1 mm", "ob_face+neck_base", "ob_face+neck_base+3 mm");
 }
 
-function linkDrive(d, y) {
-  const O = "Rocker";
+// Glued: made at home. A flat filed on the shaft and epoxy hold the rocker, epoxy alone the crank.
+function shaftHole(d, O, z, glued) {
+  if (!glued) return d.cyl(O, "cut", "rod_a_d", "z_rocker-1 mm", "z_rocker+rocker_t+1 mm", 0, "ob_y")
+    .rod(O, "cut", "cross_pin_d+0.05 mm", [0, "ob_y-5 mm", "z_rocker+rocker_t/2"], [0, 1, 0], "10 mm");
+  return d.cyl(O, "cut", "rod_a_d+0.1 mm", z, "z_rocker+rocker_t+1 mm", 0, "ob_y")
+    .box(O, "join", "rod_a_d/2-shaft_flat+0.05 mm", "rod_a_d/2+0.3 mm", "ob_y-1.4 mm", "ob_y+1.4 mm", "z_rocker", "z_rocker+rocker_t")
+    .rod(O, "cut", "1.2 mm", [0, "ob_y", "z_rocker+0.8 mm"], [0, -1, 0], "5 mm"); // lets air and spare glue out
+}
+function linkDrive(d, y, glued) {
+  const O = glued ? "Glued rocker" : "Rocker", K = glued ? "Glued crank" : "Crank";
   d.cyl(O, "new", "rocker_hub", "z_rocker", "z_rocker+rocker_t", 0, y)
     .cyl(O, "join", "4.6 mm", "z_rocker", "z_rocker+rocker_t", "rk_x", "rk_y")
     .bar(O, "join", ["0 mm", y], ["rk_x", "rk_y"], "4.6 mm", "rocker_r", "z_rocker", "rocker_t")
-    .cyl(O, "join", "race_d", "z_rocker+rocker_t-0.1 mm", "z_rocker+rocker_t+race_h", 0, y)
-    .cyl(O, "cut", "rod_a_d", "z_rocker-1 mm", "z_rocker+rocker_t+1 mm", 0, y)
-    .cyl(O, "cut", "link_pin_d", "z_rocker-1 mm", "z_rocker+rocker_t+1 mm", "rk_x", "rk_y")
-    .rod(O, "cut", "cross_pin_d+0.05 mm", [0, "ob_y-5 mm", "z_rocker+rocker_t/2"], [0, 1, 0], "10 mm");
+    .cyl(O, "join", "race_d", "z_rocker+rocker_t-0.1 mm", "z_rocker+rocker_t+race_h", 0, y);
+  shaftHole(d, O, "z_rocker-1 mm", glued)
+    .cyl(O, "cut", "link_pin_d", "z_rocker-1 mm", "z_rocker+rocker_t+1 mm", "rk_x", "rk_y");
   const I = "Link";
   d.cyl(I, "new", "4.4 mm", "z_link", "z_link+link_t", "cp_x", "cp_y")
     .cyl(I, "join", "4.4 mm", "z_link", "z_link+link_t", "rk_x", "rk_y")
     .bar(I, "join", ["cp_x", "cp_y"], ["rk_x", "rk_y"], "4.4 mm", "link_l", "z_link", "link_t")
     .cyl(I, "cut", "link_pin_d+0.1 mm", "z_link-1 mm", "z_link+link_t+1 mm", "cp_x", "cp_y")
     .cyl(I, "cut", "link_pin_d+0.1 mm", "z_link-1 mm", "z_link+link_t+1 mm", "rk_x", "rk_y");
-  d.cyl("Rocker pin", "new", "link_pin_d", "z_link", "z_rocker+rocker_t", "rk_x", "rk_y");
-  // Our own crank: plastic for tests, brass or steel for use. A steel pin goes in the front and an
-  // M2 set screw, opposite the pin, presses on a flat filed on the motor shaft.
-  const K = "Crank";
-  d.cyl(K, "new", "crank_od", "z_crank", "z_crank+crank_t")
-    .cyl(K, "cut", "motor_shaft_a_d", "z_crank-1 mm", "z_crank+crank_grip")
-    .cyl(K, "cut", "link_pin_d", "z_crank+crank_grip", "z_crank+crank_t+1 mm", "cp_x", "cp_y")
-    .rod(K, "cut", "screw_pilot", [0, 0, "z_crank+crank_grip/2"], ["-cos(crank_a)", "-sin(crank_a)", "0"], "crank_od");
-  d.cyl("Crank pin", "new", "link_pin_d", "z_crank+crank_grip", "z_link+link_t", "cp_x", "cp_y");
+  // Glued version: bought dowel pins, 2 x 8 mm in the rocker and 2 x 5 mm in the crank.
+  d.cyl("Rocker pin", "new", "link_pin_d", "z_link", glued ? "z_link+8 mm" : "z_rocker+rocker_t", "rk_x", "rk_y");
+  const p0 = glued ? "z_link+link_t-5 mm" : "z_crank+crank_grip";
+  d.cyl(K, "new", "crank_od", "z_crank", "z_crank+crank_t").cyl(K, "cut", "link_pin_d", p0, "z_crank+crank_t+1 mm", "cp_x", "cp_y");
+  shaftBore(d, K, "crank_od", glued);
+  d.cyl("Crank pin", "new", "link_pin_d", p0, "z_link+link_t", "cp_x", "cp_y");
 }
-// The slotted plate lies behind the end of the shaft, because its slot reaches past the shaft.
+// Hole for the motor shaft. The side hole takes an M2 set screw on a filed flat. In the glued version it
+// lets air and spare glue out, and the screw is only there in case the glue slips.
+function shaftBore(d, K, od, glued) {
+  d.cyl(K, "cut", glued ? "motor_shaft_a_d+0.1 mm" : "motor_shaft_a_d", "z_crank-1 mm", "z_crank+crank_grip")
+    .rod(K, "cut", "screw_pilot", [0, 0, glued ? "z_crank+crank_grip*0.6" : "z_crank+crank_grip/2"], ["-cos(crank_a)", "-sin(crank_a)", "0"], od);
+}
+// The slot is closed on the side of the brush shaft. It reaches past the shaft, so the plate lies behind it.
 function slotDrive(d, y) {
-  const O = "Slotted rocker", face = "z_rocker-slot_t-0.5 mm";
+  const O = "Slotted rocker", foot = "z_rocker-slot_floor-slot_t", face = `${foot}-0.5 mm`;
   const on = (r) => [`sp_x/sp_d*(${r})`, `${y}+(sp_y-ob_y)/sp_d*(${r})`];
-  const far = "-ob_y+slot_r", near = "-ob_y-slot_r";
-  d.cyl(O, "new", "8 mm", "z_rocker-slot_t", "z_rocker", 0, y)
-    .cyl(O, "join", "8 mm", "z_rocker-slot_t", "z_rocker", ...on(far))
-    .bar(O, "join", ["0 mm", y], on(far), "8 mm", far, "z_rocker-slot_t", "slot_t")
+  const far = "-ob_y+slot_r", near = "-ob_y-slot_r", ceil = "z_rocker-slot_floor";
+  d.cyl(O, "new", "slot_w", foot, "z_rocker", 0, y)
+    .cyl(O, "join", "slot_w", foot, "z_rocker", ...on(far))
+    .bar(O, "join", ["0 mm", y], on(far), "slot_w", far, foot, "slot_floor+slot_t")
     .cyl(O, "join", "rocker_hub", "z_rocker-0.5 mm", "z_rocker+rocker_t", 0, y)
-    .cyl(O, "join", "race_d", "z_rocker+rocker_t-0.1 mm", "z_rocker+rocker_t+race_h", 0, y)
-    .cyl(O, "cut", "rod_a_d", "z_rocker", "z_rocker+rocker_t+1 mm", 0, y)
-    .cyl(O, "cut", "slot_brg_d+slot_gap", "z_rocker-slot_t-1 mm", "z_rocker", ...on(near))
-    .cyl(O, "cut", "slot_brg_d+slot_gap", "z_rocker-slot_t-1 mm", "z_rocker", ...on(far))
-    .bar(O, "cut", on(near), on(far), "slot_brg_d+slot_gap", "2*slot_r", "z_rocker-slot_t-1 mm", "slot_t+1 mm")
-    .rod(O, "cut", "cross_pin_d+0.05 mm", [0, "ob_y-5 mm", "z_rocker+rocker_t/2"], [0, 1, 0], "10 mm");
-  const K = "Slot crank", B = "Crank bearing (bought)";
+    .cyl(O, "join", "race_d", "z_rocker+rocker_t-0.1 mm", "z_rocker+rocker_t+race_h", 0, y);
+  shaftHole(d, O, "z_rocker", true)
+    .cyl(O, "cut", "slot_brg_d+slot_gap", `${foot}-1 mm`, ceil, ...on(near))
+    .cyl(O, "cut", "slot_brg_d+slot_gap", `${foot}-1 mm`, ceil, ...on(far))
+    .bar(O, "cut", on(near), on(far), "slot_brg_d+slot_gap", "2*slot_r", `${foot}-1 mm`, "slot_t+1 mm");
+  // Crank pin: a bought 2 x 8 mm dowel pin. It lies beside the motor shaft, too close for a printed
+  // wall between them, so the two holes are joined and epoxy fills the gap.
+  const K = "Slot crank", B = "Crank bearing (bought)", top = `${ceil}-0.3 mm`, p0 = `${top}-8 mm`;
   d.cyl(K, "new", "slot_od", "z_crank", face)
     .cyl(K, "join", "3 mm", `${face}-0.1 mm`, `${face}+0.3 mm`, "sp_x", "sp_y") // touches only the inner ring
-    .cyl(K, "cut", "motor_shaft_a_d", "z_crank-1 mm", "z_crank+crank_grip")
-    .cyl(K, "cut", "link_pin_d", "z_crank+crank_grip", "z_rocker", "sp_x", "sp_y")
-    .rod(K, "cut", "screw_pilot", [0, 0, "z_crank+crank_grip/2"], ["-cos(crank_a)", "-sin(crank_a)", "0"], "slot_od");
-  d.cyl("Slot crank pin", "new", "link_pin_d", "z_crank+crank_grip", "z_rocker-0.3 mm", "sp_x", "sp_y");
+    .cyl(K, "cut", "link_pin_d", p0, "z_rocker", "sp_x", "sp_y")
+    .bar(K, "cut", ["0 mm", "0 mm"], ["sp_x", "sp_y"], "1 mm", "slot_r", p0, `z_crank+crank_grip-(${p0})`);
+  shaftBore(d, K, "slot_od", true);
+  d.cyl("Slot crank pin", "new", "link_pin_d", p0, top, "sp_x", "sp_y");
   d.cyl(B, "new", "slot_brg_d", `${face}+0.3 mm`, `${face}+0.3 mm+slot_brg_t`, "sp_x", "sp_y")
     .cyl(B, "cut", "link_pin_d", `${face}-1 mm`, "z_rocker+1 mm", "sp_x", "sp_y");
 }
 
 // Linkage, motor, shaft and bearings, drawn at crank angle crank_a. The bench rig uses the same ones.
 // With slot, a ball bearing on the crank pin runs in a slotted rocker instead: no link.
-function driveA(d, slot = false) {
+function driveA(d, slot = false, glued = false) {
   const y = "ob_y";
-  (slot ? slotDrive : linkDrive)(d, y);
+  (slot ? slotDrive : linkDrive)(d, y, glued);
 
   // Two, one on each side of the terminals. They go in behind the motor once the crank pin is in the link.
   const w0 = "z_motor_a-motor_a_len-motor_a_slide-0.2 mm", w1 = "z_motor_a-motor_a_len-0.2 mm";
@@ -280,15 +291,19 @@ function driveA(d, slot = false) {
     .box(M, "cut", "-tube_od", "-motor_a_t/2", "-tube_od", "tube_od", "z_motor_a-motor_a_len-1 mm", "z_motor_a+1 mm")
     .cyl(M, "join", "motor_boss_d", "z_motor_a-0.5 mm", "z_motor_a+motor_boss_l")
     .cyl(M, "join", "motor_boss_d", "z_motor_a-motor_a_len-1.6 mm", "z_motor_a-motor_a_len+0.5 mm")
-    .cyl(M, "join", "motor_shaft_a_d", "z_motor_a-0.5 mm", "z_crank+crank_grip-0.2 mm");
+    .cyl(M, "join", "motor_shaft_a_d", "z_motor_a-0.5 mm", glued ? "z_motor_a+motor_shaft_a_l" : "z_crank+crank_grip-0.2 mm");
   for (const [a, b] of [["-9.2 mm", "-6.6 mm"], ["6.6 mm", "9.2 mm"]]) d.box(M, "join", "-3 mm", "3 mm", a, b, "z_motor_a-motor_a_len-motor_tag_l", "z_motor_a-motor_a_len+0.5 mm");
   const R = "Shaft A";
   d.cyl(R, "new", "rod_a_d", "z_rocker", "z_neck", 0, y)
     .cyl(R, "join", "ob_shaft_d", "z_neck-0.5 mm", "z_neck+ob_shaft_len", 0, y)
-    .box(R, "cut", "-rod_a_d", "rod_a_d", `${y}+ob_flat_t-ob_shaft_d/2`, `${y}+rod_a_d`, "z_neck+ob_shaft_len-ob_flat_len", "z_neck+ob_shaft_len+1 mm")
-    .rod(R, "cut", "cross_pin_d", [0, `${y}-5 mm`, "z_rocker+rocker_t/2"], [0, 1, 0], "10 mm");
+    .box(R, "cut", "-rod_a_d", "rod_a_d", `${y}+ob_flat_t-ob_shaft_d/2`, `${y}+rod_a_d`, "z_neck+ob_shaft_len-ob_flat_len", "z_neck+ob_shaft_len+1 mm");
+  if (glued) {
+    // A flat for the rocker, and a printed ring glued on in front of the block: no groove, no cross hole.
+    d.box(R, "cut", "rod_a_d/2-shaft_flat", "rod_a_d", `${y}-rod_a_d`, `${y}+rod_a_d`, "z_rocker-1 mm", "z_rocker+rocker_t")
+      .cyl("Shaft collar", "new", "5.8 mm", "ob_face+0.1 mm", "ob_face+6.1 mm", 0, y).cyl("Shaft collar", "cut", "rod_a_d+0.1 mm", "ob_face", "ob_face+7 mm", 0, y);
+  } else d.rod(R, "cut", "cross_pin_d", [0, `${y}-5 mm`, "z_rocker+rocker_t/2"], [0, 1, 0], "10 mm");
   // Groove for a 2.3 mm E-clip against the front face: with the cross-pin it holds the shaft both ways.
-  d.cyl("clip tool", "new", "6 mm", "ob_face+0.1 mm", "ob_face+0.8 mm", 0, y).cyl("clip tool", "cut", "2.3 mm", "ob_face-1 mm", "ob_face+2 mm", 0, y)
+  if (!glued) d.cyl("clip tool", "new", "6 mm", "ob_face+0.1 mm", "ob_face+0.8 mm", 0, y).cyl("clip tool", "cut", "2.3 mm", "ob_face-1 mm", "ob_face+2 mm", 0, y)
     .add("solid.combine", { target: R, tools: ["clip tool"], operation: "cut", name: "E-clip groove" });
   // Two ball bearings at each end. The spacer pushes the front pair home and keeps it there.
   const seat = "ob_face-3 mm-bush_l";
@@ -330,10 +345,12 @@ export function metalParts() {
 }
 
 // Cartridge A's drive in the open: same motor, linkage, shaft, bearing and seal positions.
-// It lies on its base, open side up. Neck A can be screwed to its front.
+// Its drive is made at home: glued, with bought dowel pins and an uncut motor shaft. That takes a longer
+// crank and rocker hub than cartridge A's, set here. It lies on its base, open side up. Neck A can be screwed to its front.
+const rigSizes = { rocker_t: "8 mm", crank_grip: "6.9 mm", crank_t: "10.4 mm" };
 export const benchRigSlot = () => benchRig(true);
 export function benchRig(slot = false) {
-  const d = new Design(), B = "Bench rig", y = "ob_y", back = "z_motor_a-motor_a_len-motor_a_slide-0.1 mm";
+  const d = new Design(rigSizes), B = "Bench rig", y = "ob_y", back = "z_motor_a-motor_a_len-motor_a_slide-0.1 mm";
   d.box(B, "new", "-16 mm", "16 mm", "-15 mm", "-11.5 mm", `${back}-4 mm`, "ob_face")
     // Motor cradle: the same front plate and slot as the cartridge.
     .box(B, "join", "-motor_a_t/2-3 mm", "motor_a_t/2+3 mm", "-12 mm", "2 mm", `${back}-4 mm`, "z_motor_a+2 mm")
@@ -354,7 +371,13 @@ export function benchRig(slot = false) {
   for (const [x, yy] of neckScrews) d.cyl(B, "cut", "screw_pilot", "ob_face-7 mm", "ob_face+1 mm", x, yy);
   for (const s of [1, -1]) d.rod(B, "cut", "4 mm", [`${s}*12.8 mm`, "-16 mm", "z_plug_a+4 mm"], [0, 1, 0], "6 mm");
   neckA(d);
-  return driveA(d, slot);
+  return driveA(d, slot, true);
+}
+// Slips between motor and crank while the glue sets.
+export function crankGauge() {
+  const G = "Crank gauge";
+  return new Design().box(G, "new", "-8 mm", "8 mm", "-6 mm", "18 mm", "0 mm", "crank_gap")
+    .cyl(G, "cut", "motor_boss_d+0.4 mm", "-1 mm", "5 mm").box(G, "cut", "-motor_boss_d/2-0.2 mm", "motor_boss_d/2+0.2 mm", "-8 mm", "0 mm", "-1 mm", "5 mm");
 }
 
 // Try the seals and tight holes before printing a whole cartridge. Printed like the real ones.
@@ -621,7 +644,7 @@ export function chargerRing() {
 
 // ---------- printing ----------
 // Joins finished STL files side by side on one plate.
-const plate = { name: "first-print", bed: 170, gap: 5, parts: ["gauge-a", "gauge-b", "bench-rig", "neck-a", "seal-plug-1", "seal-plug-2", "fit-block", "motor-shim", "motor-shim-2", "rocker", "link", "crank", "rocker", "link", "crank", "bearing-spacer", "bearing-spacer", "slotted-rocker", "slot-crank"] };
+const plate = { name: "first-print", bed: 170, gap: 5, parts: ["gauge-a", "gauge-b", "bench-rig", "neck-a", "seal-plug-1", "seal-plug-2", "fit-block", "motor-shim", "motor-shim-2", "slotted-rocker", "slot-crank", "slotted-rocker", "slot-crank", "crank-gauge", "shaft-collar", "shaft-collar", "bearing-spacer", "bearing-spacer", "glued-rocker", "link", "glued-crank"] };
 function writePlate() {
   let x = 0, y = 0, row = 0;
   const all = plate.parts.map((part) => {
@@ -646,7 +669,7 @@ function writePlate() {
 const up = [0, 0, 1], down = [0, 0, -1];
 const shared = { Chassis: [0, -1, 0], "Tail plug": up, Grip: up };
 export const designs = {
-  "handle-a": handleA, "handle-b": handleB, "handle-plus": handlePlus, dock, "charger-ring": chargerRing, "bench-rig": () => benchRig(), "bench-rig-slot": benchRigSlot, "metal-parts": metalParts, "fit-tests": fitTests,
+  "handle-a": handleA, "handle-b": handleB, "handle-plus": handlePlus, dock, "charger-ring": chargerRing, "bench-rig": () => benchRig(), "bench-rig-slot": benchRigSlot, "crank-gauge": crankGauge, "metal-parts": metalParts, "fit-tests": fitTests,
   "mould-a": mouldA, "mould-b": mouldB, "gauge-a": gaugeA, "gauge-b": gaugeB,
 };
 export const prints = {
@@ -654,7 +677,8 @@ export const prints = {
   "handle-b": { "Cartridge B": down, "Front B": down, "Seal retainer": up, "Motor spacer": up },
   dock: { Dock: up, "Dock lid": up },
   "charger-ring": { "Charger ring": up },
-  "bench-rig": { "Bench rig": [0, 1, 0] },
+  "bench-rig": { "Bench rig": [0, 1, 0], "Glued rocker": up, "Glued crank": up, "Shaft collar": up },
+  "crank-gauge": { "Crank gauge": up },
   "bench-rig-slot": { "Slotted rocker": up, "Slot crank": up },
   "metal-parts": {},
   "handle-plus": { "Grip plus": up, Joystick: [0, 1, 0], "Joystick seat": [0, -1, 0], "Display frame": [0, 0, 1] },

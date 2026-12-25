@@ -581,7 +581,23 @@
    "params": {
     "name": "slot_t",
     "expression": "2.6 mm",
-    "comment": "Slotted plate thickness"
+    "comment": "Slotted version: depth of the slot"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_floor",
+    "expression": "1.4 mm",
+    "comment": "Slotted version: closed side of the slot, which ties its two walls together"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_w",
+    "expression": "8.5 mm",
+    "comment": "Slotted version: plate width"
    }
   },
   {
@@ -654,6 +670,22 @@
     "name": "motor_shaft_a_d",
     "expression": "2 mm",
     "comment": "FF-180SH motor shaft"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_shaft_a_l",
+    "expression": "8.55 mm",
+    "comment": "Its length from the motor face, uncut (Weizhen WFF-180SH drawing); sellers list 7 to 8.4"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shaft_flat",
+    "expression": "0.6 mm",
+    "comment": "Depth of the flat filed on the brush shaft for a glued rocker"
    }
   },
   {
@@ -2371,24 +2403,6 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": "link_pin_d",
-    "base": [
-     "rk_x",
-     "rk_y",
-     "z_rocker-1 mm"
-    ],
-    "height": "(z_rocker+rocker_t+1 mm)-(z_rocker-1 mm)",
-    "axis": "Z",
-    "operation": "cut",
-    "targets": [
-     "Rocker"
-    ],
-    "name": "Rocker cut 54"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
     "diameter": "cross_pin_d+0.05 mm",
     "base": [
      0,
@@ -2401,6 +2415,24 @@
      0
     ],
     "height": "10 mm",
+    "operation": "cut",
+    "targets": [
+     "Rocker"
+    ],
+    "name": "Rocker cut 54"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "link_pin_d",
+    "base": [
+     "rk_x",
+     "rk_y",
+     "z_rocker-1 mm"
+    ],
+    "height": "(z_rocker+rocker_t+1 mm)-(z_rocker-1 mm)",
+    "axis": "Z",
     "operation": "cut",
     "targets": [
      "Rocker"
@@ -2561,13 +2593,13 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": "motor_shaft_a_d",
+    "diameter": "link_pin_d",
     "base": [
-     0,
-     0,
-     "z_crank-1 mm"
+     "cp_x",
+     "cp_y",
+     "z_crank+crank_grip"
     ],
-    "height": "(z_crank+crank_grip)-(z_crank-1 mm)",
+    "height": "(z_crank+crank_t+1 mm)-(z_crank+crank_grip)",
     "axis": "Z",
     "operation": "cut",
     "targets": [
@@ -2579,13 +2611,13 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": "link_pin_d",
+    "diameter": "motor_shaft_a_d",
     "base": [
-     "cp_x",
-     "cp_y",
-     "z_crank+crank_grip"
+     0,
+     0,
+     "z_crank-1 mm"
     ],
-    "height": "(z_crank+crank_t+1 mm)-(z_crank+crank_grip)",
+    "height": "(z_crank+crank_grip)-(z_crank-1 mm)",
     "axis": "Z",
     "operation": "cut",
     "targets": [
