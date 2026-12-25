@@ -15,7 +15,7 @@ for (const d of [img, tmp]) mkdirSync(d, { recursive: true });
 const colors = {
   "Cartridge A": "#e8833a", "Neck A": "#f4b27a", "Boot A (silicone)": "#d64541", Rocker: "#f2d16b", Link: "#c9a227",
   "Rocker pin": "#dfe6ea", "Motor A (bought)": "#9aa5ad", "Motor shim": "#8e6bbf", "Motor shim 2": "#8e6bbf", Crank: "#c9a227", "Crank pin": "#dfe6ea", "Shaft A": "#dfe6ea",
-  "Bush front": "#8a6d3b", "Bush rear": "#8a6d3b", Chassis: "#4a90d9", "Tail plug": "#e8833a", "Tube (bought)": "#b9d9ea",
+  "Bearings front": "#c3ccd2", "Bearings rear": "#c3ccd2", "Bearing spacer": "#8e6bbf", Chassis: "#4a90d9", "Tail plug": "#e8833a", "Tube (bought)": "#b9d9ea",
   Grip: "#5b6770", "Cell 14500 (bought)": "#6bbf59", "Handle board": "#1e7f4f", "Receiver coil (bought)": "#b5651d",
 };
 const cmd = (command, params) => ({ command, params });
@@ -49,7 +49,7 @@ function standing(name, up, stand, looks, middle) {
   ], { ...painted, Head: "color=#f4f6f8", "Head disc": "color=#f4f6f8", Bristles: "color=#7fb8e6", ...looks },
   ["--width", "1000", "--height", "1500", "--camera", '{"target":[0,0,'+middle+'],"yaw":2.3,"pitch":0.35,"distance":420}']];
 }
-const rig = ["Bench rig", "Neck A", "Rocker", "Link", "Rocker pin", "Motor A (bought)", "Motor shim", "Motor shim 2", "Crank", "Crank pin", "Shaft A", "Bush front", "Bush rear"];
+const rig = ["Bench rig", "Neck A", "Rocker", "Link", "Rocker pin", "Motor A (bought)", "Motor shim", "Motor shim 2", "Crank", "Crank pin", "Shaft A", "Bearings front", "Bearings rear", "Bearing spacer"];
 // Cut along the middle, head to the left, button side up.
 const colorsB = { "Cartridge B": "#e8833a", "Front B": "#f4b27a", "Boot B (silicone)": "#d64541", "Motor B (bought)": "#9aa5ad", "Shaft end": "#dfe6ea", "Metal collar": "#c9a227", "Seal retainer": "#f2d16b", "Motor spacer": "#8e6bbf",
   ...Object.fromEntries(["Chassis", "Tail plug", "Tube (bought)", "Grip", "Cell 14500 (bought)", "Handle board", "Receiver coil (bought)"].map((b) => [b, colors[b]])) };
@@ -87,12 +87,12 @@ const shots = {
   exploded: () => {
     const front = { // position of each part's head end in the assembly
       "Neck A": 15, "Boot A (silicone)": 14.5, "Cartridge A": 2, "Motor A (bought)": -25.6, Chassis: -65.6, "Tail plug": -135.8,
-      "Receiver coil (bought)": -158.1, "Shaft A": 54, "Bush front": -1, "Bush rear": -12.5, Rocker: -15.8, Link: -19.6, "Rocker pin": -15.8,
+      "Receiver coil (bought)": -158.1, "Shaft A": 54, "Bearings front": -1, "Bearings rear": -10.5, "Bearing spacer": -6, Rocker: -15.8, Link: -19.6, "Rocker pin": -15.8,
       Crank: -21.9, "Crank pin": -19.6, "Motor shim": -62.5, "Motor shim 2": -62.5, "Handle board": -77.3, "Cell 14500 (bought)": -76.3, Grip: 0, "Tube (bought)": 0,
     };
     const to = {
       "Neck A": [0, 0], "Boot A (silicone)": [27, 0], "Cartridge A": [54, 0], "Motor A (bought)": [136, 0], Chassis: [186, 0],
-      "Tail plug": [270, 0], "Receiver coil (bought)": [304, 0], "Shaft A": [0, 40], "Bush front": [84, 40], "Bush rear": [98, 40],
+      "Tail plug": [270, 0], "Receiver coil (bought)": [304, 0], "Shaft A": [0, 40], "Bearings front": [80, 40], "Bearing spacer": [91, 40], "Bearings rear": [102, 40],
       Rocker: [116, 40], "Rocker pin": [133, 40], Link: [151, 40], Crank: [174, 40], "Crank pin": [162, 40], "Motor shim": [188, 40], "Motor shim 2": [188, 40], "Handle board": [204, 34], "Cell 14500 (bought)": [198, -34],
       Grip: [0, -42], "Tube (bought)": [110, -72],
     };
@@ -108,6 +108,9 @@ const shots = {
   ["--width", "2000", "--height", "760", "--camera", '{"target":[-80,0,0],"yaw":3.0,"pitch":0.45,"distance":128}']],
   "bench-rig": () => ["bench-rig", "bench-rig", [cmd("solid.move", { bodies: rig, axis: [1, 0, 0], origin: [0, 0, 0], angle: 90 })], { "Bench rig": "color=#4a90d9", ...Object.fromEntries(rig.slice(1).map((b) => [b, painted[b]])) },
     ["--width", "1600", "--height", "1000", "--camera", '{"target":[0,18,0],"yaw":0.95,"pitch":1.0,"distance":120}']],
+  "bench-rig-slot": () => { const b = ["Bench rig", ...rig.slice(1).filter((n) => !["Rocker", "Link", "Rocker pin", "Crank", "Crank pin"].includes(n)), "Slotted rocker", "Slot crank", "Slot crank pin", "Crank bearing (bought)"];
+    return ["bench-rig-slot", "bench-rig-slot", [cmd("parameters.change", { name: "crank_a", expression: "60 deg" }), cmd("solid.move", { bodies: b, axis: [1, 0, 0], origin: [0, 0, 0], angle: 90 })], { "Bench rig": "color=#4a90d9", ...Object.fromEntries(b.slice(1).map((n) => [n, `color=${{ ...colors, "Slotted rocker": "#f2c94c", "Slot crank": "#c9a227", "Slot crank pin": "#dfe6ea", "Crank bearing (bought)": "#c3ccd2" }[n]}`])) },
+    ["--width", "1600", "--height", "1000", "--camera", '{"target":[0,18,0],"yaw":0.95,"pitch":1.0,"distance":100}']]; },
   "dock-board-in-case": () => ["dock-board-in-case", "dock", [cmd("solid.remove", { bodies: ["Dock board", "Dock lid"] }), dockBoard],
     { Dock: "color=#5b6770", "Transmitter coil (bought)": "color=#b5651d", "Thermal switch (bought)": "color=#d64541" },
     ["--width", "1400", "--height", "1000", "--camera", '{"target":[0,0,5],"yaw":2.6,"pitch":-0.9,"distance":120}']],

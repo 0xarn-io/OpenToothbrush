@@ -357,7 +357,7 @@
    "params": {
     "name": "bush_od",
     "expression": "6 mm",
-    "comment": "Sintered bronze bush, 3 x 6 x 5 mm, a common size"
+    "comment": "MR63ZZ ball bearings, 3 x 6 x 2.5 mm, in pairs. One 3 x 6 x 5 mm bronze bush fits instead of a pair"
    }
   },
   {
@@ -365,7 +365,23 @@
    "params": {
     "name": "bush_l",
     "expression": "5 mm",
-    "comment": "Bush length"
+    "comment": "Length of a pair of bearings, or of a bush"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "race_d",
+    "expression": "3.9 mm",
+    "comment": "Raised ring on the rocker, touching only the inner ring of the bearing"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "race_h",
+    "expression": "0.2 mm",
+    "comment": "Its height"
    }
   },
   {
@@ -500,7 +516,7 @@
    "command": "parameters.add",
    "params": {
     "name": "crank_r",
-    "expression": "1.2 mm",
+    "expression": "1.6 mm",
     "comment": "Throw of our own crank: motor axis to pin"
    }
   },
@@ -508,7 +524,7 @@
    "command": "parameters.add",
    "params": {
     "name": "rocker_r",
-    "expression": "3 mm",
+    "expression": "3.93 mm",
     "comment": "Rocker arm; shorter swings further. Not under 3 mm, or its two holes meet"
    }
   },
@@ -516,8 +532,56 @@
    "command": "parameters.add",
    "params": {
     "name": "link_l",
-    "expression": "5.5 mm",
-    "comment": "Link, pin to pin"
+    "expression": "4.8 mm",
+    "comment": "Link, pin to pin. Not under 4.4 mm, or its two ends merge"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_r",
+    "expression": "2.27 mm",
+    "comment": "Bench rig, slotted version: crank throw. Swing is 2*asin(slot_r/5.5 mm)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_od",
+    "expression": "8.4 mm",
+    "comment": "Slotted version: crank diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_brg_d",
+    "expression": "5 mm",
+    "comment": "Slotted version: MR52ZZ ball bearing on the crank pin, 2 x 5 x 2.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_brg_t",
+    "expression": "2.5 mm",
+    "comment": "The same bearing, width"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_gap",
+    "expression": "0.1 mm",
+    "comment": "Slot wider than the bearing by this much. More knocks, less binds"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_t",
+    "expression": "2.6 mm",
+    "comment": "Slotted plate thickness"
    }
   },
   {
@@ -526,6 +590,30 @@
     "name": "crank_a",
     "expression": "0 deg",
     "comment": "Crank angle the linkage is drawn at"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sp_x",
+    "expression": "slot_r*cos(crank_a)",
+    "comment": "Slotted version: crank pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sp_y",
+    "expression": "slot_r*sin(crank_a)",
+    "comment": "Slotted version: crank pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sp_d",
+    "expression": "sqrt(sp_x*sp_x+(sp_y-ob_y)*(sp_y-ob_y))",
+    "comment": "Slotted version: brush shaft to crank pin"
    }
   },
   {
@@ -1463,13 +1551,13 @@
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": "bush_od+0.05 mm",
+    "diameter": "seal_a_bore",
     "base": [
      0,
      "ob_y",
-     "z_plug_a-1 mm"
+     "ob_face-3 mm"
     ],
-    "height": "(z_plug_a+bush_l)-(z_plug_a-1 mm)",
+    "height": "(ob_face-1.5 mm)-(ob_face-3 mm)",
     "axis": "Z",
     "operation": "cut",
     "targets": [
@@ -1485,9 +1573,9 @@
     "base": [
      0,
      "ob_y",
-     "ob_face-bush_l"
+     "z_plug_a-1 mm"
     ],
-    "height": "(ob_face+1 mm)-(ob_face-bush_l)",
+    "height": "(ob_face-3 mm)-(z_plug_a-1 mm)",
     "axis": "Z",
     "operation": "cut",
     "targets": [
@@ -1893,6 +1981,24 @@
   {
    "command": "solid.cylinder",
    "params": {
+    "diameter": "race_d",
+    "base": [
+     0,
+     "ob_y",
+     "z_rocker+rocker_t-0.1 mm"
+    ],
+    "height": "(z_rocker+rocker_t+race_h)-(z_rocker+rocker_t-0.1 mm)",
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Rocker"
+    ],
+    "name": "Rocker join 35"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
     "diameter": "rod_a_d",
     "base": [
      0,
@@ -1905,7 +2011,7 @@
     "targets": [
      "Rocker"
     ],
-    "name": "Rocker cut 35"
+    "name": "Rocker cut 36"
    }
   },
   {
@@ -1923,7 +2029,7 @@
     "targets": [
      "Rocker"
     ],
-    "name": "Rocker cut 36"
+    "name": "Rocker cut 37"
    }
   },
   {
@@ -1945,7 +2051,7 @@
     "targets": [
      "Rocker"
     ],
-    "name": "Rocker cut 37"
+    "name": "Rocker cut 38"
    }
   },
   {
@@ -1961,7 +2067,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Link",
-    "name": "Link new 38"
+    "name": "Link new 39"
    }
   },
   {
@@ -1979,7 +2085,7 @@
     "targets": [
      "Link"
     ],
-    "name": "Link join 39"
+    "name": "Link join 40"
    }
   },
   {
@@ -1987,7 +2093,7 @@
    "params": {
     "plane": "XY",
     "offset": "z_link",
-    "name": "Link outline 40"
+    "name": "Link outline 41"
    }
   },
   {
@@ -2021,13 +2127,13 @@
   {
    "command": "solid.extrude",
    "params": {
-    "sketch": "Link outline 40",
+    "sketch": "Link outline 41",
     "distance": "link_t",
     "operation": "join",
     "targets": [
      "Link"
     ],
-    "name": "Link join 41"
+    "name": "Link join 42"
    }
   },
   {
@@ -2045,7 +2151,7 @@
     "targets": [
      "Link"
     ],
-    "name": "Link cut 42"
+    "name": "Link cut 43"
    }
   },
   {
@@ -2063,7 +2169,7 @@
     "targets": [
      "Link"
     ],
-    "name": "Link cut 43"
+    "name": "Link cut 44"
    }
   },
   {
@@ -2079,253 +2185,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Rocker pin",
-    "name": "Rocker pin new 44"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "motor_a_w-0.2 mm",
-    "base": [
-     0,
-     0,
-     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm"
-    ],
-    "height": "(z_motor_a-motor_a_len-0.2 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm)",
-    "axis": "Z",
-    "operation": "new",
-    "body_name": "Motor shim",
-    "name": "Motor shim new 45"
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "-tube_od",
-     "-tube_od",
-     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm"
-    ],
-    "length": "(3.6 mm)-(-tube_od)",
-    "width": "(tube_od)-(-tube_od)",
-    "height": "(z_motor_a-motor_a_len-0.2 mm+1 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm)",
-    "operation": "cut",
-    "targets": [
-     "Motor shim"
-    ],
-    "name": "Motor shim cut 46"
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "motor_a_t/2-0.1 mm",
-     "-tube_od",
-     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm"
-    ],
-    "length": "(tube_od)-(motor_a_t/2-0.1 mm)",
-    "width": "(tube_od)-(-tube_od)",
-    "height": "(z_motor_a-motor_a_len-0.2 mm+1 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm)",
-    "operation": "cut",
-    "targets": [
-     "Motor shim"
-    ],
-    "name": "Motor shim cut 47"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "motor_a_w-0.2 mm",
-    "base": [
-     0,
-     0,
-     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm"
-    ],
-    "height": "(z_motor_a-motor_a_len-0.2 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm)",
-    "axis": "Z",
-    "operation": "new",
-    "body_name": "Motor shim 2",
-    "name": "Motor shim 2 new 48"
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "-3.6 mm",
-     "-tube_od",
-     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm"
-    ],
-    "length": "(tube_od)-(-3.6 mm)",
-    "width": "(tube_od)-(-tube_od)",
-    "height": "(z_motor_a-motor_a_len-0.2 mm+1 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm)",
-    "operation": "cut",
-    "targets": [
-     "Motor shim 2"
-    ],
-    "name": "Motor shim 2 cut 49"
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "-tube_od",
-     "-tube_od",
-     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm"
-    ],
-    "length": "(-motor_a_t/2+0.1 mm)-(-tube_od)",
-    "width": "(tube_od)-(-tube_od)",
-    "height": "(z_motor_a-motor_a_len-0.2 mm+1 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm)",
-    "operation": "cut",
-    "targets": [
-     "Motor shim 2"
-    ],
-    "name": "Motor shim 2 cut 50"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "motor_a_w",
-    "base": [
-     0,
-     0,
-     "z_motor_a-motor_a_len"
-    ],
-    "height": "(z_motor_a)-(z_motor_a-motor_a_len)",
-    "axis": "Z",
-    "operation": "new",
-    "body_name": "Motor A (bought)",
-    "name": "Motor A (bought) new 51"
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "motor_a_t/2",
-     "-tube_od",
-     "z_motor_a-motor_a_len-1 mm"
-    ],
-    "length": "(tube_od)-(motor_a_t/2)",
-    "width": "(tube_od)-(-tube_od)",
-    "height": "(z_motor_a+1 mm)-(z_motor_a-motor_a_len-1 mm)",
-    "operation": "cut",
-    "targets": [
-     "Motor A (bought)"
-    ],
-    "name": "Motor A (bought) cut 52"
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "-tube_od",
-     "-tube_od",
-     "z_motor_a-motor_a_len-1 mm"
-    ],
-    "length": "(-motor_a_t/2)-(-tube_od)",
-    "width": "(tube_od)-(-tube_od)",
-    "height": "(z_motor_a+1 mm)-(z_motor_a-motor_a_len-1 mm)",
-    "operation": "cut",
-    "targets": [
-     "Motor A (bought)"
-    ],
-    "name": "Motor A (bought) cut 53"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "motor_boss_d",
-    "base": [
-     0,
-     0,
-     "z_motor_a-0.5 mm"
-    ],
-    "height": "(z_motor_a+motor_boss_l)-(z_motor_a-0.5 mm)",
-    "axis": "Z",
-    "operation": "join",
-    "targets": [
-     "Motor A (bought)"
-    ],
-    "name": "Motor A (bought) join 54"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "motor_boss_d",
-    "base": [
-     0,
-     0,
-     "z_motor_a-motor_a_len-1.6 mm"
-    ],
-    "height": "(z_motor_a-motor_a_len+0.5 mm)-(z_motor_a-motor_a_len-1.6 mm)",
-    "axis": "Z",
-    "operation": "join",
-    "targets": [
-     "Motor A (bought)"
-    ],
-    "name": "Motor A (bought) join 55"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "motor_shaft_a_d",
-    "base": [
-     0,
-     0,
-     "z_motor_a-0.5 mm"
-    ],
-    "height": "(z_crank+crank_grip-0.2 mm)-(z_motor_a-0.5 mm)",
-    "axis": "Z",
-    "operation": "join",
-    "targets": [
-     "Motor A (bought)"
-    ],
-    "name": "Motor A (bought) join 56"
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "-3 mm",
-     "-9.2 mm",
-     "z_motor_a-motor_a_len-motor_tag_l"
-    ],
-    "length": "(3 mm)-(-3 mm)",
-    "width": "(-6.6 mm)-(-9.2 mm)",
-    "height": "(z_motor_a-motor_a_len+0.5 mm)-(z_motor_a-motor_a_len-motor_tag_l)",
-    "operation": "join",
-    "targets": [
-     "Motor A (bought)"
-    ],
-    "name": "Motor A (bought) join 57"
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "-3 mm",
-     "6.6 mm",
-     "z_motor_a-motor_a_len-motor_tag_l"
-    ],
-    "length": "(3 mm)-(-3 mm)",
-    "width": "(9.2 mm)-(6.6 mm)",
-    "height": "(z_motor_a-motor_a_len+0.5 mm)-(z_motor_a-motor_a_len-motor_tag_l)",
-    "operation": "join",
-    "targets": [
-     "Motor A (bought)"
-    ],
-    "name": "Motor A (bought) join 58"
+    "name": "Rocker pin new 45"
    }
   },
   {
@@ -2341,7 +2201,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Crank",
-    "name": "Crank new 59"
+    "name": "Crank new 46"
    }
   },
   {
@@ -2359,7 +2219,7 @@
     "targets": [
      "Crank"
     ],
-    "name": "Crank cut 60"
+    "name": "Crank cut 47"
    }
   },
   {
@@ -2377,7 +2237,7 @@
     "targets": [
      "Crank"
     ],
-    "name": "Crank cut 61"
+    "name": "Crank cut 48"
    }
   },
   {
@@ -2399,7 +2259,7 @@
     "targets": [
      "Crank"
     ],
-    "name": "Crank cut 62"
+    "name": "Crank cut 49"
    }
   },
   {
@@ -2415,7 +2275,253 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Crank pin",
-    "name": "Crank pin new 63"
+    "name": "Crank pin new 50"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "motor_a_w-0.2 mm",
+    "base": [
+     0,
+     0,
+     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm"
+    ],
+    "height": "(z_motor_a-motor_a_len-0.2 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Motor shim",
+    "name": "Motor shim new 51"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-tube_od",
+     "-tube_od",
+     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm"
+    ],
+    "length": "(3.6 mm)-(-tube_od)",
+    "width": "(tube_od)-(-tube_od)",
+    "height": "(z_motor_a-motor_a_len-0.2 mm+1 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Motor shim"
+    ],
+    "name": "Motor shim cut 52"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "motor_a_t/2-0.1 mm",
+     "-tube_od",
+     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm"
+    ],
+    "length": "(tube_od)-(motor_a_t/2-0.1 mm)",
+    "width": "(tube_od)-(-tube_od)",
+    "height": "(z_motor_a-motor_a_len-0.2 mm+1 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Motor shim"
+    ],
+    "name": "Motor shim cut 53"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "motor_a_w-0.2 mm",
+    "base": [
+     0,
+     0,
+     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm"
+    ],
+    "height": "(z_motor_a-motor_a_len-0.2 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Motor shim 2",
+    "name": "Motor shim 2 new 54"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-3.6 mm",
+     "-tube_od",
+     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm"
+    ],
+    "length": "(tube_od)-(-3.6 mm)",
+    "width": "(tube_od)-(-tube_od)",
+    "height": "(z_motor_a-motor_a_len-0.2 mm+1 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Motor shim 2"
+    ],
+    "name": "Motor shim 2 cut 55"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-tube_od",
+     "-tube_od",
+     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm"
+    ],
+    "length": "(-motor_a_t/2+0.1 mm)-(-tube_od)",
+    "width": "(tube_od)-(-tube_od)",
+    "height": "(z_motor_a-motor_a_len-0.2 mm+1 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Motor shim 2"
+    ],
+    "name": "Motor shim 2 cut 56"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "motor_a_w",
+    "base": [
+     0,
+     0,
+     "z_motor_a-motor_a_len"
+    ],
+    "height": "(z_motor_a)-(z_motor_a-motor_a_len)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Motor A (bought)",
+    "name": "Motor A (bought) new 57"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "motor_a_t/2",
+     "-tube_od",
+     "z_motor_a-motor_a_len-1 mm"
+    ],
+    "length": "(tube_od)-(motor_a_t/2)",
+    "width": "(tube_od)-(-tube_od)",
+    "height": "(z_motor_a+1 mm)-(z_motor_a-motor_a_len-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Motor A (bought)"
+    ],
+    "name": "Motor A (bought) cut 58"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-tube_od",
+     "-tube_od",
+     "z_motor_a-motor_a_len-1 mm"
+    ],
+    "length": "(-motor_a_t/2)-(-tube_od)",
+    "width": "(tube_od)-(-tube_od)",
+    "height": "(z_motor_a+1 mm)-(z_motor_a-motor_a_len-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Motor A (bought)"
+    ],
+    "name": "Motor A (bought) cut 59"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "motor_boss_d",
+    "base": [
+     0,
+     0,
+     "z_motor_a-0.5 mm"
+    ],
+    "height": "(z_motor_a+motor_boss_l)-(z_motor_a-0.5 mm)",
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Motor A (bought)"
+    ],
+    "name": "Motor A (bought) join 60"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "motor_boss_d",
+    "base": [
+     0,
+     0,
+     "z_motor_a-motor_a_len-1.6 mm"
+    ],
+    "height": "(z_motor_a-motor_a_len+0.5 mm)-(z_motor_a-motor_a_len-1.6 mm)",
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Motor A (bought)"
+    ],
+    "name": "Motor A (bought) join 61"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "motor_shaft_a_d",
+    "base": [
+     0,
+     0,
+     "z_motor_a-0.5 mm"
+    ],
+    "height": "(z_crank+crank_grip-0.2 mm)-(z_motor_a-0.5 mm)",
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Motor A (bought)"
+    ],
+    "name": "Motor A (bought) join 62"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-3 mm",
+     "-9.2 mm",
+     "z_motor_a-motor_a_len-motor_tag_l"
+    ],
+    "length": "(3 mm)-(-3 mm)",
+    "width": "(-6.6 mm)-(-9.2 mm)",
+    "height": "(z_motor_a-motor_a_len+0.5 mm)-(z_motor_a-motor_a_len-motor_tag_l)",
+    "operation": "join",
+    "targets": [
+     "Motor A (bought)"
+    ],
+    "name": "Motor A (bought) join 63"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-3 mm",
+     "6.6 mm",
+     "z_motor_a-motor_a_len-motor_tag_l"
+    ],
+    "length": "(3 mm)-(-3 mm)",
+    "width": "(9.2 mm)-(6.6 mm)",
+    "height": "(z_motor_a-motor_a_len+0.5 mm)-(z_motor_a-motor_a_len-motor_tag_l)",
+    "operation": "join",
+    "targets": [
+     "Motor A (bought)"
+    ],
+    "name": "Motor A (bought) join 64"
    }
   },
   {
@@ -2431,7 +2537,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Shaft A",
-    "name": "Shaft A new 64"
+    "name": "Shaft A new 65"
    }
   },
   {
@@ -2449,7 +2555,7 @@
     "targets": [
      "Shaft A"
     ],
-    "name": "Shaft A join 65"
+    "name": "Shaft A join 66"
    }
   },
   {
@@ -2467,7 +2573,7 @@
     "targets": [
      "Shaft A"
     ],
-    "name": "Shaft A cut 66"
+    "name": "Shaft A cut 67"
    }
   },
   {
@@ -2489,7 +2595,7 @@
     "targets": [
      "Shaft A"
     ],
-    "name": "Shaft A cut 67"
+    "name": "Shaft A cut 68"
    }
   },
   {
@@ -2505,7 +2611,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "clip tool",
-    "name": "clip tool new 68"
+    "name": "clip tool new 69"
    }
   },
   {
@@ -2523,7 +2629,7 @@
     "targets": [
      "clip tool"
     ],
-    "name": "clip tool cut 69"
+    "name": "clip tool cut 70"
    }
   },
   {
@@ -2544,13 +2650,13 @@
     "base": [
      0,
      "ob_y",
-     "ob_face-bush_l"
+     "ob_face-3 mm-bush_l"
     ],
-    "height": "(ob_face-bush_l+bush_l)-(ob_face-bush_l)",
+    "height": "(ob_face-3 mm-bush_l+bush_l)-(ob_face-3 mm-bush_l)",
     "axis": "Z",
     "operation": "new",
-    "body_name": "Bush front",
-    "name": "Bush front new 70"
+    "body_name": "Bearings front",
+    "name": "Bearings front new 71"
    }
   },
   {
@@ -2560,15 +2666,15 @@
     "base": [
      0,
      "ob_y",
-     "ob_face-bush_l-1 mm"
+     "ob_face-3 mm-bush_l-1 mm"
     ],
-    "height": "(ob_face-bush_l+bush_l+1 mm)-(ob_face-bush_l-1 mm)",
+    "height": "(ob_face-3 mm-bush_l+bush_l+1 mm)-(ob_face-3 mm-bush_l-1 mm)",
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Bush front"
+     "Bearings front"
     ],
-    "name": "Bush front cut 71"
+    "name": "Bearings front cut 72"
    }
   },
   {
@@ -2583,8 +2689,8 @@
     "height": "(z_plug_a+bush_l)-(z_plug_a)",
     "axis": "Z",
     "operation": "new",
-    "body_name": "Bush rear",
-    "name": "Bush rear new 72"
+    "body_name": "Bearings rear",
+    "name": "Bearings rear new 73"
    }
   },
   {
@@ -2600,9 +2706,43 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Bush rear"
+     "Bearings rear"
     ],
-    "name": "Bush rear cut 73"
+    "name": "Bearings rear cut 74"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "bush_od-0.2 mm",
+    "base": [
+     0,
+     "ob_y",
+     "z_plug_a+bush_l"
+    ],
+    "height": "(ob_face-3 mm-bush_l)-(z_plug_a+bush_l)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Bearing spacer",
+    "name": "Bearing spacer new 75"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "4.7 mm",
+    "base": [
+     0,
+     "ob_y",
+     "z_plug_a"
+    ],
+    "height": "(ob_face)-(z_plug_a)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Bearing spacer"
+    ],
+    "name": "Bearing spacer cut 76"
    }
   }
  ]

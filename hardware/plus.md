@@ -62,7 +62,7 @@ No new parts. The bridge already controls the motor by PWM.
 
 **Motor current is a weak answer.** The board already measures it, but it shows drag, not force. In
 the [simulation](https://github.com/0xarn-io/OpenToothbrush/tree/claude/project-thread-mysyok/simulation/drive) the same 2.4 N, where Oral-B warns, reads
-0.32, 0.56 or 0.80 A depending on how slippery the bristles are. It can catch a very hard press.
+0.32, 0.56 or 0.80 A depending on how slippery the bristles are (figures for the earlier linkage). It can catch a very hard press.
 A dependable "too hard" warning needs a sensor. The [bench rig](first-print.md#measure) will show how
 much the current really varies. For Sonicare-type heads current has not been studied.
 

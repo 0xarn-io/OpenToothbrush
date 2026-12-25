@@ -60,7 +60,7 @@ seals and runs the Oral-B drive on the bench, with no electronics.
 | Tube bore, two directions at both ends | `tube_id`, and `groove_d` to 2.4 mm less |
 | Motor body width, thickness, length | `motor_a_w`, `motor_a_t`, `motor_a_len` |
 | Motor's raised ring around the shaft, height | At most 1.6 mm, or raise `crank_gap` |
-| Bush outside diameter and length | `bush_od`, `bush_l` |
+| Bearing outside diameter, and the length of two together | `bush_od`, `bush_l` |
 
 A bore 0.3 mm larger than modelled halves the O-ring squeeze. One 0.3 mm smaller
 leaves the plugs no clearance.
@@ -108,8 +108,9 @@ because some plastics stop it curing. Make several and look for bubbles.
 
 ## 6. Build the cartridge
 
-1. Press one bush into each end of the shaft bore. Put a greased 3 x 1 mm O-ring in
-   front of the front bush.
+1. Put a greased 3 x 1 mm O-ring into its seat at the front of the shaft bore. Behind it push in, from
+   the motor side and always by the outer ring: two **MR63ZZ ball bearings**, the printed bearing spacer,
+   and two more bearings, until they are flush. The stainless kind, SMR63ZZ, is better here.
 2. [Make the crank](first-print.md#make-the-crank). Use a **metal crank, link and rocker** for a brush you will use. Printed ones wear
    ([why](mechanical/drive-check.md)). Press the 2 mm pin into the rocker and put the link on it.
 3. Lay the motor with its crank in from the side or the rear, pushed fully back. Hold rocker and

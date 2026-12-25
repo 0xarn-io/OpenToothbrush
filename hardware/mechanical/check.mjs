@@ -13,7 +13,7 @@ const run = async (file, commands) => {
 };
 let failed = 0;
 const check = (ok, what) => { if (!ok) failed++; console.log(`${ok ? "pass" : "FAIL"}  ${what}`); };
-const bodiesWanted = { "handle-a": 21, "handle-b": 15, "handle-plus": 26, dock: 5, "charger-ring": 1, "bench-rig": 13, "metal-parts": 3, "fit-tests": 3, "mould-a": 2, "mould-b": 2, "gauge-a": 5, "gauge-b": 9 };
+const bodiesWanted = { "handle-a": 22, "handle-b": 15, "handle-plus": 27, dock: 5, "charger-ring": 1, "bench-rig": 14, "bench-rig-slot": 13, "metal-parts": 3, "fit-tests": 3, "mould-a": 2, "mould-b": 2, "gauge-a": 5, "gauge-b": 9 };
 // Silicone is modelled unstretched, so it overlaps what it grips.
 const meant = new Set(["Boot B (silicone)|Front B", "Boot B (silicone)|Shaft end", "Boot A (silicone)|Neck A", "Boot A (silicone)|Shaft A"]);
 const box = {}, tubes = {};
@@ -64,23 +64,25 @@ if (!process.argv.includes("--no-sizes")) {
 }
 
 // Assembly: with the shims out and the chassis not yet fitted, the motor and crank must slide back far enough to free the link.
-for (const file of ["handle-a", "bench-rig"]) {
-  const moved = ["Motor A (bought)", "Crank", "Crank pin"];
+for (const file of ["handle-a", "bench-rig", "bench-rig-slot"]) {
+  const slot = file === "bench-rig-slot", pinOf = slot ? "Slot crank pin" : "Crank pin", linkOf = slot ? "Slotted rocker" : "Link";
+  const moved = ["Motor A (bought)", ...(slot ? ["Slot crank", "Crank bearing (bought)"] : ["Crank"]), pinOf];
   const [, , i, m] = await run(file, [{ command: "solid.remove", params: { bodies: ["Motor shim", "Motor shim 2", ...(file === "handle-a" ? ["Chassis"] : [])] } }, { command: "solid.move", params: { bodies: moved, translate: [0, 0, -2.5] } },
-    { command: "inspect.interference", params: { bodies: moved, against: "*" } }, { command: "inspect.measure", params: { bodies: ["Crank pin", "Link"] } }]);
-  const [c, l] = ["Crank pin", "Link"].map((n) => m.bodies.find((b) => b.name === n).bbox);
+    { command: "inspect.interference", params: { bodies: moved, against: "*" } }, { command: "inspect.measure", params: { bodies: [pinOf, linkOf] } }]);
+  const [c, l] = [pinOf, linkOf].map((n) => m.bodies.find((b) => b.name === n).bbox);
   check(!i.interferences.length && c.max[2] < l.min[2], `${file}: motor slides back and its crank pin clears the link by ${(l.min[2] - c.max[2]).toFixed(1)} mm ${i.interferences.map((x) => `${x.a}|${x.b}`)}`);
 }
 // Turn the crank of cartridge A and of the bench rig through a full circle. Nothing may touch, and the swing must match
 // the linkage worked out here on its own.
 const angles = Array.from({ length: 24 }, (_, i) => i * 15);
 const moving = ["Rocker", "Link", "Rocker pin", "Crank", "Crank pin"];
-for (const [file, what] of [["handle-a", "cartridge A"], ["bench-rig", "bench rig"]]) {
+for (const [file, what] of [["handle-a", "cartridge A"], ["bench-rig", "bench rig"], ["bench-rig-slot", "slotted bench rig"]]) {
+const slot = file === "bench-rig-slot", parts = slot ? ["Slotted rocker", "Slot crank", "Slot crank pin", "Crank bearing (bought)"] : moving, turning = slot ? "Slot crank pin" : "Rocker pin";
 const pairs = await Promise.all([0, 1, 2, 3].map(async (part) => {
   const found = [];
   for (const a of angles.filter((_, i) => i % 4 === part)) {
     const [, i, m] = await run(file, [{ command: "parameters.change", params: { name: "crank_a", expression: `${a} deg` } },
-      { command: "inspect.interference", params: { bodies: moving, against: "*" } }, { command: "inspect.measure", params: { bodies: ["Rocker pin"] } }]);
+      { command: "inspect.interference", params: { bodies: parts, against: "*" } }, { command: "inspect.measure", params: { bodies: [turning] } }]);
     const c = m.bodies[0].bbox;
     found.push({ a, clash: i.interferences.map((x) => [x.a, x.b].sort().join("|")).filter((p) => p !== "Rocker|Rocker pin" && p !== "Link|Rocker pin"), complete: !(i.unchecked ?? []).length,
       swing: Math.atan2((c.min[0] + c.max[0]) / 2, (c.min[1] + c.max[1]) / 2 + 5.5) * 180 / Math.PI });
@@ -93,8 +95,8 @@ check(!hits.length, `${what} linkage clear at ${turn.length} crank angles ${hits
 const span = Math.max(...turn.map((t) => t.swing)) - Math.min(...turn.map((t) => t.swing));
 if (!process.argv.includes("--no-sizes")) {
   const own = Array.from({ length: 3600 }, (_, k) => {
-    const t = k * Math.PI / 1800, px = 1.2 * Math.cos(t), py = 1.2 * Math.sin(t) + 5.5, D = Math.hypot(px, py);
-    return Math.atan2(px, py) + Math.acos((9 + D * D - 30.25) / (6 * D));
+    const t = k * Math.PI / 1800, r = slot ? 2.27 : 1.6, px = r * Math.cos(t), py = r * Math.sin(t) + 5.5, D = Math.hypot(px, py);
+    return Math.atan2(px, py) + (slot ? 0 : Math.acos((3.93 ** 2 + D * D - 4.8 ** 2) / (2 * 3.93 * D)));
   });
   const want = (Math.max(...own) - Math.min(...own)) * 180 / Math.PI;
   check(near(span, want, 1), `${what} swing ${span.toFixed(1)} degrees in CAD, ${want.toFixed(1)} calculated`);

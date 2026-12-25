@@ -59,10 +59,11 @@ for a Bambu X1 Carbon, strength profile, generic PETG:
 
 | Part | Time | Filament |
 |---|---:|---:|
-| **[First print](../first-print.md)**: gauges, fit tests and bench rig on one plate | 2 h 18 | 50.6 g |
+| **[First print](../first-print.md)**: gauges, fit tests and bench rig on one plate | 2 h 22 | 51.6 g |
 | Cartridge A | 57 min | 9.1 g |
 | Two motor shims | 4 min | 1.1 g |
 | Crank, for tests | 4 min | 0.7 g |
+| Bearing spacer | 1 min | 0.4 g |
 | Neck A | 8 min | 2.1 g |
 | Rocker and link | 3 min | 0.9 g |
 | Cartridge B, motor bay | 1 h 17 | 13.6 g |
@@ -109,15 +110,15 @@ What remains, and why it is acceptable:
 - **Neck A** has a 2 mm ledge where it presses the boot. Clean it flat. This part will be
   redrawn once a real neck has been measured.
 - **Front B** has a 2 mm ledge under the boot's edge. The boot seals in the groove, not there.
-- **Cartridge A** has 0.77 mm of plastic between the rear bush and the inner O-ring groove. Push
-  the bush in by hand, never with force, and coat this groove.
+- **Cartridge A** has 0.77 mm of plastic between the rear bearings and the inner O-ring groove. Push
+  the bearings in by hand, never with force, and coat this groove.
 - **Grip:** the button's round boss sags slightly underneath. This is only visible, not a fault.
 
 ## Made easy to source
 
 | Part | Now |
 |---|---|
-| Shaft bushes | **3 x 6 x 5 mm sintered bronze**, stocked by several bearing shops. Before: a 4.5 mm igus size sold in packs |
+| Shaft bearings | Four **MR63ZZ ball bearings, 3 x 6 x 2.5 mm**, a common size, also stainless as SMR63ZZ. A 3 x 6 x 5 mm bronze bush fits instead of a pair |
 | Vent patch | **10 mm** instead of 8 mm. The tail is 2 mm longer for it. One [100-piece pack](https://www.aliexpress.us/item/3256808954606325.html) of this size was listed as IP67; ePTFE sheet cut to size also fits |
 | Motor | **Plain FF-180SH, 2 mm shaft, about 6,200 rpm at 3 V**, instead of one sold with a crank. Our own crank fits it: print `stl/crank.stl` for tests and [finish it by hand](../first-print.md#make-the-crank) |
 | Tube, O-rings, rod, E-clip, screws, magnet, cell | Already common sizes |

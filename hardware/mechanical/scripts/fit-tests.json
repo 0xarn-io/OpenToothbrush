@@ -357,7 +357,7 @@
    "params": {
     "name": "bush_od",
     "expression": "6 mm",
-    "comment": "Sintered bronze bush, 3 x 6 x 5 mm, a common size"
+    "comment": "MR63ZZ ball bearings, 3 x 6 x 2.5 mm, in pairs. One 3 x 6 x 5 mm bronze bush fits instead of a pair"
    }
   },
   {
@@ -365,7 +365,23 @@
    "params": {
     "name": "bush_l",
     "expression": "5 mm",
-    "comment": "Bush length"
+    "comment": "Length of a pair of bearings, or of a bush"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "race_d",
+    "expression": "3.9 mm",
+    "comment": "Raised ring on the rocker, touching only the inner ring of the bearing"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "race_h",
+    "expression": "0.2 mm",
+    "comment": "Its height"
    }
   },
   {
@@ -500,7 +516,7 @@
    "command": "parameters.add",
    "params": {
     "name": "crank_r",
-    "expression": "1.2 mm",
+    "expression": "1.6 mm",
     "comment": "Throw of our own crank: motor axis to pin"
    }
   },
@@ -508,7 +524,7 @@
    "command": "parameters.add",
    "params": {
     "name": "rocker_r",
-    "expression": "3 mm",
+    "expression": "3.93 mm",
     "comment": "Rocker arm; shorter swings further. Not under 3 mm, or its two holes meet"
    }
   },
@@ -516,8 +532,56 @@
    "command": "parameters.add",
    "params": {
     "name": "link_l",
-    "expression": "5.5 mm",
-    "comment": "Link, pin to pin"
+    "expression": "4.8 mm",
+    "comment": "Link, pin to pin. Not under 4.4 mm, or its two ends merge"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_r",
+    "expression": "2.27 mm",
+    "comment": "Bench rig, slotted version: crank throw. Swing is 2*asin(slot_r/5.5 mm)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_od",
+    "expression": "8.4 mm",
+    "comment": "Slotted version: crank diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_brg_d",
+    "expression": "5 mm",
+    "comment": "Slotted version: MR52ZZ ball bearing on the crank pin, 2 x 5 x 2.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_brg_t",
+    "expression": "2.5 mm",
+    "comment": "The same bearing, width"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_gap",
+    "expression": "0.1 mm",
+    "comment": "Slot wider than the bearing by this much. More knocks, less binds"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_t",
+    "expression": "2.6 mm",
+    "comment": "Slotted plate thickness"
    }
   },
   {
@@ -526,6 +590,30 @@
     "name": "crank_a",
     "expression": "0 deg",
     "comment": "Crank angle the linkage is drawn at"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sp_x",
+    "expression": "slot_r*cos(crank_a)",
+    "comment": "Slotted version: crank pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sp_y",
+    "expression": "slot_r*sin(crank_a)",
+    "comment": "Slotted version: crank pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sp_d",
+    "expression": "sqrt(sp_x*sp_x+(sp_y-ob_y)*(sp_y-ob_y))",
+    "comment": "Slotted version: brush shaft to crank pin"
    }
   },
   {
