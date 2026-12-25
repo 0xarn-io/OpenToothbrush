@@ -25,6 +25,12 @@
 #define CFG_BTN_MS                30u
 #define CFG_BTN_RUN_MS            80u  /* more filtering beside a running motor */
 
+/* Linear Hall sensor, in ADC codes. SS39ET at 3.2 V, estimated: 5 codes per mT
+ * at the low end, so a 4 mT press is at least 20 to 40 codes. MEASURE. */
+#define CFG_HALL_PRESS            16
+#define CFG_HALL_RELEASE           8
+#define CFG_HALL_AGREE             2   /* samples in a row */
+
 /* --- Cell: LiFePO4, mV --- */
 #define CFG_BATT_START_MV       3000u  /* at rest, needed to start */
 #define CFG_BATT_LOW_MV         3150u  /* at rest, warn */
@@ -37,7 +43,8 @@
 
 /* --- Cell temperature, C --- */
 #define CFG_RUN_T_MIN              0
-#define CFG_RUN_T_MAX             55
+#define CFG_RUN_T_MAX             50   /* a brushed motor shares the air with the cell */
+#define CFG_START_T_MAX           44   /* so a stop for heat also waits for cooling */
 #define CFG_CHG_T_MIN              2
 #define CFG_CHG_T_MAX             43   /* cell limit is typically 45 */
 #define CFG_T_HYST                 3
@@ -51,6 +58,7 @@
 #define CFG_CHG_OVER_MS          500u
 #define CFG_DONE_SHOW_MS       60000u
 #define CFG_NOT_CHARGING_MS  600000u  /* docked but no charge: give up and sleep */
+#define CFG_HOLD_MAX_MS (4u * 3600u * 1000u) /* too hot or cold to charge: give up and sleep */
 
 /* --- Current sense --- */
 #define CFG_SHUNT_MOHM           100u  /* low-side shunt, no amplifier */

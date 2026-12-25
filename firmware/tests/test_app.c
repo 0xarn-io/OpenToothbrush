@@ -42,11 +42,11 @@ static void soft_start(void)
         CHECK(s.out.drive.duty_pm + 2 >= last && s.out.drive.duty_pm <= last + 5 + (last == 0 ? 1000 : 0));
         last = s.out.drive.duty_pm;
     }
-    CHECK(last > 700 && last < 760); /* about 2400 mV from a 3.3 V cell under load */
+    CHECK(last > 740 && last < 810); /* about 2500 mV from a 3.3 V cell under load */
 }
 
 /* Steady speed of cartridge A's motor from the brief's figures: 2100 rpm per
- * volt left after a 1.5 ohm winding. */
+ * volt left after 1.88 ohm of winding, driver and shunt. */
 static double head_hz(double cell_mv, double load_ma)
 {
     sim_init(&s, WAKE_BUTTON);
@@ -59,7 +59,7 @@ static double head_hz(double cell_mv, double load_ma)
         ma = s.app.i_avg / 16.0;
     }
     CHECK_EQ(s.app.state, ST_RUN);
-    return (s.out.drive.duty_pm / 1000.0 * s.app.batt_mv - ma * 1.5) * 2.1 / 60.0;
+    return (s.out.drive.duty_pm / 1000.0 * s.app.batt_mv - ma * 1.88) * 2.1 / 60.0;
 }
 
 static void head_speed_holds(void)
@@ -67,7 +67,8 @@ static void head_speed_holds(void)
     double ref = head_hz(3300, 200);
     CHECK(ref > 67 && ref < 73);
     CHECK(head_hz(3050, 200) > ref - 1.5 && head_hz(3550, 200) < ref + 1.5);
-    CHECK(head_hz(3300, 600) > ref * 0.88); /* loaded; a fixed voltage would lose 20 % */
+    CHECK(head_hz(3300, 350) > 65);
+    CHECK(head_hz(3300, 500) > 63); /* the bottom of the target range */
 }
 
 static void boost_is_limited(void)
@@ -76,7 +77,7 @@ static void boost_is_limited(void)
     CHECK(sim_start(&s));
     s.motor_ma = 1100; /* just under the stall limit at this duty */
     sim_run(&s, 250);
-    CHECK((uint32_t)s.out.drive.duty_pm * s.app.batt_mv / 1000u <= 2705);
+    CHECK((uint32_t)s.out.drive.duty_pm * s.app.batt_mv / 1000u <= 2905);
 }
 
 static void press_stops(void)
@@ -100,6 +101,50 @@ static void short_glitch_ignored(void)
     CHECK(sim_start(&s));
     s.in.button = true; sim_run(&s, 60); s.in.button = false; sim_run(&s, 100);
     CHECK_EQ(s.app.state, ST_RUN);
+}
+
+static void back_to_back_sessions(void)
+{
+    sim_init(&s, WAKE_BUTTON);
+    sim_press(&s);
+    for (int i = 0; i < 4; i++) { /* press again soon after each full session */
+        CHECK(sim_until(&s, ST_IDLE, 125000));
+        sim_run(&s, 100 + 500u * i);
+        sim_press(&s);
+        CHECK(sim_until(&s, ST_RUN, 2500));
+    }
+    CHECK(sim_until(&s, ST_SLEEP, 130000));
+    CHECK_EQ(s.app.fault, FAULT_NONE);
+
+    sim_init(&s, WAKE_BUTTON); /* stopping early and restarting is immediate */
+    CHECK(sim_start(&s));
+    sim_run(&s, 5000);
+    sim_press(&s);
+    CHECK_EQ(s.app.state, ST_IDLE);
+    sim_press(&s);
+    CHECK_EQ(s.app.state, ST_RUN);
+}
+
+static void hot_handle_must_cool(void)
+{
+    sim_init(&s, WAKE_BUTTON); CHECK(sim_start(&s));
+    s.temp_c = 49; sim_run(&s, 1000); CHECK_EQ(s.app.state, ST_RUN);
+    s.temp_c = 52; CHECK(sim_until(&s, ST_FAULT, 200));
+    CHECK_EQ(s.app.fault, FAULT_TEMPERATURE);
+    sim_init(&s, WAKE_BUTTON); s.temp_c = 47; sim_press(&s);
+    CHECK_EQ(s.app.fault, FAULT_TEMPERATURE);
+    sim_init(&s, WAKE_BUTTON); s.temp_c = 42; CHECK(sim_start(&s));
+}
+
+static void press_while_docking_is_forgotten(void)
+{
+    sim_init(&s, WAKE_BUTTON);
+    s.in.button = s.in.dock = true;
+    CHECK(sim_until(&s, ST_CHARGE, 200));
+    sim_run(&s, 200);
+    s.in.dock = false;
+    CHECK(sim_until(&s, ST_SLEEP, 3000));
+    CHECK_EQ(s.motor_ms, 0);
 }
 
 static void stuck_button_runs_once(void)
@@ -215,7 +260,7 @@ static void charge_cycle(void)
     s.temp_c = 50; sim_run(&s, 5); CHECK(s.out.charge_inhibit);
     s.temp_c = 42; sim_run(&s, 5); CHECK(s.out.charge_inhibit); /* hysteresis */
     sim_run(&s, CFG_NOT_CHARGING_MS + 100);
-    CHECK(s.app.state == ST_CHARGE && s.out.charge_inhibit);    /* stays awake to hold it */
+    CHECK(s.app.state == ST_CHARGE && s.out.charge_inhibit);    /* stays awake to resume */
     s.temp_c = 38; sim_run(&s, 5); CHECK(!s.out.charge_inhibit);
     s.temp_c = -1; sim_run(&s, 5); CHECK(s.out.charge_inhibit);
     s.temp_c = 25; sim_run(&s, 5);
@@ -257,8 +302,19 @@ static void charge_timeout(void)
     CHECK_EQ(s.app.fault, FAULT_CHARGE_TIME);
     sim_run(&s, 100000);
     CHECK(s.app.state == ST_FAULT && s.out.charge_inhibit);
-    s.in.dock = s.in.chg_active = false;
-    CHECK(sim_until(&s, ST_SLEEP, 20000));
+    CHECK(sim_until(&s, ST_SLEEP, CFG_NOT_CHARGING_MS));
+    sim_step(&s);
+    CHECK(s.out.sleep && s.out.charge_inhibit);
+}
+
+static void hot_dock_gives_up(void)
+{
+    sim_init(&s, WAKE_DOCK);
+    s.in.dock = s.in.chg_active = true;
+    s.temp_c = 50;
+    CHECK(sim_until(&s, ST_SLEEP, CFG_HOLD_MAX_MS + 1000));
+    sim_step(&s);
+    CHECK(s.out.charge_inhibit);
 }
 
 static void empty_cell_can_charge(void)
@@ -311,6 +367,9 @@ void test_app(void)
     RUN(boost_is_limited);
     RUN(press_stops);
     RUN(short_glitch_ignored);
+    RUN(back_to_back_sessions);
+    RUN(hot_handle_must_cool);
+    RUN(press_while_docking_is_forgotten);
     RUN(stuck_button_runs_once);
     RUN(refuses_to_start);
     RUN(stops_on_faults);
@@ -322,6 +381,7 @@ void test_app(void)
     RUN(charge_sensor_faults);
     RUN(flat_cell_can_wake_up);
     RUN(charge_timeout);
+    RUN(hot_dock_gives_up);
     RUN(empty_cell_can_charge);
     RUN(watchdog_reset_never_restarts_motor);
     RUN(sonic_drive);

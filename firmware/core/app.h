@@ -26,6 +26,8 @@ typedef struct {
     uint16_t i_zero, zero_n;
     uint16_t ramp;         /* 0..CFG_RAMP_MS */
     uint16_t hard_n, stall_t, open_t, low_t, crit_t, env_t;
+    uint32_t on_ms;        /* mirrors the guard's running total */
+    uint16_t off_ms;
     bool start_req, low_batt, pressing;
 
     uint32_t charge_ms;

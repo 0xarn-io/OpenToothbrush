@@ -3,7 +3,7 @@ project(opentoothbrush_fw C)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_EXTENSIONS OFF) # the port uses __asm, which works without them
 
-set(CORE core/app.c core/bridge.c core/cartridge.c core/guard.c core/sense.c core/tune.c)
+set(CORE core/app.c core/bridge.c core/cartridge.c core/guard.c core/hall.c core/sense.c core/tune.c)
 
 if(CMAKE_CROSSCOMPILING)
   set(PORT port/py32f002a)

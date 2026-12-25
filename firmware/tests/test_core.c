@@ -4,6 +4,7 @@
 #include "config.h"
 #include "debounce.h"
 #include "guard.h"
+#include "hall.h"
 #include "sense.h"
 #include "sim.h"
 #include "tune.h"
@@ -118,6 +119,56 @@ static void tune_finds_dip(void)
     CHECK(t.done && t.freq == 260);
 }
 
+#define LONG_PRESS 200u /* 10 s at 20 samples a second */
+
+/* Any rest level the parts can give, both magnet directions, with noise. */
+static void hall_learns_and_detects(void)
+{
+    for (int rising = 0; rising < 2; rising++)
+        for (int rest = 1800; rest <= 2300; rest += 50)
+            for (int press = 24; press <= 60; press += 12) {
+                hall_t h = { 0 };
+                int sign = rising ? 1 : -1, n = 0, presses = 0;
+                bool last = false;
+                for (int round = 0; round < 5; round++)
+                    for (int i = 0; i < 100; i++) {
+                        bool finger = i >= 60 && i < 66; /* 0.3 s */
+                        int noise = (n++ * 7) % 5 - 2;
+                        bool p = hall_update(&h, (uint16_t)(rest + sign * (finger ? press : 0) + noise), rising != 0, LONG_PRESS);
+                        if (p) CHECK(i >= 61 && i <= 68);
+                        presses += p && !last;
+                        last = p;
+                    }
+                CHECK_EQ(presses, 5);
+            }
+}
+
+static void hall_ignores_drift_and_spikes(void)
+{
+    hall_t h = { 0 };
+    for (int i = 0; i < 20000; i++) /* 100 codes over 17 minutes */
+        CHECK(!hall_update(&h, (uint16_t)(2000 + i / 200), true, LONG_PRESS));
+    for (int i = 0; i < 1000; i++)
+        CHECK(!hall_update(&h, i % 20 ? 2100 : 2200, true, LONG_PRESS));
+}
+
+static void hall_recovers(void)
+{
+    hall_t h = { 0 };
+    int on = 0;
+    for (int i = 0; i < 1000; i++) on += hall_update(&h, i < 50 ? 2000 : 2040, true, LONG_PRESS);
+    CHECK_EQ(on, LONG_PRESS - 1); /* a stuck button lets go once */
+    for (int i = 0; i < 100; i++) CHECK(!hall_update(&h, 2000, true, LONG_PRESS));
+    for (int i = 0; i < 3; i++) on = hall_update(&h, 2040, true, LONG_PRESS);
+    CHECK(on);
+
+    h = (hall_t){ 0 }; /* powered up with a finger on it */
+    for (int i = 0; i < 10; i++) hall_update(&h, 2040, true, LONG_PRESS);
+    for (int i = 0; i < 40; i++) CHECK(!hall_update(&h, 2000, true, LONG_PRESS));
+    for (int i = 0; i < 3; i++) on = hall_update(&h, 2040, true, LONG_PRESS);
+    CHECK(on);
+}
+
 void test_core(void)
 {
     RUN(temperature_matches_formula);
@@ -127,5 +178,8 @@ void test_core(void)
     RUN(bridge_values);
     RUN(debounce_filters);
     RUN(guard_limits);
+    RUN(hall_learns_and_detects);
+    RUN(hall_ignores_drift_and_spikes);
+    RUN(hall_recovers);
     RUN(tune_finds_dip);
 }

@@ -10,10 +10,11 @@ static const cartridge_t table[] = {
     { /* A: FF-180SH motor with a crank, one motor turn per oscillation. 70 Hz at
          the head is 4200 rpm. The seller gives 6300 rpm at 3 V with no load, so
          2100 mV sets the speed and the current term makes up for winding
-         resistance. That is about 1.5 ohm by the brief's 2 A stall estimate;
-         compensating all of it would be unstable, so 1.0 is used. */
+         resistance: about 1.5 ohm by the brief's 2 A stall estimate, plus 0.4
+         for driver and shunt. Compensating all of it would be unstable, so 1.4
+         is used. */
       .id_code = 2048, .mode = DRIVE_DC, .motor_mv = 2100,
-      .r_comp_mohm = 1000, .boost_max_mv = 600,
+      .r_comp_mohm = 1400, .boost_max_mv = 800,
       .i_hard_ma = 1400, .i_stall_ma = 900, .stall_ms = 300, .i_min_ma = 20,
       .i_press_ma = 0 },
     { /* B: sonic motor, reversed at the head's frequency. */

@@ -10,7 +10,7 @@
 
 static void enter(app_t *a, state_t s) { a->state = s; a->t = 0; }
 
-static void fail(app_t *a, fault_t f) { a->fault = f; enter(a, ST_FAULT); }
+static void fail(app_t *a, fault_t f) { a->fault = f; a->start_req = false; enter(a, ST_FAULT); }
 
 void app_init(app_t *a, wake_t wake)
 {
@@ -41,7 +41,7 @@ static fault_t start_check(const app_t *a, const in_t *in)
         return FAULT_SENSOR;
     if (a->batt_mv > CFG_BATT_OVER_MV) return FAULT_BATTERY_OVER;
     if (a->batt_mv < CFG_BATT_START_MV) return FAULT_BATTERY_EMPTY;
-    if (a->temp_c < CFG_RUN_T_MIN || a->temp_c > CFG_RUN_T_MAX) return FAULT_TEMPERATURE;
+    if (a->temp_c < CFG_RUN_T_MIN || a->temp_c > CFG_START_T_MAX) return FAULT_TEMPERATURE;
     if (!cartridge_from_id(in->id_code)) return FAULT_CARTRIDGE;
     return FAULT_NONE;
 }
@@ -119,6 +119,7 @@ static void begin_charge(app_t *a)
 {
     a->charge_ms = a->rest_ms = 0;
     a->low_t = 0;
+    a->start_req = false; /* lifting it off must not start the motor */
     enter(a, ST_CHARGE);
 }
 
@@ -147,9 +148,10 @@ static void charge(app_t *a, const in_t *in, out_t *out)
         a->rest_ms++;
         out->led_green = done;
         out->led_red = !done && a->t % 2000u < 100u;
-        /* A hold stays awake, so that charging resumes when the cell is back in range. */
-        if (!a->charge_hold && a->rest_ms >= (done ? CFG_DONE_SHOW_MS : CFG_NOT_CHARGING_MS))
-            enter(a, ST_SLEEP);
+        /* A hold stays awake longer, so that charging resumes once the cell is back in
+         * range, but not for ever, because the controller runs from the cell. */
+        uint32_t limit = a->charge_hold ? CFG_HOLD_MAX_MS : done ? CFG_DONE_SHOW_MS : CFG_NOT_CHARGING_MS;
+        if (a->rest_ms >= limit) enter(a, ST_SLEEP);
     }
 }
 
@@ -158,8 +160,9 @@ static void show_fault(app_t *a, out_t *out)
     uint32_t cycle = a->fault * 2u * BLINK_MS + FAULT_GAP_MS;
     uint32_t t = a->t % cycle;
     bool lit = t < a->fault * 2u * BLINK_MS && t % (2u * BLINK_MS) < BLINK_MS;
-    /* These end charging until the handle is lifted off the dock. */
+    /* These end charging: the light repeats for a while, then sleep keeps it cut. */
     bool hold = (a->fault == FAULT_CHARGE_TIME || a->fault == FAULT_BATTERY_OVER) && a->dock.state;
+    if (hold && a->t >= CFG_NOT_CHARGING_MS) { enter(a, ST_SLEEP); return; }
 
     if (hold || a->t < cycle * FAULT_REPEATS) { out->led_red = lit; return; }
     if (a->dock.state) begin_charge(a);
@@ -199,10 +202,17 @@ void app_step(app_t *a, const in_t *in, out_t *out)
         break;
 
     case ST_IDLE:
-        if (a->start_req || pressed) { a->start_req = false; start(a, in); break; }
+        a->start_req |= pressed;
+        /* The guard adds up sessions less than GUARD_OFF_RESET_MS apart. Wait if a
+         * full session would not fit in what it has left. */
+        if (a->start_req && a->on_ms + CFG_SESSION_MS < GUARD_MAX_ON_MS) {
+            a->start_req = false;
+            start(a, in);
+            break;
+        }
         if (a->low_batt) out->led_red = a->t % 500u < 250u;
         else if (a->wake == WAKE_POWER_ON) out->led_red = out->led_green = a->t < 500u;
-        if (a->t >= CFG_IDLE_SLEEP_MS) enter(a, ST_SLEEP);
+        if (a->t >= CFG_IDLE_SLEEP_MS && !a->start_req) enter(a, ST_SLEEP);
         break;
 
     case ST_RUN: {
@@ -227,4 +237,8 @@ void app_step(app_t *a, const in_t *in, out_t *out)
 
     /* Whatever happened above, the motor is off with dock power present. */
     if (in->dock || a->state != ST_RUN) out->drive = (drive_t){ 0 };
+
+    if (out->drive.mode != DRIVE_OFF) { a->on_ms++; a->off_ms = 0; }
+    else if (a->off_ms < GUARD_OFF_RESET_MS + 100u) a->off_ms++;
+    else a->on_ms = 0;
 }
