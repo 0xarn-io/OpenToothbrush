@@ -8,9 +8,9 @@
   "driver_ohm": [0.4, "estimate", "Bridge, shunt and wires, from the firmware's comments"],
   "cell_volts": [3.2, "nominal", "LiFePO4 cell; the firmware stops at 2.8"],
 
-  "fw_volts": [2.1, "firmware", "cartridge.c, cartridge A: motor_mv"],
-  "fw_comp_ohm": [1.4, "firmware", "r_comp_mohm"],
-  "fw_boost_max": [0.8, "firmware", "boost_max_mv"],
+  "fw_volts": [2.06, "firmware", "cartridge.c, cartridge A: motor_mv"],
+  "fw_comp_ohm": [1.6, "firmware", "r_comp_mohm"],
+  "fw_boost_max": [1.1, "firmware", "boost_max_mv"],
   "fw_stop_amps": [0.9, "firmware", "Stops after 0.3 s above this"],
   "fw_hard_amps": [1.2, "firmware", "Stops at once above this"],
 

@@ -42,7 +42,7 @@ if __name__ == "__main__":
         tags.append(tag); jobs.append((path, inputs or {}, force, mu, kw))
 
     for n, (f, mu) in CASES.items():
-        for cell in (3.2, 2.8):
+        for cell in (3.2, 2.9, 2.8):
             add(["case", n, cell], f, mu, cell=cell)
             add(["loose", n, cell], f, mu, cell=cell, pins="loose")
     forces = [0, .5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6]
@@ -68,7 +68,7 @@ if __name__ == "__main__":
                 add(["sens", k, v, n], *CASES[n], inputs={k: v})
     # Changes worth trying.
     q = 6223 / 7500
-    tries = {"as designed": {}, "firmware: extra voltage up to 1.1 V": dict(fw_boost_max=1.1), "a quicker winding, 7,500 rpm at 3 V": dict(motor_rpm=7500, motor_ohm=1.67 * q * q, motor_i0=.08 / q, fw_volts=2.1 * q, fw_comp_ohm=1.4 * q * q),
+    tries = {"as designed": {}, "firmware before 5978270": dict(fw_volts=2.1, fw_comp_ohm=1.4, fw_boost_max=.8), "a quicker winding, 7,500 rpm at 3 V": dict(motor_rpm=7500, motor_ohm=1.67 * q * q, motor_i0=.08 / q, fw_volts=2.06 * q, fw_comp_ohm=1.6 * q * q),
              "less friction in pins and bearings (0.08)": dict(pin_mu=.08, bush_mu=.08), "seal friction 0.3 N mm": dict(seal_torque=.3),
              "only the frictions of drive-check.md": dict(seal_torque=0, bush_mu=0, pin_mu=.3)}
     for k, v in tries.items():

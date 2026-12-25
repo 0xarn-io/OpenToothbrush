@@ -8,14 +8,15 @@ moving masses, friction, brushing load and the firmware's own voltage control.
 
 ## Results
 
-With the FF-180SH-2290 motor and a 3.2 V cell:
+With the FF-180SH-2290 motor, a 3.2 V cell and the voltage control of firmware commit 5978270:
 
 | | No brush | Normal: 1.5 N, friction 0.3 | Hard: 2.5 N, friction 0.5 |
 |---|---:|---:|---:|
-| Brush speed, swings a second | 71 | 66 | **43** |
-| Same with the cell at 2.8 V | 71 | 66 | 39 |
+| Brush speed, swings a second | 71 | 67 | **52** |
+| Same with the cell at 2.9 V | 71 | 67 | 43 |
+| Same with the cell at 2.8 V | 71 | 67 | 39 |
 | Motor current | 0.21 A | 0.42 A | **0.83 A** |
-| Peak pin force, ideal pins | 1.7 N | 2.4 N | 3.7 N |
+| Peak pin force, ideal pins | 1.7 N | 2.5 N | 3.6 N |
 | Voltage needed to hold 70 | 2.4 V | 2.8 V | 3.6 V |
 
 - **The linkage is sound.** The shaft swings 48.8 degrees. The angle between link and rocker stays
@@ -36,11 +37,11 @@ With the FF-180SH-2290 motor and a 3.2 V cell:
 ![Speed against voltage, and pin force in a jam](img/speed-and-jam.png)
 
 - **Speed control works by voltage,** but at 1.8 V or less a hard press stops the brush.
-- **A sudden jam puts 36 to 95 N on the pins,** against 2 to 4 N in use. The paper check says 44 to 108 N. A printed
-  link breaks near 115 N by that page's estimate. The jammed motor then draws 1.4 A, above the firmware's
+- **A sudden jam puts 37 to 96 N on the pins,** against 2 to 4 N in use. The paper check says 44 to 108 N. A printed
+  link breaks near 115 N by that page's estimate. The jammed motor then draws about 1.5 A, above the firmware's
   immediate stop at 1.2 A.
-- **Loose pins knock.** The 0.1 mm of play drawn in CAD raises the peak pin force in normal brushing from 2 to
-  roughly 12 N and takes about 3 degrees off the swing. The force depends on an assumed stiffness, so take it as "several times higher".
+- **Loose pins knock.** The 0.1 mm of play drawn in CAD raises the peak pin force in normal brushing from 2.5 to
+  roughly 12 N and takes about 2 degrees off the swing. The force depends on an assumed stiffness, so take it as "several times higher".
 
 ## What would help
 
@@ -48,11 +49,12 @@ Hard pressing, one change at a time:
 
 | Change | Speed | Current |
 |---|---:|---:|
-| As designed | 43 | 0.83 A |
-| Pin and bearing friction 0.08 instead of 0.15 and 0.12 | 55 | 0.67 A |
-| Firmware may add 1.1 V instead of 0.8 V | 54 | 0.83 A |
-| Shaft seal friction 0.3 instead of 1.0 N mm | 49 | 0.74 A |
-| Quicker winding, 7,500 rpm at 3 V, firmware voltages scaled to match | 44 | 0.99 A, trips the stop |
+| As designed | 52 | 0.83 A |
+| Pin and bearing friction 0.08 instead of 0.15 and 0.12 | 63 | 0.67 A |
+| Shaft seal friction 0.3 instead of 1.0 N mm | 59 | 0.74 A |
+| Quicker winding, 7,500 rpm at 3 V, firmware voltages scaled to match | 55 | 0.99 A, trips the stop |
+
+The firmware's earlier settings gave 66 in normal brushing and 43 when pressed hard.
 
 ## What to measure first
 
@@ -73,7 +75,7 @@ linkage, then with a wet brush at 100, 150 and 250 g. The rig has no shaft seal,
 | `params-used.json` | Copy of the CAD sizes behind these results (`params.json` of commit 3237c9d) |
 
 The two models solve the motion in different ways from the same inputs. In the table's cases they agree within 0.1% on speed with no
-brush and 2% with hard pressing. They share the motor and friction figures, so this checks the
+brush and 1.2% with hard pressing. They share the motor and friction figures, so this checks the
 mechanics, not the assumptions.
 
 ```bash
