@@ -1,6 +1,6 @@
 # Bill of materials
 
-The one priced parts list for OpenToothbrush. Other documents point here. It covers one handle with **cartridge A (Oral-B classic)** and its dock.
+The one priced parts list for OpenToothbrush. Other documents point here. It covers one handle with **cartridge A (Oral-B classic)** and a bought charger, because our own dock [cannot be ordered yet](08-design-review-3.md).
 
 Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built from this list.** Prices are in euros with 21% VAT, before shipping and import charges. We used the European Central Bank rate of €1 = $1.0695.
 
@@ -22,25 +22,25 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 | 6 | Stainless rod, 3 mm, 1 m | 0.1 | 0.14 | 1.39 | [Comment Fer, ships to Spain](https://www.commentfer.es/hierro-redondo-inox/605-varilla-redonda-acero-inoxidable-diametro-3-mm-3701102705851.html) | Listed |
 | 7 | Plain bush, 3 x 4.5 x 3 mm, igus GSM-0304-03 | 2 | 2.88 | 22.26 | [ERIKS](https://shop.eriks.be/en/bearings-plain-bushes/straight-bushing-maintenance-free-iglidur-g-iglidur-g-series-gsm-pr2412787353808458/), pack of 10. [RS Spain](https://es.rs-online.com/web/p/rodamientos-lineales/6671419) sells 30 for about €43 | Search |
 | 8 | Steel pins, 2 mm and 1 mm, and a 2.3 mm E-clip | 1 set | 0.70 | 3.00 | Any hardware shop | Estimate |
-| 9 | Charging: dock board parts 3.66, [30 mm dock coil](https://www.lcsc.com/product-detail/C3606538.html) 5.29, [15 mm receiver coil](https://www.digikey.fi/en/products/detail/wurth-electronics-inc/760308101219/732-9675-ND/5870482) 7.99 | 1 set | 16.94 | 30.59 | LCSC and DigiKey. **Do not order the dock board yet**: its chip may come [without firmware](07-design-review-2.md#high) | Listed; receiver coil from search |
-| 10 | Handle board parts, with two thermistors: see [below](#board-parts) | 1 set | 4.03 | 24.87 | LCSC. Small parts come in packs of 20 to 100 | Listed |
+| 9 | Charging: [IKEA LIVBOJ charger](https://www.ikea.com/es/es/p/livboj-cargador-inalambrico-blanco-50457488/) 4.99, [15 mm receiver coil](https://www.digikey.fi/en/products/detail/wurth-electronics-inc/760308101219/732-9675-ND/5870482) 7.99. **Not yet tried together**, see the [review](08-design-review-3.md#charger-for-the-first-prototype) | 1 set | 12.98 | 12.98 | IKEA Spain and DigiKey | Listed; receiver coil from search |
+| 10 | Handle board parts, with two thermistors: see [below](#board-parts) | 1 set | 4.10 | 24.91 | LCSC. Small parts come in packs of 20 to 100 | Listed |
 | 11 | Cable plugs and wire for the cartridge, coil and cell | 1 set | 0.50 | 5.00 | LCSC | Estimate |
-| 12 | Bare boards: handle with 4 layers, dock with 2 | 1 set | 2.00 | 20.00 | JLCPCB, five of each | Estimate |
+| 12 | Bare handle board, 4 layers | 1 | 1.50 | 15.00 | JLCPCB, five boards. **Change R4 first**, see the [review](08-design-review-3.md#new-finding) | Estimate |
 | 13 | Platinum silicone, food grade, 20 Shore A, 2 kg kit | 10 g | 0.60 | 58.08 | [Feroca, Spain](https://feroca.com/es/92-siliconas-de-platino-adicion), Easyl 925-FDA | Listed |
 | 14 | Adhesive ePTFE vent patch, 8 mm, IP67 or better | 1 | 0.60 | 10.00 | **No small-quantity seller found** | Estimate |
-| 15 | Insulating film, separate thermal cut-out for the dock | 1 set | 0.50 | 3.00 | LCSC | Estimate |
+| 15 | Insulating film between board and cell | 1 | 0.10 | 2.00 | Any | Estimate |
 | 16 | M2 screws, 4 x 2 mm magnet, cell contacts | 1 set | 0.50 | 8.00 | [Supermagnete](https://www.supermagnete.es/) and any hardware shop | Estimate |
 | 17 | PETG or ASA filament, about 87 g of parts by the slicer | 100 g | 2.00 | 20.00 | Any | Estimate |
 | 18 | Silicone grease | 1 g | 0.10 | 5.00 | Any | Estimate |
-| | **Total** | | **48.51** | **228.21** | | |
+| | **Total** | | **43.72** | **204.64** | | |
 
 ## What this means for the $25 goal
 
-**We miss it by more than we first said.** €48.51 with VAT is €40.09, or $42.88, without VAT. Earlier versions said €31.83 and then €44.58. The first guessed the charging parts. The second was written before the handle board's own parts list existed.
+**We miss it.** €43.72 with VAT is €36.13, or $38.64, without VAT. The previous version said €48.51, with our own dock. That dock would now cost about €49 in total, if its chip can be bought at the price of the unconfirmed one.
 
-[Ways to lower the cost](#ways-to-lower-the-cost) could bring it to about €33, or $29 without VAT.
+[Ways to lower the cost](#ways-to-lower-the-cost) could bring it to about €35, or $31 without VAT.
 
-**A first build costs far more than the share.** You pay about €228 because silicone, bushes, filament, boards and small electronic parts come in packs. Shipping from six or more shops comes on top.
+**A first build costs far more than the share.** You pay about €205 because silicone, bushes, filament, boards and small electronic parts come in packs. Shipping from six or more shops comes on top.
 
 ## Ways to lower the cost
 
@@ -52,20 +52,20 @@ Value of the parts in one brush, with VAT, before shipping, import charges and a
 
 | Version | 1 brush | 10 brushes | Without VAT, for 1 |
 |---|---:|---:|---:|
-| As designed now | €48.51 | about €47 | $42.88 |
-| **Step 1:** cheaper O-rings, bushes and receiver coil | €40.35 | about €39 | $35.66 |
-| **Step 2:** also a bought Qi transmitter and a tube boot | €32.94 | about €32 | $29.12 |
+| First prototype, as listed | €43.72 | about €42 | $38.64 |
+| **Step 1:** cheaper O-rings, bushes and receiver coil | €35.56 | about €34 | $31.43 |
+| **Step 2:** also a tube boot | €35.06 | about €34 | $30.99 |
 
 Making ten saves little on parts, because we found few volume discounts at this size. It mainly spreads the packs, parcels and assembly fees:
 
 | Extra cost per brush | 1 brush | 10 brushes |
 |---|---:|---:|
-| Left-over packs, as designed | about €180 | small |
-| Left-over packs, after step 2 | about €80 | small |
+| Left-over packs, as listed | about €160 | small |
+| Left-over packs, after step 2 | about €85 | small |
 | Shipping, our estimate of €40 in total | €40 | €4 |
-| Factory assembly of both boards | €91 | €9 |
+| Factory assembly of the handle board | €46 | €5 |
 
-Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price): $8.18 setup, $1.53 stencil and $3.07 per special part type. We assumed ten special types per board. Hand assembly avoids it, but both boards have chips with hidden pads, so it needs a hot plate or hot air. **A realistic figure for ten brushes after step 2, with one assembled board each, is about €41 with VAT, plus import charges.** Factory assembly also avoids most left-over electronic parts.
+Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price): $8.18 setup, $1.53 stencil and $3.07 per special part type. We assumed ten special types. Hand assembly avoids it, but the board has chips with hidden pads, so it needs a hot plate or hot air. **A realistic figure for ten brushes after step 2, with one assembled board each, is about €43 with VAT, plus import charges.** Factory assembly also avoids most left-over electronic parts.
 
 ### Step 1: small changes
 
@@ -75,11 +75,10 @@ Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price
 | [SF-1 lined metal bushes](https://es.aliexpress.com/w/wholesale-bronze-bushing-3x5x4.html), ten from €2.44 | €2.39 | The price is the lowest of several sizes. SF-1 often has a steel back that can rust, but it sits behind the boot | Case: `bush_od` 5 mm and the length bought |
 | [TDK WR151580-48F2-G](https://www.digikey.com/en/products/detail/tdk-corporation/WR151580-48F2-G/8019506) receiver coil, $3.66, instead of [Würth 760308101219](https://www.digikey.fi/en/products/detail/wurth-electronics-inc/760308101219/732-9675-ND/5870482), €6.60 without VAT | €3.85 | 15 mm wide but listed 2.6 to 2.8 mm thick. The Würth coil is 0.6 mm thick and fits today | Case: `coil_rx_t` from 2.0 to 2.8 mm. Board: tuning capacitors for 27 µH, not 12 µH |
 
-### Step 2: bigger savings that need a test first
+### Step 2: a saving that needs a test first
 
 | Option | Saves per brush | Trade-off | What must change |
 |---|---:|---|---|
-| Bought Qi transmitter board with coil, [from €2.79](https://es.aliexpress.com/w/wholesale-modulo-transmisor-qi-5w-pcba-bobina-5v.html), instead of our dock board and coil | €6.91 | These coils are usually about 50 mm wide, and we have not seen one work with a 15 mm receiver. **Use one only if it detects metal objects**, and keep our own thermal cut-out | Case: wider coil and board pockets in the dock. Dock board: not needed |
 | Boot cut from [3 x 5 mm food-grade silicone tube](https://serveiestacio.com/es/tubo-de-silicona-alimentaria.html), sold by the metre in Barcelona, from €0.56 | €0.50, and **€57 on the first build** | No mould or casting. The wall is 1.0 mm, not 0.8. Hardness is not stated; if it is 50 to 60 Shore A, we calculate 5 to 7 times more twisting force. The sealing flange is lost, so the lower end needs a nipple and clamp | Case: new boot joint, and a longer free sleeve if it fits. Repeat the boot life and leak tests |
 
 There is also a [Qi transmitter and receiver kit sold for toothbrushes](https://es.aliexpress.com/item/1005013585144901.html), 3 W at 5 V, for €9.71. It would replace both coils, the dock board and the receiver chip. Its sizes and safety functions are not stated, so ask the seller before planning around it.
@@ -122,6 +121,7 @@ Similar 180-size motors without a crank cost [€3.09 to €4.79](https://es.ali
 ### Rejected, because they weaken safety or sealing
 
 - Charging contacts through the wall: cheapest, but they add leak paths and corrode.
+- Bare Qi modules, [from €2.79](https://es.aliexpress.com/w/wholesale-modulo-transmisor-qi-5w-pcba-bobina-5v.html): €2.20 cheaper than the certified charger, but with no proof that they detect metal objects.
 - Simple coil sets without Qi, €4 to €8: we found no sign that they detect metal objects.
 - One O-ring per end, no vent, no fuse, one thermistor, or a flat-top or unbranded cell.
 
@@ -131,8 +131,9 @@ The full list, with codes, prices and stock, is the board thread's [bom.csv](htt
 
 | Group | Per brush | If bought in the listed packs |
 |---|---:|---:|
-| Handle board | $3.45 | $21.50 |
-| Dock board | $3.24 | $15.30 |
+| Handle board | $3.52 | $21.54 |
+| Dock board, **without its main chip** | $2.10 | Not recalculated |
+| Dock thermistor and thermal switch | $1.09 | $1.09 |
 | Two thermistors | $0.10 | $0.52 |
 | Dock coil | $4.68 | $4.68 |
 
@@ -147,9 +148,9 @@ The parts that matter most:
 | PY32F002AW15U6 controller | C5291740 | 0.221 |
 | HY2112-**BB** protection. Prototypes only, see the [review](07-design-review-2.md#the-open-questions) | C161942 | 0.133 |
 | FS8205A switch pair | C2830320 | 0.050 |
-| IP6808 dock transmitter. **Confirm its firmware first** | C515682 | 1.121 |
+| IP6808 dock transmitter. **Do not buy:** only an unconfirmed version is sold | C515682 | 1.121 |
 
-One 10 µF capacitor, C19702, showed no stock. The dock coil had only 6.
+The dock coil had only 6 in stock.
 
 ## Buying from Spain
 
@@ -162,7 +163,7 @@ One 10 µF capacitor, C19702, showed no stock. The dock coil had only 6.
 
 1. **Now, about €20:** tube, O-rings, rod and one motor. These allow the fit and leak tests, which decide everything else.
 2. **After the shaft and neck are measured:** bushes, pins and silicone.
-3. **After the boards pass review:** chips, boards, coils, fuse.
+3. **After R4 is changed:** handle board, its parts, receiver coil and charger. Test charging before anything else. Do not order the dock board.
 4. **Last:** the cell. It is not needed until [stage 4](04-safety-and-waterproofing.md#stage-4-real-cell) of the test plan.
 
 Not included: the brush head, a certified USB supply, tools, and test equipment.

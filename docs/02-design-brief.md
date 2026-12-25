@@ -123,12 +123,12 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 
 | Function | Part | Reason |
 |---|---|---|
-| Controller | PY32F002A, TSSOP-20 | $0.21; 1.7 to 5.5 V, so it runs from the cell |
+| Controller | PY32F002AW15U6, QFN-16 | $0.22; 1.7 to 5.5 V, so it runs from the cell |
 | Motor driver | HR8833, both halves in parallel | $0.36; limits the current at 1.3 to 2.0 A by itself. Cartridge A's calculated stall current is about 2 A, so ramp up slowly and stop quickly on a stall |
 | Charger | CN3058E | $0.24; made for LiFePO4, 3.6 V |
 | Cell protection | HY2112 family with FS8205A | About $0.18; **use suffix BB, or CB; never HB**, which can trip below the charger's maximum. [Why](04-safety-and-waterproofing.md#cell-and-charging) |
 | Fuse | Resettable, about 1.5 A hold | Beside the cell contact, in case the protection fails |
-| Button | DRV5053RA linear Hall sensor, read about 20 times a second | A switch-type sensor cannot tell pressed from released at this distance. The firmware still needs [a fix](07-design-review-2.md#high) |
+| Button | DRV5053RA linear Hall sensor, read about 20 times a second | A switch-type sensor cannot tell pressed from released at this distance. In simulation, a falling cell voltage [no longer looks like a press](08-design-review-3.md) |
 | Temperature | 10k NTC on the cell | $0.02 |
 | Status | One two-colour LED through the clear tube | |
 

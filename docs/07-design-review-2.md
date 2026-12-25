@@ -1,6 +1,6 @@
 # Design review, round 2: circuit boards
 
-Reviewed 2026-12-25. This follows [round 1](06-design-review.md).
+Reviewed 2026-12-25. This follows [round 1](06-design-review.md). **[Round 3](08-design-review-3.md) has the current status.**
 
 | Work | Version | How |
 |---|---|---|
@@ -18,7 +18,7 @@ The parts list orders `IP6808_NF`. The [datasheet](https://datasheet.lcsc.com/da
 
 A blank chip would not charge. The datasheet also warns that the wrong firmware can cause high voltage at the receiver. The board leaves the chip's CC pins unconnected, so loading firmware over USB-C, as in the maker's circuit, is not possible. Only the TEST pads remain.
 
-*Suggested:* ask the seller for a chip already loaded with the 5 W firmware, or use a bought Qi transmitter that detects metal objects ([option](05-bill-of-materials.md#step-2-bigger-savings-that-need-a-test-first)).
+*Suggested:* ask the seller for a chip already loaded with the 5 W firmware, or use a bought Qi transmitter that detects metal objects ([our choice](08-design-review-3.md#charger-for-the-first-prototype)).
 
 **H6. Starting the motor could look like a button press, and stop it.** *(firmware)*
 The DRV5053 gives a fixed voltage, but the controller measures it against the cell voltage. When the motor pulls the cell down, the reading rises, exactly as a press does. We ran the firmware's `hall.c` with this sensor's figures. **A 40 mV drop was enough for a false press.** The motor could easily cause more than that.
@@ -42,7 +42,7 @@ R5 and C7 filter over 100 µs, two PWM cycles. The firmware expects the value wh
 | 100% | 900 mA | 898 mA |
 
 The stall limit then acts late and the speed correction is too weak. The figures already include the new 0.12 ohm shunt.
-*Suggested:* divide by the duty in firmware, with a lower limit on the divisor. Or change C7 to about 1 nF.
+*Suggested:* divide by the duty in firmware, with a lower limit on the divisor. Or change C7 to about 1 nF. *Later correction: neither is enough while the driver limits the current, see [H7](08-design-review-3.md#new-finding).*
 
 **M10. The firmware's hard current limit may never be reached.** *(firmware)*
 The driver itself clips at 1.33 to 2.0 A. The firmware's immediate stop is at 1.4 A. *Suggested:* lower it to 1.2 A and rely on the 0.3 s stall stop above 0.9 A.
