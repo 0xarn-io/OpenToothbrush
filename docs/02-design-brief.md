@@ -105,8 +105,8 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 - **Why:** nothing passes through the wall, and no exposed metal corrodes or shorts.
 - Handle: receiver coil, then a CN3058E LiFePO4 charger set to about 200 mA. Expect three to four hours.
 - Dock: USB-C input and a potted transmitter, run from any certified USB supply. **We do not design anything connected to mains.**
-- The motor is locked out while charging. A thermistor on the cell stops charging outside about 3 to 42 °C.
-- The controller needs its own temperature reading of the cell, because the charger may ignore a shorted thermistor. **The new circuit does not have one yet.** See the [safety plan](04-safety-and-waterproofing.md#one-cell-thermistor-is-not-enough). It must be able to switch off the charger's input, and does so after 5 hours. It must never stop charging by pulling the charger's TEMP pin low.
+- The motor is locked out while charging. A thermistor on the cell stops charging outside about 3 to 41 °C.
+- The charger's limits should keep the cell below 45 °C without the controller, by calculation. In the cold they can be about 1 °C too low, so the firmware should refuse to charge below 5 °C. There is only [one thermistor on the cell](04-safety-and-waterproofing.md#one-thermistor-on-the-cell). The controller must also be able to switch off the charger's input, and does so after 5 hours. It must never stop charging by pulling the charger's TEMP pin low.
 - The receiver output must stay below the charger's 6.5 V absolute limit. The dock needs a thermal cut-out.
 - **Rejected:** USB-C port under a flap (depends on the user closing it, and may be plugged in wet); pogo contacts (cheaper and the fallback, but corrode); Oral-B or Sonicare chargers (undocumented and mains-powered).
 
@@ -170,7 +170,7 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 
 The priced list, with shops that deliver to Spain, is the [bill of materials](05-bill-of-materials.md). It is the only place prices are kept.
 
-Parts for one brush come to €56.62 with VAT, or about $50 without. **That misses the $25 goal.** The list shows [options](05-bill-of-materials.md#ways-to-lower-the-cost) that could bring it to about $42. A first build costs much more, because many parts come in packs.
+Parts for one brush come to €56.63 with VAT, or about $50 without. **That misses the $25 goal.** The list shows [options](05-bill-of-materials.md#ways-to-lower-the-cost) that could bring it to about $42. A first build costs much more, because many parts come in packs.
 
 ## Main risks
 

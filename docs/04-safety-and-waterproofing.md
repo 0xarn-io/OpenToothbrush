@@ -20,7 +20,7 @@ Tags: **[S]** source read by us, **[R]** seen only in search results or a summar
 | Hazard | Control | Still open |
 |---|---|---|
 | Overcharge | Charger stops at 3.55 to 3.65 V [S]. A separate protection chip disconnects above that | Pick the right chip suffix, below |
-| Charging too cold or too hot | The cell allows 0 to 45 °C [S]. The charger watches a thermistor on the cell | **If the thermistor shorts, the charger may ignore temperature** [S]. The board adds a resistor that should prevent this, by calculation only. There is [no second reading of the cell](#one-cell-thermistor-is-not-enough) |
+| Charging too cold or too hot | The cell allows 0 to 45 °C [S]. The charger watches a thermistor on the cell and stops by itself at about 3 and 41 °C [C] | A cell at down to -1 °C could still charge at worst, so the firmware should refuse below 5 °C. That is not written yet. There is only [one thermistor on the cell](#one-thermistor-on-the-cell) |
 | Charging that never ends | We found no safety timer in the charger datasheet [S]. Firmware counts time and can switch the charger off | Test it on the board |
 | Too much voltage from the receiver | The charger's absolute limit is 6.5 V [S] | The receiver must be regulated, or clamped below that |
 | Short circuit | Protection chip, then a resettable fuse at the cell contact | Fuse is in the circuit. Test it on the bench |
@@ -43,19 +43,30 @@ Tags: **[S]** source read by us, **[R]** seen only in search results or a summar
 
 The currents assume about 50 mΩ for the FS8205A pair [J]; check its datasheet. The HY2112 datasheet also says the part is not intended for equipment affecting the human body [S]. That is acceptable for a prototype, but a product needs a different part or the maker's agreement.
 
-#### One cell thermistor is not enough
+#### One thermistor on the cell
 
-**This is an open problem in the display version.** The earlier board had two thermistors on the cell: one for the charger and one for the controller. The new circuit keeps only the charger's, because the controller has no pin left. The controller instead reads the temperature inside the joystick sensor, on the board. That is not the cell, and the firmware's charging limit there is 55 °C, while the cell allows 45 °C [S].
+The earlier board had two thermistors on the cell. The display version keeps only the charger's, because the controller has no pin left. The board work decided on 2026-12-25 not to add a second sensor. Instead, the charger's own limits are tighter, so that it protects the cell without the controller.
 
-So one failed or loose thermistor could leave the cell without a correct temperature check during charging.
+| If the thermistor | What happens |
+|---|---|
+| loses a wire | Charging stops [S] |
+| shorts | Charging should stop, because of a 1 kΩ resistor. Calculated, not tested: the datasheet says that a grounded pin turns the check off, but not at what voltage [S] |
+| **comes loose from the cell** | **Not covered.** It then measures the air, and the cell can be hotter |
 
-*Suggested, before the board is laid out [J]:* add a small I2C temperature sensor that touches the cell, on the bus that the display and joystick already use. It needs no extra pin. Until then, **every charge is watched, with a separate thermometer on the cell.**
+The controller reads only the temperature inside the joystick sensor, on the board. Its present limit there is 55 °C, so it is no substitute. **Fix the thermistor firmly to the cell.** Until stages 3 and 4 have passed, also put a separate thermometer on the cell for every charge. Charging stays watched after that too, as the [stop rules](#stop-rules) say.
 
 **Charger settings** for the CN3058E [C, from the datasheet]:
 
 - The board uses 6.8 kΩ, which sets about 179 mA, or 152 to 206 mA with tolerance. That suits both cells we checked; one limits charging to 250 mA.
-- Thermistor divider, for a 10k B3950 part: 7.15 kΩ and 750 kΩ, with 1 kΩ in series. Charging runs from about 3 to 42 °C, and part tolerance should keep the hot limit below 45 °C.
-- An open thermistor suspends charging. A shorted one should too, because of the 1 kΩ resistor, but that is calculated and not tested. **The controller therefore needs its own temperature reading of the cell** and stops charging with a switch on the charger's input. **Never stop charging by pulling TEMP low: that turns the temperature check off.**
+- Thermistor divider: two 15 kΩ resistors side by side from the input to TEMP, and 1 kΩ in series with the thermistor. The charger's limits are 45% and 80% of its input, each ±2.5 points [[datasheet](https://datasheet.lcsc.com/datasheet/pdf/c2fba8a9dda740799823fd0325227819.pdf?productCode=C112011), p. 5].
+- **Use only a 10 kΩ ±1%, B25/50 3950 ±1% thermistor,** such as [C13879](https://www.lcsc.com/product-detail/C13879.html). A common B3435 type would stop charging only at about 43 °C, or 47 °C at worst.
+
+  | Charging stops at [C] | Typical | Range with part tolerances |
+  |---|---:|---:|
+  | Hot | 40.8 °C | 37.1 to 44.8 °C |
+  | Cold | 2.8 °C | -1.1 to 6.5 °C |
+
+- An open thermistor suspends charging. The controller can also stop charging, with a switch on the charger's input. **Never stop charging by pulling TEMP low: that turns the temperature check off.**
 - Charge timer: 5 hours. A normal charge takes 3 to 4.
 - **The controller now also runs the screen and Bluetooth.** Cell protection, the charger's own full stop and its thermistor work without it, and must stay that way.
 
@@ -147,7 +158,7 @@ Use a supply with a resistor load across it, so it can absorb charge current. Li
 | Protection | Bypass the charger and raise the voltage slowly to 3.8 V | Disconnects between 3.72 and 3.78 V |
 | Low cell | Lower the voltage | Motor stops near 2.8 V; protection opens near 2.1 V |
 | Thermistor hot, cold, open, **shorted** | Swap in fixed resistors | The charger stops in all four **by itself**, with the controller held in reset |
-| Controller's own temperature stop | Warm its sensor slowly, with a thermometer beside it | Charging stops before the cell could pass 45 °C. **The present circuit may not be able to pass this** |
+| Controller's own cold limit | Cool its sensor below 5 °C | No charging. **Not in the firmware yet** |
 | Timer | Shorten it in a test build | Charging stops |
 | Receiver overvoltage | Move the dock coil as close as possible with no load | Charger input stays below 6 V |
 | Stall | Hold the shaft | Stops within 0.5 s; protection does not trip; supply does not collapse |
@@ -179,7 +190,7 @@ Changes marked "brief" are already written into the [design brief](02-design-bri
 | # | Change | For |
 |---|---|---|
 | 1 | Protection suffix BB, or CB. Never HB | Brief, PCB |
-| 2 | Controller reads a second thermistor and can cut the charger's input. 5 h timer | Brief, PCB, firmware. **The second thermistor is missing from the display version's circuit** |
+| 2 | Controller reads a second thermistor and can cut the charger's input. 5 h timer | Brief, PCB, firmware. **Replaced in the display version** by [tighter charger limits](#one-thermistor-on-the-cell) |
 | 3 | Receiver output regulated or clamped below 6.5 V | Brief, PCB |
 | 4 | Resettable fuse, about 1.5 A hold, beside the cell contact | Brief, PCB |
 | 5 | Button-top cell only; mark polarity inside the tube | Brief, CAD |
@@ -194,5 +205,5 @@ Changes marked "brief" are already written into the [design brief](02-design-bri
 2. How long the boot lasts at ±25 degrees.
 3. Whether printed crank parts last beyond a few hours.
 4. The real grip of an Oral-B head on our shaft and neck.
-5. How hot the cell is when the board's own sensor says it is safe.
+5. Whether the charger really stops when its thermistor shorts.
 6. How long the flexible joystick lasts before it tears.

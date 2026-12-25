@@ -58,3 +58,14 @@ The [Waveshare 0.91 inch module](https://www.waveshare.com/0.91inch-oled-module.
 - **Crystal.** The one first drawn (C5210647) shows no stock at LCSC, though JLCPCB still lists 3,354. The pick has the same size and load.
 - **Antenna.** The backup has the same 3.2 x 1.6 mm size, but its matching parts must be tuned again.
 - **Main chip.** JLCPCB lists 215, and the older ESP8684H4 shows none. Search results showed about 4,900 each at Mouser and DigiKey, not confirmed on their pages.
+
+## Ordinary parts
+
+Three parts were changed to ones that JLCPCB fits without an extra fee, and the charger's two temperature resistors became the same fee-free part. All were in stock on 25 December 2026.
+
+| Part | Now | Watch for |
+|---|---|---|
+| 10 uF capacitor, 0603 | [C19702](https://www.lcsc.com/product-detail/C19702.html), 10 V instead of 25 V | Only for the 5 V and battery lines. Never use it on the charging coil side, which can reach 18 V |
+| 100 nF capacitor, 50 V, 0603 | [C14663](https://www.lcsc.com/product-detail/C14663.html) | |
+| Power transistor AO3401A | [C15127](https://www.lcsc.com/product-detail/C15127.html), from AOS | |
+| Charger temperature resistors | Two 15 kohm 1%, [C25756](https://www.lcsc.com/product-detail/C25756.html) | Must match the [thermistor](04-safety-and-waterproofing.md#one-thermistor-on-the-cell) |
