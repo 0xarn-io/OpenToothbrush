@@ -103,6 +103,10 @@ The bare pin rubs along the slot instead of rolling, so it should wear faster. H
 one stepped part, easy to print but harder to make in metal than a flat link. Its return stroke is quicker than its
 forward stroke. Try it on the bench rig before dropping the link.
 
+In the CAD it fits the cartridge at 24 crank angles, 0.66 mm inside the window at full swing. Keeping the printed spacer is advised, because it
+makes the front bush easy to seat. That adds one part to make. In the handle, the flat for the brush head must be filed about 31 degrees round,
+because the middle of the swing moves.
+
 ## What to measure first
 
 On the [bench rig](../../hardware/first-print.md), measure current at 70 swings a second in this order: motor alone, with the
