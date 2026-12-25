@@ -9,6 +9,12 @@
 #include "hall.h"
 #include "types.h"
 
+/* Which way the sensor sits on the board: the reading that grows when the joystick goes towards the
+ * head, and the one that grows when it goes right. On the board, pins 1 to 3 are on the side
+ * away from the head. On a breakout that is turned, swap x and y or put a minus here. */
+#define JOY_TO_HEAD(x, y)  (x)
+#define JOY_TO_RIGHT(x, y) (y)
+
 typedef enum { JOY_NONE, JOY_UP, JOY_DOWN, JOY_LEFT, JOY_RIGHT } joy_dir_t;
 
 typedef struct {

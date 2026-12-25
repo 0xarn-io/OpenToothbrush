@@ -12,12 +12,14 @@
 static int32_t size(int32_t v) { return v < 0 ? -v : v; }
 static uint16_t tenth_mt(int16_t z) { return (uint16_t)(size(z) * 10 / PER_MT); }
 
-static joy_dir_t direction(int32_t x, int32_t y, int32_t limit)
+static joy_dir_t direction(int32_t x, int32_t y, bool south, int32_t limit)
 {
-    if (size(x) < limit && size(y) < limit) return JOY_NONE;
-    /* CHECK on the first board: which way each axis points. */
-    if (size(y) >= size(x)) return y > 0 ? JOY_UP : JOY_DOWN;
-    return x > 0 ? JOY_RIGHT : JOY_LEFT;
+    int32_t head = JOY_TO_HEAD(x, y), right = JOY_TO_RIGHT(x, y);
+    if (size(head) < limit && size(right) < limit) return JOY_NONE;
+    /* CHECK on the first board. With the magnet the other way up, every reading changes sign. */
+    if (south) { head = -head; right = -right; }
+    if (size(head) >= size(right)) return head > 0 ? JOY_UP : JOY_DOWN;
+    return right > 0 ? JOY_RIGHT : JOY_LEFT;
 }
 
 joy_dir_t joystick_update(joystick_t *j, int16_t x, int16_t y, int16_t z, uint16_t ms)
@@ -27,7 +29,7 @@ joy_dir_t joystick_update(joystick_t *j, int16_t x, int16_t y, int16_t z, uint16
     bool pressed = hall_update(&j->press, tenth_mt(z), true, ms);
 
     int32_t dx = x - j->rest_x / 64, dy = y - j->rest_y / 64;
-    joy_dir_t now = direction(dx, dy, j->dir ? SLIDE_OFF : SLIDE_ON);
+    joy_dir_t now = direction(dx, dy, z < 0, j->dir ? SLIDE_OFF : SLIDE_ON);
     /* A press also moves the field sideways if the magnet is off centre. */
     if (pressed || j->press.agree) now = JOY_NONE;
 
