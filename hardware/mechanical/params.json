@@ -151,6 +151,9 @@
   "dock_pcb_w": ["20 mm", "Dock board width"],
   "dock_pcb_t": ["1.6 mm", "Dock board thickness"],
   "dock_pcb_z": ["6.8 mm", "Dock board underside, which carries the parts"],
+  "tsw_l": ["20 mm", "Dock thermal switch pocket, length"],
+  "tsw_w": ["8 mm", "Dock thermal switch pocket, width"],
+  "tsw_h": ["5 mm", "Dock thermal switch, height limit"],
   "coil_tx_d": ["30 mm", "Transmitter coil with ferrite, diameter limit"],
   "coil_tx_t": ["3 mm", "Transmitter coil with ferrite, thickness limit"]
 }

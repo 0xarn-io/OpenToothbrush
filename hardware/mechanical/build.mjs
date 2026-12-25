@@ -350,7 +350,9 @@ export function dock() {
     .cyl(D, "cut", "coil_tx_d+0.4 mm", "-1 mm", "dock_h-floor_t")
     .box(D, "cut", "-dock_d/2+3.3 mm", "-dock_d/2+3.3 mm+dock_pcb_l+0.6 mm", "-dock_pcb_w/2-0.3 mm", "dock_pcb_w/2+0.3 mm", "-1 mm", "dock_pcb_z+dock_pcb_t")
     .box(D, "cut", "-dock_d/2-1 mm", "-dock_d/2+4 mm", "-4.9 mm", "4.9 mm", "dock_pcb_z-3.7 mm", "dock_pcb_z+0.1 mm")
-    .cyl(D, "cut", "dock_d-6 mm", "-1 mm", "dock_lid_t");
+    .cyl(D, "cut", "dock_d-6 mm", "-1 mm", "dock_lid_t")
+    // Thermal switch, lying against the edge of the coil.
+    .box(D, "cut", "-tsw_w/2", "tsw_w/2", "coil_tx_d/2-4 mm", "coil_tx_d/2-4 mm+tsw_l", "-1 mm", "dock_h-floor_t-coil_tx_t");
   // Flat face around the USB opening.
   d.box(D, "cut", "-dock_d/2-1 mm", "-dock_d/2+1.8 mm", "-dock_d/2", "dock_d/2", "-1 mm", "dock_h");
   // Drain slots at floor level, so no water stands around the tail.
@@ -361,6 +363,7 @@ export function dock() {
   d.cyl(V, "new", "dock_d-6.4 mm", "0 mm", "dock_lid_t-0.1 mm");
   for (const [x, y] of lidHoles) d.cyl(V, "cut", "2.4 mm", "-1 mm", "dock_lid_t+1 mm", x, y);
   d.box("Dock board", "new", "-dock_d/2+3.5 mm", "-dock_d/2+3.5 mm+dock_pcb_l", "-dock_pcb_w/2", "dock_pcb_w/2", "dock_pcb_z", "dock_pcb_z+dock_pcb_t");
+  d.box("Thermal switch (bought)", "new", "-tsw_w/2+0.25 mm", "tsw_w/2-0.25 mm", "coil_tx_d/2-3.5 mm", "coil_tx_d/2-4.5 mm+tsw_l", "dock_h-floor_t-coil_tx_t-tsw_h", "dock_h-floor_t-coil_tx_t");
   d.cyl("Transmitter coil (bought)", "new", "coil_tx_d", "dock_h-floor_t-coil_tx_t", "dock_h-floor_t");
   return d;
 }

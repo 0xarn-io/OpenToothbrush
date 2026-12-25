@@ -34,7 +34,7 @@ Fixed positions, measured from the front edge along the board:
 | Button magnet | 4 x 2 mm disc on the grip above the Hall sensor. Its face is 9.0 mm from the board face at rest and 7.5 mm when pressed, behind 0.6 mm of epoxy, before subtracting the sensor height |
 | Status LED | 40 mm, near the centre line (visible behind the grip) |
 | Receiver coil connector, 2-pin | At the rear edge, cable leaving backwards |
-| BAT+ wire pad | Front end |
+| BAT+ wire pad | Front end, 2.3 mm from the left edge seen from the parts side with the front at the top, beside the fuse |
 | BAT- wire pad | Rear end |
 | Cell thermistor wire pads | **Two separate pairs**: controller at 18 and 21 mm, charger at 25 and 33 mm |
 
@@ -65,7 +65,9 @@ The connector must be keyed so it cannot be fitted backwards.
 
 ## Safety items that cross both sides
 
-- About 1.5 A hold resettable fuse at the cell contact.
+- About 1.5 A hold resettable fuse on the board. The wire from the cell contact to it
+  is unprotected, so it must be short and insulated.
+- The insulating film between board and cell is **mandatory**, at least 0.1 mm thick.
 - Vent path: open cell bay and board slot, coil bore, 3 mm hole, membrane. Keep it
   open. Glue behind the coil stays under 0.5 mm.
 
@@ -81,6 +83,13 @@ Coils the tuning is calculated for: Wurth 760308101219 (15 x 0.6 mm) in the hand
 TDK WT303012-12F2-ID (30 x 2.15 mm) in the dock. Another coil means new capacitors.
 
 The controller pin table is in [electronics](electronics/README.md).
+
+## Dock heat sensing
+
+| Item | Space |
+|---|---|
+| Thermistor, on wires from the board | In the open centre of the coil, against the cup floor. At most 0.8 mm thick; the wires cross the coil in the slack above it |
+| Thermal switch, in the 5 V line | Pocket 20 x 8 mm, 5 mm high, touching the edge of the coil. The chosen one has a metal case: insulate it |
 
 ## Dock board
 

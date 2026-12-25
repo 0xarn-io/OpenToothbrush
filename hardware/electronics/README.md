@@ -1,7 +1,8 @@
 # Electronics, v0.1
 
-> **Do not order these boards yet.** They still need an independent review, and some
-> datasheet points below are unconfirmed.
+> **Do not order these boards yet.** The dock's main chip has no
+> confirmed source, and both boards changed after their review. Several points below
+> need a bench test.
 
 Two boards, designed for KiCad 10. **Nothing here has been built, powered or
 measured.** The checks below prove that the drawings agree with themselves and with
@@ -15,7 +16,7 @@ the datasheets we read. They do not prove that the toothbrush is safe.
 | kicad-cli ERC | 0 errors, 0 warnings | 0 errors, 0 warnings |
 | kicad-cli DRC | 0 errors, 1 warning (silkscreen of U2 touches a pad opening) | 0 errors, 2 warnings (USB socket outline crosses the board edge, on purpose) |
 | Unrouted, parity | 0, 0 | 0, 0 |
-| Parts cost, single-unit prices, without coils, cell and board | $3.46 | $3.24 |
+| Parts cost, single-unit prices, without coils, cell and board | $3.52 | $2.10, **without U1** and without the two parts wired to the coil |
 
 Prices and stock: [bom.csv](bom.csv), read from LCSC on 2026-12-25. Many parts have a
 minimum order quantity, so a first order costs more. For assembly use `fab/bom.csv` and
@@ -23,7 +24,8 @@ minimum order quantity, so a first order costs more. For assembly use `fab/bom.c
 
 ## How it works
 
-Dock: USB-C 5 V, 1.1 A hold resettable fuse, IP6808 wireless transmitter, coil.
+Dock: USB-C 5 V, 1.1 A hold resettable fuse, **thermal switch on two wires (J6, J7)**,
+IP6808 wireless transmitter, coil. A thermistor on two wires (J4, J5) sits at the coil.
 
 Handle, charging: coil, IP6831 receiver (5 V), **separate charger switch Q5**, CN3058E
 LiFePO4 charger (179 mA), HY2112-BB cell protection, cell.
@@ -90,9 +92,18 @@ of about 3 to 42 C. R22 (1k in series) makes a shorted thermistor read "too hot"
 The thermistor is a separate pair of pads from the controller's.
 
 **Motor limit.** The HR8833 cuts current at 200 mV (160 to 240) / 0.12 ohm = 1.67 A
-(1.33 to 2.0 A). Firmware must therefore detect a stall **below 1.3 A**. Supported motor:
-2.4 to 3.7 V, 0.8 A continuous, any stall current (it is clipped), for 0.3 s at most.
-The connector contacts are rated 1 A.
+(1.33 to 2.0 A). Firmware stops at once at 1.25 A, and after 0.3 s above 0.9 A
+(cartridge A) or 0.8 A (cartridge B). Supported motor: 2.4 to 3.7 V, **no more than about
+0.6 A under brushing load**, any stall current (it is clipped). The connector contacts are
+rated 1 A. The real running currents of both motors are **unmeasured**, and we found no
+source for either one under load. Measure them before trusting these limits.
+
+Below 15 % duty the current reading is low, so early in the soft start the HR8833's own
+limit is the main protection.
+
+Both halves of the HR8833 share the one shunt R4. The datasheet confirms parallel use
+(p. 11), but its drawing has the sense pins grounded. **Check on the bench** that the
+current limit works, and at what current, with the shared shunt.
 
 **Cell overcurrent.** HY2112-BB trips at 135 to 165 mV over two FS8205A transistors,
 19.5 to 31.5 milliohm each: about 3 A typical, 2.1 A worst case at 25 C, less when hot.
@@ -100,11 +111,14 @@ An early trip stops the brush, which is the safe direction. HY2112-CB is the fal
 nuisance trips appear. HB must not be used: it trips at 3.65 V, the charge voltage.
 
 **1.5 A fuse against a 2 A motor.** It trips at 3 A, so 2.0 A for 0.3 s does not trip it.
-Hold current drops to about 1.2 A when warm, still above the 0.8 A running limit. When
+Hold current drops to about 1.2 A when warm, still above the 0.6 A running limit. When
 tripped it dissipates about 0.6 to 0.8 W close to the cell.
 
 **Copper.** Calculated from the finished layout, both directions of the motor loop:
-each step between cell pad and connector is 2.4 to 18.5 milliohm (the highest is M-).
+each step between cell pad and connector is 0.2 to 18.5 milliohm (the highest is M-).
+
+**CELL+ before the fuse.** J2 sits directly beside F1. This net exists only on the top
+layer: no vias, and no copper on the inner layers or on the back, which faces the cell can.
 
 **Receiver tuning (needs the bench).** Coil 11.8 uH; about 14 uH assumed once ferrite and
 the dock coil are close.
@@ -135,8 +149,46 @@ No digital Hall switch fits a 1.5 mm press. The closest (DRV5032AJ) needs under 
 over 9.5 mT pressed, which is about 4.8 mm of travel with the 4 x 2 mm magnet. The board
 also accepts a TS-1088 push switch **instead of** the Hall sensor, on the same spot.
 
-**Asleep.** Estimated 20 to 30 uA in total (sensor about 7, controller 9 to 11,
-protection up to 6, the rest leakage). A full 600 mAh cell lasts over two years.
+**Asleep.** Estimated about 30 uA in total. The sensor is on for about 0.25 ms per look. A full 600 mAh cell lasts over two years.
+
+**Receiver enable.** N_EN goes to ground through R30, 10k, so the receiver is on whenever
+it has power. The maker's start-up circuit (IP6831 V1.13 p. 8, figure 3) is **not on the
+board, not even as empty footprints**: it would have cut into the cell return or the
+charger feed. To try it, remove R30 and wire it to R30's upper pad.
+
+**Dock heat sensing.**
+
+| Part | Choice | Facts |
+|---|---|---|
+| Thermistor, J4 and J5 | Semitec 103JT-025, 10k 1 % | B25/85 3435 (Semitec S08-U007 p. 1). The old on-board Murata part is 3380 at 25/50 and 3434 at 25/85, so the curve is the same. Film type for the 0.8 mm space; **check the thickness**, the 0.5 mm figure is from listings. About $0.67 |
+| Thermal switch, J6 and J7 | Xucheng KSD9700-60/5JSB, LCSC C156510 or C51934108, about $0.42 | Normally closed, opens at 60 +-5 C, closes by itself near 40 C. About 19 x 7.4 x 3.6 mm **from a shop listing**. Fits the 20 x 8 x 5 mm pocket. Metal case: insulate it |
+
+**The switch's DC rating is not confirmed for the part we chose.** Its maker states only
+250 V AC, 5 A. Another maker (Infeimi) rates its own KSD9700 at 5 V DC 1 A for 50,000
+operations and 12 V DC 5 A for 20,000. The dock fuse holds 1.1 A and trips at 2.2 A.
+Test the switch at 5 V and 2.2 A, or buy one with a written DC rating. Thermik's C01 has
+one (12 V DC, 60 C available) but is 9 mm wide and does not fit the pocket. The switch
+closes again when it cools, so a lasting fault makes the dock cycle. Never bridge J6 and J7.
+
+**Dock chip.** The datasheet names IP6808_5W (V1.0 p. 2 and p. 12). We found no seller for it. LCSC sells
+only IP6808_NF (C515682), which is probably blank. U1 is therefore marked **not orderable,
+needs the seller's confirmation**. Ask for "IP6808 with the 5 W firmware loaded", and ask:
+
+- What must pins 7 and 8 connect to? The pin table calls them DM and DP (p. 3), the maker's
+  drawings SEL2 and SEL1 (p. 11 and 13), with no connection shown. **Unknown.** They are open here.
+- Does the 5 W firmware read the thermistor? The datasheet says the 5 W design does not
+  need one (p. 8). If it is ignored, only the thermal switch acts on heat.
+
+**Fallback for the first prototype:** a bought 5 V transmitter with metal detection, in place
+of this board. Keep the thermal switch in its 5 V lead.
+
+| Module | Metal detection | Price |
+|---|---|---|
+| ST STEVAL-ISB047V1, 5 W mode from 5 V USB | Stated by ST | Not found, check stock |
+| [Btree 5 W module](https://www.amazon.com/dp/B0CLJK94LV) | Stated by the listing only | Not read |
+| [Adafruit 2162](https://www.adafruit.com/product/2162) | **Not mentioned**, so do not leave it unattended | $26.95, in stock |
+
+None was tested, and their coils differ from the 30 mm coil in the dock drawing.
 
 ## What each single fault does
 
@@ -155,16 +207,23 @@ protection up to 6, the rest leakage). A full 600 mAh cell lasts over two years.
 | Cell inserted backwards | Q1 blocks it and the whole board stays off | **Only off the dock.** On the dock the charger can partly turn Q1 on and push a small current through the reversed cell, with the controller unpowered. The case has a guard ring that keeps a reversed cell off the front contact |
 | Brush on dock and button pressed | Q4 holds the bridge asleep in hardware | Firmware also refuses |
 | Dock MOSFET shorted | Tank current rises | USB supply limit, F1 |
-| Coin or key on the dock | It can heat | IP6808 foreign-object detection, thermistor |
+| Coin or key on the dock | It can heat | IP6808 foreign-object detection, thermistor at the coil, thermal switch at the coil edge |
+| IP6808 hangs or a dock MOSFET shorts, coil overheats | Heat at the coil | Thermal switch opens the 5 V at about 60 C, without the chip |
+| Thermal switch fails closed | No independent heat cut-out | Thermistor through the IP6808, F1 |
+| Thermal switch fails open | Dock is dead | Safe |
+| R30 (receiver enable) open | N_EN floats, charging may stop | Not a hazard by itself |
 
 ### Residual risks
 
 - Foreign-object detection was tuned by the chip maker for another coil. Metal on the
   dock can get hot. Test it before anyone leaves the dock unattended.
-- The dock's thermal stop (about 47 C, restarts at about 35 C) goes through the IP6808
-  itself. It is not an independent cut-out.
+- The dock thermistor's stop (about 47 C, restarts at about 35 C) goes through the IP6808
+  itself, and the 5 W firmware may not use it. The thermal switch is the independent cut-out,
+  but it senses the coil edge, not a coin in the middle.
 - The HY2112 datasheet says the part is not intended for equipment that affects the human
-  body. Use it for prototypes only.
+  body. Use it for **bench prototypes only**, not in a brush that is sold or given away.
+  Pick another part first.
+- CN3058E with a shorted thermistor: not settled, needs a bench test.
 - The chargers, receiver and coil heat a sealed tube with the cell. Not simulated.
 - The system is not Qi certified, and no EMC test has been done.
 
@@ -176,11 +235,11 @@ protection up to 6, the rest leakage). A full 600 mAh cell lasts over two years.
 | HR8833: both inputs low = coast, both high = brake | Confirmed, datasheet p. 8 |
 | HR8833: sleep low turns the outputs off | Confirmed, with the TI DRV8833 text |
 | HR8833: external 20 kHz PWM | **Not confirmed.** No limit stated; timing figures allow it |
-| HR8833: two bridges in parallel | **Not confirmed** for this part; shown for the TI DRV8833 |
+| HR8833: two bridges in parallel | Confirmed, datasheet p. 11, but drawn with grounded sense pins. **Shared shunt: bench check** |
 | HY2112-BB voltages and 150 mV trip | Confirmed, datasheet p. 6 table 1 |
 | FS8205A resistance and pinout | Confirmed, Tech Public datasheet p. 1 and 2 |
 | CN3058E current formula, end voltage, 6.5 V maximum, TEMP limits | Confirmed |
-| Shorted thermistor stops the CN3058E | **Not confirmed**, calculated |
+| Shorted thermistor stops the CN3058E | **Not settled**, calculated only. Bench test |
 | IP6831 pinout, 5.0 to 5.1 V, 400 mA, OUT maximum 7 V, N_EN levels | Confirmed, V1.13 |
 | IP6831 coil inductance range | **Not confirmed**, not stated |
 | IP6831 output with sudden coil movement | **Not confirmed**, not stated |
@@ -188,7 +247,11 @@ protection up to 6, the rest leakage). A full 600 mAh cell lasts over two years.
 | Hall supply is about 2.67 V at a 2.7 V cell | Calculated |
 | Magnetic field at the sensor | **Not confirmed**, calculated for N35 |
 | IP6808 pinout | Confirmed, datasheet p. 11 |
-| IP6808 "_NF" order code carries the 5 W firmware | **Not confirmed**, ask the supplier |
+| IP6808 "_NF" order code carries the 5 W firmware | **Not confirmed**, probably blank |
+| IP6808 pins 7 and 8 in the 5 W version | **Unknown**, see above |
+| IP6808 thermistor used by the 5 W firmware | **Unknown**, p. 8 says not needed |
+| KSD9700-60 DC rating | **Not stated** by its maker |
+| Running current of both motors under load | **Unmeasured**, no source found |
 | FF-180SH-2282 stall current | **Not confirmed**, no manufacturer datasheet found |
 | Factory accepts 0.4/0.2 mm vias on 4 layers without a surcharge | **Not confirmed** |
 
@@ -196,12 +259,12 @@ protection up to 6, the rest leakage). A full 600 mAh cell lasts over two years.
 
 1. **Start-up:** bridge sleep low, PA12 as input, then read reset cause.
 2. **Asleep:** wake about 20 times a second by timer. PA0 low, wait 100 us, read PA6,
-   PA0 high. Keep PA12 as input or low off the dock (driving it high costs 3 uA).
+   PA0 high, about 0.25 ms in all. Keep PA12 as input or low off the dock (driving it high costs 3 uA).
 3. **Before a start:** not on dock; ID ratio near 50 % (A, 10k) or 25 % (B, 3.3k), anything
    else refused; cell above 3.0 V; cell temperature valid.
 4. **Running:** A in one direction, 20 to 50 kHz PWM, soft ramp. B alternates at 220 to
    360 Hz. Pause every 30 s, stop at 2 min, hard stop at 3 min.
-5. **Stop on:** more than 1.1 to 1.2 A for 0.3 s, cell low, too hot, ID change, dock present.
+5. **Stop on:** 1.25 A at once; more than 0.9 A (A) or 0.8 A (B) for 0.3 s; cell low, too hot, ID change, dock present.
    The bridge needs 2.7 V at its supply pin, so stop slightly above 2.7 V, not below it.
 6. **Charging:** read own thermistor; PA12 high if it is out of range, if the cell passes
    3.8 V, or after 5 h. **Never** pull the charger's TEMP pin low to stop charging.
@@ -211,10 +274,11 @@ protection up to 6, the rest leakage). A full 600 mAh cell lasts over two years.
 
 - Four copper layers and 0.4/0.2 mm vias. Two layers did not route fully at this size.
 - Thermistor pads sit at 18 to 33 mm from the front edge, spread, not in one row.
+- The IP6831 start-up circuit is left out, for space. Only its 10k resistor is fitted.
 - C16 and C17 are X7R, for size and cost. They drift with voltage and temperature.
 
 Heights that matter: cartridge and coil connectors 2.95 mm, push switch (if fitted) 2.0,
-charger 1.75, SOT-23 1.4, 0805 capacitors 1.25, F1 and HR8833 1.2, receiver and controller 0.8.
+charger 1.75, SOT-23 1.4, 0805 capacitors 1.25, 0603 capacitors 1.1 at most, F1 and HR8833 1.2, receiver and controller 0.8.
 All are inside the height profile. In the STEP of the handle the front-left board corner is the origin; the board spans X 0 to 15 and Y 0 to -50 mm. Dock: USB-C 3.2 mm; **it has no 3D model in the STEP**.
 
 ## First power-up

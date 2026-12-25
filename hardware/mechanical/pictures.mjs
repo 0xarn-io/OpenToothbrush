@@ -74,7 +74,7 @@ const shots = {
   ], Object.fromEntries(Object.entries(painted).filter(([b]) => !["Tube (bought)", "Grip", "Handle board"].includes(b))),
   ["--width", "2000", "--height", "760", "--camera", '{"target":[-78,0,0],"yaw":3.0,"pitch":0.45,"distance":128}']],
   "dock-board-in-case": () => ["dock-board-in-case", "dock", [cmd("solid.remove", { bodies: ["Dock board", "Dock lid"] }), dockBoard],
-    { Dock: "color=#5b6770", "Transmitter coil (bought)": "color=#b5651d" },
+    { Dock: "color=#5b6770", "Transmitter coil (bought)": "color=#b5651d", "Thermal switch (bought)": "color=#d64541" },
     ["--width", "1400", "--height", "1000", "--camera", '{"target":[0,0,5],"yaw":2.6,"pitch":-0.9,"distance":120}']],
 };
 const only = process.argv[2];

@@ -1107,6 +1107,30 @@
   {
    "command": "parameters.add",
    "params": {
+    "name": "tsw_l",
+    "expression": "20 mm",
+    "comment": "Dock thermal switch pocket, length"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tsw_w",
+    "expression": "8 mm",
+    "comment": "Dock thermal switch pocket, width"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tsw_h",
+    "expression": "5 mm",
+    "comment": "Dock thermal switch, height limit"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
     "name": "coil_tx_d",
     "expression": "30 mm",
     "comment": "Transmitter coil with ferrite, diameter limit"

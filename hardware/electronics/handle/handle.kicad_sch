@@ -7840,84 +7840,15 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 242.57 31.75 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "0ace6a72-e5a1-48e6-ae4f-4b65ec5ee9b3")
-		(property "Reference" "#PWR035"
-			(at 242.57 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+	(label "N_EN"
+		(at 242.57 31.75 180)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right bottom)
 		)
-		(property "Value" "GND"
-			(at 238.76 31.7499 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" ""
-			(at 242.57 31.75 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 242.57 31.75 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 242.57 31.75 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a76a6607-7481-4bcc-9920-14ad3e7fac9b")
-		)
-		(instances
-			(project "handle"
-				(path "/563f434b-0e73-4052-ab79-c892ac6d4ec5"
-					(reference "#PWR035")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "6d0c0f6e-3b57-4a7a-9a0c-7f2f7f1f9e01")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -9766,7 +9697,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u 10V"
+		(property "Value" "10u 25V"
 			(at 281.94 118.1099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9810,7 +9741,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C19702"
+		(property "LCSC" "C7393892"
 			(at 278.13 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -9859,7 +9790,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u 10V"
+		(property "Value" "10u 25V"
 			(at 387.35 119.3799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9903,7 +9834,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C19702"
+		(property "LCSC" "C7393892"
 			(at 383.54 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -11804,7 +11735,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u 10V"
+		(property "Value" "10u 25V"
 			(at 19.05 151.1299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11848,7 +11779,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C19702"
+		(property "LCSC" "C7393892"
 			(at 15.24 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -14966,7 +14897,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u 10V"
+		(property "Value" "10u 25V"
 			(at 234.95 149.8599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15010,7 +14941,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C19702"
+		(property "LCSC" "C7393892"
 			(at 231.14 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -20909,6 +20840,197 @@
 				)
 			)
 		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 231.14 218.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3f49ddab-0a0e-474f-be62-dd870111a1a8")
+		(property "Reference" "R30"
+			(at 234.95 217.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 234.95 219.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 231.14 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 231.14 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 231.14 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25744"
+			(at 231.14 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "db1cc531-7092-47dd-a297-d4cf08c1156f")
+		)
+		(pin "2"
+			(uuid "ddfe389d-c072-473b-823f-90f5a1d7e5a4")
+		)
+		(instances
+			(project "handle"
+				(path "/563f434b-0e73-4052-ab79-c892ac6d4ec5"
+					(reference "R30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "N_EN"
+		(at 231.14 214.63 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c186d638-1f45-46b6-8a9b-7ce35be510ef")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 231.14 222.25 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9c0c0366-681b-4a63-bedf-33ee1247b20f")
+		(property "Reference" "#PWR056"
+			(at 231.14 228.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 231.14 227.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 231.14 222.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 231.14 222.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 231.14 222.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f1236d5f-55ac-4ac6-8b05-85456fa9915a")
+		)
+		(instances
+			(project "handle"
+				(path "/563f434b-0e73-4052-ab79-c892ac6d4ec5"
+					(reference "#PWR056")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "IP6831 enable: R30 holds N_EN low, so the receiver is on whenever it has power.\nThe maker start-up circuit (IP6831 V1.13 p. 8 fig. 3) is not on this board: no room."
+		(exclude_from_sim no)
+		(at 228.6 208.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "316722d3-0686-4567-9a35-f43f3b0018e9")
 	)
 	(sheet_instances
 		(path "/"

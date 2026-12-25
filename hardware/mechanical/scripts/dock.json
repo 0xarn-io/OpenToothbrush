@@ -1107,6 +1107,30 @@
   {
    "command": "parameters.add",
    "params": {
+    "name": "tsw_l",
+    "expression": "20 mm",
+    "comment": "Dock thermal switch pocket, length"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tsw_w",
+    "expression": "8 mm",
+    "comment": "Dock thermal switch pocket, width"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tsw_h",
+    "expression": "5 mm",
+    "comment": "Dock thermal switch, height limit"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
     "name": "coil_tx_d",
     "expression": "30 mm",
     "comment": "Transmitter coil with ferrite, diameter limit"
@@ -1267,6 +1291,24 @@
    "command": "solid.box",
    "params": {
     "corner": [
+     "-tsw_w/2",
+     "coil_tx_d/2-4 mm",
+     "-1 mm"
+    ],
+    "length": "(tsw_w/2)-(-tsw_w/2)",
+    "width": "(coil_tx_d/2-4 mm+tsw_l)-(coil_tx_d/2-4 mm)",
+    "height": "(dock_h-floor_t-coil_tx_t)-(-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Dock"
+    ],
+    "name": "Dock cut 9"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
      "-dock_d/2-1 mm",
      "-dock_d/2",
      "-1 mm"
@@ -1278,7 +1320,7 @@
     "targets": [
      "Dock"
     ],
-    "name": "Dock cut 9"
+    "name": "Dock cut 10"
    }
   },
   {
@@ -1296,7 +1338,7 @@
     "targets": [
      "Dock"
     ],
-    "name": "Dock cut 10"
+    "name": "Dock cut 11"
    }
   },
   {
@@ -1314,7 +1356,7 @@
     "targets": [
      "Dock"
     ],
-    "name": "Dock cut 11"
+    "name": "Dock cut 12"
    }
   },
   {
@@ -1324,24 +1366,6 @@
     "base": [
      "-24 mm*cos(60 deg)",
      "24 mm*sin(60 deg)",
-     "dock_lid_t-0.1 mm"
-    ],
-    "height": "(dock_lid_t+5 mm)-(dock_lid_t-0.1 mm)",
-    "axis": "Z",
-    "operation": "cut",
-    "targets": [
-     "Dock"
-    ],
-    "name": "Dock cut 12"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "screw_pilot",
-    "base": [
-     "-24 mm*cos(180 deg)",
-     "24 mm*sin(180 deg)",
      "dock_lid_t-0.1 mm"
     ],
     "height": "(dock_lid_t+5 mm)-(dock_lid_t-0.1 mm)",
@@ -1358,6 +1382,24 @@
    "params": {
     "diameter": "screw_pilot",
     "base": [
+     "-24 mm*cos(180 deg)",
+     "24 mm*sin(180 deg)",
+     "dock_lid_t-0.1 mm"
+    ],
+    "height": "(dock_lid_t+5 mm)-(dock_lid_t-0.1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Dock"
+    ],
+    "name": "Dock cut 14"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_pilot",
+    "base": [
      "-24 mm*cos(300 deg)",
      "24 mm*sin(300 deg)",
      "dock_lid_t-0.1 mm"
@@ -1368,7 +1410,7 @@
     "targets": [
      "Dock"
     ],
-    "name": "Dock cut 14"
+    "name": "Dock cut 15"
    }
   },
   {
@@ -1384,7 +1426,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Dock lid",
-    "name": "Dock lid new 15"
+    "name": "Dock lid new 16"
    }
   },
   {
@@ -1402,7 +1444,7 @@
     "targets": [
      "Dock lid"
     ],
-    "name": "Dock lid cut 16"
+    "name": "Dock lid cut 17"
    }
   },
   {
@@ -1420,7 +1462,7 @@
     "targets": [
      "Dock lid"
     ],
-    "name": "Dock lid cut 17"
+    "name": "Dock lid cut 18"
    }
   },
   {
@@ -1438,7 +1480,7 @@
     "targets": [
      "Dock lid"
     ],
-    "name": "Dock lid cut 18"
+    "name": "Dock lid cut 19"
    }
   },
   {
@@ -1454,7 +1496,23 @@
     "height": "(dock_pcb_z+dock_pcb_t)-(dock_pcb_z)",
     "operation": "new",
     "body_name": "Dock board",
-    "name": "Dock board new 19"
+    "name": "Dock board new 20"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-tsw_w/2+0.25 mm",
+     "coil_tx_d/2-3.5 mm",
+     "dock_h-floor_t-coil_tx_t-tsw_h"
+    ],
+    "length": "(tsw_w/2-0.25 mm)-(-tsw_w/2+0.25 mm)",
+    "width": "(coil_tx_d/2-4.5 mm+tsw_l)-(coil_tx_d/2-3.5 mm)",
+    "height": "(dock_h-floor_t-coil_tx_t)-(dock_h-floor_t-coil_tx_t-tsw_h)",
+    "operation": "new",
+    "body_name": "Thermal switch (bought)",
+    "name": "Thermal switch (bought) new 21"
    }
   },
   {
@@ -1470,7 +1528,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Transmitter coil (bought)",
-    "name": "Transmitter coil (bought) new 20"
+    "name": "Transmitter coil (bought) new 22"
    }
   }
  ]

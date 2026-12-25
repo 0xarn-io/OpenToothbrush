@@ -4,8 +4,10 @@ One path from an empty table to a sealed, tested handle with cartridge A
 (Oral-B classic). Nobody has followed it yet. Expect to correct it as you go.
 
 > ## Do not order the circuit boards yet
-> They are drawn but not independently reviewed, and some chip details are
-> unconfirmed. You can do steps 1 to 6 without them.
+> They have had one independent review and were changed after it. Some details are
+> unconfirmed. **The dock's main chip has no confirmed source**: the only version we
+> found for sale probably arrives without its program. You can do steps 1 to 6 without
+> the boards.
 
 > **Do not put this in your mouth, and never charge it unattended.** The
 > [safety plan](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/04-safety-and-waterproofing.md)
@@ -142,15 +144,23 @@ electronics, and run
 3. Build the dock:
    - Trim the USB socket tabs flush with the back of the board. The pocket has no
      room for them.
+   - For a first prototype, a bought 5 V Qi transmitter with metal detection is a
+     cheaper way out. It needs its own housing, because its coil is usually too wide
+     for this dock.
    - Glue the coil to the floor of the cup, ferrite side away from the handle.
      Solder it to the two pads.
+   - Glue the thin thermistor in the open centre of the coil, against the cup floor,
+     before the coil goes in. Wire it to J4 and J5.
+   - Insulate the thermal switch's metal case and glue it in its pocket, touching the
+     coil. Wire it to J6 and J7. Without it the dock has no power.
    - Lay the board in with its parts facing down. Test it. Then cover it with potting
      compound, keeping the USB socket clear.
    - Fit the lid with three M2 screws.
 
 ![The real dock board in its pocket, seen from below](img/dock-board-in-case.png)
 
-The USB socket is missing from this picture because its 3D model is not available.
+The thermal switch is red. The USB socket is missing because its 3D model is not
+available.
 
 **Now run [test stage 3](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/04-safety-and-waterproofing.md#stage-3-electronics-on-the-bench-supply-instead-of-a-cell).**
 Do not fit a cell until it passes.
@@ -160,11 +170,13 @@ Do not fit a cell until it passes.
 1. Push the carrier into the back of the cartridge. Pin it with two pieces of
    1.75 mm filament. The tube keeps them in.
 2. Fit the cell contacts, the spring at the rear. Solder the front one to CELL+ and
-   the rear one to CELL-.
+   the rear one to CELL-. **Keep the CELL+ wire short and
+   insulate all of it.** It comes before the fuse.
 3. Glue the receiver coil to the floor of the tail plug, ferrite side away from the
    dock. The glue must stay under 0.5 mm or it blocks the vent hole.
 4. Tape the two thermistors to the middle of the cell and solder each to its own pads.
-5. Slide in the board. **Put insulating film between it and the cell.**
+5. Slide in the board. **The insulating film between it and the cell is mandatory**,
+   at least 0.1 mm thick. The cell's metal can is its negative side.
 6. Fit the cell with its button at the + mark. Plug in the cartridge.
 7. Grease and fit the O-rings. Slide everything into the tube from the front.
 8. Glue the 4 x 2 mm magnet into the grip, **north pole facing the board**. Cover it
@@ -172,6 +184,8 @@ Do not fit a cell until it passes.
    through grip and tube into the cartridge.
 9. Plug in the coil. Push in the tail plug and lock it with three M2 x 3 grub screws.
 10. Stick the vent patch into its recess.
+11. **Place the handle on the dock once**, and watch it. The protection chip may keep a
+    new cell switched off until it first sees a charger.
 
 ![Section through the closed handle](mechanical/img/section-a.png)
 

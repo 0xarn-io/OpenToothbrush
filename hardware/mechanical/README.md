@@ -61,7 +61,7 @@ for a Bambu X1 Carbon, strength profile, generic PETG:
 | Chassis | 1 h 05 | 8.4 g |
 | Tail plug | 25 min | 5.7 g |
 | Grip | 1 h 42 | 21.5 g |
-| Dock, with support | 1 h 13 | 30.3 g |
+| Dock, with support | 1 h 14 | 30.5 g |
 | Dock lid | 10 min | 6.2 g |
 | Mould A core and cup, once | 27 min | 10.0 g |
 | Mould B core and cup, once | 33 min | 13.2 g |
@@ -106,6 +106,7 @@ for a Bambu X1 Carbon, strength profile, generic PETG:
 | Motor B: 16 x 40 mm, 4 mm shaft | Listed body size; shaft is from a similar motor. It needs tape or adhesive so it cannot turn |
 | Boot shapes and stiffness | Guesses. Test them first |
 | Coils: 16 mm receiver, 30 mm transmitter | Limits set by the space. The boards name coils that fit |
+| Dock thermal switch | Its metal case sits at the coil's edge. It may warm up or upset metal detection. Bench test |
 | Button magnet: 4 x 2 mm | The field at the sensor is calculated, not measured |
 | **Cell gas release** | An 8 mm adhesive membrane vent sits over a 3 mm hole. No good small-quantity source for the patch was found; for prototypes cut one from ePTFE sheet, which has no rating. Gas reaches it along the board slot and the open cell bay. This equalises pressure. **Whether it can relieve a failing cell fast enough is not calculated or tested**, so never charge unattended |
 | **Motor sparks near the cell** | Cartridge A's brushed motor shares the sealed space with the cell, whose gas is flammable if it fails. There is no barrier. Do not run a handle that is hot, smells or was dropped |
