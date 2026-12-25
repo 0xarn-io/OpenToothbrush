@@ -27,10 +27,10 @@ Tags: **[S]** source read by us, **[R]** seen only in search results or a summar
 | Cell fitted backwards | A guard ring stops a flat end touching the front contact | **It needs a button-top cell.** Some 14500 LiFePO4 cells are flat-top [S] and will not connect |
 | Ordinary Li-ion cell fitted | It is only undercharged. Firmware refuses above 3.9 V | A partly charged one still looks normal |
 | Cell vents in a sealed housing | Membrane vent in the tail cap | Flow is neither calculated nor tested. The gas is flammable, mainly hydrogen [R] |
-| Brushed motor sparks near vented gas | Cartridge A's motor shares the sealed space with the cell. The motor is locked out on the dock, and [stops when the controller is hot](#one-thermistor-on-the-cell) | The controller does not measure the cell. A gas barrier has not been studied |
+| Brushed motor sparks near vented gas | Cartridge A's motor shares the sealed space with the cell. The motor is locked out on the charger, and [stops when the controller is hot](#one-thermistor-on-the-cell) | The controller does not measure the cell. A gas barrier has not been studied |
 | Cell slowly emptied in storage | Standby is estimated at 0.2 mA, so a full cell lasts about 3 to 4 months [C]. The protection chip then disconnects | Charge before storing. Recharge a cell found empty only while watching it |
 | Cell rubs on the board | 0.3 mm gap, no exposed pads on the back | Add insulating film at least 0.1 mm thick |
-| Metal object on the dock heats up | Supply current limit | Add a thermal cut-out; do the coin test |
+| Metal object on the Qi pad heats up | The pad's own metal detection, if it has it | Use a Qi-certified pad and do the coin test on the exact model |
 
 **Protection chip.** The charger can reach 3.65 V. These figures are from the [HY2112 datasheet](https://elektrotanya.com/sites/default/files/comment/2020/06/hy2112_hycon.pdf) [S]; trip voltage is ±25 mV.
 
@@ -107,7 +107,7 @@ At 1 m depth, water pushes on a plug with only about 3.4 N, or 6.2 N with the co
 | A button sticks, or water bridges it | Holding OK must never start the motor again, and the 3 min limit must stay. Test with a button held down |
 | Joystick magnet, 6 x 2 mm, comes loose (older handle) | **Seal it completely inside the flexible nub with epoxy.** Pull and bend the nub before use, and stop using it if the TPU tears. A swallowed magnet is dangerous, and two are far worse |
 | Screw or spring comes loose | Screws sit below the surface |
-| Joystick pressed by accident, or by another magnet | The motor is off on the dock by hardware, and stops after 3 min at most. A failed sensor stops it too |
+| Joystick pressed by accident, or by another magnet | The motor is off on the charger by hardware, and stops after 3 min at most. A failed sensor stops it too |
 | The pressure light is wrong | It is a hint, not a protection. It stays dark if the gauge is missing, fails or was never calibrated. It must never change a safety limit. The motor's own stall stop works without it |
 | The gauge's metal strip bends for good or breaks | A hard stop limits how far it bends [not drawn in the final case yet]. After a hard drop, check that the light still reads right on a kitchen scale |
 | Display glass breaks | It is inside the housing. If the housing or glass is cracked, do not use the brush |
@@ -175,13 +175,13 @@ Use a supply with a resistor load across it, so it can absorb charge current. Li
 | Thermistor hot, cold, open, **shorted** | Swap in fixed resistors | The charger stops in all four **by itself**, with the controller held in reset |
 | Controller's own limits | Cool the controller below 5 °C, then warm it above 45 °C while charging. Warm it above 50 °C with the motor running | Charging pauses; the motor stops and does not start again above 44 °C. In the firmware, but not tested on a board |
 | Timer | Shorten it in a test build | Charging stops |
-| Receiver overvoltage | Move the dock coil as close as possible with no load | Charger input stays below 6 V |
+| Receiver overvoltage | Put the brush as close to the pad's coil as possible with no load. Repeat with every pad model | Charger input stays below 6 V |
 | Stall | Hold the shaft | Stops within 0.5 s; protection does not trip; supply does not collapse |
 | Frozen firmware | Halt the main loop in a test build, also with the screen and Bluetooth busy | Motor off by watchdog |
-| Joystick | Unplug or block the sensor while running. Hold a strong magnet near the handle. Set it on the dock and press | Motor stops; no start on the dock |
+| Joystick | Unplug or block the sensor while running. Hold a strong magnet near the handle. Set it on the charger and press | Motor stops; no start on the charger |
 | Strain gauge fault | Unplug the gauge, then short its two signal wires, while running | Light goes dark. Motor, stall stop and time limit work as before |
 | Display fault | Disconnect the display, then short its two data lines | Motor stops, or keeps working normally. Never runs on without control |
-| Coin on the dock | Steel coin, 10 min, watched, on a tile | Coin and dock below 60 °C |
+| Coin on the pad | Steel coin, 10 min, watched, on a tile | Coin and pad below 60 °C |
 
 ### Stage 4. Real cell
 
@@ -214,7 +214,7 @@ Changes marked "brief" are already written into the [design brief](02-design-bri
 | 6 | Vent is required, not optional. The draft CAD already has a 2.5 mm hole and 8 mm patch (now 3 mm and 10 mm); use 3 mm or more if there is room, and confirm gas can get past the cell and coil to reach it | Brief, CAD |
 | 7 | Shaft held by a shoulder or cross-pin, not friction | Brief, CAD |
 | 8 | Insulating film between cell and board; joystick magnet sealed inside its nub | Brief, CAD |
-| 9 | Thermal cut-out in the dock | Brief, dock PCB |
+| 9 | Qi-certified pad that passes the coin test. This replaces the thermal cut-out planned for our own dock | Parts list, bench |
 
 ## Biggest things we do not know
 

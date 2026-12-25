@@ -105,7 +105,7 @@ About 60 g of PETG, an Oral-B classic head, a caliper, and a bench supply with a
 | Silicone tube, 3 x 5 mm, for the boot | After the neck is measured and redrawn |
 | Handle board, chips, receiver coil, charger and [serial adapter](#programming-the-handle-board) | After the leak test, and once the new board is [ready to order](05-bill-of-materials.md#before-ordering-the-board). **The older board without a display is no longer the one to order** |
 | Cell | Last |
-| Our own dock | Not now. Its main chip has no confirmed seller |
+| Our own dock | **Never.** It was dropped on 2026-12-25. Use a [bought Qi pad](05-bill-of-materials.md#qi-pads-and-the-receiver-coil) |
 
 ### Programming the handle board
 
@@ -190,6 +190,5 @@ Stock was read from LCSC on 2026-12-25.
 | R4, 0.080 ohm, 1 W, 1206 | Easy | 2,890 of the first choice | **Second sources:** C48579210 and C50314688. Keep the value at 0.080 ohm |
 | **IP6831 receiver** | **Hard** | Only at LCSC and its sister JLCPCB: 1,674 and 599 | No part has the same pins. Buy spares with the first board. TI's BQ51013B would need a new board layout |
 | **HY2112-BB cell protection** | **Hard** | 2,250 at LCSC. No second maker found | Buy spares. HY2112-CB is a [fallback with limits](../hardware/electronics/README.md#second-sources). **Never fit HY2112-HB:** it trips at the charge voltage. For a brush others will use, pick a different chip with two sellers |
-| **IP6808 dock chip** | **Not available** | No confirmed seller of the right version | Use a bought charger |
 
 The second sources were compared by the board work on paper, from datasheets. Nobody has tried them. A rating is about buying, not quality. Shops change stock daily, so check again before ordering.
