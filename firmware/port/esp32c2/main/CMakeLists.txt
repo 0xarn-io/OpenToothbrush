@@ -10,9 +10,9 @@ idf_component_register(
            esp_hal_gpio esp_hal_ledc esp_rom esp_system esp_timer nvs_flash
   LDFRAGMENTS guard.lf)
 target_compile_options(${COMPONENT_LIB} PRIVATE -Wall -Wextra -Werror)
-# The temperature sensor is on the board, near the charger, and reads warmer than the
-# cell. The charger's own thermistor protects the cell. MEASURE.
-target_compile_definitions(${COMPONENT_LIB} PRIVATE CFG_CHG_T_MAX=55)
+# The charger's own thermistor on the cell comes first. This is a second check with the joystick
+# sensor, which is on the board and usually warmer than the cell while charging. MEASURE.
+target_compile_definitions(${COMPONENT_LIB} PRIVATE CFG_CHG_T_MIN=5 CFG_CHG_T_MAX=45)
 # For a 0.91 inch SSD1306 module on the bench: idf.py -DBENCH_SCREEN=1 build
 if(BENCH_SCREEN)
   target_compile_definitions(${COMPONENT_LIB} PRIVATE SCREEN_SSD1306)

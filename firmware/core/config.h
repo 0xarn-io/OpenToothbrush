@@ -51,7 +51,9 @@
 #define CFG_RUN_T_MIN              0
 #define CFG_RUN_T_MAX             50   /* a brushed motor shares the air with the cell */
 #define CFG_START_T_MAX           44   /* so a stop for heat also waits for cooling */
+#ifndef CFG_CHG_T_MIN
 #define CFG_CHG_T_MIN              2
+#endif
 #ifndef CFG_CHG_T_MAX
 #define CFG_CHG_T_MAX             43   /* cell limit is typically 45 */
 #endif

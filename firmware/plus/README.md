@@ -93,9 +93,11 @@ A paired phone can **read** the last session, the battery and problems. It can't
 - **Motor guard:** the same guard, in a timer interrupt that keeps running while flash is written.
 - **Motor current:** read with averaging instead of in step with the PWM. The board's 100 us filter makes that possible.
 - **"Full":** worked out from the cell voltage, because the charger's own signal isn't wired to the chip. The 5 hour limit stays.
-- **Temperature:** comes from the joystick sensor, on the board and not on the cell. A failed or impossible reading stops the motor and the charge. The
-  charging pause starts at 55 °C instead of 43 °C, because the electronics are warmer than the cell. The charger's own
-  thermistor protects the cell without the chip.
+- **Temperature:** the firmware reads the joystick sensor, which measures **the board and not the cell**. A failed or impossible reading stops the
+  motor and the charge.
+- **Charging too hot or cold:** the charger's own thermistor sits on the cell and comes first, without the chip. As a second check the firmware pauses
+  charging below 5 °C or above 45 °C on the board. While charging, the board is usually warmer than the cell. So the upper limit acts early and may pause a
+  charge that was fine, and the lower one is only a rough check once the board has warmed up. To be measured.
 - **Radio:** off while the motor runs, at 0 dBm (1 mW).
 
 ## To measure on a board
