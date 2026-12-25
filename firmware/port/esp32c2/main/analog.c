@@ -58,3 +58,14 @@ bool analog_read(readings_t *r)
     count++;
     return true;
 }
+
+uint16_t analog_cell_mv(void)
+{
+    int mv, sum = 0;
+    if (!cal_high) return 0;
+    for (int i = 0; i < 16; i++) {
+        if (adc_oneshot_get_calibrated_result(adc, cal_high, CH_CELL, &mv) != ESP_OK || mv < 0) return 0;
+        sum += mv;
+    }
+    return (uint16_t)(sum / 8); /* the pin sees half the voltage */
+}

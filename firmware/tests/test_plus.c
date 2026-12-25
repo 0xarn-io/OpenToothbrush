@@ -105,6 +105,18 @@ static void settings_are_sane(void)
     CHECK_EQ(settings_value(&s, SET_SPEED), 0);
 }
 
+static void when_to_sleep_deeply(void)
+{
+    settings_t s;
+    settings_init(&s);
+    CHECK(!settings_deep_sleep(&s, false, 3300) && settings_deep_sleep(&s, false, 3050));
+    CHECK(!settings_deep_sleep(&s, true, 3050) && !settings_deep_sleep(&s, false, 0));
+    settings_put(&s, SET_DEEP_SLEEP, DEEP_ALWAYS);
+    CHECK(settings_deep_sleep(&s, false, 3300) && !settings_deep_sleep(&s, true, 3300));
+    settings_put(&s, SET_DEEP_SLEEP, DEEP_NEVER);
+    CHECK(!settings_deep_sleep(&s, false, 2900));
+}
+
 static uint32_t run_length(sim_t *s)
 {
     uint32_t t = s->ms;
@@ -240,6 +252,53 @@ static void joystick_wakes(void)
     }
 }
 
+/* Woken from deep sleep, with only what the sensor still knows. */
+static void joystick_after_deep_sleep(void)
+{
+    uint8_t l[3];
+    for (int z = 1250; z <= 1700; z += 25)
+        for (int off = -100; off <= 100; off += 50) {
+            joy_rest(off, 0, z);
+            CHECK(joystick_wake_levels(&joy, l));
+            /* by a press */
+            int in = z * 160 / 100;
+            joystick_restore(&joy, l, (int16_t)(off * 41 / 5), 0);
+            CHECK(joystick_woke_by_press(&joy, (int16_t)(in * 41 / 5)));
+            CHECK(!joystick_woke_by_press(&joy, (int16_t)(z * 41 / 5)));
+            memset(joy_events, 0, sizeof joy_events);
+            joy_field(off, 0, in, 50);
+            CHECK(joy.press.pressed);
+            joy_field(off, 0, z, 100);
+            CHECK(!joy.press.pressed);
+            CHECK_EQ(joy_events[JOY_UP] + joy_events[JOY_DOWN] + joy_events[JOY_LEFT] + joy_events[JOY_RIGHT], 0);
+        }
+    /* by a push to one side, still held */
+    joy_rest(0, 0, 1450);
+    joystick_wake_levels(&joy, l);
+    joystick_restore(&joy, l, 180 * 41 / 5, 0);
+    memset(joy_events, 0, sizeof joy_events);
+    joy_field(180, 0, 1400, 100);
+    joy_field(0, 0, 1450, 100);
+    CHECK_EQ(joy_events[JOY_UP], 1);
+    CHECK_EQ(joy_events[JOY_DOWN], 0);
+}
+
+/* Directions on the board, whichever way up the magnet is fitted. */
+static void joystick_directions(void)
+{
+    for (int flip = -1; flip <= 1; flip += 2) {
+        joy_rest(0, 0, 1450 * flip);
+        joy_field(180 * flip, 0, 1400 * flip, 100);
+        CHECK_EQ(joy.dir, JOY_UP);
+        joy_field(-180 * flip, 0, 1400 * flip, 100);
+        CHECK_EQ(joy.dir, JOY_DOWN);
+        joy_field(0, 180 * flip, 1400 * flip, 100);
+        CHECK_EQ(joy.dir, JOY_RIGHT);
+        joy_field(0, -180 * flip, 1400 * flip, 100);
+        CHECK_EQ(joy.dir, JOY_LEFT);
+    }
+}
+
 void test_plus(void)
 {
     RUN(readings_survive_conversion);
@@ -249,6 +308,9 @@ void test_plus(void)
     RUN(joystick_moves);
     RUN(joystick_drift_and_jam);
     RUN(joystick_wakes);
+    RUN(joystick_after_deep_sleep);
+    RUN(joystick_directions);
+    RUN(when_to_sleep_deeply);
     RUN(settings_are_sane);
     RUN(settings_reach_the_motor);
     RUN(changes_while_brushing);

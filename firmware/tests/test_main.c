@@ -4,12 +4,14 @@ void test_core(void);
 void test_app(void);
 void test_fuzz(void);
 void test_plus(void);
-int main(void)
+void test_ui(const char *pictures);
+int main(int argc, char **argv) /* optional: a folder for pictures of the display */
 {
     test_core();
     test_app();
     test_fuzz();
     test_plus();
+    test_ui(argc > 1 ? argv[1] : 0);
     printf("%d checks, %d failures\n", checks, failures);
     return failures != 0;
 }
