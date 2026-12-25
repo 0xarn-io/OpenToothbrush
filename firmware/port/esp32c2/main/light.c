@@ -11,7 +11,10 @@ void light_wake(void) {}
 #include "board.h"
 #include "driver/spi_master.h"
 #include "esp_check.h"
+#include "esp_attr.h"
 #include "esp_rom_gpio.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 #include "soc/gpio_sig_map.h"
 #include <string.h>
 
