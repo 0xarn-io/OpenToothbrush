@@ -4,6 +4,8 @@ Firmware for the toothbrush handle. Written on 2026-12-25 with no hardware: **it
 
 It follows the [design brief](../docs/02-design-brief.md) (D6, D7) and the [safety plan](../docs/04-safety-and-waterproofing.md).
 
+**Have a board in front of you?** Follow the [first power-up](bring-up.md).
+
 ## What it does
 
 | Situation | Behaviour |
@@ -63,6 +65,8 @@ Each layer works without the ones above it.
 | `port/port.h` | The seven functions a different controller must provide |
 | `port/py32f002a/` | The PY32F002A version. **`board.h` holds the pinout** |
 | `tests/` | PC tests, an emulator test and a register check |
+| `tools/bench_read.py` | Shows the readings of a running board over the debug wires |
+| `bring-up.md` | First power-up and bench tests |
 
 ## Build and test
 
@@ -82,6 +86,8 @@ cmake --build build-arm
 ```
 
 Emulator test, about 20 s: see the top of `tests/emulate.py`. Register check: see the top of `tests/regs_check.c`.
+
+GitHub runs the PC tests, the chip build and the emulator on every pull request that touches the firmware. The finished `firmware.hex` is attached to each run.
 
 For the bench tests in the safety plan, add for example `-DCMAKE_C_FLAGS=-DCFG_CHARGE_MAX_MS=60000u`. Never use such a build on teeth.
 

@@ -6,6 +6,7 @@ bool hall_update(hall_t *h, uint16_t mv, bool rising, uint16_t ms)
     int32_t x = (rising ? (int32_t)mv : 4095 - (int32_t)mv) * 64;
     if (!h->primed) { *h = (hall_t){ .rest_x64 = x, .primed = true }; return false; }
 
+    h->mv = mv;
     int32_t rise = x - h->rest_x64;
     bool now = rise >= (h->pressed ? CFG_HALL_RELEASE_MV : CFG_HALL_PRESS_MV) * 64;
     if (now == h->pressed) {

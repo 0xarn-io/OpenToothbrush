@@ -9,6 +9,7 @@
 #include "types.h"
 typedef struct {
     int32_t rest_x64;  /* learned resting level, mV x 64 */
+    uint16_t mv;       /* last sample, for tools/bench_read.py */
     uint16_t held;     /* ms spent pressed */
     uint16_t since;    /* ms since the level was last adjusted */
     uint8_t agree;

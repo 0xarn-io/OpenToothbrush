@@ -5,14 +5,16 @@ the bridge through the registers it is meant to use. The register behaviour is
 modelled from Puya's header and STM32-style manuals, so this cannot show that a
 real PY32F002A behaves the same way.
 
-  pip install unicorn pyelftools
+  pip install -r tests/requirements.txt
   python tests/emulate.py build-arm/firmware.elf
 """
-import math, struct, sys
+import math, os, struct, sys
 from concurrent.futures import ProcessPoolExecutor
 from elftools.elf.elffile import ELFFile
 from unicorn import Uc, UcError, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS, UC_HOOK_CODE, UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE
 from unicorn.arm_const import *
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import bench_read
 
 RCC, PWR, IWDG, EXTI = 0x40021000, 0x40007000, 0x40003000, 0x40021800
 PA, PB, PF, T1, T16, ADC, LPT = 0x50000000, 0x50000400, 0x50001400, 0x40012C00, 0x40014400, 0x40012400, 0x40007C00
@@ -283,6 +285,23 @@ def dock_and_undock_asleep(elf):
     assert first < 15400 and at[17000][1], first
     return "ok   docked and undocked while asleep; press to motor in %d ms, %d looks at the button" % (first - 15000, c.looks)
 
+def bench_tool(elf):
+    # The bench script must report what the chip model was given.
+    v = bench_read.Variables(elf)
+    def read(c): return bench_read.snapshot(v, c.uc.mem_read)
+    c = Chip(elf)
+    c.run([(500, put("button", True)), (650, put("button", False))], 1600)
+    s = read(c)
+    assert s["state"] == "run" and s["fault"] == 0 and abs(s["cell_mv"] - 3300) < 10, s
+    assert abs(s["motor_ma"] - 300) < 20 and abs(s["duty"] - c.bridge()[1]) < 0.01 and s["zero"] == 5, s
+    assert abs(s["temp_c"] - 25) <= 1 and s["id"] == 2048 and s["charger"] == "off dock", s
+    assert abs(s["hall_mv"] - 1000) < 5 and abs(s["hall_rest"] - 1000) < 5 and not s["pressed"], s
+    c = Chip(elf); c.idr, c.temp = 4095, -5
+    c.run([(500, put("button", True)), (650, put("button", False))], 900)
+    s = read(c)
+    assert s["state"] == "fault" and s["fault"] in (2, 5) and abs(s["temp_c"] + 5) <= 1 and s["id"] == 4095, s
+    return "ok   bench tool reads the right values"
+
 def cartridge_b(elf):
     # Alternates at 260 Hz.
     c = Chip(elf); c.idr = 1016
@@ -320,5 +339,5 @@ def hung_main_loop(elf):
 
 if __name__ == "__main__":
     with ProcessPoolExecutor() as pool:
-        for job in [pool.submit(t, sys.argv[1]) for t in (cartridge_a, dock_and_undock_asleep, cartridge_b, power_cut_while_running, hung_main_loop)]:
+        for job in [pool.submit(t, sys.argv[1]) for t in (bench_tool, cartridge_a, dock_and_undock_asleep, cartridge_b, power_cut_while_running, hung_main_loop)]:
             print(job.result())
