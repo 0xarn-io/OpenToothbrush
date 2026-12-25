@@ -1,4 +1,5 @@
-"""Compare ways to improve the drive, one at a time and together. Writes improve.json, about a minute.
+"""How the present drive was chosen: changes to the first one (commit 3237c9d), one at a time and together.
+Writes improve.json, about a minute.
 
 Every idea is judged without firmware settings: which voltage and current hold 70 swings a second,
 and how fast the brush turns with the cell's whole voltage (never counted above 70).
@@ -12,7 +13,7 @@ import numpy as np
 import drive, mj
 from run import CASES, load
 
-BASE = drive.load_params()
+BASE = drive.load_params(crank_r=1.2, rocker_r=3, link_l=5.5)  # the first drive, with bronze bushes
 SWING = math.degrees(drive.Drive(BASE).swing)
 BALL = 0.01  # assumed: ball bearing, as friction on the shaft's surface, seals and grease included
 
@@ -79,7 +80,7 @@ def slot_run(d, load, r, volts=None, hz=70.0, ms=300, dt=0.002):
 
 def job(a):
     name, over, inputs, attrs, case, how = a
-    d = drive.Drive({**BASE, **{k: v for k, v in over.items() if k != "slot"}}, **inputs)
+    d = drive.Drive({**BASE, **{k: v for k, v in over.items() if k != "slot"}}, **(dict(bush_mu=0.12) | inputs))
     for k, v in attrs.items(): setattr(d, k, getattr(d, k) * v)
     f = load(d, *CASES[case]); law = dict(law="speed", start_hz=70.0) if how == "hold" else dict(law="volts", volts=how)
     if "slot" in over:
@@ -96,7 +97,7 @@ def ideas():
     bigger = sized(1.6, 4.8)
     ball = dict(bush_mu=BALL)
     return {
-        "today": ({}, {}, {}),
+        "first drive": ({}, {}, {}),
         "bigger crank and rocker, same swing": (bigger, {}, {}),
         "smaller swing, 42 degrees": (sized(1.2, 5.5, 42.0), {}, {}),
         "1.5 mm pins instead of 2 mm": (dict(link_pin_d=1.5), {}, {}),
@@ -123,7 +124,7 @@ if __name__ == "__main__":
     for n, (o, i, a) in ideas().items():
         for s, base in sets.items():
             for case, how in (("hard", "hold"), ("hard", 3.2), ("hard", 2.9), ("normal", "hold")):
-                if s != "middle" and (n not in ("today", "bearing in a slotted rocker, no link") and n[1] != ":"): continue
+                if s != "middle" and (n not in ("first drive", "bearing in a slotted rocker, no link") and n[1] != ":"): continue
                 jobs.append((n, o, base | i, a, case, how)); tags.append((n, s, case, how))
     with ProcessPoolExecutor(min(14, os.cpu_count() or 2)) as ex:
         res = list(ex.map(job, jobs, chunksize=2))

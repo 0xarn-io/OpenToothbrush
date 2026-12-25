@@ -27,7 +27,7 @@ for mu, c, word in ((.1, HUE[0], "slippery, 0.1"), (.3, HUE[1], "normal, 0.3"), 
 b.axhline(.9, color=CRIT, lw=1.5, ls="--"); b.text(0, .92, "firmware stop, 0.9 A", color=INK, fontsize=10)
 b.axvline(2.4, color=SOFT, lw=1, ls=":"); b.text(2.45, .06, "2.4 N, where\nOral-B warns", color=SOFT, fontsize=10)
 style(a, "Brush speed, swings a second", "Pressing force, N"); style(b, "Motor current, A", "Pressing force, N")
-a.set_ylim(0, 80); b.set_ylim(0, 1.5)
+a.set_ylim(0, 80); b.set_ylim(0, 1.7)
 for x in (a, b): x.set_xlim(-.2, 7.3); x.set_xticks(range(7))
 a.legend(title="Bristle friction", loc="lower left", frameon=False)
 fig.suptitle("Pressing harder, with the firmware's own voltage control (its current stop switched off here)", x=.01, ha="left", fontsize=14, weight="semibold"); fig.tight_layout()

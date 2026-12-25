@@ -27,7 +27,7 @@ frames = []
 for f in range(48):
     th = 2 * math.pi * f / 48
     fig, axs = plt.subplots(1, 3, figsize=(12, 5), dpi=80)
-    for ax, title, sub in zip(axs, ("Today", "Bigger crank and rocker", "Slotted rocker, no link"),
+    for ax, title, sub in zip(axs, ("First drive", "Now: bigger crank and rocker", "Slotted rocker, no link"),
                               ("crank 1.2 mm, rocker 3.0 mm", f"crank 1.6 mm, rocker {big.R:.1f} mm", "crank 2.27 mm, small ball bearing on its pin")):
         ax.set_xlim(-11, 11); ax.set_ylim(-11, 11); ax.set_aspect("equal"); ax.axis("off")
         ax.set_title(f"{title}\n", fontsize=13); ax.text(0, 11.4, sub, ha="center", color=SOFT)

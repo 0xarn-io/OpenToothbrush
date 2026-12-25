@@ -65,7 +65,7 @@ if __name__ == "__main__":
         add(["jam", "mild", a], pins="loose", jam_at=250, jam_angle=np.radians(a), ms=300, contact_k=100, inputs={"rotor_inertia": 100})
         for n in ("normal", "hard"):
             add(["start", n, a], *CASES[n], law="volts", volts=2.1, start_hz=0, start_angle=np.radians(a) + 1e-9, ms=300)
-    sens = {"seal_torque": (.3, 2), "pins": (.05, .3), "bearings": (.05, .2), "motor_ohm": (1.3, 2.0), "motor_i0": (.05, .15),
+    sens = {"seal_torque": (.3, 2), "pins": (.05, .3), "motor_mu": (.05, .2), "bush_mu": (.005, .03), "motor_ohm": (1.3, 2.0), "motor_i0": (.05, .15),
             "rotor_inertia": (100, 200), "head_inertia": (4, 30), "boot_modulus": (.1, 1.5), "driver_ohm": (.25, .6)}
     for k, vs in sens.items():
         for v in vs:
@@ -74,7 +74,7 @@ if __name__ == "__main__":
     # Changes worth trying.
     q = 6223 / 7500
     tries = {"as designed": {}, "firmware before 5978270": dict(fw_volts=2.1, fw_comp_ohm=1.4, fw_boost_max=.8), "a quicker winding, 7,500 rpm at 3 V": dict(motor_rpm=7500, motor_ohm=1.67 * q * q, motor_i0=.08 / q, fw_volts=2.06 * q, fw_comp_ohm=1.6 * q * q),
-             "less friction in pins and bearings (0.08)": both("pins", .08) | both("bearings", .08), "seal friction 0.3 N mm": dict(seal_torque=.3),
+             "ball bearing in the link, crank end": dict(crank_pin_mu=.01), "seal friction 0.3 N mm": dict(seal_torque=.3),
              "only the frictions of drive-check.md": both("pins", .3) | both("bearings", 0) | dict(seal_torque=0)}
     for k, v in tries.items():
         for n in ("normal", "hard"):

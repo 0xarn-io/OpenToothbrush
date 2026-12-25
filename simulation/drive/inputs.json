@@ -27,7 +27,7 @@
   "steel_density": [0.0079, "material", "Crank, pins and shaft"],
   "pin_mu": [0.15, "assumed", "Greased steel pin in brass, rocker end of the link"],
   "crank_pin_mu": [0.15, "assumed", "The same, crank end"],
-  "bush_mu": [0.12, "assumed", "Shaft in oiled sintered bronze bushes"],
+  "bush_mu": [0.01, "assumed", "Shaft in MR63ZZ ball bearings, grease and shields included. Oiled bronze bushes: 0.12"],
   "motor_mu": [0.12, "assumed", "Motor shaft in its own sintered bearings"],
   "pin_play": [0.1, "CAD", "Hole minus pin, on diameter: build.mjs draws the link holes 0.1 mm larger"],
   "pin_stiffness": [200, "assumed", "N/mm. Link, rocker and motor shaft together; 100 to 300"],
