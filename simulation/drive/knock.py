@@ -13,8 +13,9 @@ import drive, mj
 from run import CASES, load
 
 
-def slot(d, f, gap, k, hz=70.0, ms=400, dt=0.002):
-    """Crank and slotted rocker as two MuJoCo bodies that touch only through the slot walls."""
+def slot(d, f, gap, k, hz=70.0, ms=400, dt=0.002, volts=None, plain=None):
+    """Crank and slotted rocker as two MuJoCo bodies that touch only through the slot walls.
+    plain: friction figure for a bare 2 mm pin sliding in the slot, instead of a ball bearing."""
     p, i = d.p, d.i; r, g, t = p["slot_r"], -p["ob_y"], p["slot_t"]; rb = i["rocker_density"]
     a, b = g - r, g + r
     _, J0 = drive.flat_part([(0, 0, 8), (b, 0, 8)], [((0, 0), (b, 0), 8)], [(q, 0, 5.1) for q in np.linspace(a, b, 60)], t, rb, (0, 0))
@@ -30,7 +31,7 @@ def slot(d, f, gap, k, hz=70.0, ms=400, dt=0.002):
     wf, integ, V, N = w, 2.6, 2.6, 0.0; n = int(ms / dt); log = np.empty((n, 9)); hits = []
     for q in range(n):
         th, ps = x.qpos; wc, wr = x.qvel
-        wf += (wc - wf) * dt / 15; e = w - wf; integ += 0.15 * e * dt; V = integ + 2 * e; amp = (V - d.kt * wc) / d.Rt
+        wf += (wc - wf) * dt / 15; e = w - wf; integ += 0.15 * e * dt; V = volts or integ + 2 * e; amp = (V - d.kt * wc) / d.Rt
         Cx, Cy = r * math.cos(th), r * math.sin(th); vx, vy = -Cy * wc, Cx * wc
         ux, uy = -math.sin(ps), math.cos(ps)  # along the slot
         rho = Cx * ux + (Cy + g) * uy; y = -Cx * uy + (Cy + g) * ux; vy_ = -vx * uy + vy * ux - rho * wr; vs = vx * ux + vy * uy
@@ -41,6 +42,11 @@ def slot(d, f, gap, k, hz=70.0, ms=400, dt=0.002):
         fs = 0.02 * F * sm(vs); a_ = i["crank_pin_mu"] * F * sm(wc - wr)
         x.qfrc_applied[0] = d.kt * amp - (Cx * fy - Cy * fx) - a_ - d.fr_motor * F * sm(wc) - fs * (Cx * uy - Cy * ux)
         x.qfrc_applied[1] = s * F * rho + a_ - d.fr_bush * F * sm(wr)
+        if plain is not None:  # undo the bearing's friction and rub the pin's surface on the wall
+            slip = -plain * F * sm(vs - s * (wc - wr)); fx, fy = slip * ux, slip * uy
+            px, py = Cx - s * uy, Cy + s * ux  # where pin and wall touch
+            x.qfrc_applied[0] += a_ + fs * (Cx * uy - Cy * ux) + px * fy - py * fx - d.fr_motor * (math.hypot(1, plain) - 1) * F
+            x.qfrc_applied[1] += -a_ - (px * fy - (py + g) * fx)
         mujoco.mj_step(m, x); log[q] = q * dt, x.qpos[0], x.qvel[0], amp, x.qpos[1], x.qvel[1], F, F, V
     R = {kk: log[:, j] for j, kk in enumerate("t th w amp psi vpsi fC fQ V".split())} | {"dt": dt}
     last = [v for t_, v in hits if t_ > ms - 5000 / hz]

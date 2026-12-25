@@ -86,6 +86,23 @@ it compares the mechanics and not the firmware. The swing is 48.8 degrees except
 With low or high friction assumed everywhere, C and D still beat A, and A still beats the first drive. The gears and
 quicker winding were only estimated from the same motor size. They hold speed by drawing more current, not less.
 
+## Can it be simpler?
+
+Yes, with the slotted rocker. From `simplify.py`, pressing hard with the cell's whole voltage. "Parts" counts the crank, pins, link,
+rocker, cross-pin, bearings and spacer, "to make" those that cannot be bought or cut from rod:
+
+| Drive | Parts | To make | Current at 70 | Speed, 3.2 V | Speed, 2.9 V |
+|---|---:|---:|---:|---:|---:|
+| Link, 4 ball bearings (in the CAD) | 11 | 4 | 0.65 A | 67 | 56 |
+| Link, 2 bronze bushes | 8 | 3 | 0.73 A | 61 | 50 |
+| **Slot, ball bearing on the crank pin, 2 bronze bushes** | **7** | **2** | **0.61 A** | **70** | **60** |
+| Slot, bare greased pin, 2 bronze bushes | 6 | 2 | 0.65 A | 68 | 57 |
+| The same, but the pin runs dry | 6 | 2 | 0.70 A | 64 | 51 |
+
+The bare pin rubs along the slot instead of rolling, so it should wear faster. How fast is not calculated. The slotted rocker is
+one stepped part, easy to print but harder to make in metal than a flat link. Its return stroke is quicker than its
+forward stroke. Try it on the bench rig before dropping the link.
+
 ## What to measure first
 
 On the [bench rig](../../hardware/first-print.md), measure current at 70 swings a second in this order: motor alone, with the
@@ -103,6 +120,7 @@ linkage, then with a wet brush at 100, 150 and 250 g. The rig has no shaft seal,
 | `run.py` | Runs all cases and writes `results.json`, in under a minute |
 | `improve.py` | Compares changes to the first drive and writes `improve.json` |
 | `knock.py` | Compares knocking in the link and the slotted rocker, writes `knock.json` |
+| `simplify.py` | Compares drives with fewer parts, writes `simplify.json` |
 | `charts.py`, `animate.py`, `compare.py` | Draw the pictures |
 | `params-used.json` | Copy of the CAD sizes behind these results (`params.json` of commit 99bacb2) |
 
@@ -113,7 +131,7 @@ mechanics, not the assumptions.
 ```bash
 pip install -r requirements.txt
 python run.py && python charts.py && python animate.py
-python improve.py && python compare.py && python knock.py
+python improve.py && python compare.py && python knock.py && python simplify.py
 ```
 
 Sizes come from `hardware/mechanical/params.json` when it is there, otherwise from the saved copy.
