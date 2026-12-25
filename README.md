@@ -45,10 +45,10 @@ You can start today with a printer, some PETG and an Oral-B classic head.
 | 1 | **[Print the first plate](hardware/first-print.md).** Its gauge pins show which shaft size fits your head | 56 g of PETG, about 2 h 35 | Yes |
 | 2 | **Test the seals, then run the drive** on the bench | [About €32 of parts](docs/10-first-order.md), plus delivery, and a bench supply | Yes |
 | 3 | **Print the case** and test it for leaks with no electronics inside | Tube, O-rings and a tank of water | Waits for the results of steps 1 and 2 |
-| 4 | **Build the board** and test it without a cell | The handle board | Not yet. The board is drawn, but someone has to [review it](hardware/plus.md#board) before anyone orders it |
+| 4 | **Build the board** and test it without a cell | The handle board | Not yet. The board is drawn, but a review found that its radio trace must be redrawn. [Do not order it](docs/status.md#what-exists) |
 | 5 | **Fit the cell, close it** and pass every [safety test](docs/04-safety-and-waterproofing.md#test-plan) | A LiFePO4 cell and a bought charger | Last |
 
-One brush holds about €57 of parts, or $50 without VAT. The goal is $25, so [we are not there yet](docs/05-bill-of-materials.md#what-this-means-for-the-25-goal). A first build costs about €216 before delivery, because many parts come in packs.
+One brush holds about €57 of parts, or $50 without VAT. The goal is $25, so [we are not there yet](docs/05-bill-of-materials.md#what-this-means-for-the-25-goal). A first build costs about €226 before delivery, because many parts come in packs.
 
 ## Where it stands
 
