@@ -52,7 +52,7 @@ static touch_sample_t measure(void)
         double d = own[p] + film;
         if (p != PAD_DOWN) d += leak * own[PAD_DOWN];
         if (p == PAD_UP) d += leak * own[PAD_LEFT];
-        if (p == PAD_LEFT) d += leak * own[PAD_MID];
+        if (p == PAD_RIGHT) d += leak * own[PAD_MID];
         s.reference[p] = 600;
         s.signal[p] = (uint16_t)(600 + d + dice() % (2 * noise + 1) - noise);
         bool over = s.signal[p] >= 600 + TOUCH_THRESHOLD(p) * (chip_touched & 1u << p ? 3 : 4) / 4;

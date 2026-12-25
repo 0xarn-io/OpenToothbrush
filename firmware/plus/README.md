@@ -208,7 +208,7 @@ A paired phone can **read** the last session, the battery and problems. It can't
     that loses almost nothing, and add 20 %. It is 15 until then, a guess for the 100k resistors. Above about 25, raise the 20 ms between measurements too.
     Then, through the real case: the signal of a finger on each pad, then `touch_scale` and `TOUCH_LEVEL`. Taps and swipes with large and small thumbs, and with wet hands.
     Whether a touch on the down pad also shows as left, up, right or middle, because their lines pass behind it, and the
-    same for left on up, and middle on left. The tests assume 10 %. In the PC tests, swipes start to be missed
+    same for the left pad on up, and the middle pad on right. The tests assume 10 %. In the PC tests, swipes start to be missed
     more often from about 15 %.
     What a resting thumb, toothpaste foam, a wet case and running water do. Noise with the motor running at every speed, and with Bluetooth and charging on.
     Whether both sleep modes end on a touch, whether the chip keeps its settings, whether its unused channels are really outputs (the datasheet contradicts itself), and its standby current (about 26 uA by its datasheet, probably more with the charge delay).
