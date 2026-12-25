@@ -2,11 +2,13 @@
 #define CARTRIDGE_H
 #include "types.h"
 
+#define LEVELS 3u /* gentle, medium, normal */
+
 /* How to drive one cartridge type. */
 typedef struct {
     uint16_t id_code;     /* centre of the ID band */
     drive_mode_t mode;
-    uint16_t motor_mv;    /* average drive; duty is corrected for cell voltage */
+    uint16_t motor_mv[LEVELS]; /* average drive; duty is corrected for cell voltage */
     uint16_t r_comp_mohm; /* adds this times the current, to hold speed under load */
     uint16_t boost_max_mv; /* limit on that addition */
     uint16_t freq_hz;     /* DRIVE_AC */

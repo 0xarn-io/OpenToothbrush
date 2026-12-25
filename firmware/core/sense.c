@@ -45,6 +45,15 @@ int16_t sense_temp_c(uint16_t code)
     return T0 + (int16_t)((N - 1) * STEP);
 }
 
+uint16_t sense_ntc_code(int16_t c)
+{
+    if (c == TEMP_INVALID) return 0;
+    if (c <= T0) return ntc[0];
+    unsigned up = (unsigned)(c - T0), i = up / STEP;
+    if (i >= N - 1) return ntc[N - 1];
+    return (uint16_t)(ntc[i] - (ntc[i] - ntc[i + 1]) * (up % STEP) / STEP);
+}
+
 uint16_t sense_current_ma(uint16_t code, uint16_t zero, uint16_t batt_mv)
 {
     if (code <= zero) return 0;

@@ -8,6 +8,8 @@
 #ifndef CFG_SESSION_MS
 #define CFG_SESSION_MS        120000u  /* two minutes, pauses included */
 #endif
+#define CFG_SESSION_MIN_MS     60000u  /* range the user may choose from */
+#define CFG_SESSION_MAX_MS    150000u  /* must stay below GUARD_MAX_ON_MS */
 #define CFG_QUADRANT_MS        30000u
 #define CFG_PAUSE_MS             400u  /* motor stops briefly at each quadrant */
 #define CFG_RAMP_MS              600u  /* 0 to full drive */

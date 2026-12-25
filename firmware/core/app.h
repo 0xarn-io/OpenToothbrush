@@ -20,6 +20,9 @@ typedef struct {
     int16_t temp_c;
     uint16_t sense_lost;
 
+    uint8_t level;         /* 0..LEVELS-1 */
+    uint32_t session_ms;   /* of this session */
+    uint32_t next_session_ms;
     const cartridge_t *cart;
     tune_t tune;
     uint32_t zero_sum;
@@ -37,5 +40,9 @@ typedef struct {
 } app_t;
 
 void app_init(app_t *a, wake_t wake);
+/* Optional. Without these calls it runs at the highest level for CFG_SESSION_MS. Values
+ * out of range are refused. The level acts at once, the length from the next start. */
+bool app_set_level(app_t *a, uint8_t level);
+bool app_set_session(app_t *a, uint32_t ms);
 void app_step(app_t *a, const in_t *in, out_t *out); /* every 1 ms */
 #endif

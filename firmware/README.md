@@ -62,6 +62,7 @@ Each layer works without the ones above it.
 | Path | Contents |
 |---|---|
 | `core/` | All behaviour, as plain C with no hardware access. `config.h` and `cartridge.c` hold every tunable number |
+| `plus/` | Settings and readings for the version with a display, and [its plan](plus/README.md) |
 | `port/port.h` | The seven functions a different controller must provide |
 | `port/py32f002a/` | The PY32F002A version. **`board.h` holds the pinout** |
 | `tests/` | PC tests, an emulator test and a register check |

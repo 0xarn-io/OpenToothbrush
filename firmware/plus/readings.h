@@ -1,0 +1,25 @@
+/* Turns the display version's readings into the inputs core/ expects. The simple
+ * board measures against the cell voltage, so core/ takes ratios of it. This chip
+ * measures true voltages. */
+#ifndef READINGS_H
+#define READINGS_H
+#include "types.h"
+
+typedef struct {
+    uint16_t cell_mv;   /* 0 if unusable */
+    uint32_t shunt_uv;  /* motor shunt, averaged by the board's filter */
+    uint16_t id_mv;     /* cartridge ID, 10k from the 3.3 V supply */
+    int16_t temp_c;     /* TEMP_INVALID if the sensor failed or is out of date */
+} readings_t;
+
+void readings_to_inputs(const readings_t *r, in_t *in);
+
+/* The TMAG5273's temperature register. Anything outside -20 to 80 C is a fault. */
+int16_t tmag_temp_c(uint16_t raw);
+
+/* The charger's own state isn't wired to the chip, so "full" is worked out from the
+ * cell voltage: it climbs steeply at the end of a charge, then falls back when the
+ * charger stops. */
+typedef struct { uint16_t high_ms, low_ms; uint32_t since_ms; bool topped, done; } charge_watch_t;
+void charge_watch(charge_watch_t *w, bool docked, bool inhibited, uint16_t cell_mv); /* every ms */
+#endif

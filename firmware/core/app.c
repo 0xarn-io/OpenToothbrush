@@ -14,7 +14,22 @@ static void fail(app_t *a, fault_t f) { a->fault = f; a->start_req = false; ente
 
 void app_init(app_t *a, wake_t wake)
 {
-    *a = (app_t){ .state = ST_BOOT, .wake = wake, .temp_c = TEMP_INVALID };
+    *a = (app_t){ .state = ST_BOOT, .wake = wake, .temp_c = TEMP_INVALID,
+                  .level = LEVELS - 1u, .next_session_ms = CFG_SESSION_MS };
+}
+
+bool app_set_level(app_t *a, uint8_t level)
+{
+    if (level >= LEVELS) return false;
+    a->level = level;
+    return true;
+}
+
+bool app_set_session(app_t *a, uint32_t ms)
+{
+    if (ms < CFG_SESSION_MIN_MS || ms > CFG_SESSION_MAX_MS) return false;
+    a->next_session_ms = ms;
+    return true;
 }
 
 static void read_sensors(app_t *a, const in_t *in)
@@ -58,6 +73,7 @@ static void start(app_t *a, const in_t *in)
     a->cart = cartridge_from_id(in->id_code);
     a->low_batt = a->batt_mv < CFG_BATT_LOW_MV;
     a->pressing = false;
+    a->session_ms = a->next_session_ms;
     a->ramp = a->start_t = 0;
     a->hard_n = a->stall_t = a->open_t = a->low_t = a->crit_t = a->env_t = 0;
     a->i_avg = 0;
@@ -115,7 +131,7 @@ static void drive(app_t *a, const in_t *in, drive_t *d)
 
     uint32_t boost = a->i_avg / 16u * a->cart->r_comp_mohm / 1000u;
     if (boost > a->cart->boost_max_mv) boost = a->cart->boost_max_mv;
-    uint32_t duty = (a->cart->motor_mv + boost) * 1000u / a->batt_mv;
+    uint32_t duty = (a->cart->motor_mv[a->level] + boost) * 1000u / a->batt_mv;
     if (duty > 1000u) duty = 1000u;
     d->mode = a->cart->mode;
     d->duty_pm = (uint16_t)(duty * a->ramp / CFG_RAMP_MS);
@@ -212,7 +228,7 @@ void app_step(app_t *a, const in_t *in, out_t *out)
         a->start_req |= pressed;
         /* The guard adds up sessions less than GUARD_OFF_RESET_MS apart. Wait if a
          * full session would not fit in what it has left. */
-        if (a->start_req && a->on_ms + CFG_SESSION_MS < GUARD_MAX_ON_MS) {
+        if (a->start_req && a->on_ms + a->next_session_ms < GUARD_MAX_ON_MS) {
             a->start_req = false;
             start(a, in);
             break;
@@ -229,7 +245,7 @@ void app_step(app_t *a, const in_t *in, out_t *out)
         a->wake = WAKE_BUTTON;
         fault_t f = run_check(a, in);
         if (f) { fail(a, f); break; }
-        if (pressed || a->t >= CFG_SESSION_MS) { enter(a, ST_IDLE); break; }
+        if (pressed || a->t >= a->session_ms) { enter(a, ST_IDLE); break; }
         drive(a, in, &out->drive);
         out->led_red = a->pressing || (a->low_batt && a->t % 1000u < 500u);
         out->led_green = !out->led_red;
