@@ -14,8 +14,8 @@ typedef struct {
 
 void readings_to_inputs(const readings_t *r, in_t *in);
 
-/* The TMAG5273's temperature register. Anything outside -20 to 80 C is a fault. */
-int16_t tmag_temp_c(uint16_t raw);
+/* From the chip's own sensor, in C. Anything outside -20 to 80 is a fault. */
+int16_t chip_temp_c(float measured);
 
 /* The charger's own state isn't wired to the chip, so "full" is worked out from the
  * cell voltage: it climbs steeply at the end of a charge, then falls back when the

@@ -68,3 +68,17 @@ void store_load_calibration(calibration_t *c)
     if (!load("gauge", c, sizeof *c) || !calibration_valid(c)) *c = (calibration_t){ 0 };
 }
 void store_save_calibration(const calibration_t *c) { save("gauge", c, sizeof *c); }
+
+void store_load_touch(touch_store_t *t) { if (!load("touch", t, sizeof *t)) *t = (touch_store_t){ 0 }; }
+void store_save_touch(const touch_store_t *t) { save("touch", t, sizeof *t); }
+
+bool store_load_lock(void)
+{
+    uint8_t on;
+    return load("lock", &on, sizeof on) && on;
+}
+void store_save_lock(bool on)
+{
+    uint8_t v = on;
+    save("lock", &v, sizeof v);
+}
