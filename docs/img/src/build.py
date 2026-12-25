@@ -1,6 +1,6 @@
 """Draws the README pictures: sets the pages in Chrome, renders the bench rig and joins the animation.
 
-layout.png is the CAD layout model with its background cut away. Replace it when the new case is drawn.
+main.jpg and cutaway.jpg are renders of the draft handle. Replace them when the design changes.
 
     pip install pillow
     python build.py
@@ -15,7 +15,7 @@ from PIL import Image
 HERE = Path(__file__).parent
 TMP = HERE / "tmp"
 CHROME = os.environ.get("CHROME", "C:/Program Files/Google/Chrome/Application/chrome.exe")
-PAGES = {"hero": (1600, 760, 2), "anatomy": (1600, 500, 2)}
+PAGES = {"hero": (1600, 666, 1.5), "inside": (1600, 666, 1.5)}
 
 
 def shoot(page, w, h, scale, out, query=""):
@@ -29,7 +29,7 @@ def page(name):
     w, h, scale = PAGES[name]
     raw = TMP / f"page-{name}.png"
     shoot(name, w, h, scale, raw)
-    Image.open(raw).save(HERE.parent / f"{name}.png", optimize=True)
+    Image.open(raw).convert("RGB").save(HERE.parent / f"{name}.jpg", quality=92)
 
 
 def animation():
