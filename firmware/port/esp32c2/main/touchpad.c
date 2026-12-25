@@ -27,6 +27,7 @@
 #define SENCTRL   0x0E00
 #define PAD_ON    0x01
 #define LOW_POWER 0x80
+#define CSD       0x0F00
 #define THRESHOLD 0x1200
 #define DEVCTRL   0x1F00
 #define LUMPCONF0 0x2000
@@ -49,7 +50,10 @@ static const uint8_t channel[PADS] = { [PAD_UP] = 0, [PAD_DOWN] = 2, [PAD_LEFT] 
 #define UNUSED   (1u << 1 | 1u << 6 | 1u << 7 | 1u << 8 | 1u << 9 | 1u << 10)
 
 /* Change VERSION with anything the chip has to store, thresholds included. */
-#define VERSION 2
+#define VERSION 3
+/* Extra time for the pads to charge through their 100k, six more clocks of 1 us for each step. MEASURE: tune it down from 30, as the datasheet says (3.3.5). One channel takes
+ * (30 + 6 * 15 + 15) * 16 us = 2.2 ms, so all six fit in the 20 ms below; 30 would not. */
+#define CHARGE_DELAY 15
 static const struct { uint16_t reg; uint8_t value; } config[] = {
     { 0x1600, 20 },   /* ms between measurements */
     { 0x1602, 100 },  /* the same while asleep */
@@ -105,6 +109,12 @@ static void sensor_controls(uint8_t control[16])
     for (int i = 0; i < PADS; i++) control[channel[i]] = PAD_ON;
     control[LUMP] = PAD_ON | LOW_POWER;
 }
+static void charge_delays(uint8_t delay[16])
+{
+    for (int i = 0; i < 16; i++) delay[i] = 0;
+    for (int i = 0; i < PADS; i++) delay[channel[i]] = CHARGE_DELAY;
+    delay[LUMP] = CHARGE_DELAY;
+}
 static uint16_t lump_mask(void)
 {
     uint16_t mask = 0;
@@ -120,6 +130,9 @@ static bool write_config(void)
     /* The datasheet says both that 1 in DIR is an output (3.10) and that it is an input (4.2.24). With OUT at 0,
      * a wrong guess only leaves these pins as open as they were. MEASURE. */
     if (!put16(GPIO_OUT, 0) || !put16(GPIO_DIR, UNUSED) || !put16(GPIO_PIN, UNUSED)) return false;
+    uint8_t delay[16];
+    charge_delays(delay);
+    if (!put(CSD, delay, 16)) return false;
     for (int i = 0; i < PADS; i++) {
         uint8_t t = TOUCH_THRESHOLD(i);
         if (!put(THRESHOLD + channel[i], &t, 1)) return false;
@@ -140,6 +153,9 @@ static bool config_matches(void)
     sensor_controls(want);
     if (!get(SENCTRL, got, 16)) return false;
     for (int i = 0; i < 16; i++) if ((got[i] ^ want[i]) & (PAD_ON | LOW_POWER)) return false;
+    charge_delays(want);
+    if (!get(CSD, got, 16)) return false;
+    for (int i = 0; i < 16; i++) if (got[i] != want[i]) return false;
     if (!holds16(LUMPCONF0, lump_mask())) return false;
     if (!holds16(GPIO_OUT, 0) || !holds16(GPIO_DIR, UNUSED) || !holds16(GPIO_PIN, UNUSED)) return false;
     for (unsigned i = 0; i < CONFIGS; i++)

@@ -204,8 +204,10 @@ A paired phone can **read** the last session, the battery and problems. It can't
 11. Motor current in the air and on teeth, at every speed. One calibration has to fit them all, or it needs one for each speed.
 12. Standby current of the light and the amplifier. Their datasheets say at most 1 uA each.
 13. The display module: its supply behind its own regulator with every dot lit, its standby current, and whether it comes back after a short dip.
-14. The touch pads, through the real case: the signal of a finger on each pad, then `touch_scale` and `TOUCH_LEVEL`. Taps and swipes with large and small thumbs, and with wet hands.
+14. The touch pads. First the charge delay, `CHARGE_DELAY` in `touchpad.c`: compare the signal of a finger at 30, 25, 20, 15, 10, 5 and 0, take the lowest
+    that loses almost nothing, and add 20 %. It is 15 until then, a guess for the 100k resistors. Above about 25, raise the 20 ms between measurements too.
+    Then, through the real case: the signal of a finger on each pad, then `touch_scale` and `TOUCH_LEVEL`. Taps and swipes with large and small thumbs, and with wet hands.
     What a resting thumb, toothpaste foam, a wet case and running water do. Noise with the motor running at every speed, and with Bluetooth and charging on.
-    Whether both sleep modes end on a touch, whether the chip keeps its settings, whether its unused channels are really outputs (the datasheet contradicts itself), and its standby current (about 26 uA by its datasheet).
+    Whether both sleep modes end on a touch, whether the chip keeps its settings, whether its unused channels are really outputs (the datasheet contradicts itself), and its standby current (about 26 uA by its datasheet, probably more with the charge delay).
     Whether its supply stays above 3.0 V when the motor starts: below that it restarts, which stops the motor.
 15. How warm the motor bridge, the motor and the cell get: a full session pressed just below the 0.9 A limit, and several jams in a row.
