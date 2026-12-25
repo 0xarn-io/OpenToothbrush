@@ -246,7 +246,7 @@ static void every_text_fits(void)
     for (unsigned i = 0; i < SET_COUNT; i++)
         {
         CHECK(fits(setting_defs[i].name));
-        for (int o = 0; o < SET_OPTIONS; o++) CHECK(fits(setting_defs[i].option[o]));
+        for (unsigned o = 0; o < SET_OPTIONS; o++) CHECK(fits(setting_defs[i].option[o]));
     }
     CHECK_EQ(ui_bars(0), 0);
     CHECK_EQ(ui_bars(3340), BARS);
