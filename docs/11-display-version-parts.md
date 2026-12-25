@@ -64,7 +64,7 @@ Arnau asked for a light that shows whether you press right. A strain gauge measu
 | RGB LED, two | WS2812B-2020-V6, [C52917434](https://www.lcsc.com/product-detail/C52917434.html), 766,255 in stock | $0.46 for five | WS2812C-2020-V6, [C55109522](https://www.lcsc.com/product-detail/C55109522.html), $0.10. Dimmer |
 | Gauge amplifier | NAU7802SGI, [C2614351](https://www.lcsc.com/product-detail/C2614351.html), 1,746 in stock | $1.95 | None with the same pins found |
 | Strain gauge | BF350-3EB, full bridge, 350 ohm, [AliExpress](https://es.aliexpress.com/item/1005010445048863.html) | €8.06 for five | [BF350-3AA](https://es.aliexpress.com/item/4001224750880.html), a single gauge, €2.15 for five |
-| Strip that bends | Aluminium flat bar, 10 x 2 mm | €2.19 for 1 m, from search | |
+| Strip that bends | Aluminium flat bar, 10 x 2 mm, 21 mm long | [€2.19 for 1 m](https://www.leroymerlin.es/productos/plano-de-aluminio-gris-alt-0-2-x-an-1-x-l-100-cm-80109372.html) at Leroy Merlin | Any bar of 6060, 6063 or 6082, T5 or T6 |
 
 ### LED
 
@@ -85,6 +85,8 @@ Arnau asked for a light that shows whether you press right. A strain gauge measu
 - **Size:** 9.2 x 7.7 mm, with four grids of 2.25 x 2.65 mm, by the [maker's catalogue](http://www.htc-sensor.com/uploadfile/download/20172171455151802.pdf), page 8. The 3EB-A has the same size but different pads, and shops mix the two names.
 - **One gauge is enough.** Two of its grids lie along the strip and two across, so it needs no extra resistors, and most of the temperature drift cancels.
 - **Glue it to metal, not to PETG.** Plastic slowly gives way under load, so the zero would drift.
+- **Do not use soft pure aluminium (1050).** At the hard stop the strip sees about 107 MPa, by calculation. A [metal dealer's table](https://alsimet.es/es/aluminio/pletina-de-aluminio) gives 20 MPa before 1050 bends for good, 160 for 6060 T6, 175 for 6063 T5 and 255 for 6082 T6. Leroy Merlin does not state the alloy of its bar.
+- **Check an unmarked bar before gluing.** Fit the strip, press it against its stop ten times, and see if it is still straight against a steel rule. *Our suggestion, not tried.* Once the gauge is on, its zero reading must come back after the same test.
 - **The single BF350-3AA** needs two or four pieces, or matching resistors.
 - **Ready-made load cells do not fit.** The small [TAL221](https://www.antratek.com/load-cell-500g-straight-bar-tal221) is 47 x 12 x 6 mm. A cheap 1 kg bar is still useful for checking the gauge on a desk.
 

@@ -40,7 +40,7 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 | 22 | TPU filament for the joystick and the thermistor's plug, 1 g | 1 g | 0.05 | 12.00 | Any. A small spool or a sample is enough | Estimate |
 | 23 | Dark strip over the display, 12.6 x 55.5 x 1 mm, smoked acrylic or polycarbonate, and 0.2 mm double-sided tape. **We found no 1 mm smoked sheet for sale in Spain in a small size.** [Another way](#the-dark-strip) | 1 | 0.30 | 10.00 | Not found yet | Estimate |
 | 24 | Strain gauge, full bridge, 350 ohm, [BF350-3EB](11-display-version-parts.md#pressure-light-and-strain-gauge) | 1 | 1.61 | 8.06 | [AliExpress](https://es.aliexpress.com/item/1005010445048863.html), pack of 5 | Listed |
-| 25 | Aluminium flat bar, 10 x 2 mm, 1 m. A short piece carries the gauge | 1 | 0.10 | 2.19 | [Leroy Merlin](https://www.leroymerlin.es/productos/plano-de-aluminio-gris-alt-0-2-x-an-1-x-l-100-cm-80109372.html) | Search |
+| 25 | Aluminium flat bar, 10 x 2 mm, 1 m. A 21 mm piece carries the gauge. The shop does not state the alloy, so [check it](11-display-version-parts.md#gauge-and-strip) | 1 | 0.10 | 2.19 | [Leroy Merlin](https://www.leroymerlin.es/productos/plano-de-aluminio-gris-alt-0-2-x-an-1-x-l-100-cm-80109372.html) | Listed |
 | 26 | Thin superglue for the strain gauge | 1 drop | 0.05 | 3.00 | Any hardware shop | Estimate |
 | | **Total** | | **61.16** | **243.17** | | |
 

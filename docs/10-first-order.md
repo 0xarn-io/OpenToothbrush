@@ -166,7 +166,7 @@ The first build then costs **about €242** before delivery, or **about €185**
 | Plain motor, FF-180SH-2290 | Medium | Several AliExpress sellers at €4 to €5. No Spanish shop found at a similar price | Match the winding number, not the advertised speed |
 | Crank and rocker | Easy | Printed and glued, with a bought bearing and pin | **The older drive with metal parts is still drawn in the handle.** It is replaced if the [rig test](../hardware/home-build.md) goes well |
 | Strain gauge BF350-3EB, full bridge | Medium | Several AliExpress sellers, about €8 for five. No Spanish shop found | [Single gauges](11-display-version-parts.md#pressure-light-and-strain-gauge) are cheaper, but need more wiring |
-| Aluminium flat bar, 10 x 2 mm | Easy | Leroy Merlin, from search | None |
+| Aluminium flat bar, 10 x 2 mm | Easy | €2.19 at Leroy Merlin, but the shop does not state the alloy | A bar sold as [6060, 6063 or 6082](11-display-version-parts.md#gauge-and-strip), hardened to T5 or T6 |
 | **Vent patch, 10 mm** | **Hard** | The case now takes this more common size. The only pack found has 100 pieces | Use cut ePTFE sheet for prototypes. It has no waterproof rating |
 | **Casting silicone** | **Hard** | Easy to find, but the food-grade kit is 2 kg for one 10 g boot | Planned: a piece of bought silicone tube. Not proven yet |
 | 14500 LiFePO4 cell, button top | Medium | Two German shops. No Spanish shop with confirmed stock | Keep it. A flat 14500 or an ordinary 3.7 V cell is **not** a substitute |
