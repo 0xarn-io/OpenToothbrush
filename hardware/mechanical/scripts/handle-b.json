@@ -3300,6 +3300,56 @@
   {
    "command": "solid.cylinder",
    "params": {
+    "diameter": "cell_d",
+    "base": [
+     0,
+     "cell_y",
+     "z_cell-cell_len+1 mm"
+    ],
+    "height": "(z_cell-1 mm)-(z_cell-cell_len+1 mm)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Cell 14500 (bought)",
+    "name": "Cell 14500 (bought) new 107"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "5.5 mm",
+    "base": [
+     0,
+     "cell_y",
+     "z_cell-1.5 mm"
+    ],
+    "height": "(z_cell)-(z_cell-1.5 mm)",
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Cell 14500 (bought)"
+    ],
+    "name": "Cell 14500 (bought) join 108"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "coil_rx_d",
+    "base": [
+     0,
+     0,
+     "-tube_len-tail_cap+floor_t"
+    ],
+    "height": "(-tube_len-tail_cap+floor_t+coil_rx_t)-(-tube_len-tail_cap+floor_t)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Receiver coil (bought)",
+    "name": "Receiver coil (bought) new 109"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
     "diameter": "grip_od",
     "base": [
      0,
@@ -3310,7 +3360,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Grip",
-    "name": "Grip new 107"
+    "name": "Grip new 110"
    }
   },
   {
@@ -3328,7 +3378,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip join 108"
+    "name": "Grip join 111"
    }
   },
   {
@@ -3346,7 +3396,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 109"
+    "name": "Grip cut 112"
    }
   },
   {
@@ -3364,7 +3414,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 110"
+    "name": "Grip cut 113"
    }
   },
   {
@@ -3382,7 +3432,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 111"
+    "name": "Grip cut 114"
    }
   },
   {
@@ -3400,7 +3450,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 112"
+    "name": "Grip cut 115"
    }
   },
   {
@@ -3418,7 +3468,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 113"
+    "name": "Grip cut 116"
    }
   },
   {
@@ -3436,7 +3486,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 114"
+    "name": "Grip cut 117"
    }
   },
   {
@@ -3458,7 +3508,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip join 115"
+    "name": "Grip join 118"
    }
   },
   {
@@ -3480,7 +3530,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 116"
+    "name": "Grip cut 119"
    }
   },
   {
@@ -3502,7 +3552,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 117"
+    "name": "Grip cut 120"
    }
   },
   {
@@ -3524,7 +3574,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 118"
+    "name": "Grip cut 121"
    }
   },
   {
@@ -3546,7 +3596,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 119"
+    "name": "Grip cut 122"
    }
   },
   {
@@ -3568,41 +3618,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 120"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "cell_d",
-    "base": [
-     0,
-     "cell_y",
-     "z_cell-cell_len+1 mm"
-    ],
-    "height": "(z_cell-1 mm)-(z_cell-cell_len+1 mm)",
-    "axis": "Z",
-    "operation": "new",
-    "body_name": "Cell 14500 (bought)",
-    "name": "Cell 14500 (bought) new 121"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "5.5 mm",
-    "base": [
-     0,
-     "cell_y",
-     "z_cell-1.5 mm"
-    ],
-    "height": "(z_cell)-(z_cell-1.5 mm)",
-    "axis": "Z",
-    "operation": "join",
-    "targets": [
-     "Cell 14500 (bought)"
-    ],
-    "name": "Cell 14500 (bought) join 122"
+    "name": "Grip cut 123"
    }
   },
   {
@@ -3618,23 +3634,7 @@
     "height": "(z_pcb)-(z_pcb-pcb_len)",
     "operation": "new",
     "body_name": "Handle board",
-    "name": "Handle board new 123"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "coil_rx_d",
-    "base": [
-     0,
-     0,
-     "-tube_len-tail_cap+floor_t"
-    ],
-    "height": "(-tube_len-tail_cap+floor_t+coil_rx_t)-(-tube_len-tail_cap+floor_t)",
-    "axis": "Z",
-    "operation": "new",
-    "body_name": "Receiver coil (bought)",
-    "name": "Receiver coil (bought) new 124"
+    "name": "Handle board new 124"
    }
   }
  ]

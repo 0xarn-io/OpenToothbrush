@@ -1,5 +1,9 @@
 # Mechanical design, v0.1
 
+> **We are building the [handle with a display and a joystick](../plus.md)**, `handle-plus` in the files here. It has its own
+> motor holder, chassis, tube length and grip. The pictures and the A and B handles below are the earlier one-button
+> version. Neck, drive, seals, tail plug, charger ring and dock are shared.
+
 One handle, two swappable cartridges, and a dock. Nothing has been printed,
 assembled or tested. Read the [build guide](../build-guide.md) before
 ordering any circuit board.
@@ -32,7 +36,7 @@ space every cartridge must fit is in [interface.md](../interface.md#cartridge-sp
 | `build.mjs` | Builds everything with SolidCraft |
 | `dfm.mjs` | Checks each printed part for overhangs, bridges and thin walls |
 | `check.mjs` | Checks fits, sizes, overhangs, and cartridge A through a full motor turn |
-| `params-plus.json` | Extra sizes for the [version with a display and joystick](../plus.md) |
+| `params-plus.json` | Extra sizes for the [handle with a display and joystick](../plus.md) |
 | `drive-check.mjs` | Calculates the crank drive's forces, current and wear. Results in [drive-check.md](drive-check.md) |
 | `pictures.mjs` | Draws the pictures in `hardware/img` and the sections above |
 | `design/*.sc` | SolidCraft designs, parameters included |

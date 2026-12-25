@@ -13,7 +13,7 @@ const run = async (file, commands) => {
 };
 let failed = 0;
 const check = (ok, what) => { if (!ok) failed++; console.log(`${ok ? "pass" : "FAIL"}  ${what}`); };
-const bodiesWanted = { "handle-a": 22, "handle-b": 15, "handle-plus": 27, dock: 5, "charger-ring": 1, "bench-rig": 15, "bench-rig-slot": 14, "crank-gauge": 1, "metal-parts": 3, "fit-tests": 3, "mould-a": 2, "mould-b": 2, "gauge-a": 5, "gauge-b": 9 };
+const bodiesWanted = { "handle-a": 22, "handle-b": 15, "handle-plus": 29, dock: 5, "charger-ring": 1, "bench-rig": 15, "bench-rig-slot": 14, "crank-gauge": 1, "metal-parts": 3, "fit-tests": 3, "mould-a": 2, "mould-b": 2, "gauge-a": 5, "gauge-b": 9 };
 // Silicone is modelled unstretched, so it overlaps what it grips.
 const meant = new Set(["Boot B (silicone)|Front B", "Boot B (silicone)|Shaft end", "Boot A (silicone)|Neck A", "Boot A (silicone)|Shaft A"]);
 const box = {}, tubes = {};
@@ -27,7 +27,7 @@ for (const [n, file] of files.entries()) {
   check(m.bodies.length === bodiesWanted[file] && m.bodies.every((b) => b.closed), `${file}: ${m.bodies.length} closed bodies, expected ${bodiesWanted[file]}`);
   const clash = i.interferences.map((x) => [x.a, x.b].sort().join("|")).filter((p) => !meant.has(p));
   check(clash.length === 0 && !(i.unchecked ?? []).length, `${file}: no unintended overlap ${clash.join(", ")}`);
-  for (const b of m.bodies) { box[b.name] = b.bbox; if (b.name.startsWith("Tube")) tubes[file] = b.bbox; }
+  for (const b of m.bodies) { box[b.name] ??= b.bbox; if (b.name.startsWith("Tube")) tubes[file] = b.bbox; }
   Object.keys(prints[file]).forEach((body, j) => {
     const o = overhangs[j];
     if (o.total_area_mm2 > 20) console.log(`info  ${body}: ${o.total_area_mm2.toFixed(0)} mm2 steeper than 45 degrees as printed`);

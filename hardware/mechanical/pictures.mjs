@@ -25,6 +25,7 @@ const step = (path, matrix) => cmd("file.insert_step", { path: join(here, path),
 const layDown = (bodies) => cmd("solid.move", { bodies, axis: [0, 1, 0], origin: [0, 0, 0], angle: 90 });
 // Where the real boards sit in the handle (laid down) and in the dock.
 const handleBoard = step("../electronics/handle/handle.step", [[0, 1, 0, -77.3], [0, 0, 1, 4.69], [1, 0, 0, -7.5], [0, 0, 0, 1]]);
+const plusBoard = step("../electronics/handle-plus/handle-plus.step", [[0, 1, 0, -73.3], [0, 0, 1, 4.69], [1, 0, 0, -7.5], [0, 0, 0, 1]]);
 const dockBoard = step("../electronics/dock/dock.step", [[1, 0, 0, -129.5], [0, -1, 0, -110], [0, 0, -1, 8.4], [0, 0, 0, 1]]);
 
 async function shoot(name, design, commands, looks, args) {
@@ -62,18 +63,39 @@ const alone = (letter, looks) => {
   return [`cartridge-${letter}`, `handle-${letter}`, [cmd("solid.remove", { bodies: handleParts }), layDown(keep)],
     Object.fromEntries(keep.map((b) => [b, `color=${looks[b]}`])), ["--width", "1800", "--height", "900", "--camera", '{"target":[-8,0,0],"yaw":3.6,"pitch":0.6,"distance":135}']];
 };
-// The version with a display and a joystick, whole and cut open.
-const plusColors = { ...Object.fromEntries(Object.entries(colors).filter(([b]) => !["Grip", "Handle board"].includes(b))),
-  "Grip plus": colors.Grip, "Handle board plus": colors["Handle board"], "Display (bought)": "#111418", "Display frame": "#e8d9b0", Joystick: "#d64541", "Joystick magnet (bought)": "#c0c6cc", "Joystick seat": "#f4b27a" };
-// The tube is clear but drawn solid, so the picture shows the lit dots on the tube's surface.
-const lit = (h) => cmd("solid.box", { corner: ["-1.6 mm", "tube_od/2-0.05 mm", "z_oled_r+2.27 mm"], length: 3.2, width: h, height: 17.3, operation: "new", body_name: "Screen" });
+// The version with a display and a joystick, whole, cut open and without its tube.
+const plusColors = { ...Object.fromEntries(Object.entries(colors).filter(([b]) => !["Grip", "Handle board", "Cartridge A", "Chassis", "Tube (bought)", "Tail plug", "Neck A", "Boot A (silicone)"].includes(b))),
+  "Cartridge plus": "#e8833a", "Neck A": "#e8833a", "Boot A (silicone)": "#3a3f45", "Chassis plus": colors.Chassis, "Tail plug": "#e4e1d8", "Tube plus (bought)": colors["Tube (bought)"], "Grip plus": "#e4e1d8", "Dark strip": "#0c0d10",
+  "Handle board plus": colors["Handle board"], "Display (bought)": "#111418", Joystick: "#e8833a", "Joystick magnet (bought)": "#c0c6cc", "Joystick seat": "#f4b27a", "Thermistor (bought)": "#222222", "Thermistor plug": "#d64541" };
+const paint = (looks) => Object.fromEntries(Object.entries(looks).map(([b, c]) => [b, `color=${c}`]));
+// What the screen may show: 84 % and a bar, upright when the head points up. Drawn on the strip's surface.
+function lit() {
+  const out = [], put = (x0, x1, z0, z1) => out.push(cmd("solid.box", { corner: [`${x0} mm`, "face_y-0.02 mm", `z_oled-oled_lit0-(${z1}) mm`], length: x1 - x0, width: 0.08, height: z1 - z0, operation: "new", body_name: `Lit ${out.length}` }));
+  const w = 2.2, h = 4.2, t = 0.55, seg = { a: [0, h - t, w, h], d: [0, 0, w, t], g: [0, h / 2 - t / 2, w, h / 2 + t / 2], b: [w - t, h / 2, w, h], c: [w - t, 0, w, h / 2], f: [0, h / 2, t, h], e: [0, 0, t, h / 2] };
+  for (const [cx, on] of [[1.35, "abcdefg"], [-1.35, "fgbc"]]) for (const k of on) { const [a, b, c, e] = seg[k]; put(cx + w / 2 - c, cx + w / 2 - a, 1 + h - e, 1 + h - b); }
+  for (let n = 0; n < 9; n++) put(-2.4, 2.4, 9 + n * 1.3, 9.85 + n * 1.3);
+  return out;
+}
+const litLooks = Object.fromEntries(Array.from({ length: 20 }, (_, n) => [`Lit ${n}`, "color=#eef6ff"]));
+const plusOuter = ["Tube plus (bought)", "Grip plus", "Dark strip", "Joystick", "Joystick magnet (bought)", "Joystick seat"];
+// Standing, head up, with a plain stand-in for the bought head. The background is transparent.
+const plusStanding = (name, yaw) => [name, "handle-plus", [...lit(),
+  cmd("solid.cylinder", { diameter: 9, base: [0, -5.5, 15.4], axis: "Z", height: 56, operation: "new", body_name: "Head" }),
+  cmd("solid.cylinder", { diameter: 13, base: [0, -8.5, 76], axis: [0, 1, 0], height: 6, operation: "new", body_name: "Head disc" }),
+  cmd("solid.cylinder", { diameter: 11, base: [0, -2.5, 76], axis: [0, 1, 0], height: 8, operation: "new", body_name: "Bristles" })],
+{ ...paint(plusColors), ...litLooks, Head: "color=#f4f6f8", "Head disc": "color=#f4f6f8", Bristles: "color=#7fb8e6" },
+["--width", "700", "--height", "1800", "--transparent", "--camera", JSON.stringify({ target: [0, 0, -45], yaw, pitch: yaw === Math.PI ? 0 : 0.2, distance: 335 })]];
 const shots = {
-  "plus-front": () => ["plus-front", "handle-plus", [lit(0.2), layDown([...Object.keys(plusColors), "Screen"])],
-    { ...Object.fromEntries(Object.entries(plusColors).map(([b, c]) => [b, `color=${c}`])), Screen: "color=#7fd4ff" },
-    ["--width", "2000", "--height", "760", "--camera", '{"target":[-52,0,0],"yaw":3.0,"pitch":0.45,"distance":190}']],
+  "plus-front": () => plusStanding("plus-front", Math.PI),
+  "plus-angle": () => plusStanding("plus-angle", 2.5),
   "plus-section": () => {
-    const [, , c, looks, args] = section("a", plusColors, 48);
-    return ["plus-section", "handle-plus", c, looks, args];
+    const [, , c, , args] = section("a", plusColors, 48);
+    return ["plus-section", "handle-plus", c, paint(plusColors), args.map((v) => String(v).startsWith("{") ? JSON.stringify({ target: [0, 60, 0], yaw: -Math.PI / 2, pitch: 0, distance: 112 }) : v)];
+  },
+  "plus-inside": () => {
+    const keep = Object.keys(plusColors).filter((n) => !plusOuter.includes(n));
+    return ["plus-inside", "handle-plus", [cmd("solid.remove", { bodies: [...plusOuter, "Handle board plus"] }), layDown(keep.filter((n) => n !== "Handle board plus")), plusBoard],
+      paint(Object.fromEntries(keep.filter((n) => n !== "Handle board plus").map((n) => [n, plusColors[n]]))), ["--width", "2000", "--height", "700", "--camera", '{"target":[-72,0,0],"yaw":3.0,"pitch":0.6,"distance":150}']];
   },
   "cartridge-a": () => alone("a", colors),
   "cartridge-b": () => alone("b", colorsB),

@@ -1,24 +1,22 @@
 # Build guide, v0.1
 
 One path from an empty table to a sealed, tested handle with cartridge A
-(Oral-B classic). Nobody has followed it yet. Expect to correct it as you go.
+(Oral-B classic): the [handle with a display and joystick](plus.md). Nobody has followed it yet. Expect to correct it as you go.
 
 > ## Circuit boards: read before ordering
-> **Handle board:** order only five **bare** boards, for bench tests. No factory assembly
-> until a real motor has been measured, because one resistor (R4) may change again.
->
+> **Handle board: do not order yet.** The new board has had no review and nobody has built it.
 > **Dock board: do not order.** Its main chip has no confirmed source. Use a
 > [bought charger](#a-bought-charger-for-the-first-prototype) first.
 >
-> Both were reviewed on paper only. You can do steps 1 to 6 without any board.
+> You can do steps 1 to 6 without any board.
 
 > **Do not put this in your mouth, and never charge it unattended.** The
 > [safety plan](../docs/04-safety-and-waterproofing.md)
 > has the stop rules and every test. This guide says when to run each stage.
 
-![The brush on its dock, with a plain stand-in for the head](img/on-dock.png)
+![The handle with display and joystick](img/plus-front.png)
 
-![All handle parts, named](img/exploded.png)
+![Cut open](img/plus-section.png)
 
 **Start with the [first print](first-print.md)**: one plate that covers step 1, tests the
 seals and runs the Oral-B drive on the bench, with no electronics.
@@ -59,6 +57,7 @@ seals and runs the Oral-B drive on the bench, with no electronics.
 |---|---|
 | Tube bore, two directions at both ends | `tube_id`, and `groove_d` to 2.4 mm less |
 | Motor body width, thickness, length | `motor_a_w`, `motor_a_t`, `motor_a_len` |
+| Display thickness, and thermistor bead | `oled_t` and `ntc_t` in `params-plus.json`. **The display has only 0.2 to 0.3 mm to spare** |
 | Motor's raised ring around the shaft, height | At most 1.6 mm, or raise `crank_gap` |
 | Bearing outside diameter, and the length of two together | `bush_od`, `bush_l` |
 
@@ -72,7 +71,8 @@ node build.mjs && node check.mjs
 
 ## 4. Print
 
-Print the parts in the [print table](mechanical/README.md#printing), in PETG or ASA.
+Print the [new handle's parts](plus.md#printing), and from the [print table](mechanical/README.md#printing) the neck,
+motor shims, bearing spacer and tail plug, in PETG or ASA. The joystick and the thermistor plug are TPU.
 **Only the dock needs support.** Print the chassis lying on
 its flat board side. For the first prototype, print the charger
 ring instead of the dock.
@@ -92,7 +92,7 @@ measured from the head end.
 | Groove for a 2.3 mm E-clip | 51.2 to 51.9 mm |
 | 1 mm cross-pin hole | 71.5 mm |
 
-**Tube.** 25 x 21 mm. Cut to 149.3 mm.
+**Tube.** Clear, 25 x 21 mm. Cut to 160.8 mm.
 
 | Holes | Position |
 |---|---|
@@ -113,7 +113,7 @@ because some plastics stop it curing. Make several and look for bubbles.
    and two more bearings, until they are flush. The stainless kind, SMR63ZZ, is better here.
 2. **This step is waiting for a new drive** that can be made at home, see [the review](home-build.md). As drawn, use a **metal crank, link and rocker** for a brush you will use. Printed ones wear
    ([why](mechanical/drive-check.md)). Press the 2 mm pin into the rocker and put the link on it.
-3. Lay the motor with its crank in from the side or the rear, pushed fully back. Hold rocker and
+3. Slide the motor with its crank in from the rear, flat side up, but not fully forward yet. Hold rocker and
    link in the gap. Clip on the E-clip and push the shaft in from the front, through the
    rocker, until the clip meets the face. Drive in the 1 mm cross-pin.
    Grease the pins, lead the crank pin into the link while sliding the motor forward, and
@@ -124,8 +124,9 @@ because some plastics stop it curing. Make several and look for bubbles.
    needs **at the middle of the swing**.
 6. Pull the boot over the shaft. Clamp its flange under the neck with three M2
    screws. Check that the drain slots are open.
-7. Wire the motor to the 4-pin plug: pin 1 M+, pin 2 M-, pin 3 ID, pin 4 GND.
+7. Wire the motor to the 7-pin plug: pin 1 M+, pin 2 M-, pin 3 ID, pin 4 GND. Pins 5 to 7 stay empty.
    Solder a **10 kohm 1%** resistor between pins 3 and 4.
+8. Tape the display to the motor's flat side with 0.2 mm tape, its tail to the rear.
 
 **Now run [test stage 1](../docs/04-safety-and-waterproofing.md#stage-1-parts-alone-no-cell).**
 Then close a handle with a dummy cell weight, following step 8 without the
@@ -144,14 +145,12 @@ electronics, and run
 4. Stretch boot B over the nose and the shaft.
 5. Wire the plug as above, but with a **3.3 kohm 1%** resistor.
 
+**Cartridge B does not fit the new handle yet.** It still has the old two-pin joint and no place for the display.
+
 ## 7. Boards
 
-**Handle board only, as bare boards. Do not order the dock board.**
-
-![The real handle board on the carrier, tube and grip removed](img/handle-board-in-case.png)
-
-1. [Order](electronics/handle/ORDER.md) and solder the board.
-2. Follow the [first power-up procedure](../firmware/bring-up.md)
+1. Handle board: **wait.** Its [layout](plus.md#board) needs a review before anyone orders it.
+2. When you have one, follow the [first power-up procedure](../firmware/bring-up.md)
    from start to end, including loading the firmware. A current-limited supply, **no cell**.
 3. Use a bought charger (below). **Later**, once the dock's chip has a source, build the dock:
    - Trim the USB socket tabs flush with the back of the board. The pocket has no
@@ -194,27 +193,26 @@ Do not fit a cell until it passes.
 
 ## 8. Close the handle
 
-1. Push the carrier into the back of the cartridge. Pin it with two pieces of
-   1.75 mm filament. The tube keeps them in.
-2. Fit the cell contacts, the spring at the rear. Solder the front one to CELL+ and
-   the rear one to CELL-. **Keep the CELL+ wire short and
-   insulate all of it.** It comes before the fuse.
-3. Glue the receiver coil to the floor of the tail plug, ferrite side away from the
-   dock. The glue must stay under 0.5 mm or it blocks the vent hole.
-4. Tape the two thermistors to the middle of the cell and solder each to its own pads.
-5. Slide in the board. **The insulating film between it and the cell is mandatory**,
+1. Fit the cell contacts in the chassis, the spring at the rear. Solder the front one to CELL+ and
+   the rear one to CELL-. **Keep the CELL+ wire short and insulate all of it.** It comes before the fuse.
+2. Put the charger's thermistor (**MF52A103F3950, C13879**, no other) in its pocket at the side of the cell, wires
+   forward, and the soft plug behind it. It must touch the cell. Solder its wires to the board's two NTC pads.
+3. Push the chassis into the back of the motor holder. Lock it with one M2 x 5 screw from below.
+4. Slide in the board from the rear. **The insulating film between it and the cell is mandatory**,
    at least 0.1 mm thick. The cell's metal can is its negative side.
-6. Fit the cell with its button at the + mark. Plug in the cartridge.
-7. Grease and fit the O-rings. Slide everything into the tube from the front.
-8. Glue the 4 x 2 mm magnet into the grip, **north pole facing the board**. Cover it
-   with epoxy to the rim. Slide on the grip from the rear and fit two M2 x 6 screws
-   through grip and tube into the cartridge.
-9. Plug in the coil. Push in the tail plug and lock it with three M2 x 3 grub screws.
-10. Stick the vent patch into its recess.
-11. **Place the handle on the charger or dock once**, and watch it. The protection chip may keep a
+5. Solder the display's tail to its 14 pads. Plug in the cartridge. Fit the cell with its button at the + mark.
+   Check that the display lights up.
+6. Glue the receiver coil to the floor of the tail plug, ferrite side away from the
+   dock. The glue must stay under 0.5 mm or it blocks the vent hole.
+7. Grease and fit the O-rings. Slide everything into the tube from the front, slowly, and watch the display: it
+   has very little room. The tube also presses the thermistor's plug in.
+8. Glue the 6 x 2 mm magnet into the joystick and cover it with epoxy. Put joystick and seat into the grip from the
+   inside. Glue the dark strip into the grip.
+9. Slide on the grip from the rear and fit two M2 x 6 screws through grip and tube into the cartridge.
+10. Plug in the coil. Push in the tail plug and lock it with three M2 x 3 grub screws.
+11. Stick the vent patch into its recess.
+12. **Place the handle on the charger once**, and watch it. The protection chip may keep a
     new cell switched off until it first sees a charger.
-
-![Section through the closed handle](mechanical/img/section-a.png)
 
 **Now run [test stage 4](../docs/04-safety-and-waterproofing.md#stage-4-real-cell),
 then [stage 5](../docs/04-safety-and-waterproofing.md#stage-5-before-first-mouth-use).**
