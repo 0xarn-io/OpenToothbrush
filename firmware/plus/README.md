@@ -3,7 +3,8 @@
 One **ESP8684H4X** (ESP32-C2, 4 MB flash) runs the motor, charging, joystick, display and Bluetooth.
 The board is described in `hardware/plus.md`. The simple board and its firmware stay as they are.
 
-**State on 2026-12-25:** everything below is written except Bluetooth. The shared code, settings, menu and
+**State on 2026-12-25:** everything below is written, except changing settings and updates over Bluetooth,
+and the Bluetooth choice "Always". The shared code, settings, menu and
 joystick are tested on a PC. The chip layer compiles on GitHub. **Nothing has run on a chip.**
 
 ![What the display shows](screens.png)
@@ -22,8 +23,8 @@ A press always starts or stops the motor, also from inside the menu.
 
 ## Settings
 
-Changed from the joystick menu, and later over Bluetooth. Standard choices are in bold. **Bluetooth doesn't exist yet,**
-so the menu doesn't show it.
+Changed from the joystick menu, and later over Bluetooth. Standard choices are in bold.
+**Bluetooth "Always" isn't written yet,** so the menu doesn't offer it. The chip has to sleep between radio signals for that, which needs a real board.
 
 | Setting | Choices | Effect on the battery |
 |---|---|---|
@@ -48,12 +49,12 @@ All battery figures are estimates for a 600 mAh cell and brushing twice a day. T
 |---|---|---|
 | Brushing, faults, charging, motor limits | `core/` | Yes, the same files |
 | Settings and conversion of readings | `plus/` | No |
-| Menu and drawing | `plus/` | No |
+| Menu, drawing, what a phone can read | `plus/` | No |
 | Chip layer | `port/esp32c2/` | No |
-| Bluetooth, updates | planned | No |
+| Updates and settings over Bluetooth | planned | No |
 
 The joystick, menu and Bluetooth can ask for a speed level or a session length. They can't drive the motor or change a limit.
-Bluetooth can't start the motor. Pairing needs a joystick press.
+Bluetooth can't start the motor. Pairing has to be opened with the joystick.
 
 Build it with ESP-IDF 6.1.1: `idf.py build` in `port/esp32c2`. GitHub also builds it for every pull request.
 Bluetooth will use the NimBLE library that comes with it.
@@ -63,6 +64,18 @@ The brush works the same if the display is missing or fails.
 
 **First bench test:** a development board with an ESP32-C2, a 0.91 inch OLED module and a TMAG5273A1 breakout, wired to the pins in
 `port/esp32c2/main/board.h`. Many C2 boards have a 26 MHz crystal. For those, set `CONFIG_XTAL_FREQ_26=y` instead of 40.
+
+## Bluetooth
+
+A paired phone can **read** the last session, the battery and problems. It can't change or start anything.
+
+- **On** for 2 minutes after brushing. It switches off completely before the chip sleeps.
+- **Switched off when the motor starts.** The motor doesn't wait for it, so both can overlap for a moment.
+- **Pairing:** choose "Pair phone" in the menu and push the joystick up. The brush is open for pairing for 1 minute and shows a new 6 digit code to type on the
+  phone. At any other time, pairing is refused.
+- **To read it without an app:** use a general Bluetooth tool such as nRF Connect. The name is "Open Toothbrush", the service
+  `6820bd24-0f5f-47b1-9320-e1d59b117764` and the value `e18a1fc4-d398-405c-96d7-fb3d6876a936`. `plus/link.h` describes its 15 bytes.
+- **Privacy:** while it is on, anyone nearby can see the name and a fixed address, but no brushing data.
 
 ## Differences from the simple board
 
@@ -78,7 +91,7 @@ The brush works the same if the display is missing or fails.
 - **Temperature:** comes from the joystick sensor, on the board and not on the cell. A failed or impossible reading stops the motor and the charge. The
   charging pause starts at 55 °C instead of 43 °C, because the electronics are warmer than the cell. The charger's own
   thermistor protects the cell without the chip.
-- **Radio:** off while the motor runs, with limited transmit power.
+- **Radio:** off while the motor runs, at 0 dBm (1 mW).
 
 ## To measure on a board
 
@@ -88,3 +101,4 @@ The brush works the same if the display is missing or fails.
 4. The joystick sensor's temperature against a thermometer on the cell, brushing and charging.
 5. The cell voltage at the end of a charge, which decides when the screen says "full".
 6. Speed at each level.
+7. How long the radio takes to switch off when the motor starts, and whether the supply holds up meanwhile.

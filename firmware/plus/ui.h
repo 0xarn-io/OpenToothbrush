@@ -20,6 +20,16 @@ typedef struct {
     bool menu;
 } view_t;
 
+typedef enum { PAIR_NONE, PAIR_WAITING, PAIR_CODE, PAIR_DONE, PAIR_FAILED } pair_t;
+
+typedef struct {
+    joy_dir_t dir;
+    bool moved;       /* joystick away from rest */
+    bool full;        /* charging has finished */
+    pair_t pair;
+    uint32_t code;    /* PAIR_CODE: to be typed on the phone */
+} ui_in_t;
+
 #define BARS 4
 #define NO_BATTERY 255u
 
@@ -31,13 +41,14 @@ typedef struct {
     state_t before;
     uint8_t item;         /* place in the menu */
     bool menu, finished;
+    bool ask_pair;        /* the user wants to pair a phone; true for one step */
     uint8_t bars;
     fault_t fault;        /* the last one, until the next start or charge */
 } ui_t;
 
 void ui_init(ui_t *ui);
-/* Every ms, after app_step(). `moved`: joystick away from rest. True: a setting changed. */
-bool ui_step(ui_t *ui, app_t *a, settings_t *s, joy_dir_t dir, bool moved, bool full);
+/* Every ms, after app_step(). True: a setting changed. */
+bool ui_step(ui_t *ui, app_t *a, settings_t *s, const ui_in_t *in);
 void ui_draw(const view_t *v, screen_t *s);
 uint8_t ui_bars(uint16_t rest_mv);
 #endif

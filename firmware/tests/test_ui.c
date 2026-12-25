@@ -1,6 +1,7 @@
 /* Display and menu, run together with the whole toothbrush. */
 #include "check.h"
 #include "config.h"
+#include "link.h"
 #include "sim.h"
 #include "ui.h"
 #include <stdlib.h>
@@ -10,6 +11,10 @@ static sim_t s;
 static ui_t ui;
 static settings_t set;
 static bool full;
+static pair_t pair;
+static link_t lnk;
+static record_t rec;
+static int saves;
 static const char *folder;
 
 static void begin(wake_t wake)
@@ -19,18 +24,35 @@ static void begin(wake_t wake)
     ui_init(&ui);
     settings_apply(&set, &s.app);
     full = false;
+    pair = PAIR_NONE;
+    memset(&lnk, 0, sizeof lnk);
+    memset(&rec, 0, sizeof rec);
+    saves = 0;
 }
 
 static bool one(joy_dir_t d)
 {
     sim_step(&s);
-    bool changed = ui_step(&ui, &s.app, &set, d, d != JOY_NONE, full);
+    bool changed = ui_step(&ui, &s.app, &set, &(ui_in_t){ .dir = d, .moved = d != JOY_NONE, .full = full, .pair = pair, .code = 1234 });
+    saves += link_step(&lnk, &s.app, &rec);
+    if (ui.ask_pair) link_pair(&lnk);
+    if (s.out.drive.mode != DRIVE_OFF) CHECK_EQ(link_radio(&lnk, &s.app, &set), RADIO_OFF);
     CHECK(strlen(ui.view.title) <= 16 && strlen(ui.view.main) <= 16);
     if (s.app.state == ST_RUN || s.app.state == ST_FAULT) CHECK(ui.view.on);
     return changed;
 }
 static void wait(uint32_t ms) { while (ms--) one(JOY_NONE); }
-static void press(void) { s.in.button = true; wait(150); s.in.button = false; wait(50); }
+/* After core/ has gone to sleep with the display still on, control.c starts it again. */
+static void press(void)
+{
+    if (s.app.state == ST_SLEEP) { app_init(&s.app, WAKE_BUTTON); settings_apply(&set, &s.app); }
+    s.in.button = true; wait(150); s.in.button = false; wait(50);
+}
+static void until_running(void)
+{
+    for (int i = 0; i < 3000 && s.app.state != ST_RUN; i++) one(JOY_NONE);
+    CHECK_EQ(s.app.state, ST_RUN);
+}
 static bool shows(const char *title, const char *text)
 {
     bool ok = !strcmp(ui.view.title, title) && !strcmp(ui.view.main, text);
@@ -114,7 +136,7 @@ static void stopped_early(void)
 {
     begin(WAKE_BUTTON);
     press();
-    while (s.app.state != ST_RUN) one(JOY_NONE);
+    until_running();
     while (s.app.t < 65000) one(JOY_NONE);
     press();
     CHECK(shows("Stopped", "1:05"));
@@ -138,10 +160,16 @@ static void the_menu(void)
     CHECK(shows("Screen stays on", "10 s"));
     CHECK(one(JOY_DOWN));
     one(JOY_RIGHT);
+    CHECK(shows("Bluetooth", "After brushing"));
+    picture("bluetooth");
+    CHECK(!one(JOY_UP));             /* "Always" isn't offered yet */
+    one(JOY_RIGHT);
+    CHECK(shows("Pair phone", "Push up"));
+    one(JOY_RIGHT);
     CHECK(shows("Deep sleep", "Nearly empty"));
     one(JOY_RIGHT);                  /* round to the start */
     CHECK(shows("Speed", "Normal"));
-    one(JOY_LEFT); one(JOY_LEFT);
+    for (int i = 0; i < 4; i++) one(JOY_LEFT);
     CHECK(shows("Screen stays on", "5 s"));
     wait(4900);
     CHECK(ui.view.on);
@@ -153,7 +181,7 @@ static void the_menu(void)
     one(JOY_UP); one(JOY_RIGHT); one(JOY_DOWN);
     CHECK(ui.view.menu);
     press();
-    while (s.app.state != ST_RUN) one(JOY_NONE);
+    until_running();
     wait(10);
     CHECK(!ui.view.menu);
     CHECK_EQ(s.app.session_ms, 60000);
@@ -179,7 +207,7 @@ static void problems_and_charging(void)
     CHECK(!ui.view.on);              /* dark on the bathroom shelf */
     one(JOY_NONE);
     CHECK_EQ(s.app.state, ST_CHARGE);
-    ui_step(&ui, &s.app, &set, JOY_NONE, true, full = true);
+    ui_step(&ui, &s.app, &set, &(ui_in_t){ .moved = true, .full = true });
     CHECK(shows("On the dock", "Full"));
     picture("full");
 }
@@ -191,7 +219,7 @@ static void every_text_fits(void)
         begin(WAKE_BUTTON);
         s.app.state = ST_FAULT;
         s.app.fault = (fault_t)f;
-        ui_step(&ui, &s.app, &set, JOY_NONE, false, false);
+        ui_step(&ui, &s.app, &set, &(ui_in_t){ 0 });
         CHECK(f == FAULT_NONE || strlen(ui.view.main) > 4);
         ui_draw(&ui.view, &scr);
     }
@@ -199,6 +227,73 @@ static void every_text_fits(void)
         CHECK(screen_text_width(1, setting_defs[i].name) <= SCREEN_W);
     CHECK_EQ(ui_bars(0), 0);
     CHECK_EQ(ui_bars(3340), BARS);
+}
+
+static void after_brushing_the_phone_can_read(void)
+{
+    begin(WAKE_BUTTON);
+    wait(500);
+    CHECK_EQ(link_radio(&lnk, &s.app, &set), RADIO_OFF);
+    press();
+    until_running();
+    while (s.app.state == ST_RUN) one(JOY_NONE);
+    CHECK_EQ(link_radio(&lnk, &s.app, &set), RADIO_ON);
+    CHECK(saves == 1 && rec.count == 1 && rec.finished && rec.seconds == 120 && rec.level == 2 && rec.problem == 0);
+    uint8_t b[REPORT_BYTES];
+    rec.count = 0x01020304;
+    link_report(b, &rec, 3, 2, 70000);
+    const uint8_t want[REPORT_BYTES] = { 1, 75, 0, 2, 120, 0, 1, 4, 3, 2, 1, 0x70, 0x11, 1, 0 };
+    CHECK(memcmp(b, want, sizeof b) == 0);
+    wait(LINK_AFTER_MS - 100);
+    CHECK_EQ(link_radio(&lnk, &s.app, &set), RADIO_ON);
+    wait(200);
+    CHECK_EQ(link_radio(&lnk, &s.app, &set), RADIO_OFF);
+
+    /* Switched off in the settings, it never comes on. */
+    begin(WAKE_BUTTON);
+    settings_put(&set, SET_BLUETOOTH, BT_OFF);
+    press();
+    until_running();
+    while (s.app.t < 20000) one(JOY_NONE);
+    press();
+    CHECK(rec.count == 1 && !rec.finished && rec.seconds == 20);
+    CHECK_EQ(link_radio(&lnk, &s.app, &set), RADIO_OFF);
+    link_pair(&lnk);
+    CHECK_EQ(link_radio(&lnk, &s.app, &set), RADIO_OFF);
+}
+
+static void problems_are_remembered(void)
+{
+    begin(WAKE_BUTTON);
+    s.in.id_code = 4095;
+    press();
+    CHECK(rec.problem == FAULT_CARTRIDGE && rec.count == 0 && saves == 1);
+    wait(15000);
+    CHECK_EQ(saves, 1);
+}
+
+static void pairing(void)
+{
+    begin(WAKE_BUTTON);
+    wait(100);
+    CHECK_EQ(link_radio(&lnk, &s.app, &set), RADIO_OFF);
+    for (int i = 0; i < 5; i++) one(JOY_RIGHT);
+    CHECK(shows("Pair phone", "Push up"));
+    one(JOY_DOWN);
+    CHECK_EQ(link_radio(&lnk, &s.app, &set), RADIO_OFF);
+    one(JOY_UP);
+    CHECK_EQ(link_radio(&lnk, &s.app, &set), RADIO_PAIR);
+    pair = PAIR_WAITING;
+    wait(20000);
+    CHECK(shows("Pair phone", "Waiting"));   /* the screen stays on */
+    pair = PAIR_CODE;
+    one(JOY_NONE);
+    CHECK(shows("Type on phone", "001234"));
+    picture("pairing");
+    press();                                 /* brushing always wins */
+    until_running();
+    CHECK_EQ(link_radio(&lnk, &s.app, &set), RADIO_OFF);
+    CHECK(!ui.view.menu);
 }
 
 /* The joystick must not be able to disturb anything that matters. */
@@ -223,6 +318,9 @@ void test_ui(const char *pictures)
     RUN(stopped_early);
     RUN(the_menu);
     RUN(problems_and_charging);
+    RUN(after_brushing_the_phone_can_read);
+    RUN(problems_are_remembered);
+    RUN(pairing);
     RUN(every_text_fits);
     RUN(random_joystick);
 }
