@@ -161,7 +161,7 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 
 The priced list, with shops that deliver to Spain, is the [bill of materials](05-bill-of-materials.md). It is the only place prices are kept.
 
-Parts for one brush come to €31.83 with VAT, or about $28 without. **That misses the $25 goal by about $3.** The list shows three ways to get back under it. A first build costs much more, because many parts come in packs.
+Parts for one brush come to €44.58 with VAT, or about $39 without. **That misses the $25 goal.** The list shows [options](05-bill-of-materials.md#ways-to-lower-the-cost) that could bring it to about $27. A first build costs much more, because many parts come in packs.
 
 ## Main risks
 
