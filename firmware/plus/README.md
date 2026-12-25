@@ -14,7 +14,7 @@ about 5.6 x 22 mm. Only six small letters fit side by side, so every word on it 
 
 ## Touch
 
-There are no buttons. Five touch pads sit behind the case in a cross of 15 x 20 mm, about the size of a thumb tip. A Microchip MTCH2120 reads them.
+There are no buttons. Five touch pads sit behind the case in a cross of 15 x 19 mm, about the size of a thumb tip. A Microchip MTCH2120 reads them.
 
 | | Motor off | Brushing |
 |---|---|---|
@@ -53,9 +53,11 @@ finger. One tap anywhere stops.
 |---|---|
 | Up, down, left, right, middle | 0, 2, 3, 4, 5 |
 | Shield ring | 11 |
+| Not connected: outputs, driven low | 1, 6, 7, 8, 9, 10 |
 
 The chip's address is 0x20 (ADDR_SEL to ground). INT goes to GPIO5 and RESET to GPIO1, each with 10k to 3.3 V. The firmware writes the chip's settings into it once, at the first start.
-After changing any of them, raise `VERSION` in `touchpad.c`.
+After changing any of them, raise `VERSION` in `touchpad.c`. At every start the firmware reads the settings back and compares them.
+It doesn't use the chip's CRC or its setting `REBURST_NONE`, because Microchip's [errata](https://onlinedocs.microchip.com/oxy/GUID-504B0E59-14EF-4D4E-AEFE-EC00B1ECAB8C-en-US-5/GUID-63D00371-E675-43D1-97AF-F7D0D942D74B.html) lists a fault for each.
 
 **Asleep,** the touch chip watches all pads as one, 10 times a second, and wakes the main chip. Once a minute the main chip checks that the touch chip still answers, and resets
 it if not. In deep sleep it does so every 30 minutes. Setting the brush on a charging pad also resets the touch chip.
@@ -204,6 +206,6 @@ A paired phone can **read** the last session, the battery and problems. It can't
 13. The display module: its supply behind its own regulator with every dot lit, its standby current, and whether it comes back after a short dip.
 14. The touch pads, through the real case: the signal of a finger on each pad, then `touch_scale` and `TOUCH_LEVEL`. Taps and swipes with large and small thumbs, and with wet hands.
     What a resting thumb, toothpaste foam, a wet case and running water do. Noise with the motor running at every speed, and with Bluetooth and charging on.
-    Whether both sleep modes end on a touch, whether the chip accepts its settings, and its standby current (about 26 uA by its datasheet).
+    Whether both sleep modes end on a touch, whether the chip keeps its settings, whether its unused channels are really outputs (the datasheet contradicts itself), and its standby current (about 26 uA by its datasheet).
     Whether its supply stays above 3.0 V when the motor starts: below that it restarts, which stops the motor.
 15. How warm the motor bridge, the motor and the cell get: a full session pressed just below the 0.9 A limit, and several jams in a row.

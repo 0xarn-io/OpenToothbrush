@@ -24,9 +24,9 @@ static uint32_t busy_ms;
 static uint8_t seen[PADS];                  /* the chip wants readings that agree */
 static uint8_t chip_touched;
 
-/* Left, bottom, width, height in mm, from hardware's layout: 15 x 20 in all, 0.5 between pads. */
+/* Left, bottom, width, height in mm, from hardware's layout: 15 x 19 in all, 0.5 between pads. */
 static const double pad[PADS][4] = {
-    [PAD_UP] = { -7.5, 4, 15, 6 }, [PAD_DOWN] = { -7.5, -10, 15, 6 },
+    [PAD_UP] = { -7.5, 4, 15, 5.5 }, [PAD_DOWN] = { -7.5, -9.5, 15, 5.5 },
     [PAD_LEFT] = { -7.5, -3.5, 4.5, 7 }, [PAD_RIGHT] = { 3, -3.5, 4.5, 7 }, [PAD_MID] = { -2.5, -3.5, 5, 7 },
 };
 

@@ -1,6 +1,7 @@
 #include "touchpad.h"
 #include "board.h"
 #include "esp_check.h"
+#include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
 #include "freertos/task.h"
@@ -14,10 +15,9 @@
 #define FAILURES  5    /* readings in a row */
 #define BAD_PADS  25
 
-/* Registers, from the MTCH2120 datasheet, DS40002613C */
+/* Registers, from the MTCH2120 datasheet, DS40002613E. Its CRC isn't used: by the errata there it can't be trusted. */
 #define DEVID     0x0000
 #define IS_MTCH2120 0x0B
-#define CRC       0x0005
 #define DEVSTA    0x0100
 #define SAVE_FAILED 0x02 /* in its second byte */
 #define SIGNAL    0x0200
@@ -30,6 +30,9 @@
 #define THRESHOLD 0x1200
 #define DEVCTRL   0x1F00
 #define LUMPCONF0 0x2000
+#define GPIO_PIN  0x2100
+#define GPIO_DIR  0x2108
+#define GPIO_OUT  0x2110
 /* Easy tune, autotune, frequency hopping, watchdog and brown-out reset as delivered, plus the
  * driven shield, on its own pin and on every pad that isn't being measured. */
 #define DEV_AWAKE  (0x07D0 | 0x08 | 0x04) /* 0x04: the single pads stay adjusted while asleep */
@@ -41,14 +44,18 @@
 static const uint8_t channel[PADS] = { [PAD_UP] = 0, [PAD_DOWN] = 2, [PAD_LEFT] = 3, [PAD_RIGHT] = 4, [PAD_MID] = 5 };
 #define CHANNELS 6  /* up to the last one used */
 #define LUMP     12 /* all pads together: the only one watched while asleep */
+/* Channels that aren't connected: outputs, driven low, against noise. The chip's own GPIO12 is tied to ground on
+ * the board, so it must never become an output that is high; it stays disabled. */
+#define UNUSED   (1u << 1 | 1u << 6 | 1u << 7 | 1u << 8 | 1u << 9 | 1u << 10)
 
 /* Change VERSION with anything the chip has to store, thresholds included. */
-#define VERSION 1
+#define VERSION 2
 static const struct { uint16_t reg; uint8_t value; } config[] = {
     { 0x1600, 20 },   /* ms between measurements */
     { 0x1602, 100 },  /* the same while asleep */
     { 0x1604, 200 },  /* ms without a touch before it sleeps, low byte */
     { 0x1605, 0 },
+    { 0x1606, 1 },    /* the chip's own choice. Never 0: by the errata, touch then fails after sleeping */
     { 0x1607, 2 },    /* measurements that must agree */
     { 0x1609, 0 },    /* no longest touch: a resting thumb must not become normal */
     { 0x160A, 20 },   /* 4 s without drift after a touch */
@@ -110,6 +117,9 @@ static bool write_config(void)
     uint8_t control[16];
     sensor_controls(control);
     if (!put(SENCTRL, control, 16) || !put16(LUMPCONF0, lump_mask())) return false;
+    /* The datasheet says both that 1 in DIR is an output (3.10) and that it is an input (4.2.24). With OUT at 0,
+     * a wrong guess only leaves these pins as open as they were. MEASURE. */
+    if (!put16(GPIO_OUT, 0) || !put16(GPIO_DIR, UNUSED) || !put16(GPIO_PIN, UNUSED)) return false;
     for (int i = 0; i < PADS; i++) {
         uint8_t t = TOUCH_THRESHOLD(i);
         if (!put(THRESHOLD + channel[i], &t, 1)) return false;
@@ -119,13 +129,19 @@ static bool write_config(void)
 }
 
 /* Without the thresholds, which the chip adapts to the noise by itself. */
+static bool holds16(uint16_t reg, uint16_t v)
+{
+    uint8_t got[2];
+    return get(reg, got, 2) && (got[0] | got[1] << 8) == v;
+}
 static bool config_matches(void)
 {
     uint8_t want[16], got[16];
     sensor_controls(want);
     if (!get(SENCTRL, got, 16)) return false;
     for (int i = 0; i < 16; i++) if ((got[i] ^ want[i]) & (PAD_ON | LOW_POWER)) return false;
-    if (!get(LUMPCONF0, got, 2) || (got[0] | got[1] << 8) != lump_mask()) return false;
+    if (!holds16(LUMPCONF0, lump_mask())) return false;
+    if (!holds16(GPIO_OUT, 0) || !holds16(GPIO_DIR, UNUSED) || !holds16(GPIO_PIN, UNUSED)) return false;
     for (unsigned i = 0; i < CONFIGS; i++)
         if (!get(config[i].reg, got, 1) || got[0] != config[i].value) return false;
     return true;
@@ -154,14 +170,13 @@ static void work(void)
     case CHECK: {
         touch_store_t known;
         store_load_touch(&known);
-        if (!get(CRC, d, 2)) { step = RESET; return; }
-        uint16_t crc = (uint16_t)(d[0] | d[1] << 8);
-        bool same = known.version == VERSION && known.crc == crc;
-        if (!same && configured && config_matches()) {
-            store_save_touch(&(touch_store_t){ .version = VERSION, .crc = crc });
-            same = true;
+        /* The version stands for the thresholds, which can't be compared. */
+        bool right = config_matches();
+        if (right && configured && known.version != VERSION) {
+            known.version = VERSION;
+            store_save_touch(&known);
         }
-        if (same) {
+        if (right && known.version == VERSION) {
             step = put16(DEVCTRL, DEV_AWAKE) ? RUNNING : RESET;
             failed = bad = 0;
         } else if (!tried) { /* new chip or new settings. Once only: its memory wears out */
@@ -169,6 +184,7 @@ static void work(void)
             step = tried ? SAVING : RESET;
             waited = 0;
         } else {
+            ESP_LOGW("touch", "the touch chip doesn't keep its settings");
             hopeless = true;
             step = RESET;
         }
