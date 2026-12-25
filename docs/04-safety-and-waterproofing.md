@@ -103,6 +103,8 @@ At 1 m depth, water pushes on a plug with only about 3.4 N, or 6.2 N with the co
 | Joystick magnet, 6 x 2 mm, comes loose | **Seal it completely inside the flexible nub with epoxy.** Pull and bend the nub before use, and stop using it if the TPU tears. A swallowed magnet is dangerous, and two are far worse |
 | Screw or spring comes loose | Screws sit below the surface |
 | Joystick pressed by accident, or by another magnet | The motor is off on the dock by hardware, and stops after 3 min at most. A failed sensor stops it too |
+| The pressure light is wrong | It is a hint, not a protection. It stays dark if the gauge is missing, fails or was never calibrated. It must never change a safety limit. The motor's own stall stop works without it |
+| The gauge's metal strip bends for good or breaks | A hard stop limits how far it bends [not drawn in the final case yet]. After a hard drop, check that the light still reads right on a kitchen scale |
 | Display glass breaks | It is inside the tube. If the tube or glass is cracked, do not use the brush |
 | Bluetooth starts or changes something | It must never start the motor or change a safety limit. Pairing needs a joystick press. The radio stays off while the motor runs |
 | Head jams or bites | Firmware stops on a stall within about 0.3 s. The output is limited by the motor's small power |
@@ -171,6 +173,7 @@ Use a supply with a resistor load across it, so it can absorb charge current. Li
 | Stall | Hold the shaft | Stops within 0.5 s; protection does not trip; supply does not collapse |
 | Frozen firmware | Halt the main loop in a test build, also with the screen and Bluetooth busy | Motor off by watchdog |
 | Joystick | Unplug or block the sensor while running. Hold a strong magnet near the handle. Set it on the dock and press | Motor stops; no start on the dock |
+| Strain gauge fault | Unplug the gauge, then short its two signal wires, while running | Light goes dark. Motor, stall stop and time limit work as before |
 | Display fault | Disconnect the display, then short its two data lines | Motor stops, or keeps working normally. Never runs on without control |
 | Coin on the dock | Steel coin, 10 min, watched, on a tile | Coin and dock below 60 °C |
 

@@ -2,12 +2,14 @@
 
 What to buy first, where, and which parts are hard to find. Checked 2026-12-25 for mainland Spain. **Nothing has been bought.** Prices include 21% VAT unless noted. The full list is in the [bill of materials](05-bill-of-materials.md). There is one version of the brush now, the one with the display and joystick.
 
+**The case is being redrawn.** On 2026-12-25 Arnau picked a thicker, 161 mm handle with a [pressure light and strain gauge](11-display-version-parts.md#pressure-light-and-strain-gauge). **Wait with the tube and the 18 x 1.5 mm O-rings:** their sizes will change. The motor, bearings, rod and pin for the bench rig stay the same, about €24 plus delivery. So do the head gauges and the drive parts on the print plate. Do not print the seal plugs or the neck yet.
+
 ## Short answer
 
-- **First order: about €32 of parts, plus delivery from up to five shops.** Epoxy and a few small items are not priced. It covers the seal test and the Oral-B drive on the bench. The [screen and joystick parts](#5-screen-and-joystick-to-try-on-a-desk) are optional now, about €11 more plus delivery.
-- **Ready to order,** with a plain motor instead of one with a crank. Choose an FF-180SH-**2290**.
+- **First order for the older handle: about €32 of parts, plus delivery from up to five shops.** Epoxy and a few small items are not priced. It covers the seal test and the Oral-B drive on the bench. The [screen and joystick parts](#5-screen-and-joystick-to-try-on-a-desk) are optional now, about €11 more plus delivery.
+- **The bench rig parts are ready to order,** with a plain motor instead of one with a crank. Choose an FF-180SH-**2290**.
 - **Everything can be done at home:** 3D printing, a saw, a file, a hand drill and epoxy. No part needs a machine shop.
-- **Print the whole [first print plate](../hardware/first-print.md) now,** about 2 h 35 and 56 g. The drive changed on 25 December: the current plate has a **crank gauge and shaft collars**. If yours has not, download it again.
+- **From the [first print plate](../hardware/first-print.md), print only the head gauges and drive parts now.** The whole plate takes about 2 h 35 and 56 g. The drive changed on 25 December: the current plate has a **crank gauge and shaft collars**. If yours has not, download it again.
 - **Do not order the steel rod from Comment Fer or the O-rings from HUG Technik.** We suggested both before checking delivery. They charge about €37 and €30 to send a few cheap parts to Spain.
 - **Do not buy the €58 casting silicone.** We plan to use a piece of bought silicone tube as the boot instead. It still needs a new neck and a test in water.
 
@@ -127,7 +129,7 @@ Nobody has tried this on our board, because it does not exist yet.
 |---|---:|---|
 | Buy the cell from [Enerprof](https://enerprof.de/en/products/enerpower-14500-aa-3-2v-600-mah-2c-iec-button-top-nuppel), €1.99 instead of €3.60 | €1.61 | Low, if its datasheet and size match. Delivery to Spain is not checked |
 
-The first build then costs **about €224** before delivery, or **about €167** if the silicone tube replaces the casting kit. A brush holds about €55 of parts.
+The first build then costs **about €242** before delivery, or **about €185** if the silicone tube replaces the casting kit. A brush holds about €60 of parts.
 
 **Do these when making about ten:**
 
@@ -136,11 +138,11 @@ The first build then costs **about €224** before delivery, or **about €167**
 | O-rings from [SEIN](https://www.sein.es/neum%C3%A1tica-hidr%C3%A1ulica-y-conducci%C3%B3n-de-fluidos/estanqueidad/juntas-t%C3%B3ricas/junta-t%C3%B3rica-18x1-5-28or15001800), €0.19 before VAT | €3.20 | Low. Same size and hardness. Delivery not checked |
 | TDK receiver coil instead of Würth | €3.85 | Medium. It is thicker and needs different tuning parts. First prove charging with the Würth coil |
 
-**With these three, a brush comes to about €48 with VAT, or $43 without.** That still misses the $25 goal. Leaving the €4.99 charger out of the price, for people who already own a suitable Qi pad, would bring it to about $38. We have not proved that any bought pad works with our small coil.
+**With these three, a brush comes to about €53 with VAT, or $46 without.** That still misses the $25 goal. Leaving the €4.99 charger out of the price, for people who already own a suitable Qi pad, would bring it to about $42. We have not proved that any bought pad works with our small coil.
 
 **Planned, not proven: a boot cut from [silicone tube](https://serveiestacio.com/es/tubo-de-silicona-alimentaria.html).** It saves €57 on the first build and €0.53 per brush, and nobody has to cast silicone at home. The case work now calculates that it twists about as easily as the cast boot. Earlier we said 5 to 7 times stiffer. It needs a new neck and a test in water.
 
-**Extra cost to expect: assembled handle boards.** Soldering chips with hidden pads is hard at home, so the plan is to buy boards assembled once five hand-built ones have passed. That is [about €94 more for a single brush](05-bill-of-materials.md#cost-per-brush), or €9 each for ten.
+**Extra cost to expect: assembled handle boards.** Soldering chips with hidden pads is hard at home, so the plan is to buy boards assembled once five hand-built ones have passed. That is [about €101 more for a single brush](05-bill-of-materials.md#cost-per-brush), or €10 each for ten.
 
 **Do not save on** the number of O-rings, the fuse, the vent, the thermistor or a branded cell. Those protect the user.
 
@@ -163,6 +165,8 @@ The first build then costs **about €224** before delivery, or **about €167**
 | Ball bearing MR63ZZ, 3 x 6 x 2.5 mm | Easy | In stock at 123Rodamiento and Tormodel. Stainless at 123Rodamiento and NoSoloRodamientos | A 3 x 6 x 5 mm bronze bush fits instead of each pair |
 | Plain motor, FF-180SH-2290 | Medium | Several AliExpress sellers at €4 to €5. No Spanish shop found at a similar price | Match the winding number, not the advertised speed |
 | Crank and rocker | Easy | Printed and glued, with a bought bearing and pin | **The older drive with metal parts is still drawn in the handle.** It is replaced if the [rig test](../hardware/home-build.md) goes well |
+| Strain gauge BF350-3EB, full bridge | Medium | Several AliExpress sellers, about €8 for five. No Spanish shop found | [Single gauges](11-display-version-parts.md#pressure-light-and-strain-gauge) are cheaper, but need more wiring |
+| Aluminium flat bar, 10 x 2 mm | Easy | Leroy Merlin, from search | None |
 | **Vent patch, 10 mm** | **Hard** | The case now takes this more common size. The only pack found has 100 pieces | Use cut ePTFE sheet for prototypes. It has no waterproof rating |
 | **Casting silicone** | **Hard** | Easy to find, but the food-grade kit is 2 kg for one 10 g boot | Planned: a piece of bought silicone tube. Not proven yet |
 | 14500 LiFePO4 cell, button top | Medium | Two German shops. No Spanish shop with confirmed stock | Keep it. A flat 14500 or an ordinary 3.7 V cell is **not** a substitute |
@@ -178,6 +182,8 @@ Stock was read from LCSC on 2026-12-25.
 | JST-SH connectors and 4-pin cables | Easy | Common, and sold ready-made as STEMMA QT or Qwiic cables | None |
 | TMAG5273A1 joystick sensor | Easy | 19,570 at LCSC. Also at Mouser and DigiKey by search results | The D1 version, 231 in stock, needs a changed address |
 | Würth receiver coil | Easy | DigiKey and RS | None |
+| WS2812B-2020-V6 LED | Easy | 766,255 at LCSC. No Spanish shop found | [WS2812C-2020-V6](11-display-version-parts.md#pressure-light-and-strain-gauge), dimmer |
+| NAU7802 gauge amplifier | Medium | 1,746 at LCSC. One maker | Ready-made boards are sold for bench tests |
 | HR8833 motor driver | Easy | 8,100 at LCSC | **Second source:** TI's DRV8833PWPR (C50506), about $1.59, sold by many shops |
 | **ESP8684H4X controller** | **Medium** | Only 86 at LCSC and 215 at JLCPCB. Search results showed thousands at Mouser and DigiKey, not confirmed | Buy it with the first board, with a spare |
 | TPS63900 3.3 V supply | Medium | 3,603 at LCSC. One maker | The same part at Mouser or DigiKey |

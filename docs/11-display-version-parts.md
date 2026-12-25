@@ -2,6 +2,8 @@
 
 Display, joystick and main chips for the [handle](../hardware/plus.md). This is now the only version. Prices and stock were read on 25 December 2026 and change daily. Nothing has been bought or tested.
 
+**The case is being redrawn** as a thicker, 161 mm handle. The screen in this list is the one for the older, 25 mm handle. The new one takes a [0.91 inch screen](#display), and the tube size decides whether that is the bare panel or a ready-made module. The [pressure light and strain gauge](#pressure-light-and-strain-gauge) are new.
+
 ## Picks
 
 | Part | Pick | Price for one | Backup |
@@ -52,6 +54,49 @@ The [Waveshare 0.91 inch module](https://www.waveshare.com/0.91inch-oled-module.
 - **Sensor price.** LCSC is expensive for this part today. Search results showed about $1.15 to $1.24 at DigiKey and Mouser, but we could not open their pages to confirm.
 - **Magnet.** Nickel plating is not lasting protection in a wet handle, and we found no epoxy-coated 6 x 2 mm disc. Seal it completely inside the nub with the epoxy already on the list. Every magnet must face the same way, so mark one face first.
 - **TPU.** The nub needs a flexible filament. PETG will not do.
+
+## Pressure light and strain gauge
+
+Arnau asked for a light that shows whether you press right. A strain gauge measures the force, and two small RGB LEDs light a ring around the handle. The [firmware](../firmware/plus/README.md) is a draft. **Nothing here has been built or tested.**
+
+| Part | Pick | Price | Backup |
+|---|---|---:|---|
+| RGB LED, two | WS2812B-2020-V6, [C52917434](https://www.lcsc.com/product-detail/C52917434.html), 766,255 in stock | $0.46 for five | WS2812C-2020-V6, [C55109522](https://www.lcsc.com/product-detail/C55109522.html), $0.10. Dimmer |
+| Gauge amplifier | NAU7802SGI, [C2614351](https://www.lcsc.com/product-detail/C2614351.html), 1,746 in stock | $1.95 | None with the same pins found |
+| Strain gauge | BF350-3EB, full bridge, 350 ohm, [AliExpress](https://es.aliexpress.com/item/1005010445048863.html) | €8.06 for five | [BF350-3AA](https://es.aliexpress.com/item/4001224750880.html), a single gauge, €2.15 for five |
+| Strip that bends | Aluminium flat bar, 10 x 2 mm | €2.19 for 1 m, from search | |
+
+### LED
+
+- **Buy the V6 by name.** Its [datasheet](https://datasheet.lcsc.com/datasheet/pdf/a29e59ba4bc7e47e236b4d50b6c26345.pdf?productCode=C52917434) allows a 3.3 V supply. Older WS2812B-2020 parts need more.
+- **3.3 V is the lowest it allows,** and its other figures are given at 5 V. Test the brightness and colours at 3.3 V.
+- It draws 1 uA at most when dark, and 12 mA for each colour at full brightness.
+- It takes up damp from the air (MSL 5a). Solder it by hand, or dry it before using an oven.
+
+### Amplifier
+
+- Supply 2.7 to 5.5 V, address 0x2A, so it can share the bus with the joystick sensor and the display.
+- It takes 10 to 320 readings a second. In standby it draws 0.2 uA, 1 uA at most.
+- While measuring, it draws about 2 mA, and the gauge 8 to 9 mA more. Its own regulator feeds the gauge, so both can be switched off.
+- For a bench test there is a [ready-made board](https://opencircuit.shop/product/adafruit-nau7802-24-bit-adc-stemma-qt-qwiic) for €11.50.
+
+### Gauge and strip
+
+- **Size:** 9.2 x 7.7 mm, with four grids of 2.25 x 2.65 mm, by the [maker's catalogue](http://www.htc-sensor.com/uploadfile/download/20172171455151802.pdf), page 8. The 3EB-A has the same size but different pads, and shops mix the two names.
+- **One gauge is enough.** Two of its grids lie along the strip and two across, so it needs no extra resistors, and most of the temperature drift cancels.
+- **Glue it to metal, not to PETG.** Plastic slowly gives way under load, so the zero would drift.
+- **The single BF350-3AA** needs two or four pieces, or matching resistors.
+- **Ready-made load cells do not fit.** The small [TAL221](https://www.antratek.com/load-cell-500g-straight-bar-tal221) is 47 x 12 x 6 mm. A cheap 1 kg bar is still useful for checking the gauge on a desk.
+
+### How hard is right
+
+| Force at the head | Source |
+|---|---|
+| 0.8 to 2.5 N shows green, above 2.5 N red | Oral-B iO, in a [paper by its maker](https://pmc.ncbi.nlm.nih.gov/articles/PMC9379190/) |
+| Above 1.5 N, almost no extra cleaning in 2 minutes | [Trial with 12 people](https://pubmed.ncbi.nlm.nih.gov/12716332/) and a powered brush |
+| 1.0 to 1.4 N is how hard people press an electric brush on their own | [Trial from 1996](https://pubmed.ncbi.nlm.nih.gov/8877657/) |
+
+We found no official figure from a dental association. The firmware starts at 80 g (0.8 N) and 250 g (2.5 N), and both can be changed. **Calibrate each brush with a kitchen scale.** Motor current alone cannot tell the force: in our simulation it depends too much on how slippery the bristles are.
 
 ## Main chips
 

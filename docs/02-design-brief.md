@@ -4,13 +4,15 @@ Status: proposal for the first prototype. Nothing has been built or tested.
 
 **Changed in v0.3:** Arnau dropped the simple version on 2026-12-25. Every brush now has a display, a joystick and Bluetooth, with the screen above the thumb and the joystick mid-handle. The circuit and pins are in the [display version](../hardware/plus.md), which wins where this page differs. The case and board for this layout are drawn, but not built. The board [cannot be ordered yet](05-bill-of-materials.md#before-ordering-the-board).
 
+**Being changed now:** on 2026-12-25 Arnau picked a thicker handle, 161 mm long, with the board beside the motor, a 0.91 inch screen, and a ring that lights up to show [whether you press right](11-display-version-parts.md#pressure-light-and-strain-gauge). Its case and board are being drawn. The sizes on this page are still those of the 25 mm handle.
+
 **Changed in v0.2:** the Oral-B classic round head is now the main head and the first cartridge. Other brands follow through further cartridges. The cartridge letters have swapped: **A is now Oral-B classic, B is Sonicare-type.**
 
 Evidence is in the [research summary](01-research-summary.md). Shaft dimensions and head motion are in [head interface](03-head-interface.md). Hazards, standards and tests are in the [safety plan](04-safety-and-waterproofing.md).
 
 ## The product in one paragraph
 
-A repairable electric toothbrush handle made from a plastic tube, two printed plugs and a printed chassis. The motor, shaft and seal form a **cartridge** that can be swapped. The first cartridge drives Oral-B classic round heads. A second one drives Sonicare-type heads in the same handle with the same electronics, and more can follow. It charges wirelessly from a 5 V USB dock, so the handle has no charging port and no button hole. The goal is $25 in parts. The [priced list](05-bill-of-materials.md) currently comes to about $50 without VAT.
+A repairable electric toothbrush handle made from a plastic tube, two printed plugs and a printed chassis. The motor, shaft and seal form a **cartridge** that can be swapped. The first cartridge drives Oral-B classic round heads. A second one drives Sonicare-type heads in the same handle with the same electronics, and more can follow. It charges wirelessly from a 5 V USB dock, so the handle has no charging port and no button hole. The goal is $25 in parts. The [priced list](05-bill-of-materials.md) currently comes to about $54 without VAT.
 
 ## Goals and how we will judge them
 
@@ -135,6 +137,8 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 | Controller | ESP8684H4X (ESP32-C2) | $1.41; Bluetooth, and enough memory for the display |
 | 3.3 V supply | TPS63900 | $1.00; draws 75 nA by itself |
 | Display | 0.87 inch OLED, 128 x 32 | [Why this one](11-display-version-parts.md#display) |
+| Pressure light, planned | Two WS2812B-2020-V6 LEDs | [Runs from 3.3 V](11-display-version-parts.md#led), $0.09 each |
+| Force, planned | NAU7802 with a glued strain gauge | $1.95; it measures how hard you press |
 | Motor driver | HR8833, both halves in parallel | $0.36; limits the current at 1.3 to 2.0 A by itself. Cartridge A's calculated stall current is about 2 A, so ramp up slowly and stop quickly on a stall |
 | Charger | CN3058E | $0.24; made for LiFePO4, 3.6 V |
 | Cell protection | HY2112 family with FS8205A | About $0.18; **use suffix BB, or CB; never HB**, which can trip below the charger's maximum. [Why](04-safety-and-waterproofing.md#cell-and-charging) |
@@ -170,7 +174,7 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 
 The priced list, with shops that deliver to Spain, is the [bill of materials](05-bill-of-materials.md). It is the only place prices are kept.
 
-Parts for one brush come to €56.96 with VAT, or about $50 without. **That misses the $25 goal.** The list shows [options](05-bill-of-materials.md#ways-to-lower-the-cost) that could bring it to about $43. A first build costs much more, because many parts come in packs.
+Parts for one brush come to €61.16 with VAT, or about $54 without. **That misses the $25 goal.** The list shows [options](05-bill-of-materials.md#ways-to-lower-the-cost) that could bring it to about $46. A first build costs much more, because many parts come in packs.
 
 ## Main risks
 
