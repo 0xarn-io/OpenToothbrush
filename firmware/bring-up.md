@@ -10,7 +10,7 @@ Expected values marked ≈ are calculated. Write down what you really measure.
 
 - Bench supply, 0 to 5 V and 3 A, with an adjustable current limit. A second one for the charging part
 - Multimeter. An oscilloscope for part 5
-- **CMSIS-DAP debug probe with a reset wire.** Users report mixed results with ST-Link and this chip
+- **CMSIS-DAP debug probe with a reset wire.** For example a Raspberry Pi Pico with the free [debugprobe](https://github.com/raspberrypi/debugprobe/releases) firmware, file `debugprobe_on_pico.uf2`. The ready-made Raspberry Pi Debug Probe has no reset wire. Users report mixed results with ST-Link and this chip
 - Resistors: 10k ×3, 3.3k ×2, 3.9k, 33k, 100 Ω. Also 1.5, 2.2, 2.7 and 10 Ω rated 5 W or more
 - A 4 x 2 mm magnet
 
@@ -42,7 +42,16 @@ If TP5 stays at 0 V in 1.3, the protection chip may be waiting for a charger, as
 
 ## 2. Load the firmware
 
-Build it as the [README](README.md#build-and-test) says. Connect TP1 to TP4 to the probe. **Don't let the probe power the board**: connect its voltage pin only if it is a sensing input.
+Build it as the [README](README.md#build-and-test) says. Connect the probe:
+
+| Board | Signal | Pico with debugprobe |
+|---|---|---|
+| TP1 | SWDIO | GP3 |
+| TP2 | SWCLK | GP2 |
+| TP3 | Reset | GP1 |
+| TP4 | Ground | GND |
+
+**Don't let the probe power the board.** Leave the Pico's 3V3 and VBUS pins unconnected. Its signals are at 3.3 V and can feed a little power into a board that is off, so unplug the four wires whenever the board is off or its supply goes below 3.0 V.
 
 ```bash
 pip install -r tools/requirements.txt
@@ -55,7 +64,7 @@ The chip can't be reached while it sleeps, 2 s after its last activity. `under-r
 | # | Do | Pass |
 |---:|---|---|
 | 2.1 | Load | No error |
-| 2.2 | Remove power for 5 s, then restore it | Red for ¼ s, then green for ¼ s, then dark. **The motor pins stay at 0 V** |
+| 2.2 | Unplug the probe. Remove power for 5 s, then restore it | Red for ¼ s, then green for ¼ s, then dark. **The motor pins stay at 0 V** |
 
 Any red blinking is a fault code. The [README](README.md#lights) lists them.
 
@@ -116,7 +125,7 @@ Set the limit to 3 A for the first two rows only. Between rows, wait for the lig
 | 6.3 | 10 Ω. While running, remove the ID resistor | Off at once, 2 blinks |
 | 6.4 | 10 Ω. While running, swap J7 for 3.3k (≈ 52 °C) | Off, 5 blinks |
 | 6.5 | J7 open, then J7 shorted, pressing each time | Never starts |
-| 6.6 | 10 Ω. While running, lower the supply slowly | Off near 2.8 V, 1 blink |
+| 6.6 | Probe unplugged, 10 Ω. While running, lower the supply slowly | Off near 2.8 V, 1 blink |
 | 6.7 | Dark board, lower the supply further | TP5 drops to 0 near 2.1 V. It may need TP6 to switch on again, as in part 1 |
 | 6.8 | 10 Ω. While running: `pyocd cmd -t py32f002ax5 -M attach -c halt` | Motor pins at 0 V within 1 s. Then remove the probe and power for 5 s |
 
