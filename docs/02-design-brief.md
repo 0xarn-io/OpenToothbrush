@@ -51,7 +51,7 @@ The CAD gives 163.3 mm for the tube with both ends. With cartridge A it is 176.3
 | C and later | Oral-B iO, other sonic brands | iO needs a straight-line drive. The others need their shafts measured | Not designed |
 
 - **Why cartridges:** the groups need different motion, not only a different shape. The cartridge swaps both together, with the seal.
-- **Cartridge interface:** same plug diameter, same O-rings, two motor contacts and one ID resistor so the firmware picks the right drive and refuses an unknown cartridge. The motor of cartridge A hangs below the plug, so reserve the space under it.
+- **Cartridge interface:** same plug diameter, same O-rings, two motor contacts and one ID resistor so the firmware picks the right drive and refuses an unknown cartridge. **On the new board the resistor sits on the board and the motor is soldered,** so the firmware can no longer tell which cartridge is fitted. Whoever changes the drive must change the resistor too. The motor of cartridge A hangs below the plug, so reserve the space under it.
 - **Head seat:** an Oral-B classic head needs two things from the handle: a D-shaped shaft that oscillates, and a **fixed, keyed neck** that stops the head's sleeve from turning. Neither has been measured. See [head interface](03-head-interface.md#oral-b-classic-values-for-cad).
 - **Rejected:** one shaft with printed adapters for everything. It would let a head attach but not move properly, and adds a part that could detach in the mouth.
 

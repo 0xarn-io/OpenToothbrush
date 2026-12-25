@@ -26,12 +26,12 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 | 8 | For the crank: one MR52ZZ ball bearing, 2 x 5 x 2.5 mm, and one steel dowel pin, 2 x 8 mm | 1 set | 2.34 | 5.93 | Bearing: [NoSoloRodamientos](https://nosolorodamientos.com/1-hilera-de-bolas/570-rodamiento-dep-mr52-zz-2x5x25-.html), €1.99, or [123Rodamiento](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/mr52-zz), €3.93. Pin: [about €0.35](10-first-order.md#3-a-hardware-or-metal-shop), smallest order not checked | Bearing listed, pin estimate |
 | 9 | Charging: [IKEA LIVBOJ charger](https://www.ikea.com/es/es/p/livboj-cargador-inalambrico-blanco-50457488/) 4.99, [15 mm receiver coil](https://www.digikey.fi/en/products/detail/wurth-electronics-inc/760308101219/732-9675-ND/5870482) 7.99. **Not yet tried together**, see the [review](08-design-review-3.md#charger-for-the-first-prototype) | 1 set | 12.98 | 12.98 | IKEA Spain and DigiKey | Listed; receiver coil from search |
 | 10 | Handle board parts, with one 10k B3950 1% thermistor, two RGB LEDs, the gauge amplifier and five push buttons: see [below](#board-parts) | 1 set | 11.43 | 35.61 | LCSC. Small parts come in packs of 20 to 100 | Listed |
-| 11 | Cable plugs and wire for the cartridge, coil and cell | 1 set | 0.50 | 5.00 | LCSC | Estimate |
+| 11 | Short wires for the display, motor, coil, cell and force sensor. All are soldered | 1 set | 0.50 | 5.00 | LCSC | Estimate |
 | 12 | Bare handle board, 15 x 71.5 mm, 1 mm thick, 2 layers. **Not ready to order:** [two things are missing](#before-ordering-the-board) | 1 | 1.00 | 5.00 | JLCPCB, five boards | Estimate |
 | 13 | Platinum silicone, food grade, 20 Shore A, 2 kg kit | 10 g | 0.60 | 58.08 | [Feroca, Spain](https://feroca.com/es/92-siliconas-de-platino-adicion), Easyl 925-FDA | Listed |
 | 14 | Adhesive ePTFE vent patch, **10 mm**, IP67 or better | 1 | 0.60 | 10.00 | **No small pack found.** The case work found a [pack of 100](https://www.aliexpress.us/item/3256808954606325.html) listed as IP67 | Estimate |
 | 15 | Insulating film between board and cell | 1 | 0.10 | 2.00 | Any | Estimate |
-| 16 | M2 screws, cell contacts | 1 set | 0.40 | 5.00 | Any hardware shop | Estimate |
+| 16 | M2 screws, including one M2 x 4 for the pad frame, and cell contacts | 1 set | 0.40 | 5.00 | Any hardware shop | Estimate |
 | 17 | PETG or ASA filament, about 72 g for the brush and 30 g for the charger ring, by the slicer | 100 g | 2.00 | 20.00 | Any | Estimate |
 | 18 | Silicone grease | 1 g | 0.10 | 5.00 | Any | Estimate |
 | 19 | Slow epoxy and fine sandpaper, for the [printed crank](../hardware/first-print.md#make-the-crank) and glued joints. An M2 x 3 mm set screw is only a spare | 1 set | 0.30 | 8.00 | Any hardware shop | Estimate |
@@ -142,7 +142,7 @@ For prototypes we suggest the sheet. For anything used in water every day, use a
 
 ## Board parts
 
-Counted from the finished board's [parts list](../hardware/electronics/handle-plus/bom.csv): 94 parts of 48 types, plus the display. **This is the board of the older, 25 mm handle.** The new one is being drawn. Below, the joystick sensor is taken out, and the buttons, light and gauge parts are added. The coil's wires will be soldered, so its plug J6 goes. Prices are for the smallest pack at LCSC on 2026-12-25, in dollars without VAT. One coil, C74301, was listed only at JLCPCB.
+Counted from the finished board's [parts list](../hardware/electronics/handle-plus/bom.csv): 94 parts of 48 types, plus the display. **This is the board of the older, 25 mm handle.** **The new board is laid out, but nobody has reviewed or ordered it.** Until its final parts list arrives, this is an estimate. Below, the joystick sensor is taken out, and the buttons, light and gauge parts are added. The new board has no plugs J1, J6 and J10, because those wires are soldered. The totals still count J1 and J6, so they are slightly high. Prices are for the smallest pack at LCSC on 2026-12-25, in dollars without VAT. One coil, C74301, was listed only at JLCPCB.
 
 | Group | Per brush | If bought in the listed packs |
 |---|---:|---:|
@@ -171,7 +171,7 @@ The parts that matter most:
 | ESP8684H4X controller with Bluetooth. **Only 86 in stock at LCSC** | C48929155 | 1.408 |
 | TPS63900 3.3 V supply | C1518762 | 1.003 |
 | IP6831 receiver | C42411074 | 0.591 |
-| 7-pin cartridge connector | C160406 | 0.436 |
+| 7-pin cartridge connector, older board only | C160406 | 0.436 |
 | HR8833MTE motor driver | C128666 | 0.363 |
 | CN3058E charger | C112011 | 0.239 |
 | R4 motor current resistor, **0.080 ohm**, 1 W, 1206. Do not substitute another value | C2924519 | 0.070 |
@@ -199,10 +199,10 @@ Checked 2026-12-25. Prices include 21% VAT, without delivery. We assume a Formla
 | Maker on skin contact | Long-term, once washed and cured | Passed ISO 10993-5 and 10993-10 |
 | Data sheet | [Formlabs](https://formlabs.com/materials/tds/alpha-clear-resin/) | [Formlabs](https://formlabs-media.formlabs.com/datasheets/25011041-TDS-ENUS-0.pdf), tested on a Form 4 |
 
-- **The plan:** a grey body in Tough 1500, because it survives knocks far better. Arnau has this resin. Two clear parts, printed in Alpha Clear, are the screen window and the frame that holds down the button pad. **Once the frame is cured on, the pad cannot be replaced.**
-- **Joining the clear parts,** Arnau's idea: wash and dry both parts, brush a little liquid clear resin on the ledge, press the clear parts in, and cure them together. Light reaches the joint through the clear part. **We found no test of this joint,** so print a small test cup and leave it under water first.
+- **The plan:** a grey body in Tough 1500, because it survives knocks far better. Arnau has this resin. Two clear parts, printed in Alpha Clear, are the screen window and the frame that holds down the button pad. The frame is not glued: a hook and one M2 x 4 screw under the grip hold it, so the pad can be replaced.
+- **Joining the window,** Arnau's idea: wash and dry the window and the body, brush a little liquid clear resin on the ledge, press the window in, and cure them together. Light reaches the joint through the window. **We found no test of this joint,** so print a small test cup and leave it under water first.
 - **The two resins cure differently.** [Formlabs lists](https://formlabs.com/support/form-studio-wash-cure-time-settings/) 5 minutes for Alpha Clear and 25 for Tough 1500. Our suggestion, not tried: cure both for 5 to 10 minutes, cover the window with foil, then finish.
-- **Backup without clear resin:** a window cut from 2 mm clear acrylic, glued with slow epoxy. [Planchas de Plástico](https://planchasdeplastico.es/producto/metacrilato-XT-transparente-2-mm/) lists it from €9.06, from search. The size is the same as the printed window. The pad's frame would then need another way to be held.
+- **Backup without clear resin:** a window cut from 2 mm clear acrylic, glued with slow epoxy. [Planchas de Plástico](https://planchasdeplastico.es/producto/metacrilato-XT-transparente-2-mm/) lists it from €9.06, from search. The size is the same as the printed window. The pad frame could be printed in Tough 1500 instead, so this way needs no clear resin at all.
 - **Round every inside corner.** A notch takes away most of the tough resin's advantage.
 - **Neither resin is rated by its maker for contact with the mouth,** as far as we found. See the [safety plan](04-safety-and-waterproofing.md#mouth-skin-and-moving-parts).
 - **The window.** [Formlabs](https://formlabs.com/blog/3d-printing-transparent-parts-techniques-for-finishing-clear-resin/) wet-sands from 400 grit up to 3000 for gloss, or 12000 for a mirror. Flat windows can also get a thin, cured coat of the same resin. Full clarity by hand is very hard. A clear coat slows yellowing.
@@ -235,7 +235,7 @@ Use the main list, but leave out items 1, 5, 7, 8 and 19. Keep the rod, item 6. 
 | O-ring 10 x 1.5 mm, between the motor bay and the front | 1 | 1.03 | [123Rodamiento](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-10x1.50-nbr70) | Listed |
 | O-ring 3 x 1.5 mm for the shaft. Cartridge A uses 3 x 1 mm | 1 | 1.03 | [Same shop](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-3x1.50-nbr70) | Listed |
 | M2 x 8 screws, which hold the front | 3 | 0.10 | Any hardware shop | Estimate |
-| ID resistor, 3.3 kohm 1%, instead of 10 kohm | 1 | under 0.01 | LCSC | Estimate |
+| ID resistor on the main board, 3.3 kohm 1%, instead of 10 kohm | 1 | under 0.01 | LCSC | Estimate |
 
 A brush with only cartridge B comes to about **€64**, against €71 with cartridge A. That assumes the same strain gauge, but its place in cartridge B has not been drawn.
 

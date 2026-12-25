@@ -176,7 +176,7 @@ Stock was read from LCSC on 2026-12-25.
 | Part | Rating | What we found | Suggested change |
 |---|---|---|---|
 | Ordinary resistors, capacitors, LEDs, small transistors | Easy | Standard sizes, mostly in large stock | None |
-| JST-SH connectors and 4-pin cables | Easy | Common, and sold ready-made as STEMMA QT or Qwiic cables | None |
+| JST-SH connectors and 4-pin cables | Easy | Common, and sold ready-made as STEMMA QT or Qwiic cables | Older board only. The new one is soldered |
 | Small push buttons | Easy | Three types in stock at LCSC | [See the picks](11-display-version-parts.md#button-pad) |
 | Würth receiver coil | Easy | DigiKey and RS | None |
 | WS2812B-2020-V6 LED | Easy | 766,255 at LCSC. No Spanish shop found | [WS2812C-2020-V6](11-display-version-parts.md#pressure-light-and-strain-gauge), dimmer |

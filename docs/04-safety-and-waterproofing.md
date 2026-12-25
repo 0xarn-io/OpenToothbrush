@@ -87,7 +87,7 @@ Do the loose thermistor test in [stage 4](#stage-4-real-cell). Until it has pass
 | O-rings | Scratches from a rough bore or a sharp edge | Chamfer the housing; grease |
 | Warm to cold | A handle closed at 40 °C and cooled to 15 °C pulls about 8 kPa of suction, like 0.8 m more water [C] | The vent equalises it; the cycle test below checks it |
 | Vent membrane | Toothpaste clogs it or lifts its edge | Recess it; rinse; include it in the soak test |
-| Button pad, planned | The body has a hole under the pad. The pad's rim can lift, lose its squeeze or tear | Clamp the rim in a groove; glue alone is not enough. Repeat the leak test after a few thousand presses. The pad cannot be replaced, so a torn or lifted pad ends the use of that handle |
+| Button pad, planned | The body has a hole under the pad. The ribs on the pad's sides can lose their squeeze or tear | A frame with a hook and one screw holds the pad, and it can be replaced. Repeat the leak test after a few thousand presses, and after every time the pad is taken out |
 | Joystick, older handle | None through the wall. The nub moves outside the housing, and a sensor reads its magnet through it | Water gets behind the nub, so rinse it. Look for mould and rust |
 | Display | None through the wall. It sits inside the clear housing | Damp or fog under the window means a leak: stop using it |
 | Longer handle, about 12 mm more than the first design | More length to bend or crack when dropped | Repeat the drop test on the final length |

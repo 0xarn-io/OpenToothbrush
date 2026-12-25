@@ -52,7 +52,7 @@ The [Waveshare 0.91 inch module](https://www.waveshare.com/0.91inch-oled-module.
 
 **Provisional:** Arnau has not approved the shape yet.
 
-On 2026-12-25 Arnau replaced the joystick with five small push buttons, up, down, left, right and OK, under a rubber pad. The pad is printed in [Formlabs Flexible 80A](https://formlabs.com/eu/products/flexible-80a-resin/). Five EVPAA102K buttons sit on the main board. A clear frame, cured onto the body, holds the pad's rim, so **the pad cannot be replaced**. Nothing is tested.
+On 2026-12-25 Arnau replaced the joystick with five small push buttons, up, down, left, right and OK, under a rubber pad. The pad is printed in [Formlabs Flexible 80A](https://formlabs.com/eu/products/flexible-80a-resin/). Five EVPAA102K buttons sit on the main board. The pad seals with ribs on its sides. A frame, held by a hook and one M2 x 4 screw under the grip, keeps it in place, so the pad can be replaced. Nothing is tested.
 
 | | Panasonic EVPAA102K, planned | E-Switch TL3315NF100Q | Omron B3U-1000P |
 |---|---|---|---|
@@ -64,7 +64,7 @@ On 2026-12-25 Arnau replaced the joystick with five small push buttons, up, down
 | Rated presses | 1,000,000 | 1,000,000 | 200,000 |
 
 - **Not tested for skin.** [Formlabs says](https://formlabs.com/support/Using-Flexible-Resin/) this resin has not been tested for skin safety. Arnau chose it knowing that. See the [safety plan](04-safety-and-waterproofing.md#mouth-skin-and-moving-parts).
-- **The pad is the seal.** None of these buttons is waterproof. The body has a hole under the pad, so the pad's rim must be clamped in a groove, not only glued.
+- **The pad is the seal.** None of these buttons is waterproof. The body has a hole under the pad, so the ribs on the pad's sides must stay tight. This resin keeps about a third of a long squeeze, so the ribs may loosen with time.
 - **Curing.** [Formlabs' times](https://formlabs.com/support/form-studio-wash-cure-time-settings/) are 5 minutes under water, then 30 minutes in air. The resin is black, so light cannot cure a joint behind it.
 - **Bottle.** Formlabs lists settings for the Form Studio 1, but its shop sells the litre as a Form 4 bottle. Ask before buying.
 
