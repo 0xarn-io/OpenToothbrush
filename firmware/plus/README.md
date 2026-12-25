@@ -123,6 +123,8 @@ Pressing down, or leaving the page, gives up and keeps the old calibration. So d
 At each start the zero is corrected by up to 30 g if the brush runs in the air for the first two seconds or so. A larger difference is ignored, because
 then you are probably pressing already.
 
+The first LED in the chain is on your left when the screen faces you, the second on your right. Both always show the same colour.
+
 **Parts:** two WS2812B-2020-**V6** in a chain and a NAU7802 amplifier. Older WS2812B types don't work well from 3.3 V and use too much current when dark.
 The LEDs share the pin that is used for flashing (TXD), so they flicker while flashing. At power-on the chip prints a few lines there, which can light them for
 a moment, until the firmware clears them as its first step. Waking from the normal light sleep doesn't print anything. The text can be switched off for good
@@ -150,7 +152,9 @@ A paired phone can **read** the last session, the battery and problems. It can't
 - **Motor current:** read with averaging instead of in step with the PWM. The board's 100 us filter makes that possible.
 - **"Full":** worked out from the cell voltage, because the charger's own signal isn't wired to the chip. The 5 hour limit stays.
 - **Temperature:** the firmware reads the chip's own sensor, which measures **the chip, not the board or the cell**. After a failed or impossible
-  reading the motor doesn't start, and a running motor or a charge stops.
+  reading the motor doesn't start, and a running motor or a charge stops. The chip sits at the head end, far from the motor bridge, so the 50 °C
+  stop is a check that the whole handle isn't too warm. **It doesn't protect the bridge.** The current limits do that: above 0.9 A for 0.3 seconds, or
+  above 1.2 A at once, the motor stops.
 - **Charging too hot or cold:** the charger's own thermistor sits on the cell and comes first, without the chip. As a second check the firmware pauses
   charging below 5 °C or above 45 °C on the chip. While charging, the chip is usually warmer than the cell. So the upper limit acts early and may pause a
   charge that was fine, and the lower one is only a rough check once the chip has warmed up. To be measured.
@@ -174,3 +178,4 @@ A paired phone can **read** the last session, the battery and problems. It can't
 12. Standby current of the light and the amplifier. Their datasheets say at most 1 uA each.
 13. The display module: its supply behind its own regulator with every dot lit, its standby current, and whether it comes back after a short dip.
 14. The buttons: the level of each direction on GPIO1, that every button ends light and deep sleep, and what a wet or trapped pad does.
+15. How warm the motor bridge, the motor and the cell get: a full session pressed just below the 0.9 A limit, and several jams in a row.
