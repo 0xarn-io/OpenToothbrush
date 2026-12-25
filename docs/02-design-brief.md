@@ -8,7 +8,7 @@ Evidence is in the [research summary](01-research-summary.md). Shaft dimensions 
 
 ## The product in one paragraph
 
-A repairable electric toothbrush handle made from a plastic tube, two printed plugs and a printed chassis. The motor, shaft and seal form a **cartridge** that can be swapped. The first cartridge drives Oral-B classic round heads. A second one drives Sonicare-type heads in the same handle with the same electronics, and more can follow. It charges wirelessly from a 5 V USB dock, so the handle has no charging port and no button hole. Target parts cost is about $25.
+A repairable electric toothbrush handle made from a plastic tube, two printed plugs and a printed chassis. The motor, shaft and seal form a **cartridge** that can be swapped. The first cartridge drives Oral-B classic round heads. A second one drives Sonicare-type heads in the same handle with the same electronics, and more can follow. It charges wirelessly from a 5 V USB dock, so the handle has no charging port and no button hole. The goal is $25 in parts. The [priced list](05-bill-of-materials.md) currently comes to about $28 without VAT.
 
 ## Goals and how we will judge them
 
@@ -157,30 +157,11 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 5. No one uses a prototype in the mouth until immersion, pull, temperature and drop checks pass.
 6. No claim of IPX7 or IEC compliance without testing to the standard.
 
-## Rough parts list, one unit
+## Parts and cost
 
-"Listed" prices were read on 2026-12-25 from the linked motor page or a JLCPCB parts search. The rest are estimates.
+The priced list, with shops that deliver to Spain, is the [bill of materials](05-bill-of-materials.md). It is the only place prices are kept.
 
-| Item | USD | Basis |
-|---|---:|---|
-| Motor with brass crank, FF-180SH-2282 | 7.00 | [Listed](https://es.aliexpress.com/item/1005006113128843.html) at €6.09 with tax; rounded up in dollars |
-| Shaft rod, pins, bushes, link and rocker | 3.00 | Estimate |
-| 14500 LiFePO4 cell | 4.00 | Estimate; listings we saw ran from about 3 to well over 10 |
-| Wireless coil pair and dock electronics | 4.00 | Estimate |
-| Chips and thermistor from D6 | 0.98 | Listed |
-| Passives, LED, connectors | 0.40 | Estimate |
-| Board, one of five | 1.00 | Estimate |
-| Tube | 2.00 | Estimate |
-| O-rings | 0.40 | Estimate |
-| Silicone for boot | 0.50 | Estimate |
-| Screws, magnet, contacts | 0.50 | Estimate |
-| Filament | 1.00 | Estimate |
-| Membrane vent, fuse, insulating film | 0.70 | Estimate |
-| **Total** | **25.48** | Excludes shipping, minimum orders, assembly, USB supply and head |
-
-This is about $5 more than v0.1 and **just over the $25 goal**. The motor is the first place to save: similar 180-size motors without a crank are listed at $2 to $5, but then we must make the crank.
-
-A first build will cost more, because boards and tube come in minimum quantities.
+Parts for one brush come to €31.53 with VAT, or about $28 without. **That misses the $25 goal by about $3.** The list shows three ways to get back under it. A first build costs much more, because many parts come in packs.
 
 ## Main risks
 
