@@ -1,0 +1,41 @@
+#include "settings.h"
+
+const setting_def_t setting_defs[SET_COUNT] = {
+    [SET_SPEED]      = { "speed", "Speed", { "Gentle", "Medium", "Normal" }, { 0, 1, 2 }, 2 },
+    [SET_SESSION]    = { "session", "Brushing time", { "1 min", "2 min", "2.5 min" },
+                         { 60000, 120000, 150000 }, 1 },
+    [SET_BLUETOOTH]  = { "bluetooth", "Bluetooth", { "Off", "After brushing", "Always" },
+                         { BT_OFF, BT_AFTER_BRUSHING, BT_ALWAYS }, BT_AFTER_BRUSHING },
+    [SET_SCREEN]     = { "screen", "Screen stays on", { "5 s", "10 s", "20 s" }, { 5000, 10000, 20000 }, 1 },
+    [SET_DEEP_SLEEP] = { "deepsleep", "Deep sleep", { "Never", "Nearly empty", "Always" },
+                         { DEEP_NEVER, DEEP_WHEN_EMPTY, DEEP_ALWAYS }, DEEP_WHEN_EMPTY },
+};
+
+void settings_init(settings_t *s)
+{
+    for (unsigned i = 0; i < SET_COUNT; i++) s->chosen[i] = setting_defs[i].standard;
+}
+
+bool settings_put(settings_t *s, unsigned item, unsigned option)
+{
+    if (item >= SET_COUNT || option >= SET_OPTIONS) return false;
+    s->chosen[item] = (uint8_t)option;
+    return true;
+}
+
+bool settings_step(settings_t *s, unsigned item, int direction)
+{
+    if (item >= SET_COUNT) return false;
+    return settings_put(s, item, (unsigned)(s->chosen[item] + (direction > 0 ? 1 : -1)));
+}
+
+uint32_t settings_value(const settings_t *s, setting_t item)
+{
+    return setting_defs[item].value[s->chosen[item]];
+}
+
+void settings_apply(const settings_t *s, app_t *a)
+{
+    app_set_level(a, (uint8_t)settings_value(s, SET_SPEED));
+    app_set_session(a, settings_value(s, SET_SESSION));
+}

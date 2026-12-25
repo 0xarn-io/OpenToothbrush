@@ -1,0 +1,74 @@
+name: firmware
+on:
+  push:
+    branches: [main]
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+  pull_request:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: firmware-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: firmware
+jobs:
+  logic:
+    name: Logic tests on a PC
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build
+      - run: ctest --test-dir build --output-on-failure
+  chip:
+    name: Chip build and emulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi libnewlib-arm-none-eabi ninja-build
+      - run: pip install -r tests/requirements.txt
+      - run: cmake -S . -B build-arm -G Ninja -DCMAKE_TOOLCHAIN_FILE=port/py32f002a/toolchain.cmake
+      - run: cmake --build build-arm
+      - run: python tests/emulate.py build-arm/firmware.elf
+      - uses: actions/upload-artifact@v7
+        with:
+          name: firmware
+          path: |
+            firmware/build-arm/firmware.hex
+            firmware/build-arm/firmware.elf
+          if-no-files-found: error
+  display:
+    name: Display version build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: espressif/idf:v6.1.1
+    defaults:
+      run:
+        shell: bash
+        working-directory: firmware/port/esp32c2
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          git config --global --add safe.directory '*'
+          . "$IDF_PATH/export.sh" > /dev/null
+          idf.py build
+          idf.py size
+      - uses: actions/upload-artifact@v7
+        with:
+          name: firmware-display-version
+          path: |
+            firmware/port/esp32c2/build/*.bin
+            firmware/port/esp32c2/build/*.elf
+            firmware/port/esp32c2/build/bootloader/bootloader.bin
+            firmware/port/esp32c2/build/partition_table/partition-table.bin
+            firmware/port/esp32c2/build/flash_args
+          if-no-files-found: error
