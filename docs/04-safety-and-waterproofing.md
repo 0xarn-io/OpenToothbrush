@@ -104,15 +104,15 @@ At 1 m depth, water pushes on a plug with only about 3.4 N, or 6.2 N with the co
 | Shaft pulls out of the handle | **Add a shoulder or cross-pin.** Friction alone is not enough. Glue alone is not either, unless the joint survives a pull test after soaking and after the jam test |
 | **Skin contact with the grip** | The hand holds it wet every day. **Print it in a TPU whose maker shows [skin-contact tests](11-display-version-parts.md#soft-grip).** Stop using it if the skin gets red or itchy |
 | Water stays under the soft grip | Mould can grow there. Make the grip removable, and take it off to rinse and dry |
-| Water or foam looks like a touch, or hides one | Planned firmware rules: a single tap stops the motor, swipes change the speed, and a short resting touch does nothing. A resting thumb and a film of water look the same to the chip. So after 3 s of unbroken touch the screen says "Lift thumb", and after 8 s the motor stops. Both times are guesses to check on the bench. If the touch chip stops answering, it stops after 0.1 s. A held touch must never start the motor again. The 3 min limit must stay, and it must not depend on the touch chip. [Test it](11-display-version-parts.md#touch-controls) dry, wet, under running water and with foam, with the motor running |
-| **Remaining risk:** the touch chip answers but cannot feel the finger | A tap then does nothing, and the motor runs until the brushing time ends. The 3 min limit is the backstop. To stop sooner, take the brush out of the mouth and wait |
+| Water or foam looks like a touch, or hides one | The firmware stops the motor by [these rules](#how-touch-stops-the-motor). A start needs two short taps, and a held touch never starts it. Test it on the [bench](#stage-3-electronics-on-the-bench-supply-instead-of-a-cell) |
+| **Remaining risk:** the touch chip answers and its readings move, but it cannot feel the finger | A tap then does nothing, and the motor runs until the brushing time ends. The 3 min guard is the backstop. To stop sooner, put the brush on its charging pad. Otherwise take it out of the mouth and wait |
 | Joystick magnet, 6 x 2 mm, comes loose (older handle) | **Seal it completely inside the flexible nub with epoxy.** Pull and bend the nub before use, and stop using it if the TPU tears. A swallowed magnet is dangerous, and two are far worse |
 | Screw or spring comes loose | Screws sit below the surface |
-| Joystick pressed by accident, or by another magnet | The motor is off on the charger by hardware, and stops after 3 min at most. A failed sensor stops it too |
+| Joystick pressed by accident, or by another magnet (older handle) | The motor is off on the charger by hardware, and stops after 3 min at most. A failed sensor stops it too |
 | The pressure light is wrong | It is a hint, not a protection. It stays dark if the gauge is missing, fails or was never calibrated. It must never change a safety limit. The motor's own stall stop works without it |
 | The gauge's metal strip bends for good or breaks | A hard stop limits how far it bends [not drawn in the final case yet]. After a hard drop, check that the light still reads right on a kitchen scale |
 | Display glass breaks | It is inside the housing. If the housing or glass is cracked, do not use the brush |
-| Bluetooth starts or changes something | It must never start the motor or change a safety limit. Pairing needs a joystick press. The radio stays off while the motor runs |
+| Bluetooth starts or changes something | It must never start the motor or change a safety limit. Pairing has to be opened by touch. The radio stays off while the motor runs |
 | Head jams or bites | Firmware stops on a stall within about 0.3 s. The output is limited by the motor's small power |
 | Pinch at the neck | Keep the gap around the shaft covered by the boot |
 | Materials near the mouth | Only commercial heads go in the mouth. Boot: platinum-cure silicone sold for food or skin contact. **Housing resin: the makers' claims we found cover skin, not the mouth,** and only for parts washed and cured as instructed. The neck gets wet with saliva, so its material is still open |
@@ -134,6 +134,23 @@ We have not bought or tested to any of these. Read the current text before relyi
 | 21 CFR 872.6865 | US class for powered toothbrushes | Treated as a medical device by the FDA [R] |
 
 These matter if anyone sells or gives away finished units. A personal build is a different case, but the hazards are the same.
+
+## How touch stops the motor
+
+As written in the [draft touch firmware](https://github.com/0xarn-io/OpenToothbrush/pull/15). **It has only been tested on a PC, never on a real chip.** The times are first guesses.
+
+| What happens | The motor stops after |
+|---|---|
+| A single tap | About 0.1 s from lifting the finger |
+| The touch chip or its data lines go silent, or the chip restarts | 0.1 s |
+| The chip answers, but keeps adjusting itself | 0.5 s |
+| The pads are covered without a break, by a thumb or by water | 8 s. From 3 s the screen says "Lift thumb" |
+| Every reading is completely frozen | 10 s, and the touch chip is reset |
+| The brush is put on a charging pad | At once, by hardware |
+| The brushing time ends | At the time set in the menu |
+| Motor guard, which needs neither the touch chip nor the data lines | 3 min |
+
+After any of these stops, only a new double tap starts the motor again.
 
 ## Test plan
 
@@ -179,7 +196,11 @@ Use a supply with a resistor load across it, so it can absorb charge current. Li
 | Receiver overvoltage | Put the brush as close to the pad's coil as possible with no load. Repeat with every pad model | Charger input stays below 6 V |
 | Stall | Hold the shaft | Stops within 0.5 s; protection does not trip; supply does not collapse |
 | Frozen firmware | Halt the main loop in a test build, also with the screen and Bluetooth busy | Motor off by watchdog |
-| Joystick | Unplug or block the sensor while running. Hold a strong magnet near the handle. Set it on the charger and press | Motor stops; no start on the charger |
+| Touch signal | Through the real case, log the signal of a finger on each pad, with a small and a large thumb | Every pad gives a clear signal, well above its noise. Set the thresholds from these numbers |
+| Touch, wet | Motor running. Try a resting thumb, toothpaste foam, a wet case, a hollow full of water, and running water | The motor stops as in the [stop rules](#how-touch-stops-the-motor), and never starts by itself. Note every tap that is missed |
+| Touch noise | Nobody touching. Log every pad with the motor off, starting, running and stalled | No false taps or swipes |
+| Touch chip's supply | Watch its 3.3 V supply on an oscilloscope while the motor starts and stalls, with the supply set to the voltage of a nearly empty cell | Stays above 3.0 V, and the chip reports no restart |
+| Touch chip fault | While running, unplug the chip, short its two data lines, then hold it in reset | Motor stops within 0.1 s, and starts again only after a double tap |
 | Strain gauge fault | Unplug the gauge, then short its two signal wires, while running | Light goes dark. Motor, stall stop and time limit work as before |
 | Display fault | Disconnect the display, then short its two data lines | Motor stops, or keeps working normally. Never runs on without control |
 | Coin on the pad | Steel coin, 10 min, watched, on a tile | Coin and pad below 60 °C |
