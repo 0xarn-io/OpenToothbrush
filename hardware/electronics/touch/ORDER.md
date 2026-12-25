@@ -25,7 +25,7 @@ Upload [`fab/touch-gerbers.zip`](fab/touch-gerbers.zip) and choose:
 
 Upload [`fab/bom.csv`](fab/bom.csv) and [`fab/cpl.csv`](fab/cpl.csv): 9 parts of 5 kinds, all on one side. There are no fiducial marks.
 
-- **U1:** compare pin 1 in the factory's preview with [`fab/assembly.png`](fab/assembly.png). It is at the corner nearest C1.
+- **U1:** compare pin 1 in the factory's preview with [`fab/assembly.png`](fab/assembly.png). It is at the corner nearest R1.
 - U1 is the **MTCH2120-V/REB**, LCSC C45606479. We saw 151 in stock on 2026-12-25.
 
 ## Soldered by hand afterwards
@@ -40,7 +40,7 @@ The layout was made by a script, not by a person.
 - **Shield:** a 0.7 mm ring around the pads, copper between the lower pad and the parts, and a mesh behind all pads. All of it is on the chip's shield output. The ring has one
   0.6 mm break, at the chip end.
 - Ground, 3.3 V, the I2C lines, INT and RST stay at least 1 mm from every pad, on both sides.
-- **Four pad lines pass behind other pads.** Up, left, right and middle pass behind the lower pad. Up also passes behind the left pad, and left behind the middle pad. Touching one pad may
+- **Four pad lines pass behind other pads.** Up, left, right and middle pass behind the lower pad. Up also passes behind the left pad, and right behind the middle pad. Touching one pad may
   show a little on another.
 - The pull-ups for SCL, SDA, INT and RST are on the main board.
 
