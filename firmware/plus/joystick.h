@@ -1,8 +1,8 @@
-/* Joystick: a magnet that slides 1.2 mm to each side or is pressed in, read through
+/* Joystick: a magnet that slides 0.8 mm to each side or is pressed in, read through
  * the wall by a TMAG5273A1 (+-40 mT, 820 counts per mT).
  *
- * Calculated: 12.5 to 17 mT towards the board at rest, 20 to 27 pressed, and 1.6 to
- * 2.2 mT sideways when slid. As with the simple board's button, the code learns the
+ * Calculated for the 2 mm wall and an N45 magnet: 15.2 mT towards the board at rest, 7.3 mT more
+ * when pressed, and 1.8 mT sideways when slid. Tested with 12.5 to 17, at least 6, and 1.6 to 2.2. As with the simple board's button, the code learns the
  * resting field and looks for a change. */
 #ifndef JOYSTICK_H
 #define JOYSTICK_H

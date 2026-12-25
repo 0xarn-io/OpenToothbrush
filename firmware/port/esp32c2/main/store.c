@@ -35,25 +35,36 @@ void store_save(const settings_t *s)
     if (e != ESP_OK) ESP_LOGW("store", "settings not saved: %s", esp_err_to_name(e));
 }
 
-void store_load_record(record_t *r)
+static bool load(const char *key, void *to, size_t size)
 {
     nvs_handle_t h;
-    record_t got;
-    size_t n = sizeof got;
-    *r = (record_t){ .format = RECORD_FORMAT };
-    if (nvs_open(SPACE, NVS_READONLY, &h) != ESP_OK) return;
-    if (nvs_get_blob(h, "session", &got, &n) == ESP_OK && n == sizeof got && got.format == RECORD_FORMAT) *r = got;
+    size_t n = size;
+    if (nvs_open(SPACE, NVS_READONLY, &h) != ESP_OK) return false;
+    bool ok = nvs_get_blob(h, key, to, &n) == ESP_OK && n == size;
     nvs_close(h);
+    return ok;
 }
 
-void store_save_record(const record_t *r)
+static void save(const char *key, const void *from, size_t size)
 {
     nvs_handle_t h;
     esp_err_t e = nvs_open(SPACE, NVS_READWRITE, &h);
     if (e == ESP_OK) {
-        e = nvs_set_blob(h, "session", r, sizeof *r);
+        e = nvs_set_blob(h, key, from, size);
         if (e == ESP_OK) e = nvs_commit(h);
         nvs_close(h);
     }
-    if (e != ESP_OK) ESP_LOGW("store", "session not saved: %s", esp_err_to_name(e));
+    if (e != ESP_OK) ESP_LOGW("store", "%s not saved: %s", key, esp_err_to_name(e));
 }
+
+void store_load_record(record_t *r)
+{
+    if (!load("session", r, sizeof *r) || r->format != RECORD_FORMAT) *r = (record_t){ .format = RECORD_FORMAT };
+}
+void store_save_record(const record_t *r) { save("session", r, sizeof *r); }
+
+void store_load_calibration(calibration_t *c)
+{
+    if (!load("gauge", c, sizeof *c) || !calibration_valid(c)) *c = (calibration_t){ 0 };
+}
+void store_save_calibration(const calibration_t *c) { save("gauge", c, sizeof *c); }

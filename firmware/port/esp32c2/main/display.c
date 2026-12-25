@@ -1,7 +1,6 @@
 #include "display.h"
 #include "board.h"
 #include "esp_check.h"
-#include "esp_rom_sys.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
 #include "freertos/task.h"
@@ -13,29 +12,22 @@
 #define CHUNKS   (SCREEN_BYTES / CHUNK)
 #define PANEL_W  SCREEN_H /* the panel lies on its side, see screen.h */
 #define RETRY_MS 1000
+#define REFRESH_MS 1900   /* display_show() asks at least every 2 s */
+#define START_TRIES 10
 #define COMMAND  0x00
 #define DATA     0x40
 
-#ifdef SCREEN_SSD1306
-/* Bench module, 0.91 inch. From the datasheet of its panel, UG-2832HSWEG02. */
+/* Waveshare's 0.91 inch module. Its panel matches Univision's UG-2832HSWEG02, whose datasheet gives these. In order: 7.5 V from the charge pump, rows in sequence, brightness (MEASURE),
+ * precharge, and the level of rows that are off. */
 #define ROWS_DOWN 0xC8
 #define ROWS_UP   0xC0
 #define DRIVER    0x8D, 0x14, 0xDA, 0x02, 0x81, 0x8F, 0xD9, 0xF1, 0xDB, 0x40
-#else
-/* The brush's panel, ER-OLED0.87-1, SSD1316. Its datasheet has no start-up commands. These follow
- * the SSD1316's datasheet and u8g2's setup for a similar panel. In order: 7.5 V from the charge
- * pump (this panel allows no more), current set by the resistor on the board, segments wired
- * from both sides, brightness (MEASURE), precharge, and the level of rows that are off. */
-#define ROWS_DOWN 0xC0
-#define ROWS_UP   0xC8
-#define DRIVER    0x8D, 0x15, 0xAD, 0x02, 0xDA, 0x12, 0x81, 0x7F, 0xD9, 0x22, 0xDB, 0x20
-#endif
 static const uint8_t setup[] = {
-    COMMAND, 0xAE, 0xD5, 0x80, 0xA8, SCREEN_W - 1, 0xD3, 0x00, 0x40, 0x20, 0x00, 0xA4, 0xA6,
+    COMMAND, 0xD5, 0x80, 0xA8, SCREEN_W - 1, 0xD3, 0x00, 0x40, 0x20, 0x00, 0xA4, 0xA6,
     SCREEN_TURNED ? 0xA0 : 0xA1, SCREEN_TURNED ? ROWS_UP : ROWS_DOWN, DRIVER,
 };
 static const uint8_t turn_on[] = { COMMAND, 0xAF };
-/* Also stops the charge pump, which is fed straight from the cell. So does a reset. */
+/* Also stops the charge pump, which would drain the cell. */
 static const uint8_t turn_off[] = { COMMAND, 0xAE, 0x8D, 0x10 };
 
 static i2c_master_dev_handle_t dev;
@@ -55,22 +47,40 @@ static bool send_chunk(const screen_t *s, int i)
     return send(where, sizeof where) && send(b, sizeof b);
 }
 
-static void reset_low(void) { gpio_set_level(PIN_SCREEN_RST, 0); }
-
+/* The module has no reset line. It resets itself when its supply comes up, and needs about 40 ms for
+ * that. After a restart of the chip alone, it may still be on, so it is switched off first. */
 static bool start(void)
 {
-    reset_low();
-    esp_rom_delay_us(20);
-    gpio_set_level(PIN_SCREEN_RST, 1);
-    esp_rom_delay_us(20);
-    return send(setup, sizeof setup);
+    for (int i = 0; i < START_TRIES; i++) {
+        if (send(turn_off, sizeof turn_off)) return true;
+        vTaskDelay(pdMS_TO_TICKS(10));
+    }
+    return false;
+}
+
+static void go_dark(void)
+{
+    for (int i = 0; i < 3; i++)
+        if (send(turn_off, sizeof turn_off)) return;
+}
+
+/* All of it, or only what has changed. */
+static bool update(const screen_t *next, const screen_t *shown, bool all)
+{
+    if (all && !send(setup, sizeof setup)) return false;
+    for (int i = 0; i < CHUNKS; i++) {
+        size_t at = (size_t)i * CHUNK;
+        if ((all || memcmp(next->dots + at, shown->dots + at, CHUNK) != 0) && !send_chunk(next, i)) return false;
+    }
+    return !all || send(turn_on, sizeof turn_on);
 }
 
 static void draw(void *arg)
 {
     (void)arg;
     static screen_t next, shown;
-    bool running = false;
+    bool running = false, failed = false;
+    TickType_t sent_all = 0, failed_at = 0;
     for (;;) {
         ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
         view_t v;
@@ -79,25 +89,22 @@ static void draw(void *arg)
         portEXIT_CRITICAL(&lock);
 
         if (!v.on) {
-            if (running && !send(turn_off, sizeof turn_off)) reset_low(); /* also dark */
-            running = false;
+            go_dark(); /* even if it seemed to have failed: it could still be lit */
+            running = failed = false;
             xSemaphoreGive(went_off);
             continue;
         }
+        TickType_t now = xTaskGetTickCount();
+        if (failed && now - failed_at < pdMS_TO_TICKS(RETRY_MS)) continue;
         ui_draw(&v, &next);
-        bool fresh = !running, ok = running || start();
-        for (int i = 0; i < CHUNKS && ok; i++) {
-            size_t at = (size_t)i * CHUNK;
-            if (fresh || memcmp(next.dots + at, shown.dots + at, CHUNK) != 0) ok = send_chunk(&next, i);
-        }
-        if (ok && fresh) ok = send(turn_on, sizeof turn_on);
+        /* A short dip of the supply can reset the module without the chip noticing: it still answers,
+         * but is dark. So everything is sent again once in a while, which can't be seen. */
+        bool all = !running || now - sent_all >= pdMS_TO_TICKS(REFRESH_MS);
+        running = (running || start()) && update(&next, &shown, all);
+        failed = !running;
         shown = next;
-        running = ok;
-        if (!ok) {
-            /* In reset it can't hold the bus that the joystick needs. */
-            reset_low();
-            vTaskDelay(pdMS_TO_TICKS(RETRY_MS));
-        }
+        if (all) sent_all = now;
+        if (failed) failed_at = now;
     }
 }
 
@@ -117,6 +124,7 @@ void display_show(const view_t *v)
 {
     static uint8_t since;
     bool same = v->on == last.on && v->bars == last.bars && v->progress == last.progress && v->menu == last.menu
+             && v->item == last.item && v->items == last.items
              && !strcmp(v->title, last.title) && !strcmp(v->main, last.main);
     /* At most 20 times a second. Repeating once in a while brings a failed display back. */
     static uint16_t repeat;
@@ -139,5 +147,5 @@ void display_sleep(void)
     wanted = (view_t){ 0 };
     portEXIT_CRITICAL(&lock);
     xTaskNotifyGive(task);
-    if (!xSemaphoreTake(went_off, pdMS_TO_TICKS(100))) reset_low();
+    xSemaphoreTake(went_off, pdMS_TO_TICKS(300)); /* longer than start() can take */
 }

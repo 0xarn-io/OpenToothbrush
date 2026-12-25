@@ -12,6 +12,11 @@ const setting_def_t setting_defs[SET_COUNT] = {
     [SET_SCREEN]     = { "screen", "Screen stays on", { "5 s", "10 s", "20 s" }, { 5000, 10000, 20000 }, 1, 3 },
     [SET_DEEP_SLEEP] = { "deepsleep", "Deep sleep", { "Never", "Nearly empty", "Always" },
                          { DEEP_NEVER, DEEP_WHEN_EMPTY, DEEP_ALWAYS }, DEEP_WHEN_EMPTY, 3 },
+    [SET_LIGHT]      = { "light", "Light", { "Off", "On", "" }, { 0, 1, 1 }, 1, 2 },
+    /* Pressure in grams, as on a kitchen scale. Oral-B's newer brushes call 0.8 to 2.5 N right, about
+     * 80 to 250 g, and its older ones warn above 250 g. */
+    [SET_LEAST]      = { "least", "Least press", { "50 g", "80 g", "110 g" }, { 50, 80, 110 }, 1, 3 },
+    [SET_MOST]       = { "most", "Most press", { "150 g", "200 g", "250 g" }, { 150, 200, 250 }, 2, 3 },
 };
 
 void settings_init(settings_t *s)

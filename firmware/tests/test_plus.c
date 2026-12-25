@@ -201,8 +201,8 @@ static void joy_rest(int x, int y, int z)
 
 static void joystick_moves(void)
 {
-    static const int rest[] = { 1250, 1450, 1700 }, side[] = { 160, 190, 220 }, in[] = { 2000, 2350, 2700 };
-    for (int i = 0; i < 3; i++)
+    static const int rest[] = { 1250, 1450, 1700, 1520 }, side[] = { 160, 190, 220, 180 }, in[] = { 2000, 2350, 2700, 2250 };
+    for (int i = 0; i < 4; i++)
         for (int flip = -1; flip <= 1; flip += 2)
             for (int off = -200; off <= 200; off += 100) { /* sensor or magnet out of place */
                 int z = rest[i] * flip, zs = z - 50 * flip;
@@ -245,9 +245,9 @@ static void joystick_wakes(void)
         joy_rest(40, -30, -z);
         CHECK(joystick_wake_levels(&joy, l));
         CHECK(l[2] * 3125 / 100 > z + 200);         /* not at rest */
-        CHECK(l[2] * 3125 / 100 < z * 160 / 100);   /* but on a press */
+        CHECK(l[2] * 3125 / 100 < z * 148 / 100);   /* but on a press */
         CHECK(l[0] * 3125 / 100 > 90 && l[0] * 3125 / 100 < 180);
-        CHECK(joystick_woke_by_press(&joy, (int16_t)(-z * 160 / 100 * 41 / 5)));
+        CHECK(joystick_woke_by_press(&joy, (int16_t)(-z * 148 / 100 * 41 / 5)));
         CHECK(!joystick_woke_by_press(&joy, (int16_t)(-z * 41 / 5)));
     }
 }
@@ -261,7 +261,7 @@ static void joystick_after_deep_sleep(void)
             joy_rest(off, 0, z);
             CHECK(joystick_wake_levels(&joy, l));
             /* by a press */
-            int in = z * 160 / 100;
+            int in = z * 148 / 100;
             joystick_restore(&joy, l, (int16_t)(off * 41 / 5), 0);
             CHECK(joystick_woke_by_press(&joy, (int16_t)(in * 41 / 5)));
             CHECK(!joystick_woke_by_press(&joy, (int16_t)(z * 41 / 5)));

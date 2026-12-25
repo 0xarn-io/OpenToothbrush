@@ -12,6 +12,9 @@ static ui_t ui;
 static settings_t set;
 static bool full;
 static pair_t pair;
+static bool gauge;
+static coach_state_t verdict;
+static cal_step_t cal;
 static link_t lnk;
 static record_t rec;
 static int saves;
@@ -25,6 +28,9 @@ static void begin(wake_t wake)
     settings_apply(&set, &s.app);
     full = false;
     pair = PAIR_NONE;
+    gauge = false;
+    verdict = COACH_NONE;
+    cal = CAL_OFF;
     memset(&lnk, 0, sizeof lnk);
     memset(&rec, 0, sizeof rec);
     saves = 0;
@@ -44,7 +50,8 @@ static bool fits(const char *text)
 static bool one(joy_dir_t d)
 {
     sim_step(&s);
-    bool changed = ui_step(&ui, &s.app, &set, &(ui_in_t){ .dir = d, .moved = d != JOY_NONE, .full = full, .pair = pair, .code = 1234 });
+    bool changed = ui_step(&ui, &s.app, &set, &(ui_in_t){ .dir = d, .moved = d != JOY_NONE, .full = full, .pair = pair, .code = 1234,
+                                                             .gauge = gauge, .coach = verdict, .cal = cal });
     saves += link_step(&lnk, &s.app, &rec);
     if (ui.ask_pair) link_pair(&lnk);
     if (s.out.drive.mode != DRIVE_OFF) CHECK_EQ(link_radio(&lnk, &s.app, &set), RADIO_OFF);
@@ -186,9 +193,11 @@ static void the_menu(void)
     CHECK(shows("Pair phone", "Push up"));
     one(JOY_RIGHT);
     CHECK(shows("Deep sleep", "Nearly empty"));
-    one(JOY_RIGHT);                  /* round to the start */
+    one(JOY_RIGHT);
+    CHECK(shows("Light", "On"));
+    one(JOY_RIGHT);                  /* round to the start; the rest needs a strain gauge */
     CHECK(shows("Speed", "Normal"));
-    for (int i = 0; i < 4; i++) one(JOY_LEFT);
+    for (int i = 0; i < 5; i++) one(JOY_LEFT);
     CHECK(shows("Screen stays on", "5 s"));
     wait(4900);
     CHECK(ui.view.on);
@@ -319,6 +328,55 @@ static void pairing(void)
     CHECK(!ui.view.menu);
 }
 
+static void coaching(void)
+{
+    begin(WAKE_BUTTON);
+    gauge = true;
+    wait(100);
+    one(JOY_UP); one(JOY_LEFT);
+    CHECK(shows("Set gauge", "Push up"));
+    one(JOY_UP);
+    CHECK(ui.ask_cal && !ui.end_cal);
+    static const char *const text[][2] = {
+        [CAL_ZERO] = { "Don't touch", "Push up" }, [CAL_ZERO_BUSY] = { "Hold still", "Wait" },
+        [CAL_LOAD] = { "Press 200 g", "Push up" }, [CAL_LOAD_BUSY] = { "Hold still", "Wait" },
+        [CAL_AIR] = { "Hold in air", "Press start" }, [CAL_DONE] = { "Set gauge", "Done" },
+        [CAL_FAILED] = { "Set gauge", "Failed" },
+    };
+    for (cal = CAL_ZERO; cal <= CAL_FAILED; cal++) {
+        one(JOY_NONE);
+        CHECK(shows(text[cal][0], text[cal][1]) && !ui.end_cal);
+        if (cal == CAL_LOAD) picture("calibrate");
+    }
+    cal = CAL_LOAD;
+    wait(30000);                     /* time to find the scale */
+    CHECK(shows("Press 200 g", "Push up"));
+    one(JOY_RIGHT);                  /* leaving the page gives up */
+    CHECK(ui.end_cal);
+    one(JOY_LEFT);
+
+    /* The press that the last step asks for must not end it. */
+    cal = CAL_AIR;
+    if (s.app.state == ST_SLEEP) app_init(&s.app, WAKE_BUTTON);
+    s.in.button = true;
+    for (int i = 0; i < 3000 && s.app.state != ST_RUN; i++) { one(JOY_NONE); CHECK(!ui.end_cal); }
+    s.in.button = false;
+    CHECK_EQ(s.app.state, ST_RUN);
+    wait(10);
+    CHECK(!strcmp(ui.view.title, "Hold in air") && !ui.end_cal);
+    cal = CAL_DONE;
+    one(JOY_NONE);
+    CHECK(!strcmp(ui.view.title, "Gauge is set"));
+
+    cal = CAL_OFF;
+    static const char *const say[] = { "Time left", "Press more", "Just right", "Press softer" };
+    for (verdict = COACH_NONE; verdict <= COACH_HARD; verdict++) {
+        one(JOY_NONE);
+        CHECK(!strcmp(ui.view.title, say[verdict]));
+        if (verdict == COACH_GOOD) picture("just-right");
+    }
+}
+
 /* The joystick must not be able to disturb anything that matters. */
 static void random_joystick(void)
 {
@@ -344,6 +402,7 @@ void test_ui(const char *pictures)
     RUN(after_brushing_the_phone_can_read);
     RUN(problems_are_remembered);
     RUN(pairing);
+    RUN(coaching);
     RUN(every_text_fits);
     RUN(random_joystick);
 }
