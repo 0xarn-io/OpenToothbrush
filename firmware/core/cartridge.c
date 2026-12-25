@@ -2,9 +2,15 @@
 #include <stddef.h>
 
 /* ID resistor to ground inside the cartridge, 10k pull-up on the handle board.
- *   A  Oral-B classic round head   10k    code 2048
+ *   spare                          1k     code  372
  *   B  Sonicare-type               3.3k   code 1016
- *   spare for the next one         33k    code 3143
+ *   C  reserved: Xiaomi, Soocas    5.6k   code 1470
+ *   A  Oral-B classic round head   10k    code 2048
+ *   D  reserved: Oral-B iO         18k    code 2633
+ *   E  reserved: another sonic     33k    code 3143
+ *   spare                          68k    code 3570
+ * A reserved cartridge doesn't run until it has an entry below. Everything about a
+ * drive is set per entry. DRIVE_AC is meant for 90 to 400 Hz.
  * The driver limits the current by itself from 2.0 A. While it does, the reading
  * is too low, so every limit here must be well below that.
  * All voltages, currents and times are MEASURE values: no motor has been tested. */
@@ -25,7 +31,8 @@ static const cartridge_t table[] = {
       .i_hard_ma = 1200, .i_stall_ma = 800, .stall_ms = 300, .i_min_ma = 40,
       .i_press_ma = 0 },
 };
-#define ID_TOLERANCE 200u /* 1 % resistors move the code by about 20 */
+#define ID_TOLERANCE 200u /* 1 % resistors move the code by about 20. Don't widen:
+                           * the closest two IDs are 427 apart */
 
 const cartridge_t *cartridge_from_id(uint16_t code)
 {

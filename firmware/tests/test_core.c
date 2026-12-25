@@ -44,8 +44,15 @@ static void cartridge_ids(void)
     CHECK(s && s->mode == DRIVE_AC && s->freq_hz == 260);
     CHECK(!cartridge_from_id(4095)); /* nothing fitted */
     CHECK(!cartridge_from_id(0));    /* shorted */
-    CHECK(!cartridge_from_id(3143)); /* reserved */
-    CHECK(!cartridge_from_id(1500));
+
+    /* 1k, 3.3k, 5.6k, 10k, 18k, 33k and 68k. With parts 3 % off, only A and B run. */
+    static const double kohm[] = { 1, 3.3, 5.6, 10, 18, 33, 68 };
+    for (int i = 0; i < 7; i++)
+        for (int pc = 97; pc <= 103; pc++) {
+            double r = kohm[i] * pc / 100;
+            const cartridge_t *c = cartridge_from_id((uint16_t)(4095 * r / (r + 10)));
+            CHECK(c == (i == 3 ? o : i == 1 ? s : NULL));
+        }
 }
 
 static void bridge_values(void)
@@ -95,10 +102,10 @@ static void guard_limits(void)
     CHECK_EQ(n, GUARD_MAIN_TIMEOUT_MS);
 }
 
-static uint16_t tune_run(double res, double depth)
+static uint16_t tune_range(uint16_t lo, uint16_t hi, uint16_t fallback, double res, double depth)
 {
     tune_t t;
-    tune_start(&t, 220, 360, 260);
+    tune_start(&t, lo, hi, fallback);
     int n = 0;
     while (!t.done && ++n < 10000) {
         double x = (t.freq - res) / 25.0;
@@ -108,8 +115,13 @@ static uint16_t tune_run(double res, double depth)
     return t.freq;
 }
 
+static uint16_t tune_run(double res, double depth) { return tune_range(220, 360, 260, res, depth); }
+
 static void tune_finds_dip(void)
 {
+    /* the ends of the range kept open for other brands */
+    CHECK(abs(tune_range(90, 200, 145, 110, 0.4) - 110) <= 10);
+    CHECK(abs(tune_range(300, 400, 350, 380, 0.4) - 380) <= 10);
     CHECK(abs(tune_run(300, 0.4) - 300) <= 10);
     CHECK(abs(tune_run(245, 0.4) - 245) <= 10);
     CHECK_EQ(tune_run(300, 0.02), 260); /* too shallow */

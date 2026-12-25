@@ -98,7 +98,7 @@ For the bench tests in the safety plan, add for example `-DCMAKE_C_FLAGS=-DCFG_C
 - **Motor current:** the board averages the shunt signal over 100 us, about two PWM cycles, and the shunt carries nothing in the off part of each cycle. The firmware divides by the duty to get the motor current. Below 15% duty it divides by 15%, so it reads low there.
 - **Charger state:** read as one voltage. 0.65 to 1.73 V is charging, 1.73 to 2.55 V is finished, anything else is neither.
 - **Button:** a press raises the sensor output by at least 82 mV, with the magnet's north pole facing the board. If it is fitted the other way round, change `CFG_HALL_RISING`.
-- **Cartridge ID:** 10k for A, 3.3k for B, each against a 10k pull-up.
+- **Cartridge ID:** 10k for A, 3.3k for B, each against a 10k pull-up. 5.6k, 18k and 33k are reserved for later cartridges, with 1k and 68k spare. All of those refuse to run until they are added to `core/cartridge.c`.
 - **Cartridge A speed:** calculated from the seller's 6,300 rpm at 3 V and an estimated 2 A stall current: about 70 Hz lightly loaded and 64 Hz at 0.5 A.
 - **Current limits:** 1.2 A stops within about 15 ms; 0.9 A for A or 0.8 A for B stops after 0.3 s. The driver starts to limit by itself at 2.0 A or more, and then the reading is too low, but a simulated jam still stops at every tolerance. **This needs the 0.080 ohm R4.** With 0.12 ohm a jammed motor might not be stopped. The limits are guesses until a motor is measured.
 - **Cell limits:** starts above 3.0 V, warns below 3.15 V, stops below 2.8 V under load, because the driver needs 2.7 V.
