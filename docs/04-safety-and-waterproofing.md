@@ -20,14 +20,14 @@ Tags: **[S]** source read by us, **[R]** seen only in search results or a summar
 | Hazard | Control | Still open |
 |---|---|---|
 | Overcharge | Charger stops at 3.55 to 3.65 V [S]. A separate protection chip disconnects above that | Pick the right chip suffix, below |
-| Charging too cold or too hot | The cell allows 0 to 45 °C [S]. The charger watches a thermistor on the cell and stops by itself at about 3 and 41 °C [C] | A cell at down to -1 °C could still charge at worst, so the firmware also pauses charging below 5 °C. It measures the board, not the cell, so this is only a rough second check. Not tested yet. There is only [one thermistor on the cell](#one-thermistor-on-the-cell) |
+| Charging too cold or too hot | The cell allows 0 to 45 °C [S]. The charger watches a thermistor on the cell and stops by itself at about 3 and 41 °C [C] | A cell at down to -1 °C could still charge at worst, so the firmware also pauses charging below 5 °C or above 45 °C. It measures the controller chip, not the cell, so this is only a rough second check. Not tested yet. There is only [one thermistor on the cell](#one-thermistor-on-the-cell) |
 | Charging that never ends | We found no safety timer in the charger datasheet [S]. Firmware counts time and can switch the charger off | Test it on the board |
 | Too much voltage from the receiver | The charger's absolute limit is 6.5 V [S] | The receiver must be regulated, or clamped below that |
 | Short circuit | Protection chip, then a resettable fuse at the cell contact | Fuse is in the circuit. Test it on the bench |
 | Cell fitted backwards | A guard ring stops a flat end touching the front contact | **It needs a button-top cell.** Some 14500 LiFePO4 cells are flat-top [S] and will not connect |
 | Ordinary Li-ion cell fitted | It is only undercharged. Firmware refuses above 3.9 V | A partly charged one still looks normal |
 | Cell vents in a sealed housing | Membrane vent in the tail cap | Flow is neither calculated nor tested. The gas is flammable, mainly hydrogen [R] |
-| Brushed motor sparks near vented gas | Cartridge A's motor shares the sealed space with the cell. The motor is locked out on the dock, and stops when the cell is hot | Lower the running limit to 50 °C. A gas barrier has not been studied |
+| Brushed motor sparks near vented gas | Cartridge A's motor shares the sealed space with the cell. The motor is locked out on the dock, and [stops when the controller is hot](#one-thermistor-on-the-cell) | The controller does not measure the cell. A gas barrier has not been studied |
 | Cell slowly emptied in storage | Standby is estimated at 0.2 mA, so a full cell lasts about 3 to 4 months [C]. The protection chip then disconnects | Charge before storing. Recharge a cell found empty only while watching it |
 | Cell rubs on the board | 0.3 mm gap, no exposed pads on the back | Add insulating film at least 0.1 mm thick |
 | Metal object on the dock heats up | Supply current limit | Add a thermal cut-out; do the coin test |
@@ -58,7 +58,7 @@ The earlier board had two thermistors on the cell. The display version keeps onl
 - **Fixing.** A soft printed plug presses the thermistor on the middle of the cell, and the closed housing holds the plug in place. **Print the plug 0.4 mm longer than drawn,** or it only touches and does not press. It is drawn, but not printed or tested. It has to be put back whenever the cell is changed.
 - **Time.** The firmware stops charging after 5 hours. A normal charge takes 3 to 4, so a cell can be hot for hours first. The charger chip has no timer of its own that we found.
 - **Current and voltage.** Charging is limited to about 0.2 A, and ends at 3.65 V at most, whatever the thermistor says.
-- **Board temperature.** The controller reads the temperature inside the joystick sensor. **The button version has no such sensor, so this check needs a new source before anyone runs it.** Its present limit is 55 °C, and that is not the cell, so it helps only when the whole handle is hot.
+- **Controller temperature.** In the [draft firmware for the button version](https://github.com/0xarn-io/OpenToothbrush/pull/14), the controller reads its own chip's sensor. The motor does not start above 44 °C and stops above 50 °C. Charging pauses below 5 °C and above 45 °C. If the sensor fails, the motor does not start or stops, and charging pauses. **This is the chip, not the board or the cell,** and how much warmer it reads has not been measured. The older handle's firmware has the same motor limits but reads the joystick sensor.
 
 Do the loose thermistor test in [stage 4](#stage-4-real-cell). Until it has passed, **put a separate thermometer on the cell for every charge, and stop at 45 °C.** Charging stays watched after that too, as the [stop rules](#stop-rules) say.
 
@@ -172,7 +172,7 @@ Use a supply with a resistor load across it, so it can absorb charge current. Li
 | Protection | Bypass the charger and raise the voltage slowly to 3.8 V | Disconnects between 3.72 and 3.78 V |
 | Low cell | Lower the voltage | Motor stops near 2.8 V; protection opens near 2.1 V |
 | Thermistor hot, cold, open, **shorted** | Swap in fixed resistors | The charger stops in all four **by itself**, with the controller held in reset |
-| Controller's own cold limit | Cool its sensor below 5 °C | No charging. In the firmware, but not tested on a board |
+| Controller's own limits | Cool the controller below 5 °C, then warm it above 45 °C while charging. Warm it above 50 °C with the motor running | Charging pauses; the motor stops and does not start again above 44 °C. In the firmware, but not tested on a board |
 | Timer | Shorten it in a test build | Charging stops |
 | Receiver overvoltage | Move the dock coil as close as possible with no load | Charger input stays below 6 V |
 | Stall | Hold the shaft | Stops within 0.5 s; protection does not trip; supply does not collapse |
