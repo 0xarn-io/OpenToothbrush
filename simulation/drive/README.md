@@ -57,8 +57,9 @@ Hard pressing, one change at a time:
 ## What to measure first
 
 On the [bench rig](../../hardware/first-print.md), measure current at 70 swings a second in this order: motor alone, with the
-linkage, with the shaft seal fitted, then with a wet brush at 100, 150 and 250 g. Each step gives one of
-the assumed frictions. Put them in `inputs.json` and run again.
+linkage, then with a wet brush at 100, 150 and 250 g. The rig has no shaft seal, so compare it with
+`seal_torque` set to 0. The seal's drag is measured separately with the fit block. Put the frictions in
+`inputs.json` and run again.
 
 ## How it works
 
