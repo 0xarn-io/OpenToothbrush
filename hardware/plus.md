@@ -59,7 +59,7 @@ track crosses below them on the back.
 
 | Item | Choice |
 |---|---|
-| Size | 17 x 104 mm, 1 mm thick, **2 layers**, parts on one side |
+| Size | 17 x 105.5 mm, 1 mm thick, **2 layers**, parts on one side |
 | Controller | ESP8684H4X (LCSC C48929155), 4 x 4 mm, 4 MB flash inside, 40 MHz crystal (C7302016) |
 | 3.3 V supply, always on | TPS63900 (C1518762). It raises or lowers the cell's voltage and draws [75 nA](https://www.ti.com/lit/ds/symlink/tps63900.pdf) by itself |
 | Antenna | Chip antenna AN3216-245 (C2916136) at the head end of the handle. Three spots for tuning parts |
@@ -116,3 +116,5 @@ and charging coil will shift the antenna, so range must be measured in a closed 
 3. Motor current at the start and jammed, and how warm the bridge and its tracks get.
 4. Charging current and cell temperature. Do not leave a cell charging alone.
 5. Bluetooth range, first open on the bench and then in the closed handle.
+6. The two lights at 3.3 V, the lowest voltage they are rated for: every colour, with the motor starting and with the cell nearly empty.
+7. The charging coil's capacitors C16, C17 and C19. Their values are calculated, not measured.

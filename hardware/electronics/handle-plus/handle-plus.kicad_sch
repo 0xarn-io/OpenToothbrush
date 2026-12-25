@@ -14717,7 +14717,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2n 50V"
+		(property "Value" "1.3n 50V"
 			(at 99.06 149.8599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14761,7 +14761,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C84703"
+		(property "LCSC" "C6144275"
 			(at 95.25 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -15556,7 +15556,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "82n 50V"
+		(property "Value" "10n 50V"
 			(at 59.69 151.1299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15600,7 +15600,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C107100"
+		(property "LCSC" "C57112"
 			(at 55.88 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -17316,7 +17316,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.78x3.37mm"
+		(property "Footprint" "Local:HTSSOP-16_EP3.4x5_short_print"
 			(at 78.74 60.96 0)
 			(hide yes)
 			(show_name no)

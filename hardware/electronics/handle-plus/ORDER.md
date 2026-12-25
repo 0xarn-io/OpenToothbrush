@@ -9,7 +9,7 @@ Upload [`fab/handle-plus-gerbers.zip`](fab/handle-plus-gerbers.zip) and choose:
 
 | Option | Value |
 |---|---|
-| Size, layers | 17 x 104 mm, **2 layers**, single boards |
+| Size, layers | 17 x 105.5 mm, **2 layers**, single boards |
 | Thickness | **1.0 mm.** 1.6 mm does not fit the case |
 | Copper | 1 oz |
 | Smallest via | 0.3 mm hole, 0.5 mm pad |
@@ -25,9 +25,15 @@ side. The board has no fiducial marks.
 
 **Check every direction in the factory's preview** against [`fab/assembly.png`](fab/assembly.png), where pin 1 is red. `cpl.csv` holds KiCad's
 angles, and factories often count from another start position. A
-[public table](https://github.com/matthewlai/JLCKicadTools) suggests that these need turning at JLCPCB: Q1 and Q5 (SOT-23), Q2 and U1 (SOT-23-6),
-U5 and U9 (SOIC), U2 (HTSSOP), U6 and U7 (QFN). We could not check it against the factory's own drawings. Look hardest at those, and at
-AE1, D1, D10, D11, Q4, Q6, U8 and Y1.
+[public table](https://github.com/matthewlai/JLCKicadTools) suggests which parts need turning at JLCPCB. We could not check it against the factory's own drawings.
+
+| Parts | What the table suggests |
+|---|---|
+| **D10, D11** (lights) | Turn by 90 degrees. **If they are wrong, their power pins are swapped** |
+| Q1, Q5 (SOT-23), Q2, U1 (SOT-23-6), U5, U9 (SOIC), U2 (HTSSOP), U6, U7 (QFN) | Need turning. Compare pin 1 |
+| Q4, Q6 | Turn by 180 degrees. These two do no harm if they stay |
+| **U8** | Not in the table. Check it by eye |
+| AE1, D1, Y1 | Check them by eye too |
 
 - **AE1, the antenna:** its marked end goes to the red pad, the one with the track. Its size drawing is symmetrical, so the preview may not show a mistake.
 - **C41 and C42 stay empty.** They are for tuning the antenna.
@@ -39,9 +45,9 @@ AE1, D1, D10, D11, Q4, Q6, U8 and Y1.
 | J1 | Motor | Either way round. It only changes the direction |
 | J2, J3 | Cell + and - | **Marked on the board.** Only after the [first power-up](../../../firmware/bring-up.md) passes |
 | J4, J5 | Cell thermistor | |
-| J6 | Charging coil | |
-| J9 | Display module: clock, data, ground, 3.3 V | Four flat pads, short wires. The module lies on the board |
-| J10 | Force gauge, 4 wires | |
+| J6 | Charging coil | Either way round. **C16, C17 and C19 belong to the coil.** The order files have 100 nF, 10 nF and 1.3 nF, for the Vishay IWAS3222CZEB190JF1. For the TDK WR222230-26M8-G: 82 nF, empty and 1.0 nF. All are calculated, so trim them on the bench |
+| J9 | Display module: clock, data, ground, 3.3 V | **Pin 1 is at the right**, with the battery end up as in `assembly.png`. From right to left: SCL, SDA, GND, 3V3. The names are printed on the board. **Swapping 3V3 and GND can destroy the display.** Check the names on your module too, because its order may differ. The module lies on the board |
+| J10 | Force gauge, 4 wires | **Pin 1 is at the right**, same view. From right to left: 3V (supply), S- (minus signal), S+ (plus signal), G (ground). The names are printed on the board |
 
 **R51 tells the firmware which drive is fitted:** 10k is drive A (Oral-B classic), 3.3k is drive B (Sonicare-type). The board comes
 with 10k. The drive is soldered in, so the board cannot notice a change by itself: swap R51 when you swap the drive.
