@@ -51,8 +51,9 @@ static const uint8_t channel[PADS] = { [PAD_UP] = 0, [PAD_DOWN] = 2, [PAD_LEFT] 
 
 /* Change VERSION with anything the chip has to store, thresholds included. */
 #define VERSION 3
-/* Extra time for the pads to charge through their 100k, six more clocks of 1 us for each step. MEASURE: tune it down from 30, as the datasheet says (3.3.5). One channel takes
- * (30 + 6 * 15 + 15) * 16 us = 2.2 ms, so all six fit in the 20 ms below; 30 would not. */
+/* Extra time for the pads to charge through their 100k: six more clocks of 1 us for each step. MEASURE: tune it
+ * down from 30, as the datasheet says (3.3.5). One channel takes (30 + 6 * 15 + 15) * 16 us = 2.2 ms, so all six
+ * fit in the 20 ms below. At 30 they would not. */
 #define CHARGE_DELAY 15
 static const struct { uint16_t reg; uint8_t value; } config[] = {
     { 0x1600, 20 },   /* ms between measurements */

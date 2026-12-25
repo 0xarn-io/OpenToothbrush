@@ -18,14 +18,14 @@
 #define COVERED_MS    8000u  /* covered: stop, because a tap couldn't be noticed */
 #define ASLEEP_MS     10000u /* motor off: a longer touch doesn't keep the brush awake */
 
-/* In 0.1 mm. The pads cover 15 x 19 mm. */
+/* In 0.1 mm. The pads cover 15 x 17.5 mm. */
 #define SWIPE_Y       30
 #define SWIPE_X       18     /* a wide thumb covers both sides, and seems to move less */
 #define TAP_MOVE_Y    25
 #define PAIR_APART    50
 #define TAP_SIGNAL    34u /* counts, all pads together. Two taps that start must be a finger, not a drop */
 static const int8_t place_x[PADS] = { 0, 0, -53, 53, 0 };
-static const int8_t place_y[PADS] = { 68, -68, 0, 0, 0 };
+static const int8_t place_y[PADS] = { 64, -64, 0, 0, 0 };
 const uint8_t touch_scale[PADS] = { 150, 150, 150, 150, 100 };
 
 void touch_init(touch_t *t, bool ignore)

@@ -14,7 +14,7 @@ about 5.6 x 22 mm. Only six small letters fit side by side, so every word on it 
 
 ## Touch
 
-There are no buttons. Five touch pads sit behind the case in a cross of 15 x 19 mm, about the size of a thumb tip. A Microchip MTCH2120 reads them.
+There are no buttons. Five touch pads sit behind the case in a cross of 15 x 17.5 mm, about the size of a thumb tip. A Microchip MTCH2120 reads them.
 
 | | Motor off | Brushing |
 |---|---|---|
@@ -207,6 +207,9 @@ A paired phone can **read** the last session, the battery and problems. It can't
 14. The touch pads. First the charge delay, `CHARGE_DELAY` in `touchpad.c`: compare the signal of a finger at 30, 25, 20, 15, 10, 5 and 0, take the lowest
     that loses almost nothing, and add 20 %. It is 15 until then, a guess for the 100k resistors. Above about 25, raise the 20 ms between measurements too.
     Then, through the real case: the signal of a finger on each pad, then `touch_scale` and `TOUCH_LEVEL`. Taps and swipes with large and small thumbs, and with wet hands.
+    Whether a touch on the down pad also shows as left, up, right or middle, because their lines pass behind it, and the
+    same for left on up, and middle on left. The tests assume 10 %. In the PC tests, swipes start to be missed
+    more often from about 15 %.
     What a resting thumb, toothpaste foam, a wet case and running water do. Noise with the motor running at every speed, and with Bluetooth and charging on.
     Whether both sleep modes end on a touch, whether the chip keeps its settings, whether its unused channels are really outputs (the datasheet contradicts itself), and its standby current (about 26 uA by its datasheet, probably more with the charge delay).
     Whether its supply stays above 3.0 V when the motor starts: below that it restarts, which stops the motor.

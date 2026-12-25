@@ -19,14 +19,15 @@ static uint32_t on_ms, off_ms, most_on_ms;
 static double finger_x, finger_y, finger_r; /* mm; radius 0: nothing there */
 static double film;                         /* water: counts on every pad */
 static int noise;
+static double leak = 0.1; /* of a pad's signal, to each pad whose line passes behind it. A guess */
 static bool dead, frozen;
 static uint32_t busy_ms;
 static uint8_t seen[PADS];                  /* the chip wants readings that agree */
 static uint8_t chip_touched;
 
-/* Left, bottom, width, height in mm, from hardware's layout: 15 x 19 in all, 0.5 between pads. */
+/* Left, bottom, width, height in mm, from hardware's layout: 15 x 17.5 in all, 0.5 between pads. */
 static const double pad[PADS][4] = {
-    [PAD_UP] = { -7.5, 4, 15, 5.5 }, [PAD_DOWN] = { -7.5, -9.5, 15, 5.5 },
+    [PAD_UP] = { -7.5, 4, 15, 4.75 }, [PAD_DOWN] = { -7.5, -8.75, 15, 4.75 },
     [PAD_LEFT] = { -7.5, -3.5, 4.5, 7 }, [PAD_RIGHT] = { 3, -3.5, 4.5, 7 }, [PAD_MID] = { -2.5, -3.5, 5, 7 },
 };
 
@@ -45,8 +46,13 @@ static touch_sample_t measure(void)
     static touch_sample_t s;
     if (frozen) return s;
     s = (touch_sample_t){ .busy = busy_ms > 0 };
+    double own[PADS];
+    for (int p = 0; p < PADS; p++) own[p] = covered(p) * 1.4 / (p == PAD_MID ? 1.0 : 1.6);
     for (int p = 0; p < PADS; p++) {
-        double d = covered(p) * 1.4 / (p == PAD_MID ? 1.0 : 1.6) + film;
+        double d = own[p] + film;
+        if (p != PAD_DOWN) d += leak * own[PAD_DOWN];
+        if (p == PAD_UP) d += leak * own[PAD_LEFT];
+        if (p == PAD_LEFT) d += leak * own[PAD_MID];
         s.reference[p] = 600;
         s.signal[p] = (uint16_t)(600 + d + dice() % (2 * noise + 1) - noise);
         bool over = s.signal[p] >= 600 + TOUCH_THRESHOLD(p) * (chip_touched & 1u << p ? 3 : 4) / 4;
