@@ -13,7 +13,9 @@ For anyone who wants to build an OpenToothbrush at home.
 2. Push the gauge pins into an Oral-B classic head. The largest one that slides in without force is your shaft size.
 3. [Send us that size](https://github.com/0xarn-io/OpenToothbrush/issues/new?template=head-measurements.yml), and measure the handle too if you have one.
 
-![The gauges, seal test and bench rig are on one plate. This is the rig when assembled](../hardware/img/bench-rig-slot.png)
+The same plate has parts for a seal test and for this bench rig, which runs the real drive in the open:
+
+![The bench rig with motor, crank and slotted rocker](../hardware/img/bench-rig-slot.png)
 
 ## The whole path
 

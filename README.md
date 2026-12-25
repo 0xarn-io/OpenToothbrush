@@ -44,7 +44,7 @@ You can start today with a printer, some PETG and an Oral-B classic head.
 | 2 | **Test the seals, then run the drive** on the bench | [About €32 of parts](docs/10-first-order.md), plus delivery, and a bench supply | Yes |
 | 3 | **Print the case** and test it for leaks with no electronics inside | Tube, O-rings and a tank of water | Waits for the results of steps 1 and 2 |
 | 4 | **Build the board** and test it without a cell | Handle board and a debug probe | For experienced builders |
-| 5 | **Fit the cell, close it** and pass every [safety test](docs/04-safety-and-waterproofing.md#test-plan) | Patience | Last |
+| 5 | **Fit the cell, close it** and pass every [safety test](docs/04-safety-and-waterproofing.md#test-plan) | A LiFePO4 cell and a bought charger | Last |
 
 One brush holds about €49 of parts, or $43 without VAT. The goal is $25, so [we are not there yet](docs/05-bill-of-materials.md#what-this-means-for-the-25-goal). A first build costs more, because many parts come in packs.
 
@@ -63,7 +63,7 @@ The [status page](docs/status.md) has the open decisions and the biggest risks.
 
 ## Help wanted
 
-**Do you have an Oral-B classic brush and a calliper?** The size of its shaft and neck is the biggest unknown in the project. [Send your measurements](https://github.com/0xarn-io/OpenToothbrush/issues/new?template=head-measurements.yml). It takes about ten minutes, and [the list](docs/03-head-interface.md#calliper-list) says what to measure.
+**Do you have an Oral-B classic brush and a calliper?** The size of its shaft and neck is the biggest unknown in the project. [Send your measurements](https://github.com/0xarn-io/OpenToothbrush/issues/new?template=head-measurements.yml). [The list](docs/03-head-interface.md#calliper-list) says what to measure, and one good number already helps.
 
 ## In this repository
 
