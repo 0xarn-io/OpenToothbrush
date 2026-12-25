@@ -30,6 +30,7 @@ All were in stock on 2026-12-25.
 
 - **Choose the 2.5 mm wide bearing with metal shields.** The shop also sells an open MR63 that is only 2 mm wide.
 - **Steel or stainless?** Steel is fine for the bench rig. For a brush in use, prefer stainless [SMR63ZZ](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/smr63-zz-inox), €6.52 each, because steel rusts if the shaft seal leaks.
+- **On Amazon.es,** ten MR63ZZ were [€8.69 in search results](#parts-from-amazones) on 2026-12-26.
 - **Other shops:** [Tormodel](https://www.tormodel.com/rodamientos/2945-rodamiento-3x6x25-mr63zz.html), Spain, asks €1.95. [NoSoloRodamientos](https://nosolorodamientos.com/1-hilera-de-bolas/1678-rodamiento-inox-smr63-zz-3x6x25.html) asks €4.99 for the stainless one, but showed only 2 in stock. A second parcel may cost more than it saves.
 - **Already bought bronze bushes?** Two of 3 x 6 x 5 mm still fit, one for each pair of bearings. They add friction, so the motor works harder.
 - **The small bearing** also costs [€1.99 at NoSoloRodamientos](https://nosolorodamientos.com/1-hilera-de-bolas/570-rodamiento-dep-mr52-zz-2x5x25-.html). Its stock there was not checked.
@@ -92,6 +93,38 @@ Optional, and not in the €24. **The joystick is gone,** so do not buy its magn
 | [Waveshare 0.91 inch OLED module](https://www.welectron.com/Waveshare-14657-091inch-OLED-Module_1), Welectron, Germany | 1 | €5.90 | Now also the planned screen for the handle. **Measure its thickness without the plug,** because no seller states it. Welectron showed about 3 months for delivery |
 
 To run the firmware on a desk you also need an ESP32-C2 development board. We have not checked its price.
+
+### Parts from Amazon.es
+
+Arnau prefers Amazon. **We could not open Amazon's pages.** These prices were seen in search results on 2026-12-26. They may be old and mostly leave out delivery, so check each page before you buy. They are not in the totals of the [parts list](05-bill-of-materials.md#parts-for-one-brush).
+
+**Buy these there:**
+
+| Part | Amazon.es | Price seen | Other shop | Check on the page |
+|---|---|---:|---|---|
+| Ball bearing MR63ZZ, 4 needed | [Linel, pack of 10](https://www.amazon.es/Linel-Rodamientos-Miniatura-3x6x2-5mm-fabricaci%C3%B3n/dp/B08V15YSF9) | €8.69 | €11.52 for 4 | 3 x 6 x **2.5** mm, metal shields. It is plain steel, so fine for the bench rig |
+| TPU for the grip, 1 kg | Siraya Tech Flex 85A, [clear](https://www.amazon.es/Siraya-Tech-Flex-TPU-Filamento/dp/B0CVXF33Z1) or [black](https://www.amazon.es/Siraya-Tech-Flexibilidad-Resistencia-Resistente/dp/B0CP213ZMG) | €31.34 or €42.99 | €44.99, out of stock | 85A, 1.75 mm. Not the foamed "TPU Air" |
+| Silicone grease | [Kor4u Glissa](https://www.amazon.es/Kor4u-Glissa-lubricante-potable-silicona/dp/B07H3XG6XT), sold for drinking water taps | €5.95 | €5.00, estimate | It is silicone grease, because oil-based grease can damage some seals |
+| Slow epoxy | [Araldit standard, 90 minutes, 2 x 15 ml](https://www.amazon.es/Araldit-standard-90-min-15-Araldite/dp/B004YD12JC) | not seen | not priced | "Standard", not "rápido" |
+| M2 screws | [Stainless set, 300 pieces](https://www.amazon.es/Tornillo-tornillos-hexagonales-inoxidable-maquinaria/dp/B0DR8P2HHK) | not seen | not priced | It has M2 x 5 and M2 x 8 mm |
+
+Thin wire is sold there too, but we have not picked one. One buyer of a cheap 30 AWG roll said it was thinner and shorter than stated.
+
+**These cost more there,** so we would keep the other shop:
+
+| Part | Amazon.es | Other shop |
+|---|---|---|
+| Ball bearing MR52ZZ, 1 needed | [Pack of 10, €18.89](https://www.amazon.es/sourcing-map-Rodamiento-Rodamientos-Protecci%C3%B3n/dp/B07P2DLKWL) | €3.93 in the O-ring parcel |
+| Motor FF-180SH-2290 | [€18.20](https://www.amazon.es/FF-180SH-2290-cepillo-velocidad-Afeitadora-el%C3%A9ctrica/dp/B0CPBXFXY1) | €4.19 at AliExpress |
+| Stainless rod, 3 mm | [10 pieces of 300 mm, €18.99](https://www.amazon.es/sourcing-map-Inoxidable-Bricolaje-Artesanal/dp/B083DJN9WK) | about €1.50 for 1 m |
+| Strain gauge **BF350-3EB** | Two for about €10. No Amazon.es link found, only [Amazon.de, €8.69](https://www.amazon.de/Youmile-St%C3%BCck-Dehnungsmessstreifen-BF350-3EB-Vollbr%C3%BCcken-DMS-Folien-DMS-Hochpr%C3%A4zisions-Drucksensor/dp/B0B5GRF8BW) | €8.06 for five at AliExpress |
+| Cell, 14500 LiFePO4, 600 mAh | [PKCELL, pack of 4, €12.99](https://www.amazon.es/PKCELL-LiFEPO4-Recargable-Linterna-Unidades/dp/B07NVL5NK1). Button top not confirmed, and we have no datasheet | €3.60 each at Akkuteile |
+| Qi pad | [Hama, €24.99](https://www.amazon.es/Hama-inal%C3%A1mbrico-inal%C3%A1mbrica-inductiva-autom%C3%A1tica/dp/B0BL1PVS6V) | €4.99 at IKEA |
+
+- **Cell: only 3.2 V LiFePO4.** Many 14500 cells on Amazon are **3.7 V**. They look the same and are **not safe** with our charger settings.
+- **Gauge: the name must say 3EB.** Most listings are the BF350-3AA, a single gauge that does not fit our design.
+
+**Not found there:** O-rings of 23 x 1.5 and 3 x 1 mm in a clear listing, and a 10 mm vent patch. Because the O-rings need a parcel from 123Rodamiento anyway, buying the four larger bearings on Amazon saves €2.83 at most, but you get ten.
 
 ### What you also need
 
