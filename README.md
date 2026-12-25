@@ -1,32 +1,41 @@
-![OpenToothbrush: the brush from the front and at an angle, with a small screen above an orange joystick](docs/img/hero.png)
+![OpenToothbrush: a charcoal electric toothbrush with a teal grip, a small lit screen and a light bar](docs/img/hero.jpg)
 
 > [!WARNING]
-> **This is a design on paper.** As far as we know, nobody has printed, built or tested one. Every figure here is calculated, simulated or read from a datasheet. Please do not put one in your mouth yet.
+> **This is a design that has not been built yet.** The pictures are computer renders of the current draft, with a mock-up on the screen. As far as we know, nobody has printed, built or tested one. Every figure here is calculated, simulated or read from a datasheet. Please do not put one in your mouth yet.
 
-OpenToothbrush is an electric toothbrush for people who own a 3D printer and like to fix things. It has a small screen and a joystick on a sealed handle. It takes ordinary **Oral-B classic** round heads, charges wirelessly, and comes apart with a screwdriver.
+OpenToothbrush is an electric toothbrush for people who own a 3D printer and like to fix things. It has a small screen and touch controls on a sealed handle. It takes ordinary **Oral-B classic** round heads and is meant to charge lying on a Qi pad.
 
 **[Start here](docs/00-start-here.md)** · [Build guide](hardware/build-guide.md) · [Parts and prices](docs/05-bill-of-materials.md) · [All documents](docs/README.md)
 
 ## The brush
 
-![The brush on its side, with labels for the charging end, handle, joystick, screen, cartridge and brush head](docs/img/anatomy.png)
+![Close-up of the front: a green light bar at one end, then the screen, then a hollow touch area with five small marks](docs/img/front.jpg)
 
-- **One strip on the front.** The joystick sits where your thumb rests, with the screen just above it. The handle is 188 mm long without the brush head, and about 30 mm thick.
-- **Nothing passes through the wall.** The handle is a sealed clear tube with printed ends. You read the screen through the tube, and a sensor feels a magnet in the joystick. There is no charging port.
-- **The drive is a cartridge.** Oral-B classic heads come first. A second cartridge, for Sonicare-type heads, is drawn, and [other brands could follow](docs/09-head-compatibility.md).
-- **Most parts are ordinary.** A common motor, small ball bearings, O-rings, an AA-size cell and a piece of plastic tube.
+- **No buttons.** Your thumb rests on a touch area with small marks you can feel. The screen sits above it, so your hand does not cover it.
+- **A light bar for pressure.** It is there to show whether you press too hard.
+- **A printed body and a soft grip.** The charcoal body is printed in resin, and the teal grip in flexible TPU.
+- **The drive is a cartridge.** Oral-B classic heads come first. A second cartridge, for Sonicare-type heads, is planned, and [other brands could follow](docs/09-head-compatibility.md).
 
-![The handle without its grip and tube: drive, motor with the screen on it, circuit board and charging end](hardware/img/plus-inside.png)
+## Charging
 
-With the grip and tube removed, you see the drive and motor on the left, the screen lying on the motor, the circuit board, and the charging end. The cell is behind the board. [More about the design](hardware/plus.md)
+![The brush lying on a round Qi charging pad](docs/img/charging.jpg)
 
-## Screen and joystick
+There is no charging port and no dock. The coil sits in the back of the handle, under the grip, so you lay the brush down on a Qi pad. **Charging has not been tested,** and not every pad may work. The pad in the picture is a stand-in.
+
+## Inside
+
+![The handle cut open, with labels: main board, touch area, screen, force sensor, cell, charging coil, motor, crank drive and rubber boot](docs/img/inside.jpg)
+
+One ESP32-C2 chip runs everything. The picture is not final: it shows an earlier main board and a plain plate for the touch board, and the wires and seal rings are missing.
+
+> [!NOTE]
+> The design changed on 25 December 2026. Many of the pages linked here, such as the build guide and the hardware pages, still describe the handle before it, with a clear tube and a joystick. Please do not order boards or print a whole handle from them.
+
+## Screen
 
 ![Nine tall screens: ready, time left, speed, all done, brushing time setting, phone pairing code, a problem message, not full yet and full](firmware/plus/screens.png)
 
-Press the joystick to start or stop. Slide it up or down while brushing to change speed. When the brush is off, any direction opens the settings: speed, brushing time, Bluetooth, how long the screen stays on, and deep sleep.
-
-These are the screens the [firmware](firmware/plus/README.md) draws, taken from a PC. One ESP32-C2 chip runs the screen, joystick, motor and Bluetooth. The menu is written. Changing settings from a phone is not.
+These are the screens the [firmware](firmware/plus/README.md) draws, taken from a PC. They show the time left, the speed, the battery and the settings. The code for the touch controls is not written yet.
 
 ## How it moves
 
@@ -34,7 +43,7 @@ These are the screens the [firmware](firmware/plus/README.md) draws, taken from 
 
 The motor turns a small crank. A ball bearing on the crank runs in a slot and rocks the brush shaft through about 49 degrees, 70 times a second. There are no gears, and nothing needs a machine shop: you print, buy or file every part. The animation shows it slowed down, on the [bench rig](hardware/first-print.md#3-bench-rig) that will test it.
 
-In [simulation](simulation/drive/README.md) this drive needs about 0.34 A in normal brushing, and it slows a little when you press hard. The open questions are noise and wear, and only a real one can answer them. The handle is still drawn with a metal crank. If the rig works, this drive replaces it.
+In [simulation](simulation/drive/README.md) this drive needs about 0.34 A in normal brushing, and it slows a little when you press hard. The open questions are noise and wear, and only a real one can answer them. If the rig works, this drive goes into the handle.
 
 ## Build along
 
@@ -43,23 +52,23 @@ You can start today with a printer, some PETG and an Oral-B classic head.
 | | Step | You need | Ready? |
 |---:|---|---|---|
 | 1 | **[Print the first plate](hardware/first-print.md).** Its gauge pins show which shaft size fits your head | 56 g of PETG, about 2 h 35 | Yes |
-| 2 | **Test the seals, then run the drive** on the bench | [About €32 of parts](docs/10-first-order.md), plus delivery, and a bench supply | Yes |
-| 3 | **Print the case** and test it for leaks with no electronics inside | Tube, O-rings and a tank of water | Waits for the results of steps 1 and 2 |
-| 4 | **Build the board** and test it without a cell | The handle board | Not yet. The board is drawn, but a review found that its radio trace must be redrawn. [Do not order it](docs/status.md#what-exists) |
+| 2 | **Run the drive** on the bench | [Motor, bearings and a few small parts](docs/10-first-order.md), and a bench supply. You do not need the clear tube | Yes |
+| 3 | **Print the case** and test it for leaks with no electronics inside | A resin printer, O-rings and a tank of water | Not yet. The new body is still being drawn |
+| 4 | **Build the board** and test it without a cell | The handle board | Not yet. The boards are being changed for the touch controls, so do not order any |
 | 5 | **Fit the cell, close it** and pass every [safety test](docs/04-safety-and-waterproofing.md#test-plan) | A LiFePO4 cell and a bought charger | Last |
 
-One brush holds about €57 of parts, or $50 without VAT. The goal is $25, so [we are not there yet](docs/05-bill-of-materials.md#what-this-means-for-the-25-goal). A first build costs about €226 before delivery, because many parts come in packs.
+We are still working out the price of the new design. The one before it came to about €57 of parts, and this one will cost more. The goal is $25, so [we are not there yet](docs/05-bill-of-materials.md#what-this-means-for-the-25-goal).
 
 ## Where it stands
 
 | Goal | Today |
 |---|---|
 | Fits Oral-B classic heads | Not known. **No real shaft or neck has been measured** |
-| Buildable at home | [Nearly.](hardware/home-build.md) The new drive is, on paper. A few other parts still need changing |
-| Easy to print | The files slice, and only the dock needs support. Not printed |
+| Buildable at home | Partly. The drive is, on paper. The body needs a resin printer, or someone who prints it for you |
+| Easy to print | Not known. The new body is not finished, and nothing has been printed |
 | Waterproof | Designed for 30 minutes at 1 m. Not tested |
 | Safe | [Hazards and tests are written down](docs/04-safety-and-waterproofing.md). None has been run |
-| Firmware | It compiles, and tests of its main logic pass on a PC. It has never run on a real chip |
+| Firmware | It compiles, and tests of its main logic pass on a PC. Touch is not written, and it has never run on a real chip |
 
 The [status page](docs/status.md) has the open decisions and the biggest risks.
 
@@ -86,4 +95,4 @@ The [status page](docs/status.md) has the open decisions and the biggest risks.
 
 **No licence has been chosen yet,** so normal copyright applies. Please ask before you reuse the files.
 
-Oral-B, Sonicare and other names belong to their owners. This project is not connected with them. The brush head in the pictures is a plain stand-in.
+Oral-B, Sonicare and other names belong to their owners. This project is not connected with them. The brush head in the pictures is a stand-in.

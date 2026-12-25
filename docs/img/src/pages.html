@@ -2,47 +2,45 @@
 <meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=block" rel="stylesheet">
 <style>
-  :root { --ink: #14232b; --mute: #47606c; --ice: #dfeaee; --deep: #c6d9e0; --orange: #d9581a; }
+  :root { --ink: #1c2022; --mute: #454b4e; }
   * { box-sizing: border-box; margin: 0; }
-  body { font-family: Archivo, sans-serif; color: var(--ink); background: transparent; }
-  section { display: none; position: relative; overflow: hidden; border-radius: 20px; background: linear-gradient(180deg, #edf3f5, var(--ice) 60%, var(--deep)); }
+  body { font-family: Archivo, sans-serif; color: var(--ink); }
+  section { display: none; position: relative; overflow: hidden; width: 1600px; height: 666px; background-size: 100% 100%; }
   section:target { display: block; }
-  img { position: absolute; }
 
-  #hero { width: 1600px; height: 760px; }
-  #hero img { height: 740px; top: 10px; }
-  #hero h1 { position: absolute; left: 64px; top: 52px; font-size: 118px; line-height: .92; font-weight: 800; font-stretch: 112%; letter-spacing: -.035em; }
-  #hero p { position: absolute; left: 70px; top: 330px; width: 560px; font-size: 31px; line-height: 1.32; font-weight: 500; text-wrap: balance; }
+  #hero { background-image: url(main.jpg); }
+  #hero h1 { position: absolute; left: 60px; top: 40px; font-size: 132px; line-height: 1; font-weight: 800; font-stretch: 112%; letter-spacing: -.035em; }
+  #hero p { position: absolute; left: 68px; bottom: 52px; font-size: 34px; line-height: 1.3; font-weight: 500; }
 
-  #anatomy { width: 1600px; height: 500px; }
-  /* The brush alone, from the CAD render, laid down with its head to the right. */
-  #anatomy i { position: absolute; left: 800px; top: 250px; width: 200px; height: 1716px; background: url(../../../hardware/img/plus-front.png) -250px -43px; transform: translate(-50%, -50%) rotate(90deg) scale(.848); }
-  #anatomy svg { position: absolute; inset: 0; }
-  #anatomy path { stroke: var(--ink); stroke-width: 1.6; fill: none; }
-  #anatomy circle { fill: var(--ink); stroke: #fff; stroke-width: 2; }
-  #anatomy div { position: absolute; width: 250px; font-size: 20px; line-height: 1.28; color: var(--mute); font-weight: 450; }
-  #anatomy b { display: block; color: var(--ink); font-size: 24px; font-weight: 750; }
-  #anatomy .up { transform: translateY(-100%); }
-
+  #inside { background-image: url(cutaway.jpg); }
+  #inside svg { position: absolute; inset: 0; }
+  #inside path { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+  #inside circle { fill: var(--ink); stroke: #fff; stroke-width: 2; }
+  #inside div { position: absolute; width: 215px; font-size: 20px; line-height: 1.28; color: var(--mute); font-weight: 450; }
+  #inside b { display: block; color: var(--ink); font-size: 24px; font-weight: 750; }
+  #inside .up { transform: translateY(-100%); }
 </style>
-<section id="hero"><img src="../../../hardware/img/plus-front.png" style="right:270px"><img src="../../../hardware/img/plus-angle.png" style="right:50px"><h1>Open<br>Toothbrush</h1><p>An electric toothbrush you can print, build and repair at home.</p></section>
-<section id="anatomy"><i></i></section>
+<section id="hero"><h1>OpenToothbrush</h1><p>An electric toothbrush you can print, build and repair at home.</p></section>
+<section id="inside"></section>
 <script>
   // [x of the part, y of the part, x of the text, above the brush?, title, text]
   const labels = [
-    [110, 250, 60, 1, "Charging end", "Charges wirelessly through the sealed end"],
-    [340, 250, 300, 0, "Sealed handle", "A clear tube inside a printed grip. The cell and board are in here"],
-    [607, 250, 540, 1, "Joystick", "Under your thumb. A magnet, read through the tube"],
-    [790, 250, 740, 0, "Screen", "Shows time, speed and battery through the tube"],
-    [1070, 250, 960, 1, "Drive cartridge", "Slides in at the front. The motor and crank are inside"],
-    [1487, 250, 1310, 0, "Brush head", "Bought, for Oral-B classic. Drawn as a plain stand-in"],
+    [330, 292, 200, 1, "Main board", "Runs the motor, screen, light and charging"],
+    [560, 238, 470, 1, "Touch area", "Read from behind a closed wall"],
+    [720, 262, 710, 1, "Screen", "A small OLED behind a clear window"],
+    [945, 325, 960, 1, "Force sensor", "Feels how hard you press"],
+    [260, 348, 110, 0, "Cell", "AA-size LiFePO4. Replaceable"],
+    [385, 397, 355, 0, "Charging coil", "Under the grip, for a Qi pad"],
+    [640, 350, 590, 0, "Motor", "A common 3 V motor"],
+    [815, 350, 800, 0, "Crank drive", "Turns the spin into a swing"],
+    [1043, 346, 1040, 0, "Rubber boot", "Keeps water out at the shaft"],
   ];
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 1600 500");
+  svg.setAttribute("viewBox", "0 0 1600 666");
   svg.innerHTML = labels.map(([x, y, tx, up]) => {
-    const ty = up ? 130 : 372, sx = Math.max(tx + 1, Math.min(x, tx + 1));
-    return `<path d="M${x} ${y}V${up ? ty + 28 : ty - 28}L${sx + 0} ${ty}"/><circle cx="${x}" cy="${y}" r="6"/>`;
+    const ty = up ? 158 : 488;
+    return `<path d="M${x} ${y}V${up ? ty + 26 : ty - 26}L${tx + 1} ${ty}"/><circle cx="${x}" cy="${y}" r="6"/>`;
   }).join("");
-  const a = document.querySelector("#anatomy");
-  a.append(svg, ...labels.map(([, , tx, up, t, d]) => Object.assign(document.createElement("div"), { className: up ? "up" : "", innerHTML: `<b>${t}</b>${d}`, style: `left:${tx}px;top:${up ? 122 : 380}px` })));
+  document.querySelector("#inside").append(svg, ...labels.map(([, , tx, up, t, d]) =>
+    Object.assign(document.createElement("div"), { className: up ? "up" : "", innerHTML: `<b>${t}</b>${d}`, style: `left:${tx}px;top:${up ? 150 : 496}px` })));
 </script>
