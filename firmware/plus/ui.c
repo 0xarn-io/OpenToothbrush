@@ -4,10 +4,15 @@
 #include <string.h>
 
 #define NOTE_MS 1500u
+#define CAL_PATIENCE_MS 60000u /* for finding the kitchen scale */
 
-#define PAIR_PHONE SET_COUNT /* an action, not a setting */
-static const uint8_t menu[] = { SET_SPEED, SET_SESSION, SET_SCREEN, SET_BLUETOOTH, PAIR_PHONE, SET_DEEP_SLEEP };
+enum { PAIR_PHONE = SET_COUNT, CALIBRATE }; /* actions, not settings */
+/* The last ones are only there with a strain gauge. */
+static const uint8_t menu[] = { SET_SPEED, SET_SESSION, SET_SCREEN, SET_BLUETOOTH, PAIR_PHONE, SET_DEEP_SLEEP, SET_LIGHT,
+                                SET_LEAST, SET_MOST, CALIBRATE };
+#define GAUGE_ITEMS 3
 #define PAIR_TITLE "Pair phone"
+#define CAL_TITLE "Set gauge"
 #define MENU_COUNT ((int)sizeof menu)
 
 static const char *const fault_text[] = {
@@ -56,10 +61,13 @@ static bool user(ui_t *ui, app_t *a, settings_t *s, joy_dir_t dir)
         ui->item = 0;
     } else if (vertical && menu[ui->item] == PAIR_PHONE) {
         ui->ask_pair = dir == JOY_UP && settings_value(s, SET_BLUETOOTH) != BT_OFF;
+    } else if (vertical && menu[ui->item] == CALIBRATE) {
+        ui->ask_cal = dir == JOY_UP;
+        ui->end_cal = dir == JOY_DOWN;
     } else if (vertical) {
         changed = settings_step(s, menu[ui->item], step);
     } else {
-        ui->item = (uint8_t)((ui->item + MENU_COUNT + step) % MENU_COUNT);
+        ui->item = (uint8_t)((ui->item + ui->items + step) % ui->items);
     }
     if (changed) settings_apply(s, a);
     return changed;
@@ -80,27 +88,52 @@ static void show_pairing(view_t *v, const settings_t *s, const ui_in_t *in)
     }
 }
 
+static void show_calibration(view_t *v, const ui_in_t *in)
+{
+    put(v->title, CAL_TITLE);
+    switch (in->cal) {
+    case CAL_ZERO: put(v->title, "Don't touch"); put(v->main, "Push up"); break;
+    case CAL_LOAD: put(v->title, "Press 200 g"); put(v->main, "Push up"); break;
+    case CAL_ZERO_BUSY: case CAL_LOAD_BUSY: put(v->title, "Hold still"); put(v->main, "Wait"); break;
+    case CAL_AIR: put(v->title, "Hold in air"); put(v->main, "Press start"); break;
+    case CAL_DONE: put(v->main, "Done"); break;
+    case CAL_FAILED: put(v->main, "Failed"); break;
+    default: put(v->main, "Push up"); break;
+    }
+}
+
+/* While brushing. In words too, because not everybody can tell the light's colours apart. */
+static const char *advice(const ui_t *ui, const app_t *a, const ui_in_t *in)
+{
+    if (ui->note_ms) return "Speed";
+    if (in->cal == CAL_AIR) return "Hold in air";
+    if (in->cal == CAL_DONE) return "Gauge is set";
+    if (in->cal == CAL_FAILED) return "Gauge failed";
+    if (a->pressing || in->coach == COACH_HARD) return "Press softer";
+    if (a->low_batt) return "Charge soon";
+    return in->coach == COACH_LIGHT ? "Press more" : in->coach == COACH_GOOD ? "Just right" : "Time left";
+}
+
 static void show(ui_t *ui, const app_t *a, const settings_t *s, const ui_in_t *in)
 {
     bool full = in->full;
     view_t *v = &ui->view;
     *v = (view_t){ .on = true, .bars = ui->bars };
 
-    if (ui->menu && menu[ui->item] == PAIR_PHONE) {
-        show_pairing(v, s, in);
-        v->menu = true;
-        return;
-    }
+    v->menu = ui->menu;
+    v->item = ui->menu ? ui->item : 0;
+    v->items = ui->menu ? ui->items : 0;
+    if (ui->menu && menu[ui->item] == PAIR_PHONE) { show_pairing(v, s, in); return; }
+    if (ui->menu && menu[ui->item] == CALIBRATE) { show_calibration(v, in); return; }
     if (ui->menu) {
         const setting_def_t *d = &setting_defs[menu[ui->item]];
         put(v->title, d->name);
         put(v->main, d->option[s->chosen[menu[ui->item]]]);
-        v->menu = true;
         return;
     }
     switch (a->state) {
     case ST_RUN:
-        put(v->title, ui->note_ms ? "Speed" : a->pressing ? "Press softer" : a->low_batt ? "Charge soon" : "Time left");
+        put(v->title, advice(ui, a, in));
         if (ui->note_ms) put(v->main, setting_defs[SET_SPEED].option[a->level]);
         else put_time(v->main, a->session_ms - a->t + 999u);
         v->progress = (uint8_t)(a->t * 100u / a->session_ms);
@@ -127,7 +160,9 @@ static void show(ui_t *ui, const app_t *a, const settings_t *s, const ui_in_t *i
 
 bool ui_step(ui_t *ui, app_t *a, settings_t *s, const ui_in_t *in)
 {
-    ui->ask_pair = false;
+    ui->ask_pair = ui->ask_cal = ui->end_cal = false;
+    ui->items = (uint8_t)(in->gauge ? MENU_COUNT : MENU_COUNT - GAUGE_ITEMS);
+    if (ui->item >= ui->items) ui->item = 0;
     bool changed = user(ui, a, s, in->dir);
     bool new_state = a->state != ui->before;
 
@@ -149,13 +184,15 @@ bool ui_step(ui_t *ui, app_t *a, settings_t *s, const ui_in_t *in)
 
     /* Going to sleep isn't news. */
     bool pairing = ui->menu && (in->pair == PAIR_WAITING || in->pair == PAIR_CODE);
+    bool calibrating = ui->menu && menu[ui->item] == CALIBRATE && in->cal > CAL_OFF && in->cal < CAL_DONE;
+    if (!calibrating && in->cal != CAL_OFF && !(ui->menu && menu[ui->item] == CALIBRATE) && a->state != ST_RUN) ui->end_cal = true;
     if (in->dir || in->moved || pairing || (new_state && a->state != ST_SLEEP)) ui->quiet_ms = 0;
     else if (ui->quiet_ms < UINT32_MAX) ui->quiet_ms++;
     if (ui->note_ms) ui->note_ms--;
     ui->before = a->state;
 
     bool on = a->state == ST_RUN || a->state == ST_FAULT
-           || ui->quiet_ms < settings_value(s, SET_SCREEN);
+           || ui->quiet_ms < (calibrating ? CAL_PATIENCE_MS : settings_value(s, SET_SCREEN));
     if (on) {
         show(ui, a, s, in);
     } else {
@@ -203,11 +240,8 @@ void ui_draw(const view_t *v, screen_t *s)
     if (v->main[strspn(v->main, "0123456789:")]) screen_words(s, y, true, v->main);
     else digits(s, y, v->main);
     if (v->menu) {
-        for (int i = 0; i < MENU_COUNT; i++) { /* which of the settings this is */
-            const char *name = menu[i] == PAIR_PHONE ? PAIR_TITLE : setting_defs[menu[i]].name;
-            bool here = strcmp(v->title, name) == 0;
-            screen_fill(s, i * 5 + 1, here ? 124 : 125, 4, here ? 4 : 1);
-        }
+        for (int i = 0; i < v->items; i++) /* which of the settings this is */
+            screen_fill(s, i * 3 + 1, i == v->item ? 124 : 126, 2, i == v->item ? 4 : 1);
     } else if (v->progress) {
         screen_fill(s, 0, 125, SCREEN_W * v->progress / 100, 3);
     }

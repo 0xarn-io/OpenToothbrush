@@ -117,6 +117,7 @@ void display_show(const view_t *v)
 {
     static uint8_t since;
     bool same = v->on == last.on && v->bars == last.bars && v->progress == last.progress && v->menu == last.menu
+             && v->item == last.item && v->items == last.items
              && !strcmp(v->title, last.title) && !strcmp(v->main, last.main);
     /* At most 20 times a second. Repeating once in a while brings a failed display back. */
     static uint16_t repeat;

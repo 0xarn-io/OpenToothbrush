@@ -1,6 +1,6 @@
 # Display version
 
-One **ESP8684H4X** (ESP32-C2, 4 MB flash) runs the motor, charging, joystick, display and Bluetooth.
+One **ESP8684H4X** (ESP32-C2, 4 MB flash) runs the motor, charging, joystick, display, light and Bluetooth.
 The board is described in `hardware/plus.md`. This is the only version still being developed.
 
 **State on 2026-12-25:** everything below is written, except changing settings and updates over Bluetooth,
@@ -33,6 +33,9 @@ Changed from the joystick menu, and later over Bluetooth. Standard choices are i
 | Brush time | 1 min, **2 min**, 2.5 min | Brushing uses about 6 mAh a minute |
 | Bluetooth | Off, **After use**, Always | "After use" means a few minutes, about 1 to 2 mAh a day. "Always" adds about 60 mAh a day: a charge then lasts about 6 days instead of 20 |
 | Screen stays on | 5 s, **10 s**, 20 s after the last press | Under 1 mAh a day |
+| Light | Off, **On** | Small. Only lit while brushing |
+| Least press | 50 g, **80 g**, 110 g | None. Only shown with a strain gauge |
+| Most press | 150 g, 200 g, **250 g** | None. Only shown with a strain gauge |
 | Deep sleep | Never, **Nearly empty**, Always | "Always" saves about 3 to 4 mAh a day, so about 23 days instead of 20. The joystick still wakes it, but it starts a little slower |
 
 All battery figures are estimates for a 600 mAh cell and brushing twice a day. The cell only guarantees 480 mAh, about a fifth less.
@@ -67,8 +70,42 @@ The brush works the same if the display is missing or fails.
 
 **First bench test:** a development board with an ESP32-C2, a 0.91 inch SSD1306 module and a TMAG5273A1 breakout, wired to the pins in
 `port/esp32c2/main/board.h`. Many C2 boards have a 26 MHz crystal. For those, set `CONFIG_XTAL_FREQ_26=y` instead of 40.
+For serial output, build with `idf.py -DBENCH_LOG=1 build`. The light shares that pin and stays dark then.
 For the SSD1306 module, build with `idf.py -DBENCH_SCREEN=1 build`. It has the same dots, so the picture is the same, but larger.
 If the joystick sensor sits differently on the breakout, change `JOY_TO_HEAD` and `JOY_TO_RIGHT` in `plus/joystick.h`.
+
+## The light: are you brushing well?
+
+One small RGB light (a NeoPixel) shows how hard you press. The screen says the same in words.
+
+| Light | Screen | Meaning |
+|---|---|---|
+| Steady green | Just right | Pressure between the two limits |
+| **Blinking** red | Press softer | Too hard |
+| Steady, very dim white | Press more | Touching the teeth too lightly |
+| Dark | Time left | In the air, switched off, or **not known** |
+
+Colour is never the only sign: only "too hard" blinks, and "too light" is much dimmer than "right".
+
+- **The strain gauge decides.** The motor's load only tells brushing from running in the air. In our simulation it shows how slippery the bristles are at least
+  as much as how hard you press.
+- **It never says "right" without a reason.** It stays dark if there is no gauge, if the gauge fails, stands still or was never calibrated, or if
+  the gauge feels pressure while the motor runs as if in the air.
+- **It judges pressure only,** not where or how well you brush.
+- The limits, 80 to 250 g (0.8 to 2.5 N), are close to those of Oral-B's iO brushes. A change has to last half a second, so that the light doesn't flicker.
+
+**Calibration,** once for each brush, with a kitchen scale. Choose the speed you brush at first, then "Set gauge" at the end of the menu:
+
+1. Push up. Leave the brush untouched, push up again and wait.
+2. Press the brush head on the scale until it shows 200 g. Push up, and hold it there for about 2 seconds.
+3. Hold the brush in the air and press to start. After about 4 seconds the screen says "Gauge is set".
+
+Pushing down, or leaving the page, gives up and keeps the old calibration. So does a failed step.
+At each start the zero is corrected by up to 30 g if the brush runs in the air for the first two seconds or so. A larger difference is ignored, because
+then you are probably pressing already.
+
+**Parts:** a WS2812B-2020-**V6** and a NAU7802 amplifier. Older WS2812B types don't work well from 3.3 V and use too much current when dark.
+The light shares the pin that is used for flashing (TXD), so it flickers while flashing and can flash briefly at a restart.
 
 ## Bluetooth
 
@@ -110,3 +147,8 @@ A paired phone can **read** the last session, the battery and problems. It can't
 6. The cell voltage at the end of a charge, which decides when the screen says "full".
 7. Speed at each level.
 8. How long the radio takes to switch off when the motor starts, and whether the supply holds up meanwhile.
+9. The light at 3.3 V, the lowest its datasheet allows, and how bright it should be through the case.
+10. The strain gauge: counts for 200 g, noise with the motor running, drift with temperature, and whether 3.0 V for the bridge is stable from a 3.3 V supply.
+    At that voltage the amplifier's inputs must sit in the middle, at 1.5 V, with no room to spare.
+11. Motor current in the air and on teeth, at every speed. One calibration has to fit them all, or it needs one for each speed.
+12. Standby current of the light and the amplifier. Their datasheets say at most 1 uA each.

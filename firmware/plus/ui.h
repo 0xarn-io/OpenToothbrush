@@ -6,6 +6,7 @@
 #ifndef UI_H
 #define UI_H
 #include "app.h"
+#include "coach.h"
 #include "joystick.h"
 #include "screen.h"
 #include "settings.h"
@@ -18,6 +19,7 @@ typedef struct {
     uint8_t bars;     /* battery, 0 to BARS, or NO_BATTERY */
     uint8_t progress; /* 0 to 100, a line at the bottom; 0 = none */
     bool menu;
+    uint8_t item, items; /* place in the menu */
 } view_t;
 
 typedef enum { PAIR_NONE, PAIR_WAITING, PAIR_CODE, PAIR_DONE, PAIR_FAILED } pair_t;
@@ -28,6 +30,9 @@ typedef struct {
     bool full;        /* charging has finished */
     pair_t pair;
     uint32_t code;    /* PAIR_CODE: to be typed on the phone */
+    bool gauge;       /* there is a working strain gauge */
+    coach_state_t coach;
+    cal_step_t cal;
 } ui_in_t;
 
 #define BARS 4
@@ -42,6 +47,8 @@ typedef struct {
     uint8_t item;         /* place in the menu */
     bool menu, finished;
     bool ask_pair;        /* the user wants to pair a phone; true for one step */
+    bool ask_cal, end_cal; /* the same for calibrating: go on, or give up */
+    uint8_t items;        /* how many the menu has now */
     uint8_t bars;
     fault_t fault;        /* the last one, until the next start or charge */
 } ui_t;

@@ -14,6 +14,8 @@
 #include "esp_system.h"
 #include "esp_task_wdt.h"
 #include "esp_timer.h"
+#include "gauge.h"
+#include "light.h"
 #include "link.h"
 #include "motor.h"
 #include "radio.h"
@@ -31,7 +33,8 @@
 
 static const char *TAG = "control";
 static settings_t settings;
-static bool unsaved;
+static bool unsaved, new_calibration;
+static coach_t coach;
 static link_t phone_link;
 static record_t record;
 static int64_t session_end_us = -1; /* -1: before the last reset */
@@ -96,6 +99,8 @@ static void deep_sleep(void)
 static wake_t sleep_until_wanted(bool *press)
 {
     display_sleep();
+    light_sleep();
+    gauge_sleep();
     bool was_docked = docked(), can_wake = sensor_sleep();
     motor_asleep();
     /* On the dock, charging stays off while nobody is watching. */
@@ -126,6 +131,8 @@ static wake_t sleep_until_wanted(bool *press)
     }
     bool dock_changed = docked() != was_docked;
     *press = sensor_wake();
+    gauge_wake();
+    light_wake();
     watchdog_start();
     motor_awake();
     return dock_changed ? WAKE_DOCK : WAKE_BUTTON;
@@ -196,14 +203,28 @@ static bool run(wake_t *wake, bool *press)
         motor_checkin();
         ESP_ERROR_CHECK(esp_task_wdt_reset());
 
+        gauge_t g;
+        gauge_read(&g);
+        new_calibration |= coach_step(&coach, &app, &settings, &g, s.moved);
+        light_show(coach_light(coach.state, ms));
+
         ui_in_t u = { .dir = sensor_direction(), .moved = s.moved, .full = in.chg_done };
         u.pair = radio_pairing(&u.code);
+        u.gauge = coach_gauge_ok(&coach);
+        u.coach = coach.state;
+        u.cal = coach.step;
         unsaved |= ui_step(&ui, &app, &settings, &u);
+        if (ui.end_cal) coach_cal_cancel(&coach);
+        if (ui.ask_cal) coach_cal_push(&coach);
         phone(&app, &ui);
         display_show(&ui.view);
         if (unsaved && app.state != ST_RUN) {
             store_save(&settings);
             unsaved = false;
+        }
+        if (new_calibration && app.state != ST_RUN) {
+            store_save_calibration(&coach.cal);
+            new_calibration = false;
         }
         if (!out.sleep) {
             dock_at_sleep = in.dock;
@@ -230,9 +251,15 @@ static void control(void *arg)
     bool press;
     store_load(&settings);
     store_load_record(&record);
+    calibration_t c;
+    store_load_calibration(&c);
+    coach_init(&coach, &c);
+    light_init();
     radio_init();
     analog_init();
-    display_init(sensor_init(esp_reset_reason() == ESP_RST_DEEPSLEEP, &press));
+    i2c_master_bus_handle_t bus = sensor_init(esp_reset_reason() == ESP_RST_DEEPSLEEP, &press);
+    display_init(bus);
+    gauge_init(bus);
     motor_init(xTaskGetCurrentTaskHandle());
     watchdog_start();
     motor_awake();

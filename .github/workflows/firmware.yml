@@ -62,7 +62,7 @@ jobs:
           . "$IDF_PATH/export.sh" > /dev/null
           idf.py build
           idf.py size
-          idf.py -B build-bench -DBENCH_SCREEN=1 build
+          idf.py -B build-bench -DBENCH_SCREEN=1 -DBENCH_LOG=1 build
       - uses: actions/upload-artifact@v7
         with:
           name: firmware-display-version
