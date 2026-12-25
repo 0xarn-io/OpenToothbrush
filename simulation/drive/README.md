@@ -56,6 +56,44 @@ Hard pressing, one change at a time:
 
 The firmware's earlier settings gave 66 in normal brushing and 43 when pressed hard.
 
+## A better drive
+
+![Today's linkage, a bigger one, and a slotted rocker](img/compare.gif)
+
+When you press hard, only 40% of the motor's effort reaches the bristles. The rest goes to the motor's own
+bearings under side load (17%), the two pins (15%), the shaft bushes (10%), the motor's idle drag (10%) and the
+shaft seal (7%). Most of this shrinks when the pins push less hard, which longer arms do.
+
+Hard pressing, from `improve.py`. Unlike the tables above, this gives the motor the cell's whole voltage, so
+it compares the mechanics and not the firmware. The swing is 48.8 degrees except where stated.
+
+| Change | Current at 70 swings | Speed, 3.2 V cell | Speed, 2.9 V cell |
+|---|---:|---:|---:|
+| Today | 0.83 A | 54 | 43 |
+| 1.5 mm pins instead of 2 mm | 0.79 A | 57 | 46 |
+| Looser shaft seal, 0.5 N mm | 0.77 A | 58 | 47 |
+| Outer support for the crank pin | 0.76 A | 59 | 48 |
+| Bigger crank and rocker | 0.73 A | 61 | 50 |
+| Ball bearing in the link | 0.73 A | 61 | 50 |
+| Smaller swing, 42 degrees | 0.70 A | 64 | 53 |
+| Ball bearings on the brush shaft | 0.70 A | 63 | 52 |
+| Quicker motor winding | 0.99 A | 70 | 59 |
+| 2:1 gears and a 12,400 rpm motor | 0.88 A | 70 | 70 |
+| **A: bigger crank and rocker, ball bearings on the shaft** | **0.65 A** | **67** | **56** |
+| C: A, plus a ball bearing in the link | 0.59 A | 70 | 61 |
+| D: slotted rocker, ball bearings on pin and shaft | 0.55 A | 70 | 64 |
+
+**Recommended: A.** Crank throw 1.6 mm, rocker arm 3.93 mm, link 4.8 mm. The linkage stays inside today's window, with
+0.3 mm to spare. Each 3 x 6 x 5 mm bronze bush becomes two MR63ZZ ball bearings (3 x 6 x 2.5 mm), a common size.
+Normal brushing drops from 0.42 to 0.34 A, and 0.1 mm of play in the pins costs less swing. A jam still puts about 70 N on the pins, which is about 130 N on the rear pair
+of bearings. Sellers list 73 N each at rest, so a jam may come close to denting them.
+
+**Worth a bench test: D.** It has the fewest parts, but the return stroke peaks about 40% faster than today's, and the bearing
+may knock in its slot. Neither has been tested.
+
+With low or high friction assumed everywhere, C and D still beat A, and A still beats today's drive. The gears and
+quicker winding were only estimated from the same motor size. They hold speed by drawing more current, not less.
+
 ## What to measure first
 
 On the [bench rig](../../hardware/first-print.md), measure current at 70 swings a second in this order: motor alone, with the
@@ -71,7 +109,8 @@ linkage, then with a wet brush at 100, 150 and 250 g. The rig has no shaft seal,
 | `drive.py` | Exact solution of the linkage from Newton's laws, in plain Python |
 | `mj.py` | The MuJoCo model: separate bodies held together only by their pins |
 | `run.py` | Runs all cases and writes `results.json`, in under a minute |
-| `charts.py`, `animate.py` | Draw the pictures |
+| `improve.py` | Compares changes to the drive and writes `improve.json` |
+| `charts.py`, `animate.py`, `compare.py` | Draw the pictures |
 | `params-used.json` | Copy of the CAD sizes behind these results (`params.json` of commit 3237c9d) |
 
 The two models solve the motion in different ways from the same inputs. In the table's cases they agree within 0.1% on speed with no
@@ -81,6 +120,7 @@ mechanics, not the assumptions.
 ```bash
 pip install -r requirements.txt
 python run.py && python charts.py && python animate.py
+python improve.py && python compare.py
 ```
 
 Sizes come from `hardware/mechanical/params.json` when it is there, otherwise from the saved copy.

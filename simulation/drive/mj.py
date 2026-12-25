@@ -104,14 +104,17 @@ def run(d, load, volts=None, law="volts", ms=300, pins="tight", play=None, dt=0.
         cd = cd[0] if np.ndim(cd) else cd
     sm = lambda v: math.tanh(v / 0.01)
     If, V = 0.2, volts or i["fw_volts"]; n = int(ms / dt); log = np.empty((n // every, 9)); fC = fP = 0.0
-    fric = (d.fr_pin, d.fr_bush, d.fr_motor) if friction else (0.0, 0.0, 0.0); jammed = False
+    fric = (d.fr_crank, d.fr_bush, d.fr_motor, d.fr_pin) if friction else (0.0,) * 4; jammed = False
+    wf, integ = w, 2.8
     for q in range(n):
         wc, wl, wr = x.qvel[vc], x.qvel[vl], x.qvel[vr]
         if law == "firmware":
             V = min(i["fw_volts"] + min(i["fw_comp_ohm"] * If, i["fw_boost_max"]), cell)
+        elif law == "speed":  # find the voltage that holds start_hz
+            wf += (wc - wf) * dt / 15; err = 2 * math.pi * start_hz / 1000 - wf; integ += 0.15 * err * dt; V = integ + 2 * err
         amp = (V - d.kt * wc) / d.Rt; If += (amp - If) * dt / 15
         x.ctrl[0] = V
-        a, b = fric[0] * fC * sm(wc - wl), fric[0] * fP * sm(wl - wr)
+        a, b = fric[0] * fC * sm(wc - wl), fric[3] * fP * sm(wl - wr)
         x.qfrc_applied[vc] = -a - fric[2] * fC * sm(wc)
         x.qfrc_applied[vl] = a - b
         x.qfrc_applied[vr] = b - fric[1] * fP * sm(wr)

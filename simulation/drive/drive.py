@@ -100,8 +100,9 @@ class Drive:
         self.motor_front = 1 + self.overhang / i["motor_span"]
         self.motor_rear = self.overhang / i["motor_span"]
         self.fr_pin = i["pin_mu"] * ps / 2
+        self.fr_crank = i["crank_pin_mu"] * ps / 2
         self.fr_bush = i["bush_mu"] * p["rod_a_d"] / 2 * (self.bush_rear + self.bush_front)
-        self.fr_motor = i["bush_mu"] * 1.0 * (self.motor_front + self.motor_rear)
+        self.fr_motor = i["motor_mu"] * 1.0 * (self.motor_front + self.motor_rear)
         th = np.linspace(0, 2 * np.pi, 3601)
         k = self.kin(th)
         self.lo, self.hi = k["psi"].min(), k["psi"].max()
@@ -137,7 +138,7 @@ class Drive:
         k, dot = self.kin(th), None
         dot = k["dot"]; sm = lambda v: np.tanh(v / 0.01)
         vpsi, vphi = k["dpsi"] * w, k["dphi"] * w
-        tC = friction * self.fr_pin * fC * sm(w - vphi)          # crank on link
+        tC = friction * self.fr_crank * fC * sm(w - vphi)          # crank on link
         tP = friction * self.fr_pin * fQ * sm(vphi - vpsi)       # link on rocker
         tB = friction * self.fr_bush * fQ * sm(vpsi)
         tM = friction * self.fr_motor * fC * sm(w) + self.drag * sm(w)
