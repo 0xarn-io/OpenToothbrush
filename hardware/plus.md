@@ -1,7 +1,7 @@
 # Plus version: display, joystick, speed and force
 
 A sketch of a richer handle, asked for on 2026-12-25. **The case is drawn and checked for
-clashes. The circuit board is only planned.** Nothing has been built. The simple handle and
+clashes, for the earlier 56 mm board. The circuit is drawn, and the board is not laid out yet.** Nothing has been built. The simple handle and
 its [order-ready board](electronics/handle/ORDER.md) stay as they are.
 
 ![The handle with a display and a joystick](img/plus-front.png)
@@ -12,11 +12,11 @@ The light blue strip is the lit area. The tube is clear, but drawn solid here.
 
 | | Simple handle | Plus version |
 |---|---|---|
-| Length | 163.3 mm closed | The same |
+| Length | 163.3 mm closed | About 10 mm longer, see [Board](#board) |
 | Holes in the sealed tube | None | **None** |
-| Changed parts | | Grip and handle board |
+| Changed parts | | Grip, tube, chassis and handle board |
 | New parts | | Joystick, joystick seat, display frame, magnet, display |
-| Tube, chassis, cartridges, cell, tail, dock | | The same |
+| Cartridges, cell, tail, dock | | The same |
 
 ## Display
 
@@ -25,8 +25,8 @@ It lies along the handle above the board, and shows through the clear tube and a
 grip. That is room for one line of large text: battery, mode, seconds left, "too hard".
 
 - Its tail has 14 pads, 0.62 mm apart, soldered to the board. No connector is needed.
-- It needs 3.3 to 4.2 V, which our cell cannot hold. A small booster (TPS610995, 3.6 V) supplies
-  it and cuts it off completely in standby.
+- It needs 3.3 to 4.2 V, and runs from the board's 3.3 V supply. That is the lowest voltage its
+  datasheet allows, so it may be a little dimmer. It saves a second converter. **To test.**
 - It sits closer to the head than the joystick, so the thumb does not cover it.
 - **Open:** whether the tail bends in the 3 mm available, how readable it is through the curved
   tube, and how long it lasts in a warm, damp bathroom.
@@ -77,44 +77,58 @@ much the current really varies. For Sonicare-type heads current has not been stu
 The board plan therefore reserves room for a **7-pin cartridge plug**. A cartridge without a gauge
 leaves those three pins open.
 
-## Board plan
+## Board
+
+One chip runs everything: an **ESP8684H4X** (ESP32-C2) with Bluetooth and Wi-Fi. The circuit is in
+[`electronics/handle-plus`](electronics/handle-plus). KiCad's electrical check finds no errors.
+**It is not laid out, built or tested, so do not order it.**
 
 | Item | Choice |
 |---|---|
-| Size | 15 x **56** mm. The extra 6 mm uses free space in front of the tail plug |
-| Controller | PY32F030F28U6 (LCSC C3018717), 3 x 3 mm, 20 pins, 64 KB. Same family as today |
-| Joystick sensor | TMAG5273A1QDBVR (C3716049). Replaces the Hall sensor, 45 mm from the front edge |
-| 3.0 V supply, always on | TPS7A0230PDBVR (C3747031, 12,868 in stock, $0.34). Feeds the joystick sensor, the display's logic and the I2C pull-ups. It draws [0.025 uA](https://www.ti.com/lit/ds/symlink/tps7a02.pdf) by itself. The sensor allows 3.6 V at most and our cell reaches 3.65 V on the dock |
-| Display supply | TPS610995DRVR, 3.6 V (C2071098), with a 2.2 uH coil. Its enable pin hangs on the sensor supply that PA0 switches, so it is off in standby. Firmware blanks the display by command |
-| Cartridge ID and thermistor pull-ups | Stay on the supply that PA0 switches |
-| Cartridge plug | 7 pins, 1 mm apart, instead of 4: room for a strain gauge amplifier |
-| Added parts cost | About $6 plus the display |
-
-Room, from the parts' outlines: they fill about 75 % of the usable area today. The new parts
-would make it about 90 % on the present board, which would probably not route, and about 80 % on
-the 56 mm board. The longer plug adds about 2 % more. **This is an estimate, not a layout.** Parts under the display may be 2.6 mm
-tall, and 1.7 mm under its frame's ends.
+| Size | 15 x **about 66** mm, an estimate until the layout is done. The handle grows by about 10 mm |
+| Controller | ESP8684H4X (LCSC C48929155, 215 in stock, $1.40), 4 x 4 mm, 4 MB flash inside, 40 MHz crystal |
+| 3.3 V supply, always on | TPS63900 (C1518762, $0.99). It raises or lowers the cell's voltage and draws [75 nA](https://www.ti.com/lit/ds/symlink/tps63900.pdf) by itself |
+| Antenna | Chip antenna AN3216-245 (C2916136, 538 in stock) at the rear end of the board. Three spots for tuning parts |
+| Joystick sensor | TMAG5273A1QDBVR (C3716049) |
+| Cartridge plug | 7 pins, 1 mm apart: motor +, motor -, ID, ground, 3.3 V, data, clock. The last three are for a strain gauge amplifier |
 
 | Pin | Signal | Pin | Signal |
 |---|---|---|---|
-| PA0 | Sensor supply and display booster, low = on | PB5 | Bridge awake, with a pull-down |
-| PA1 | IN2, TIM1_CH4 | PB6 | I2C clock (AF6) |
-| PA2 | Charger state | PB7 | I2C data (AF6) |
-| PA3 | IN1, TIM1_CH1 | PF0 | Dock present |
-| PA4 | Motor current | PF1 | Status light |
-| PA5 | Cartridge ID | PF2 | Reset |
-| PA6 | Joystick interrupt | PF4 | **Nothing.** Tied low through a resistor |
-| PA7 | Cell thermistor | PA13, PA14 | Debug |
-| PA12 | Charger off | | |
+| GPIO0 | Motor current | GPIO7 | Motor bridge IN2 |
+| GPIO1 | Cell thermistor | GPIO8 | I2C data |
+| GPIO2 | Cartridge ID | GPIO9 | I2C clock, and BOOT pad |
+| GPIO3 | Cell voltage, halved by two 1 Mohm resistors | GPIO10 | Awake, see below |
+| GPIO4 | Dock present, low = on the dock | GPIO18 | Charger off, high = off |
+| GPIO5 | Joystick interrupt, low = moved or pressed | GPIO19 | Serial in, RXD pad |
+| GPIO6 | Motor bridge IN1 | GPIO20 | Serial out, TXD pad |
 
-**PF4 must stay low.** The chip reads it at every reset, and if it is high it starts the built-in
-loader or memory instead of our firmware. The brush could then hang, or charge with nothing watching.
+No pin is left over.
 
-No pin is left over. Functions come from the PY32F030 datasheet, pages 31 and 32. PF1 is free for the
-light because there is no crystal, and PF0 can wake the chip from the dock.
+- **GPIO10, awake.** High wakes the motor bridge, feeds the cartridge ID and thermistor resistors and
+  takes the display out of reset. A resistor holds it low while the chip starts, so the motor is
+  off. The dock also forces the bridge off in hardware.
+- **GPIO8 and GPIO9 must be high at a normal start.** The I2C pull-ups do that. Nothing in a cartridge may hold them low.
+- **The button always works.** There is no deep sleep. The 3.3 V supply and joystick sensor never turn
+  off, and the sensor looks every 20 ms and holds its signal until the chip reads it.
+- **Flashing.** A 3.3 V serial adapter goes on the pads. Hold BOOT to ground, touch RESET to ground,
+  then release BOOT. Later updates can go over Bluetooth if the firmware supports it.
 
-**Standby, estimated:** about 4 uA for the sensor at 20 looks a second, plus 1 uA typical and 5 uA at
-most for the display's logic, on top of the controller. To be measured.
+**Battery safety does not depend on the chip.** The cell protection, the charger's own full-charge
+stop and its temperature input work without firmware. The chip can only turn the charger off.
+
+**Left out compared with the simple board:** the small controller, status light, charger state signal,
+switched sensor supply and the Hall switch.
+
+**Standby, estimated:** about 0.2 mA, nearly all of it the ESP in light sleep (140 uA typical). The
+sensor needs about 13 uA and the voltage divider under 2 uA. The display datasheet gives no
+sleep current. Firmware should turn the panel off before GPIO10 goes low. To be measured.
+
+**The motor pins of the plug are rated [1 A](https://www.jst-mfg.com/product/pdf/eng/eSH.pdf).** The firmware allows 1.5 A for 0.8 s at a start and 1.2 A after that,
+so both are above the rating. Normal brushing should stay below it. The 4-pin plug of the simple board has
+the same limit. To be settled with the bench rig's measured current.
+
+**Radio.** Keep Bluetooth off while the motor starts, because both load the cell. The plastic case, cell
+and charging coil will shift the antenna, so range must be measured in a closed handle.
 
 ## Printing
 
@@ -137,4 +151,4 @@ grip over the tube, which holds both in place.
 
 1. Run the bench rig, to see how much the motor current varies, and draw the bending section for a gauge.
 2. Print the grip, seat and joystick and try the feel. This needs no electronics.
-3. Then draw the 56 mm board.
+3. Lay out the board, then lengthen the tube, chassis and grip to fit it.
