@@ -4,8 +4,8 @@ Everything a board factory asks for. **Nothing has been ordered, and nobody has 
 board.** Order five **bare** boards, for bench tests only. Factory assembly waits until a
 real motor has been measured, because R4 may change.
 
-**Decide first:** if you want extra lights or a display, say so before ordering. Both need
-a different board.
+**Stop:** this is the board of the earlier one-button handle, which we no longer build. The handle with a display uses
+[another board](../../plus.md#board).
 
 ## Bare boards
 

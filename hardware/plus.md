@@ -1,56 +1,56 @@
-# Plus version: display, joystick, speed and force
+# The handle with a display and a joystick
 
-A sketch of a richer handle, asked for on 2026-12-25. **The case is drawn and checked for
-clashes, for the earlier 56 mm board. The circuit is drawn, and the board is not laid out yet.** Nothing has been built. The simple handle and
-its [order-ready board](electronics/handle/ORDER.md) stay as they are.
+This is the version we are building. Arnau chose it on 2026-12-25: the display sits above the thumb and the
+joystick in the middle of the handle, both behind one dark strip. **It exists as drawings only.** Nothing has
+been printed, built or tested.
 
-![The handle with a display and a joystick](img/plus-front.png)
+![The handle from the front](img/plus-front.png)
 
-The light blue strip is the lit area. The tube is clear, but drawn solid here.
+The head is a plain stand-in for the one you buy.
 
-![Cut open: display above the board, joystick magnet above its sensor](img/plus-section.png)
+![Cut open: display over the motor, joystick magnet over its sensor](img/plus-section.png)
 
-| | Simple handle | Plus version |
-|---|---|---|
-| Length | 163.3 mm closed | About 16 mm longer, see [Board](#board) |
-| Holes in the sealed tube | None | **None** |
-| Changed parts | | Grip, tube, chassis and handle board |
-| New parts | | Joystick, joystick seat, display frame, magnet, display |
-| Cartridges, cell, tail, dock | | The same |
+| | Value |
+|---|---|
+| Length without the head and shaft | 187.8 mm: 172.8 mm closed handle and 15 mm neck |
+| Thickness | 29.5 mm round, 31 mm over the flat face |
+| Holes in the sealed tube for display and joystick | **None** |
+| Tube | Clear acrylic, 25 x 21 mm, 160.8 mm long |
+
+The motor is turned by 90 degrees, so the display lies over its flat side. The motor holder therefore has one
+arm under the motor instead of two beside it, and one M2 screw joins it to the chassis. The grip covers the
+whole tube.
 
 ## Display
 
-**First choice for the board:** ER-OLED0.87-1W, 0.87 inch, 128 x 32 dots, 29.0 x 8.7 mm, SSD1316
-([datasheet](https://www.buydisplay.com/download/manual/ER-OLED0.87-1_Datasheet.pdf)).
-**The case is still drawn for the smaller second choice,** DM-OLED069-642, 0.69 inch, 96 x 16 dots,
-26.3 x 8 mm, SSD1306 ([datasheet](https://cdn.shopify.com/s/files/1/0264/7629/files/DM-OLED069-642.pdf)).
-The larger one has not been checked in the case yet. The display lies along the handle above the
-board, and shows through the clear tube and a window in the grip. That is room for battery,
-mode, seconds left and "too hard".
+ER-OLED0.87-1W, 0.87 inch, 128 x 32 dots, white, 29.0 x 8.7 mm, SSD1316
+([datasheet](https://www.buydisplay.com/download/manual/ER-OLED0.87-1_Datasheet.pdf)). Text stands upright
+when the head points up.
 
-- Both have the same tail: 14 pads, 0.62 mm apart, in the same order, soldered to the board. No connector.
-- Both run from the board's 3.3 V supply. The smaller panel allows 3.3 V at least, and the larger one
-  asks for 3.5 V for full brightness, so it may be dimmer. **To test** before buying many.
-- It sits closer to the head than the joystick, so the thumb does not cover it.
-- **Open:** whether the tail bends in the 3 mm available, how readable it is through the curved
-  tube, and how long it lasts in a warm, damp bathroom.
+- It is taped to the motor's flat side. Its tail, 14 pads 0.62 mm apart, slopes down to the board and is
+  soldered there. No connector.
+- **There is little room:** 0.3 mm to the tube on paper, and 0.2 mm if every part is at its worst size. Measure
+  your motor and tube first. The 0.91 inch display does not fit.
+- It runs from the board's steady 3.3 V. The panel's datasheet asks for 3.5 V, its
+  [controller](https://www.buydisplay.com/download/ic/SSD1316.pdf) for 3.0 V. It may be dimmer. **To test.**
+- **Open:** how readable it is through the dark strip and the curved tube, and how it lasts in a warm, damp
+  bathroom beside a warm motor.
 
 ## Joystick
 
-A flexible printed nub (TPU) carries a 6 x 2 mm magnet and slides 1.2 mm up, down, left or
-right, or presses in. One 3-axis magnetic sensor on the board (TI TMAG5273A1) reads it **through
-the tube wall**. Water can reach the nub, but there is nothing electrical there and no seal to fail.
+A flexible printed nub (TPU) carries a 6 x 2 mm magnet. It slides 0.8 mm up, down, left or right, or presses
+in by 1.2 mm. One 3-axis magnetic sensor on the board (TI TMAG5273A1) reads it **through the tube wall**.
+Water can reach the nub and drains out at the rear, but there is nothing electrical there and no seal to fail.
 
-| Calculated at the sensor | Sideways field | Field towards the board |
+| Calculated at the sensor, without the cell's steel can | Sideways field | Field towards the board |
 |---|---:|---:|
-| At rest | 0 mT | 12.5 to 17 mT |
-| Slid 1.2 mm | 1.6 to 2.2 mT | 12 to 16.4 mT |
-| Pressed 1.5 mm | 0 mT | 20 to 27 mT |
+| At rest | 0 mT | 13 mT |
+| Slid 0.8 mm | 1.8 mT | 13 mT |
+| Pressed 1.2 mm | 0 mT | 20 mT |
 
-The range covers a cell with no effect and one whose steel can acts as a flat magnetic plate.
-The sensor resolves about 0.001 mT and the earth gives about 0.05 mT, so the signal is
-large enough. **To test:** the feel and life of the three printed spring arms, the field of the
-motor and cell, and accidental presses while brushing.
+The steel can may raise these by about a third. The sensor resolves about 0.001 mT and the earth gives about
+0.05 mT, so the signal is large enough. **To test:** the feel and life of the three printed spring arms, the
+field of the motor, and accidental presses while brushing.
 
 Suggested use: press for on and off, up and down for speed, left and right for the mode.
 
@@ -85,11 +85,23 @@ leaves those three pins open.
 
 One chip runs everything: an **ESP8684H4X** (ESP32-C2) with Bluetooth and Wi-Fi. The circuit is in
 [`electronics/handle-plus`](electronics/handle-plus). KiCad's electrical check finds no errors.
-**It is not laid out, built or tested, so do not order it.**
+The board is laid out on **2 layers**. KiCad's rule check finds no errors, no open connections and no difference from
+the circuit, and the board with its parts does not touch the case.
+
+**Do not order it yet.** Nobody has reviewed the layout, built it or tested it. The parts are listed in
+[`bom.csv`](electronics/handle-plus/bom.csv).
+
+![The board, front](img/plus-board-front.png)
+
+![The board in the handle, grip and tube removed](img/plus-inside.png)
+
+**For the reviewer:** the layout was made by a script, not by a person. Look first at the motor and cell copper
+(0.3 mm wide at its narrowest places, 1 oz), the supply around U8 and L1, the ground under the crystal and radio, and the antenna, which has
+not been tuned.
 
 | Item | Choice |
 |---|---|
-| Size | 15 x **about 72** mm on **2 layers**, an estimate until the layout is done. The handle grows by about 16 mm |
+| Size | 15 x 71.5 mm, 1 mm thick, **2 layers**, parts on one side |
 | Controller | ESP8684H4X (LCSC C48929155, 215 in stock, $1.40), 4 x 4 mm, 4 MB flash inside, 40 MHz crystal (C7302016, 18,421 in stock) |
 | 3.3 V supply, always on | TPS63900 (C1518762, $0.99). It raises or lowers the cell's voltage and draws [75 nA](https://www.ti.com/lit/ds/symlink/tps63900.pdf) by itself |
 | Antenna | Chip antenna AN3216-245 (C2916136, 538 in stock) at the rear end of the board. Three spots for tuning parts |
@@ -119,11 +131,15 @@ No pin is left over.
 **Battery safety does not depend on the chip.** The cell protection, the charger's own full-charge
 stop and its temperature input work without firmware. The chip can only turn the charger off.
 
-**Temperature.** The charger has its own thermistor on the cell and pauses outside about 3 to 42 C by
-itself. The chip has no thermistor. For the 50 C motor stop it reads the board temperature from the
-joystick sensor over I2C. The heat of a jammed motor comes from the motor and its bridge, not
-the cell, so the board shows it sooner. The sensor's datasheet gives no accuracy
-limit for temperature, so the stop must be checked against a thermometer.
+**Temperature.** The charger has its own thermistor on the cell and stops by itself when the cell reaches about
+41 C, 45 C at the very worst. It also waits below about 3 C. These limits only hold with the named part,
+**MF52A103F3950, 10k 1 %, LCSC C13879**. A soft printed plug presses it on the middle of the cell, and the
+tube holds the plug in place. **Not settled:** what the charger does when the thermistor's wires touch each other.
+Test that on the bench before fitting a cell.
+
+The chip has no thermistor. For the 50 C motor stop it reads the board temperature from the joystick sensor
+over I2C. The heat of a jammed motor comes from the motor and its bridge, not the cell, so the board shows it
+sooner. The sensor's datasheet gives no accuracy limit for temperature, so check the stop against a thermometer.
 
 **Left out compared with the simple board:** the small controller, status light, charger state signal,
 switched sensor supply, second cell thermistor and the Hall switch.
@@ -141,23 +157,42 @@ and charging coil will shift the antenna, so range must be measured in a closed 
 
 ## Printing
 
-No support. Joystick in **TPU**, the rest in PETG.
+No support. Joystick and thermistor plug in **TPU**, the rest in PETG. Sliced in OrcaSlicer for a Bambu X1
+Carbon, 0.20 mm strength profile. Each time includes about 8 minutes of warming up.
 
 | Part | Time | Filament |
 |---|---:|---:|
-| Grip plus | 2 h 18 | 28.8 g |
-| Joystick | 4 min | 0.8 g |
-| Joystick seat | 2 min | 0.6 g |
-| Display frame | 6 min | 1.0 g |
+| Grip plus | 3 h 04 | 41.8 g |
+| Cartridge plus, the motor holder | 52 min | 8.2 g |
+| Chassis plus, lying on its flat side | 35 min | 9.8 g |
+| Joystick | 10 min | 0.6 g |
+| Joystick seat | 10 min | 0.5 g |
+| Thermistor plug | 8 min | 0.4 g |
 
-Assembly: put the joystick into the grip from the inside, then the seat behind it, then slide the
-grip over the tube, which holds both in place.
+Neck, tail plug, shims, bearing spacer and the drive parts are the ones in the
+[print table](mechanical/README.md#printing). The dark strip is cut from 1 mm smoked acrylic or
+polycarbonate: 12.6 mm wide, 55.5 mm long, round ends, one 9 mm hole 8 mm from its rear end.
 
-`node build.mjs --only handle-plus` in `mechanical` rebuilds it. Its extra sizes are in
+`node build.mjs --only handle-plus` in `mechanical` rebuilds the case. Its extra sizes are in
 `params-plus.json`.
+
+## Assembly
+
+The [build guide](build-guide.md) has the full order. This is what differs for the parts above:
+
+1. Slide the motor into its holder from the rear, flat side up, and put in the shims.
+2. Tape the display to the motor's flat side with 0.2 mm tape, tail to the rear.
+3. Lay the thermistor in its pocket with its wires forward, and the soft plug behind it. Print the plug 0.4 mm
+   longer than drawn (`ntc_plug`), so that the tube presses it in.
+4. Screw the chassis to the motor holder with one M2 x 5 screw from below. Slide the board in from the rear.
+5. **Solder the display's tail** to the board and check that the display lights up before closing the tube.
+6. Glue the magnet into the joystick with epoxy, **either pole down**, and tell the firmware which one.
+7. Put the joystick and its seat into the grip from the inside, glue in the dark strip, and slide the grip over
+   the tube from the rear.
 
 ## Next
 
-1. Run the bench rig, to see how much the motor current varies, and draw the bending section for a gauge.
-2. Print the grip, seat and joystick and try the feel. This needs no electronics.
-3. Lay out the board, then lengthen the tube, chassis and grip to fit it.
+1. Print the grip, seat and joystick and try the feel. This needs no electronics.
+2. Run the [bench rig](first-print.md) and measure the motor current.
+3. Measure a real motor, tube and display before you print the motor holder.
+4. Fit the [home-made drive](home-build.md) into this handle. The metal crank is still drawn here.

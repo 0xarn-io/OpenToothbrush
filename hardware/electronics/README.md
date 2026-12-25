@@ -1,8 +1,8 @@
 # Electronics, v0.1
 
-> **Handle board:** reviewed twice on paper. Order it only as five bare boards for
-> bench prototypes. Leave factory assembly until a real motor has been measured, because
-> R4 may change again.
+> **The handle we are building uses the [display board](handle-plus/)**, described in [plus.md](../plus.md#board).
+> Do not order it before someone has reviewed it. The one-button handle board on this page is an earlier design that we
+> no longer work on.
 >
 > **Dock board: do not order.** Its main chip has no confirmed source. Use a bought
 > charger first, as the [build guide](../build-guide.md) describes.

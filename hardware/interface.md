@@ -3,6 +3,19 @@
 The dimensions the case and the boards must agree on. Change them here first.
 Nothing here has been checked on physical parts.
 
+> **The handle with a display** is the one we are building. For it, use the table right below. The older
+> one-button handle's board and button sections are kept for reference. Cartridge, coil and dock sections apply to both,
+> except where the table says otherwise.
+
+| [Handle with a display](plus.md) | Value |
+|---|---|
+| Board | 15.0 x 71.5 mm, 1.0 mm thick, 2 layers, Z = -73.3 to -144.8, parts at Y = +5.6 and up |
+| Joystick sensor (U4) | 7.2 mm from the front edge, on the centre line. Pin 1 at the lower left, seen from the front with the head up |
+| Display tail pads (J9) | 2.1 mm from the front edge, 14 pads |
+| Cartridge plug (J1) | 7 pins, 1 mm apart, 14 mm from the front edge |
+| Rear joint of the cartridge | One arm below the motor and one M2 screw from below at Z = -68.3, instead of two filament pins |
+| Room above the motor | Y = 7.95 to 9.3 mm, X = +-4.45 mm, Z = -36.7 to -65.7, for the display |
+
 ## Handle position reference
 
 Tube axis is Z. Z = 0 is the front (head) end of the tube, and the handle runs
