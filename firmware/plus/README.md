@@ -1,14 +1,29 @@
-# Display version: plan
+# Display version
 
 One **ESP8684H4X** (ESP32-C2, 4 MB flash) runs the motor, charging, joystick, display and Bluetooth.
 The board is described in `hardware/plus.md`. The simple board and its firmware stay as they are.
 
-**State on 2026-12-25:** the settings and the conversion of readings are written and tested on a PC. The rest is
-planned. Nothing has run on a chip.
+**State on 2026-12-25:** everything below is written except Bluetooth and deep sleep. The shared code, settings, menu and
+joystick are tested on a PC. The chip layer compiles on GitHub. **Nothing has run on a chip.**
+
+![What the display shows](screens.png)
+
+These pictures come from the tests (`tests <folder>` writes them), not from a real display.
+
+## Joystick
+
+| | Motor off | Brushing |
+|---|---|---|
+| Press | Start | Stop |
+| Up, down | Open the menu, then change the setting | Speed |
+| Left, right | Open the menu, then choose the setting | Nothing |
+
+A press always starts or stops the motor, also from inside the menu.
 
 ## Settings
 
-Changed from the joystick menu, and later over Bluetooth. Standard choices are in bold.
+Changed from the joystick menu, and later over Bluetooth. Standard choices are in bold. **Bluetooth and deep sleep don't exist yet,**
+so the menu doesn't show those two.
 
 | Setting | Choices | Effect on the battery |
 |---|---|---|
@@ -33,13 +48,21 @@ All battery figures are estimates for a 600 mAh cell and brushing twice a day. T
 |---|---|---|
 | Brushing, faults, charging, motor limits | `core/` | Yes, the same files |
 | Settings and conversion of readings | `plus/` | No |
-| Chip layer | `port/esp32c2/`, planned | No |
-| Menu, display, Bluetooth | planned | No |
+| Menu and drawing | `plus/` | No |
+| Chip layer | `port/esp32c2/` | No |
+| Bluetooth, updates, deep sleep | planned | No |
 
 The joystick, menu and Bluetooth can ask for a speed level or a session length. They can't drive the motor or change a limit.
 Bluetooth can't start the motor. Pairing needs a joystick press.
 
-The toolkit is ESP-IDF 6.1.1 with its NimBLE Bluetooth stack.
+Build it with ESP-IDF 6.1.1: `idf.py build` in `port/esp32c2`. GitHub also builds it for every pull request.
+Bluetooth will use the NimBLE library that comes with it.
+
+**Display:** 0.91 inch, 128 x 32, SSD1306. The start-up commands follow the [datasheet of such a panel](https://cdn-shop.adafruit.com/datasheets/UG-2832HSWEG02.pdf).
+The brush works the same if the display is missing or fails.
+
+**First bench test:** a development board with an ESP32-C2, a 0.91 inch OLED module and a TMAG5273A1 breakout, wired to the pins in
+`port/esp32c2/main/board.h`. Many C2 boards have a 26 MHz crystal. For those, set `CONFIG_XTAL_FREQ_26=y` instead of 40.
 
 ## Differences from the simple board
 
@@ -50,7 +73,7 @@ The toolkit is ESP-IDF 6.1.1 with its NimBLE Bluetooth stack.
 - **Motor current:** read with averaging instead of in step with the PWM. The board's 100 us filter makes that possible.
 - **"Full":** worked out from the cell voltage, because the charger's own signal isn't wired to the chip. The 5 hour limit stays.
 - **Temperature:** comes from the joystick sensor, on the board and not on the cell. A failed or impossible reading stops the motor and the charge. The
-  2 to 43 °C charging window must be widened for this board, because the electronics are warmer than the cell. The charger's own
+  charging pause starts at 55 °C instead of 43 °C, because the electronics are warmer than the cell. The charger's own
   thermistor protects the cell without the chip.
 - **Radio:** off while the motor runs, with limited transmit power.
 

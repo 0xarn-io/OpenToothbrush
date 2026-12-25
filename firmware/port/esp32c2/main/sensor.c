@@ -101,7 +101,7 @@ static void poll(void *arg)
     }
 }
 
-void sensor_init(void)
+i2c_master_bus_handle_t sensor_init(void)
 {
     i2c_master_bus_config_t b = {
         .i2c_port = I2C_NUM_0, .sda_io_num = PIN_SDA, .scl_io_num = PIN_SCL,
@@ -117,6 +117,7 @@ void sensor_init(void)
     assert(busy && moves);
     BaseType_t made = xTaskCreate(poll, "sensor", 3072, NULL, 10, NULL);
     assert(made == pdPASS);
+    return bus;
 }
 
 void sensor_read(sensor_t *s)
@@ -147,6 +148,12 @@ bool sensor_sleep(void)
         && put(CONFIG_2, &watch, 1);
     xSemaphoreGive(busy);
     return ok;
+}
+
+bool sensor_answers(void)
+{
+    uint8_t status;
+    return get(STATUS, &status, 1);
 }
 
 bool sensor_wake(void)

@@ -1,0 +1,43 @@
+/* What the display shows, and what the joystick does besides pressing.
+ *
+ * Pressing always starts or stops brushing, whatever is on the display. Up and down
+ * change the speed while brushing. With the motor off, the joystick opens the menu:
+ * left and right choose a setting, up and down change it. */
+#ifndef UI_H
+#define UI_H
+#include "app.h"
+#include "joystick.h"
+#include "screen.h"
+#include "settings.h"
+
+/* Everything on the display, small enough to hand from one task to another. */
+typedef struct {
+    bool on;
+    char title[17];   /* small line */
+    char main[17];    /* large if it fits */
+    uint8_t bars;     /* battery, 0 to BARS, or NO_BATTERY */
+    uint8_t progress; /* 0 to 100, a line along the bottom; 0 = none */
+    bool menu;
+} view_t;
+
+#define BARS 4
+#define NO_BATTERY 255u
+
+typedef struct {
+    view_t view;
+    uint32_t quiet_ms;    /* since the user last did something */
+    uint32_t note_ms;     /* a changed speed is shown for a moment */
+    uint32_t last_run_ms; /* length of the last session, 0 = none since waking */
+    state_t before;
+    uint8_t item;         /* place in the menu */
+    bool menu, finished;
+    uint8_t bars;
+    fault_t fault;        /* the last one, until the next start or charge */
+} ui_t;
+
+void ui_init(ui_t *ui);
+/* Every ms, after app_step(). `moved`: joystick away from rest. True: a setting changed. */
+bool ui_step(ui_t *ui, app_t *a, settings_t *s, joy_dir_t dir, bool moved, bool full);
+void ui_draw(const view_t *v, screen_t *s);
+uint8_t ui_bars(uint16_t rest_mv);
+#endif
