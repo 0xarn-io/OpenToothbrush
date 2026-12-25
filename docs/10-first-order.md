@@ -1,13 +1,13 @@
 # First order and sourcing check
 
-What to buy first, where, and which parts are hard to find. Checked 2026-12-25 for mainland Spain. **Nothing has been bought.** Prices include 21% VAT unless noted. The full list is in the [bill of materials](05-bill-of-materials.md).
+What to buy first, where, and which parts are hard to find. Checked 2026-12-25 for mainland Spain. **Nothing has been bought.** Prices include 21% VAT unless noted. The full list is in the [bill of materials](05-bill-of-materials.md). There is one version of the brush now, the one with the display and joystick.
 
 ## Short answer
 
-- **First order: about €32 of parts, plus delivery from up to five shops.** Epoxy and a few small items are not priced. It covers the seal test and the Oral-B drive on the bench. No electronics yet.
+- **First order: about €32 of parts, plus delivery from up to five shops.** Epoxy and a few small items are not priced. It covers the seal test and the Oral-B drive on the bench. The [screen and joystick parts](#5-screen-and-joystick-to-try-on-a-desk) are optional now, about €11 more plus delivery.
 - **Ready to order,** with a plain motor instead of one with a crank. Choose an FF-180SH-**2290**.
 - **Everything can be done at home:** 3D printing, a saw, a file, a hand drill and epoxy. No part needs a machine shop.
-- **Print the whole [first print plate](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md) now,** about 2 h 35 and 56 g. The drive changed on 25 December: the current plate has a **crank gauge and shaft collars**. If yours has not, download it again.
+- **Print the whole [first print plate](../hardware/first-print.md) now,** about 2 h 35 and 56 g. The drive changed on 25 December: the current plate has a **crank gauge and shaft collars**. If yours has not, download it again.
 - **Do not order the steel rod from Comment Fer or the O-rings from HUG Technik.** We suggested both before checking delivery. They charge about €37 and €30 to send a few cheap parts to Spain.
 - **Do not buy the €58 casting silicone.** We plan to use a piece of bought silicone tube as the boot instead. It still needs a new neck and a test in water.
 
@@ -38,7 +38,7 @@ All were in stock on 2026-12-25.
 |---|---:|---:|
 | [Clear acrylic tube, 25 x 21 mm](https://evolutionshop.cat/es/72-tubo-metacrilato-25x21-mm.html), 20 cm | 2 | €4.36 |
 
-In stock. One tube is enough for the handle as drawn. The second is a cheap spare: the new drive may make the handle about 8 mm longer, and then the first tube has almost nothing left over. Tubes never ship free, and the cost only shows in the basket. **Near Barcelona?** [Servei Estació](https://serveiestacio.com/es/tubo-de-metacrilato-transparente.html) lists 1 m of the same size for €6.07. It also sells silicone tube. Its online delivery starts at €6.90.
+In stock. **You need both.** The handle with the display needs about 161 mm by the current layout, and the leak test takes 40 mm, so one tube is too short. Use one for the leak test and keep the other whole until the case is final. Tubes never ship free, and the cost only shows in the basket. **Near Barcelona?** [Servei Estació](https://serveiestacio.com/es/tubo-de-metacrilato-transparente.html) lists 1 m of the same size for €6.07. It also sells silicone tube. Its online delivery starts at €6.90.
 
 ### 3. A hardware or metal shop
 
@@ -80,6 +80,21 @@ These are sellers' figures, not a maker's datasheet. Nobody has measured one for
 
 If that listing is gone: [the same 2290 at €4.79](https://es.aliexpress.com/item/32951872796.html), 38 sold, or [a listing with several windings at €4.69](https://es.aliexpress.com/item/1005006422210996.html), 139 sold, where you must pick 2290. A [€3.59 one](https://es.aliexpress.com/item/1005011926531639.html) is called FF-180S**V**-2290. It has few sales, and we don't know if it is the same. Amazon.es asked [€18.20](https://www.amazon.es/FF-180SH-2290-cepillo-velocidad-Afeitadora-el%C3%A9ctrica/dp/B0CPBXFXY1) for a 2290.
 
+### 5. Screen and joystick, to try on a desk
+
+Optional. None of this is needed for the seal test or the bench rig, and it is not in the €32.
+
+| Part | Qty | Total | For |
+|---|---:|---:|---|
+| [Waveshare 0.91 inch OLED module](https://www.welectron.com/Waveshare-14657-091inch-OLED-Module_1), Welectron, Germany | 1 | €5.90 | **Bench test only.** It has a plug, so nothing needs soldering. It does not fit in the handle |
+| [Bare 0.87 inch panel, ER-OLED0.87-1W](https://www.buydisplay.com/white-0-87-inch-oled-display-panel-128x32-iic-i2c-ssd1316), BuyDisplay | 1 | about €2.07 | The one that goes in the handle. Order one to check its size and black look |
+| [Magnet 6 x 2 mm](https://www.supermagnete.es/imanes-disco-neodimio/disco-magnetico-6mm-2mm_S-06-02-N), Supermagnete, 10 pieces | 1 | €3.20 | The joystick |
+| A little TPU filament | | not priced | The joystick. PETG is too stiff |
+
+The two screens show the same 128 x 32 dots but use **different controller chips**, SSD1306 in the module and SSD1316 in the panel. A picture on the module does not prove that the panel's settings are right.
+
+To run the firmware on a desk you also need an ESP32-C2 development board and a TMAG5273A1 breakout. We have not checked prices for these.
+
 ### What you also need
 
 About 60 g of PETG, an Oral-B classic head, a caliper, and a bench supply with an adjustable current limit.
@@ -89,25 +104,22 @@ About 60 g of PETG, an Oral-B classic head, a caliper, and a bench supply with a
 | Part | When |
 |---|---|
 | Silicone tube, 3 x 5 mm, for the boot | After the neck is measured and redrawn |
-| Handle board, chips, receiver coil, charger and [debug probe](#debug-probe-for-the-handle-board) | After the leak test. See the board's [order guide](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/electronics/handle/ORDER.md) |
+| Handle board, chips, receiver coil, charger and [serial adapter](#programming-the-handle-board) | After the leak test, and once the new board is laid out and checked. **The older board without a display is no longer the one to order** |
 | Cell | Last |
 | Our own dock | Not now. Its main chip has no confirmed seller |
 
-### Debug probe for the handle board
+### Programming the handle board
 
-This is a tool to load and test the firmware, so it is not in the price of a brush. It must speak **CMSIS-DAP** and have a **reset wire**, because the chip cannot be reached while it sleeps. ST-Link reportedly gives mixed results with this chip. See the [bench procedure](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-5iunv0/firmware/bring-up.md).
+The new controller, an ESP32-C2, is loaded over a **3.3 V USB serial adapter**. No debug probe is needed. This is a tool, so it is not in the price of a brush. Any common one should do, if its signals are 3.3 V. We have not picked or priced one.
 
-| Option | Price | Reset wire |
-|---|---:|---|
-| **Raspberry Pi Pico** loaded with the free [debugprobe](https://github.com/raspberrypi/debugprobe) firmware. Our suggestion, and sold widely | about €5, our estimate | Yes, on pin GP1 |
-| [Artekit AK-CMSIS-DAP](https://www.artekit.eu/products/debug/ak-cmsis-dap/), Italy, in stock | €18.90, from search | Expected on its standard 20-pin connector. Check first |
-| Raspberry Pi Debug Probe, the ready-made one | not checked | **No. Do not buy it for this** |
+- Connect ground, RXD and TXD to the board's pads. **Never connect the adapter's 5 V.**
+- To start loading: hold BOOT to ground, touch RESET to ground, then release BOOT. See the [board notes](../hardware/plus.md#board).
 
-Nobody has tried any of these on our board. Do not let the probe power it.
+Nobody has tried this on our board, because it does not exist yet.
 
 ## Our cost recommendation
 
-**Changed for a better drive:** ball bearings instead of bronze bushes. They add about €5.60 to each brush. Together with a longer crank throw, they cut the [simulated](https://github.com/0xarn-io/OpenToothbrush/tree/claude/project-thread-mysyok/simulation/drive#a-better-drive) current under hard pressing from 0.83 to 0.65 A. Bronze bushes still fit if cost matters more.
+**Changed for a better drive:** ball bearings instead of bronze bushes. They add about €5.60 to each brush. Together with a longer crank throw, they cut the [simulated](../simulation/drive#how-this-drive-was-chosen) current under hard pressing from 0.83 to 0.65 A. Bronze bushes still fit if cost matters more.
 
 **Do this now:**
 
@@ -115,7 +127,7 @@ Nobody has tried any of these on our board. Do not let the probe power it.
 |---|---:|---|
 | Buy the cell from [Enerprof](https://enerprof.de/en/products/enerpower-14500-aa-3-2v-600-mah-2c-iec-button-top-nuppel), €1.99 instead of €3.60 | €1.61 | Low, if its datasheet and size match. Delivery to Spain is not checked |
 
-The first build then costs **about €204** before delivery, or **about €147** if the silicone tube replaces the casting kit. A brush holds about €47 of parts.
+The first build then costs **about €215** before delivery, or **about €157** if the silicone tube replaces the casting kit. A brush holds about €55 of parts.
 
 **Do these when making about ten:**
 
@@ -124,11 +136,11 @@ The first build then costs **about €204** before delivery, or **about €147**
 | O-rings from [SEIN](https://www.sein.es/neum%C3%A1tica-hidr%C3%A1ulica-y-conducci%C3%B3n-de-fluidos/estanqueidad/juntas-t%C3%B3ricas/junta-t%C3%B3rica-18x1-5-28or15001800), €0.19 before VAT | €3.20 | Low. Same size and hardness. Delivery not checked |
 | TDK receiver coil instead of Würth | €3.85 | Medium. It is thicker and needs different tuning parts. First prove charging with the Würth coil |
 
-**With these three, a brush comes to about €40 with VAT, or $35 without.** That still misses the $25 goal. Leaving the €4.99 charger out of the price, for people who already own a suitable Qi pad, would bring it to about $31. We have not proved that any bought pad works with our small coil.
+**With these three, a brush comes to about €48 with VAT, or $42 without.** That still misses the $25 goal. Leaving the €4.99 charger out of the price, for people who already own a suitable Qi pad, would bring it to about $38. We have not proved that any bought pad works with our small coil.
 
 **Planned, not proven: a boot cut from [silicone tube](https://serveiestacio.com/es/tubo-de-silicona-alimentaria.html).** It saves €57 on the first build and €0.53 per brush, and nobody has to cast silicone at home. The case work now calculates that it twists about as easily as the cast boot. Earlier we said 5 to 7 times stiffer. It needs a new neck and a test in water.
 
-**Extra cost to expect: assembled handle boards.** Soldering chips with hidden pads is hard at home, so the plan is to buy boards assembled once five hand-built ones have passed. That is [about €46 more for a single brush](05-bill-of-materials.md#cost-per-brush), or €5 each for ten.
+**Extra cost to expect: assembled handle boards.** Soldering chips with hidden pads is hard at home, so the plan is to buy boards assembled once five hand-built ones have passed. As drawn, that is [about €108 more for a single brush](05-bill-of-materials.md#cost-per-brush), or €11 each for ten.
 
 **Do not save on** the number of O-rings, the fuse, the vent, the thermistors or a branded cell. Those protect the user.
 
@@ -145,10 +157,12 @@ The first build then costs **about €204** before delivery, or **about €147**
 | Stainless rod 3 mm | Easy | Common, but delivery can cost far more than the rod | Buy it locally |
 | Steel dowel pin 2 x 8 mm | Medium | A standard size, but we found no shop with a confirmed price and small order | Ask a local screw or bearing shop |
 | Ball bearing MR52ZZ, 2 x 5 x 2.5 mm | Easy | In stock at 123Rodamiento, and listed at NoSoloRodamientos | None |
-| M2 screws, 4 x 2 mm magnet | Easy | Standard | None |
+| M2 screws | Easy | Standard | None |
+| Joystick magnet, 6 x 2 mm | Easy | Two shops checked | None |
+| Display, bare 0.87 inch panel | Medium | BuyDisplay and AliExpress. No Spanish shop found | A [0.69 inch panel](11-display-version-parts.md#display) uses the same pads, but shows less |
 | Ball bearing MR63ZZ, 3 x 6 x 2.5 mm | Easy | In stock at 123Rodamiento and Tormodel. Stainless at 123Rodamiento and NoSoloRodamientos | A 3 x 6 x 5 mm bronze bush fits instead of each pair |
 | Plain motor, FF-180SH-2290 | Medium | Several AliExpress sellers at €4 to €5. No Spanish shop found at a similar price | Match the winding number, not the advertised speed |
-| Crank and rocker | Easy | Printed and glued, with a bought bearing and pin | **The older drive with metal parts is still drawn in the handle.** It is replaced if the [rig test](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/home-build.md) goes well |
+| Crank and rocker | Easy | Printed and glued, with a bought bearing and pin | **The older drive with metal parts is still drawn in the handle.** It is replaced if the [rig test](../hardware/home-build.md) goes well |
 | **Vent patch, 10 mm** | **Hard** | The case now takes this more common size. The only pack found has 100 pieces | Use cut ePTFE sheet for prototypes. It has no waterproof rating |
 | **Casting silicone** | **Hard** | Easy to find, but the food-grade kit is 2 kg for one 10 g boot | Planned: a piece of bought silicone tube. Not proven yet |
 | 14500 LiFePO4 cell, button top | Medium | Two German shops. No Spanish shop with confirmed stock | Keep it. A flat 14500 or an ordinary 3.7 V cell is **not** a substitute |
@@ -156,20 +170,22 @@ The first build then costs **about €204** before delivery, or **about €147**
 
 ### Electronic parts
 
-Stock is from the board thread's [parts file](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/electronics/bom.csv), read from LCSC on 2026-12-25.
+Stock was read from LCSC on 2026-12-25.
 
 | Part | Rating | What we found | Suggested change |
 |---|---|---|---|
 | Ordinary resistors, capacitors, LEDs, small transistors | Easy | Standard sizes, mostly in large stock | None |
 | JST-SH connectors and 4-pin cables | Easy | Common, and sold ready-made as STEMMA QT or Qwiic cables | None |
-| DRV5053RA button sensor | Easy | Listed at LCSC, Mouser and DigiKey | None |
+| TMAG5273A1 joystick sensor | Easy | 19,570 at LCSC. Also at Mouser and DigiKey by search results | The D1 version, 231 in stock, needs a changed address |
 | Würth receiver coil | Easy | DigiKey and RS | None |
 | HR8833 motor driver | Easy | 8,100 at LCSC | **Second source:** TI's DRV8833PWPR (C50506), about $1.59, sold by many shops |
-| PY32F002A controller | Medium | 49,650 at LCSC. One maker | Keep. Changing it means changing the firmware |
+| **ESP8684H4X controller** | **Medium** | Only 86 at LCSC and 215 at JLCPCB. Search results showed thousands at Mouser and DigiKey, not confirmed | Buy it with the first board, with a spare |
+| TPS63900 3.3 V supply | Medium | 3,603 at LCSC. One maker | The same part at Mouser or DigiKey |
+| Crystal and antenna | Easy | 18,420 and 420 at LCSC, both with a [backup](11-display-version-parts.md#picks) | The backup antenna must be tuned again |
 | CN3058E charger | Medium | 4,185 at LCSC | **Second source:** CN3158 (C559032). Same maker, and charges 2.5% slower |
 | R4, 0.080 ohm, 1 W, 1206 | Easy | 2,890 of the first choice | **Second sources:** C48579210 and C50314688. Keep the value at 0.080 ohm |
 | **IP6831 receiver** | **Hard** | Only at LCSC and its sister JLCPCB: 1,674 and 599 | No part has the same pins. Buy spares with the first board. TI's BQ51013B would need a new board layout |
-| **HY2112-BB cell protection** | **Hard** | 2,250 at LCSC. No second maker found | Buy spares. HY2112-CB is a [fallback with limits](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/electronics/README.md#second-sources). **Never fit HY2112-HB:** it trips at the charge voltage. For a brush others will use, pick a different chip with two sellers |
+| **HY2112-BB cell protection** | **Hard** | 2,250 at LCSC. No second maker found | Buy spares. HY2112-CB is a [fallback with limits](../hardware/electronics/README.md#second-sources). **Never fit HY2112-HB:** it trips at the charge voltage. For a brush others will use, pick a different chip with two sellers |
 | **IP6808 dock chip** | **Not available** | No confirmed seller of the right version | Use a bought charger |
 
 The second sources were compared by the board work on paper, from datasheets. Nobody has tried them. A rating is about buying, not quality. Shops change stock daily, so check again before ordering.
