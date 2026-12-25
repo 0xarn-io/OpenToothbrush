@@ -8,7 +8,7 @@ Evidence is in the [research summary](01-research-summary.md). Shaft dimensions 
 
 ## The product in one paragraph
 
-A repairable electric toothbrush handle made from a plastic tube, two printed plugs and a printed chassis. The motor, shaft and seal form a **cartridge** that can be swapped. The first cartridge drives Oral-B classic round heads. A second one drives Sonicare-type heads in the same handle with the same electronics, and more can follow. It charges wirelessly from a 5 V USB dock, so the handle has no charging port and no button hole. The goal is $25 in parts. The [priced list](05-bill-of-materials.md) currently comes to about $28 without VAT.
+A repairable electric toothbrush handle made from a plastic tube, two printed plugs and a printed chassis. The motor, shaft and seal form a **cartridge** that can be swapped. The first cartridge drives Oral-B classic round heads. A second one drives Sonicare-type heads in the same handle with the same electronics, and more can follow. It charges wirelessly from a 5 V USB dock, so the handle has no charging port and no button hole. The goal is $25 in parts. The [priced list](05-bill-of-materials.md) currently comes to about $43 without VAT.
 
 ## Goals and how we will judge them
 
@@ -124,11 +124,11 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 | Function | Part | Reason |
 |---|---|---|
 | Controller | PY32F002A, TSSOP-20 | $0.21; 1.7 to 5.5 V, so it runs from the cell |
-| Motor driver | DRV8837 | $0.25; 1.8 A; logic from 1.8 V; 120 nA sleep. Cartridge A's calculated stall current is about 2 A, so ramp the PWM up and stop quickly on a stall |
+| Motor driver | HR8833, both halves in parallel | $0.36; limits the current at 1.3 to 2.0 A by itself. Cartridge A's calculated stall current is about 2 A, so ramp up slowly and stop quickly on a stall |
 | Charger | CN3058E | $0.24; made for LiFePO4, 3.6 V |
 | Cell protection | HY2112 family with FS8205A | About $0.18; **use suffix BB, or CB; never HB**, which can trip below the charger's maximum. [Why](04-safety-and-waterproofing.md#cell-and-charging) |
 | Fuse | Resettable, about 1.5 A hold | Beside the cell contact, in case the protection fails |
-| Button | **Open.** A UHE4913 Hall switch cannot tell pressed from released at this distance | See [review finding H1](06-design-review.md#findings-that-need-a-change) |
+| Button | DRV5053RA linear Hall sensor, read about 20 times a second | A switch-type sensor cannot tell pressed from released at this distance. The firmware still needs [a fix](07-design-review-2.md#high) |
 | Temperature | 10k NTC on the cell | $0.02 |
 | Status | One two-colour LED through the clear tube | |
 
@@ -161,7 +161,7 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 
 The priced list, with shops that deliver to Spain, is the [bill of materials](05-bill-of-materials.md). It is the only place prices are kept.
 
-Parts for one brush come to €44.58 with VAT, or about $39 without. **That misses the $25 goal.** The list shows [options](05-bill-of-materials.md#ways-to-lower-the-cost) that could bring it to about $27. A first build costs much more, because many parts come in packs.
+Parts for one brush come to €48.51 with VAT, or about $43 without. **That misses the $25 goal.** The list shows [options](05-bill-of-materials.md#ways-to-lower-the-cost) that could bring it to about $29. A first build costs much more, because many parts come in packs.
 
 ## Main risks
 

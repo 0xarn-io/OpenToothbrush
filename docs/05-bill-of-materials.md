@@ -22,25 +22,25 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 | 6 | Stainless rod, 3 mm, 1 m | 0.1 | 0.14 | 1.39 | [Comment Fer, ships to Spain](https://www.commentfer.es/hierro-redondo-inox/605-varilla-redonda-acero-inoxidable-diametro-3-mm-3701102705851.html) | Listed |
 | 7 | Plain bush, 3 x 4.5 x 3 mm, igus GSM-0304-03 | 2 | 2.88 | 22.26 | [ERIKS](https://shop.eriks.be/en/bearings-plain-bushes/straight-bushing-maintenance-free-iglidur-g-iglidur-g-series-gsm-pr2412787353808458/), pack of 10. [RS Spain](https://es.rs-online.com/web/p/rodamientos-lineales/6671419) sells 30 for about €43 | Search |
 | 8 | Steel pins, 2 mm and 1 mm, and a 2.3 mm E-clip | 1 set | 0.70 | 3.00 | Any hardware shop | Estimate |
-| 9 | Charging: dock parts 3.86, [30 mm dock coil](https://www.digikey.com/en/products/detail/tdk-corporation/WT303012-12F2-ID/6124580) 3.95, receiver chip 0.67, [15 mm receiver coil](https://www.digikey.fi/en/products/detail/wurth-electronics-inc/760308101219/732-9675-ND/5870482) 7.99 | 1 set | 16.47 | 19.00 | LCSC and DigiKey. Based on the uncommitted dock circuit; nobody has confirmed the coils | Chips listed; coils from search |
-| 10 | Chips: see [below](#chips) | 1 set | 1.07 | 1.07 | JLCPCB or LCSC | Listed |
-| 11 | Passives, LED, connectors | 1 set | 0.50 | 5.00 | LCSC | Estimate |
-| 12 | Handle and dock boards | 1 set | 1.50 | 15.00 | JLCPCB, five of each | Estimate |
+| 9 | Charging: dock board parts 3.66, [30 mm dock coil](https://www.lcsc.com/product-detail/C3606538.html) 5.29, [15 mm receiver coil](https://www.digikey.fi/en/products/detail/wurth-electronics-inc/760308101219/732-9675-ND/5870482) 7.99 | 1 set | 16.94 | 30.59 | LCSC and DigiKey. **Do not order the dock board yet**: its chip may come [without firmware](07-design-review-2.md#high) | Listed; receiver coil from search |
+| 10 | Handle board parts, with two thermistors: see [below](#board-parts) | 1 set | 4.03 | 24.87 | LCSC. Small parts come in packs of 20 to 100 | Listed |
+| 11 | Cable plugs and wire for the cartridge, coil and cell | 1 set | 0.50 | 5.00 | LCSC | Estimate |
+| 12 | Bare boards: handle with 4 layers, dock with 2 | 1 set | 2.00 | 20.00 | JLCPCB, five of each | Estimate |
 | 13 | Platinum silicone, food grade, 20 Shore A, 2 kg kit | 10 g | 0.60 | 58.08 | [Feroca, Spain](https://feroca.com/es/92-siliconas-de-platino-adicion), Easyl 925-FDA | Listed |
 | 14 | Adhesive ePTFE vent patch, 8 mm, IP67 or better | 1 | 0.60 | 10.00 | **No small-quantity seller found** | Estimate |
-| 15 | Resettable fuse, second thermistor, charger input switch, insulating film, dock thermal cut-out | 1 set | 0.50 | 3.00 | LCSC | Estimate |
+| 15 | Insulating film, separate thermal cut-out for the dock | 1 set | 0.50 | 3.00 | LCSC | Estimate |
 | 16 | M2 screws, 4 x 2 mm magnet, cell contacts | 1 set | 0.50 | 8.00 | [Supermagnete](https://www.supermagnete.es/) and any hardware shop | Estimate |
 | 17 | PETG or ASA filament, about 87 g of parts by the slicer | 100 g | 2.00 | 20.00 | Any | Estimate |
 | 18 | Silicone grease | 1 g | 0.10 | 5.00 | Any | Estimate |
-| | **Total** | | **44.58** | **187.82** | | |
+| | **Total** | | **48.51** | **228.21** | | |
 
 ## What this means for the $25 goal
 
-**We miss it by more than we first said.** €44.58 with VAT is €36.84, or $39.40, without VAT. An earlier version of this list said €31.83, because it guessed €3.75 for charging. The dock now has a real circuit and the coils have real prices, and that part comes to €16.47.
+**We miss it by more than we first said.** €48.51 with VAT is €40.09, or $42.88, without VAT. Earlier versions said €31.83 and then €44.58. The first guessed the charging parts. The second was written before the handle board's own parts list existed.
 
-[Ways to lower the cost](#ways-to-lower-the-cost) could bring it to about €30, or $27 without VAT.
+[Ways to lower the cost](#ways-to-lower-the-cost) could bring it to about €33, or $29 without VAT.
 
-**A first build costs far more than the share.** You pay about €188 because silicone, bushes, filament and boards come in packs. Shipping from six or more shops comes on top.
+**A first build costs far more than the share.** You pay about €228 because silicone, bushes, filament, boards and small electronic parts come in packs. Shipping from six or more shops comes on top.
 
 ## Ways to lower the cost
 
@@ -52,20 +52,20 @@ Value of the parts in one brush, with VAT, before shipping, import charges and a
 
 | Version | 1 brush | 10 brushes | Without VAT, for 1 |
 |---|---:|---:|---:|
-| As designed now | €44.58 | €42.79 | $39.40 |
-| **Step 1:** cheaper O-rings, bushes and receiver coil | €36.42 | €35.07 | $32.19 |
-| **Step 2:** also a bought Qi transmitter and a tube boot | €30.15 | €29.41 | $26.65 |
+| As designed now | €48.51 | about €47 | $42.88 |
+| **Step 1:** cheaper O-rings, bushes and receiver coil | €40.35 | about €39 | $35.66 |
+| **Step 2:** also a bought Qi transmitter and a tube boot | €32.94 | about €32 | $29.12 |
 
 Making ten saves little on parts, because we found few volume discounts at this size. It mainly spreads the packs, parcels and assembly fees:
 
 | Extra cost per brush | 1 brush | 10 brushes |
 |---|---:|---:|
-| Left-over packs, as designed | about €143 | small |
-| Left-over packs, after step 2 | about €58 | small |
+| Left-over packs, as designed | about €180 | small |
+| Left-over packs, after step 2 | about €80 | small |
 | Shipping, our estimate of €40 in total | €40 | €4 |
 | Factory assembly of both boards | €91 | €9 |
 
-Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price): $8.18 setup, $1.53 stencil and $3.07 per special part type. We assumed ten special types per board. Hand assembly avoids it, but both boards have chips with hidden pads, so it needs a hot plate or hot air. **A realistic figure for ten brushes after step 2, with one assembled board each, is about €38 with VAT, plus import charges.**
+Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price): $8.18 setup, $1.53 stencil and $3.07 per special part type. We assumed ten special types per board. Hand assembly avoids it, but both boards have chips with hidden pads, so it needs a hot plate or hot air. **A realistic figure for ten brushes after step 2, with one assembled board each, is about €41 with VAT, plus import charges.** Factory assembly also avoids most left-over electronic parts.
 
 ### Step 1: small changes
 
@@ -79,25 +79,25 @@ Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price
 
 | Option | Saves per brush | Trade-off | What must change |
 |---|---:|---|---|
-| Bought Qi transmitter board with coil, [from €2.79](https://es.aliexpress.com/w/wholesale-modulo-transmisor-qi-5w-pcba-bobina-5v.html), instead of our dock board | €5.77 | These coils are usually about 50 mm wide, and we have not seen one work with a 15 mm receiver. **Use one only if it detects metal objects**, and keep our own thermal cut-out | Case: wider coil and board pockets in the dock. Dock board: not needed |
+| Bought Qi transmitter board with coil, [from €2.79](https://es.aliexpress.com/w/wholesale-modulo-transmisor-qi-5w-pcba-bobina-5v.html), instead of our dock board and coil | €6.91 | These coils are usually about 50 mm wide, and we have not seen one work with a 15 mm receiver. **Use one only if it detects metal objects**, and keep our own thermal cut-out | Case: wider coil and board pockets in the dock. Dock board: not needed |
 | Boot cut from [3 x 5 mm food-grade silicone tube](https://serveiestacio.com/es/tubo-de-silicona-alimentaria.html), sold by the metre in Barcelona, from €0.56 | €0.50, and **€57 on the first build** | No mould or casting. The wall is 1.0 mm, not 0.8. Hardness is not stated; if it is 50 to 60 Shore A, we calculate 5 to 7 times more twisting force. The sealing flange is lost, so the lower end needs a nipple and clamp | Case: new boot joint, and a longer free sleeve if it fits. Repeat the boot life and leak tests |
 
 There is also a [Qi transmitter and receiver kit sold for toothbrushes](https://es.aliexpress.com/item/1005013585144901.html), 3 W at 5 V, for €9.71. It would replace both coils, the dock board and the receiver chip. Its sizes and safety functions are not stated, so ask the seller before planning around it.
 
-### Receiver chip: a replacement that is in stock
+### Receiver chip: now the IP6831
 
-The NU1680 had no stock at JLCPCB. **We suggest the IP6831**, from the same maker as the dock's IP6808.
+The NU1680 had no stock at JLCPCB. The handle board now uses the **IP6831**, from the same maker as the dock's IP6808. The notes below explain why, and the enable-pin options were not used: the board has a separate charger switch.
 
 | Chip | Code | Price for one | Stock on 2026-12-25 | Notes |
 |---|---|---:|---:|---|
 | **IP6831** | C42411074 | $0.59 at LCSC, $0.42 at JLCPCB | 1,674 at LCSC, 599 at JLCPCB | Qi, 2 W, about 5 V, 400 mA, 3 x 3 mm QFN-16. Made for small coils |
 | BQ51003 | C134093 | $1.66 | 346 | Qi, 2.5 W. Ball grid, hard to solder by hand |
 | BQ51013B | C55663 | $4.07 | 2,993 | Qi, 5 W. Easy to buy, but seven times the price |
-| NU1680 | | €14.49 for ten on [AliExpress](https://es.aliexpress.com/w/wholesale-NU1680.html) | Not checked | Fits the current drawing |
+| NU1680 | | €14.49 for ten on [AliExpress](https://es.aliexpress.com/w/wholesale-NU1680.html) | Not checked | Used in the first drawing |
 
 From the [IP6831 datasheet](https://datasheet.lcsc.com/datasheet/pdf/b20e0b0088de39783e989ce1991f6134.pdf?productCode=C42411074), version 1.13:
 
-- It is **not** pin compatible with the NU1680, so the schematic must change.
+- It is **not** pin compatible with the NU1680.
 - A 100k resistor sets the output to about 5 V, and the output pin's limit is 7 V. The charger's limit is 6.5 V, so **measure the output before fitting a cell**.
 - Its enable pin is active low and accepts anything above 1.5 V as "off". The controller's cut-off pin could drive it directly, with no level shifter.
 - If that is used, the dock-detect signal must come from the chip's rectifier pin. The output disappears when charging is cut. The rectifier can reach 18 V, so the divider must be recalculated.
@@ -125,19 +125,31 @@ Similar 180-size motors without a crank cost [€3.09 to €4.79](https://es.ali
 - Simple coil sets without Qi, €4 to €8: we found no sign that they detect metal objects.
 - One O-ring per end, no vent, no fuse, one thermistor, or a flat-top or unbranded cell.
 
-## Chips
+## Board parts
 
-JLCPCB catalogue, price for one, in dollars without VAT. All were in stock on 2026-12-25, except the thermistor, which we did not price.
+The full list, with codes, prices and stock, is the board thread's [bom.csv](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/electronics/bom.csv). Prices were read from LCSC on 2026-12-25, in dollars without VAT.
+
+| Group | Per brush | If bought in the listed packs |
+|---|---:|---:|
+| Handle board | $3.45 | $21.50 |
+| Dock board | $3.24 | $15.30 |
+| Two thermistors | $0.10 | $0.52 |
+| Dock coil | $4.68 | $4.68 |
+
+The parts that matter most:
 
 | Part | Code | $ |
 |---|---|---:|
-| PY32F002AF15P6TU controller | C5292059 | 0.213 |
-| DRV8837DSGR motor driver | C39159 | 0.208 |
-| CN3058E charger | C112011 | 0.235 |
-| HY2112-**BB** protection | C161942 | 0.131 |
+| DRV5053RA button sensor | C2654960 | 0.872 |
+| IP6831 receiver | C42411074 | 0.591 |
+| HR8833MTE motor driver | C128666 | 0.363 |
+| CN3058E charger | C112011 | 0.239 |
+| PY32F002AW15U6 controller | C5291740 | 0.221 |
+| HY2112-**BB** protection. Prototypes only, see the [review](07-design-review-2.md#the-open-questions) | C161942 | 0.133 |
 | FS8205A switch pair | C2830320 | 0.050 |
-| Button sensor. Now a linear type such as the SS39ET, not priced yet; this price is for the UHE4913 switch it replaces | C86815 | 0.090 |
-| 10k B3950 thermistor | | 0.020, estimate |
+| IP6808 dock transmitter. **Confirm its firmware first** | C515682 | 1.121 |
+
+One 10 µF capacitor, C19702, showed no stock. The dock coil had only 6.
 
 ## Buying from Spain
 

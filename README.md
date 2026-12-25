@@ -13,7 +13,7 @@ A sealed handle made from a plastic tube and printed ends, with a drive **cartri
 | Goal | Where it stands |
 |---|---|
 | Oral-B classic heads first, other brands after | Drive chosen. **The real shaft and neck have not been measured** |
-| Cheap: $25 in parts | About $39 without VAT now, and perhaps $27 with untested changes. See the [parts list](docs/05-bill-of-materials.md) |
+| Cheap: $25 in parts | About $43 without VAT now, and perhaps $29 with untested changes. See the [parts list](docs/05-bill-of-materials.md) |
 | Easy to print | Case files exist and slice without supports on sealing faces. Not printed |
 | Waterproof | Designed for 30 min at 1 m. Not tested |
 | Safe | Hazards and tests are [written down](docs/04-safety-and-waterproofing.md). Not carried out |
@@ -35,7 +35,7 @@ Read the documents in this order:
 2. [Head interface](docs/03-head-interface.md): shaft sizes, head motion, and what needs a calliper
 3. [Safety and waterproofing plan](docs/04-safety-and-waterproofing.md): rules, hazards and tests
 4. [Bill of materials](docs/05-bill-of-materials.md): every part, price and shop
-5. [Design review](docs/06-design-review.md): what does not fit together yet
+5. Design reviews: [round 1](docs/06-design-review.md) and [round 2, circuit boards](docs/07-design-review-2.md): what does not fit together yet
 6. [Research summary](docs/01-research-summary.md): earlier projects and the evidence
 
 ## How you would build one
