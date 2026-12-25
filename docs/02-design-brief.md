@@ -18,12 +18,12 @@ A repairable electric toothbrush handle made from a plastic tube, two printed pl
 | Other brands | The cartridge interface accepts a Sonicare-type drive without changing the handle | Fit a dummy cartridge B; build it next |
 | Cheap | Parts at or below $25 for one unit, without head, tools or shipping | Priced list |
 | Easy to print | FDM, 0.4 mm nozzle, 180 mm bed, no supports on sealing faces | Print it |
-| **Buildable at home** (Arnau, 2026-12-25) | Every part is printed, bought as a standard part, or made with hand tools: saw, file, hand drill, pliers, soldering iron. **No machine shop** | [Home-build review](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/home-build.md); someone builds one that way |
+| **Buildable at home** (Arnau, 2026-12-25) | Every part is printed, bought as a standard part, or made with hand tools: saw, file, hand drill, pliers, soldering iron. **No machine shop** | [Home-build review](../hardware/home-build.md); someone builds one that way |
 | Waterproof | No water inside after 30 min at 1 m, the usual IPX7 condition | Immersion with indicator paper, before **and** after a wear test |
 | Safe | No mains in the product; safe charging; no small part can come loose in the mouth | Checks listed below |
 | Repairable | Cell and cartridge replaced with a screwdriver and no glue | Do it |
 
-Out of scope for v1: building cartridge B, Oral-B iO, apps, wireless data, displays, certification.
+Out of scope for v1: building cartridge B, Oral-B iO, apps, wireless data, displays, certification. A separate [display version](../hardware/plus.md) with Bluetooth is in progress. It keeps the same cartridges, cell and charger.
 
 ## Architecture
 
@@ -53,9 +53,9 @@ The CAD gives 163.3 mm for the tube with both ends. With cartridge A it is 176.3
 
 ### D2. Drive for cartridge A: motor, crank and rocker, no gears
 
-**Changing.** To meet the home-build goal, the bench rig now uses a **slotted rocker**: a small ball bearing on the crank pin runs in a slot in a printed rocker on the brush shaft. The crank throw is 2.27 mm, which gives the same 49 degrees of swing. Crank and rocker are printed and glued on. In [simulation](https://github.com/0xarn-io/OpenToothbrush/tree/claude/project-thread-mysyok/simulation/drive#a-better-drive) it needs the least current, 0.55 A under hard pressing, but it may knock.
+**Changing.** To meet the home-build goal, the bench rig now uses a **slotted rocker**: a small ball bearing on the crank pin runs in a slot in a printed rocker on the brush shaft. The crank throw is 2.27 mm, which gives the same 49 degrees of swing. Crank and rocker are printed and glued on. In [simulation](../simulation/drive#how-this-drive-was-chosen) it needs the least current, 0.55 A under hard pressing, but it may knock.
 
-The handle is still drawn with the linkage described below. If the slotted drive passes the [rig test](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md#3-bench-rig), it replaces the linkage, and the handle grows by about 8 mm as drawn.
+The handle is still drawn with the linkage described below. If the slotted drive passes the [rig test](../hardware/first-print.md#3-bench-rig), it replaces the linkage, and the handle grows by about 8 mm as drawn.
 
 ```text
   motor shaft ---- crank pin ---- link ---- rocker arm on the output shaft
@@ -66,7 +66,7 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 
 | Item | Starting value | Notes |
 |---|---:|---|
-| Motor | [FF-180SH-2290](10-first-order.md#4-aliexpress-the-motor), plain 2 mm shaft | Body about 20 x 15 x 32 mm, about 6,200 rpm at 3 V by a seller's figures. We [make the crank](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md#make-the-crank) |
+| Motor | [FF-180SH-2290](10-first-order.md#4-aliexpress-the-motor), plain 2 mm shaft | Body about 20 x 15 x 32 mm, about 6,200 rpm at 3 V by a seller's figures. We [make the crank](../hardware/first-print.md#make-the-crank) |
 | Motor speed, no load | about 6,200 rpm at 3 V | Seller's figure. About 6,600 rpm at 3.2 V by scaling. That is enough for normal brushing. Hard brushing needs 3.0 to 3.1 V on paper, so the brush slows down, more so with a low cell |
 | Motor axis to output shaft axis | 5.5 mm | Puts the shaft off-centre in the nose |
 | Crank throw `crank_r` | 1.6 mm | For the linkage. The slotted rocker uses 2.27 mm |
@@ -75,12 +75,12 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 | Shaft bearings | four MR63ZZ ball bearings | 3 x 6 x 2.5 mm, in two pairs. Stainless for a brush in use |
 | Output shaft | 3.0 mm stainless rod | At the top of the estimated range, so the tip can be filed down to fit. It cannot be made larger |
 
-- **Calculated:** total swing 49 degrees, worst transmission angle 52 degrees, and forward and return strokes within 8% of equal time. The [simulation compared several drives](https://github.com/0xarn-io/OpenToothbrush/tree/claude/project-thread-mysyok/simulation/drive#a-better-drive) and recommended these sizes.
+- **Calculated:** total swing 49 degrees, worst transmission angle 52 degrees, and forward and return strokes within 8% of equal time. The [simulation compared several drives](../simulation/drive#how-this-drive-was-chosen) and recommended these sizes.
 - **Why 50 degrees:** Braun reports 42 to 60 degrees **at the brush**. The angle at the handle shaft of current models is unknown, so the rocker length must stay a named parameter.
 - **Why no gears:** the usual reason for gears is a motor that is too fast. This one is slow enough. An [independent teardown](https://pallavaggarwal.in/2024/01/17/teardown-electric-toothbrush-oral-b/) of a battery Oral-B shows a 180-size motor with a narrow lever mechanism directly in front of it and no gear visible, though the housing hides part of it.
 - **Precedent:** Braun's [US5311633A](https://patents.google.com/patent/US5311633A/en) describes the same crank, link and rocker, with a gear stage before it and the crank supported at both ends.
 - **Print or buy:** the linkage would need its crank, link and rocker in metal, because the link's hole wears and a jam could break the rocker. Few people can make those at home, which is why the slotted rocker is tried first. It has no plastic hole that rubs. Buy the pin, the rod for the shaft and five ball bearings.
-- **Simulated motor current, linkage:** about 0.34 A in normal brushing and 0.65 A when pressing hard. Friction and other inputs are assumed, so [measure it on the rig](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md#3-bench-rig). The simple calculation, without seal and bearing friction, is the [drive check](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/mechanical/drive-check.md).
+- **Simulated motor current, linkage:** about 0.34 A in normal brushing and 0.65 A when pressing hard. Friction and other inputs are assumed, so [measure it on the rig](../hardware/first-print.md#3-bench-rig). The simple calculation, without seal and bearing friction, is the [drive check](../hardware/mechanical/drive-check.md).
 - **Main weakness:** the crank hangs on the end of the motor shaft, so the motor's own bearing takes the side load. If it wears or rattles, add an outer support for the crank pin.
 - **Fallbacks, in order:** a gear stage of about 2:1 with a separate crank spindle, as in the patent; or, for a first test only, the drive unit from a dead Oral-B handle, as [ArsonBrush](https://github.com/Smartlinuxcoder/arsonbrush) does.
 - **Rejected:** ready-made N20 gearmotors, because every one we found is far too slow; the 3 V FK-180SH-3240, because it draws 1.5 A at its rated load.
@@ -168,7 +168,7 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 
 The priced list, with shops that deliver to Spain, is the [bill of materials](05-bill-of-materials.md). It is the only place prices are kept.
 
-Parts for one brush come to €48.51 with VAT, or about $43 without. **That misses the $25 goal.** The list shows [options](05-bill-of-materials.md#ways-to-lower-the-cost) that could bring it to about $29. A first build costs much more, because many parts come in packs.
+Parts for one brush come to €48.76 with VAT, or about $43 without. **That misses the $25 goal.** The list shows [options](05-bill-of-materials.md#ways-to-lower-the-cost) that could bring it to about $35. A first build costs much more, because many parts come in packs.
 
 ## Main risks
 

@@ -78,7 +78,7 @@ TH1 is near the board's middle, so it may miss a hot coin. It also acts through 
 | CN3058E with a shorted thermistor | **Not settled.** The datasheet says a grounded TEMP pin turns monitoring off, but gives no voltage for "grounded". With R22 the pin sits at about 0.6 V, or 12% of the input, which should read as "too hot". Test it. The controller's own thermistor is the backup |
 | HY2112's exclusion | **It matters if this is ever sold or given away.** The datasheet says the part cannot be used where extreme reliability is needed, and names equipment affecting the human body. Prototypes on your own bench are a choice you can make. Before that changes, pick a protection chip without this limit, or get the maker's written approval |
 
-**Added 2026-12-25, after the review:** the board work compared [second sources](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/electronics/README.md#second-sources) on paper. The HR8833 can be replaced by TI's DRV8833PWPR, and the CN3058E by the CN3158. No second maker was found for the HY2112-BB, and no part with the same pins for the IP6831. None of this has been tried, and I have not checked it myself.
+**Added 2026-12-25, after the review:** the board work compared [second sources](../hardware/electronics/README.md#second-sources) on paper. The HR8833 can be replaced by TI's DRV8833PWPR, and the CN3058E by the CN3158. No second maker was found for the HY2112-BB, and no part with the same pins for the IP6831. None of this has been tried, and I have not checked it myself.
 
 ## Round 1 findings, checked again
 

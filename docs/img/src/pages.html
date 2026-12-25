@@ -1,0 +1,55 @@
+<!doctype html>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=block" rel="stylesheet">
+<style>
+  :root { --ink: #14232b; --mute: #47606c; --ice: #dfeaee; --deep: #c6d9e0; --orange: #d9581a; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: Archivo, sans-serif; color: var(--ink); background: transparent; }
+  section { display: none; position: relative; overflow: hidden; border-radius: 20px; background: linear-gradient(180deg, #edf3f5, var(--ice) 60%, var(--deep)); }
+  section:target { display: block; }
+  img { position: absolute; }
+
+  #hero { width: 1600px; height: 760px; }
+  #hero img { width: 1660px; left: -26px; top: 88px; transform: rotate(-9deg); }
+  #hero h1 { position: absolute; left: 64px; top: 52px; font-size: 118px; line-height: .92; font-weight: 800; font-stretch: 112%; letter-spacing: -.035em; }
+  #hero p { position: absolute; right: 64px; bottom: 56px; width: 560px; font-size: 31px; line-height: 1.32; font-weight: 500; text-wrap: balance; }
+
+  #anatomy { width: 1600px; height: 640px; }
+  #anatomy img { width: 1600px; left: 0; top: 145px; }
+  #anatomy svg { position: absolute; inset: 0; }
+  #anatomy path { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+  #anatomy circle { fill: var(--ink); stroke: #fff; stroke-width: 2; }
+  #anatomy div { position: absolute; width: 250px; font-size: 20px; line-height: 1.28; color: var(--mute); font-weight: 450; }
+  #anatomy b { display: block; color: var(--ink); font-size: 24px; font-weight: 750; }
+  #anatomy .up { transform: translateY(-100%); }
+
+  #simple, #display { width: 1000px; height: 440px; }
+  #simple img, #display img { width: 1010px; left: 4px; top: 14px; }
+
+</style>
+<section id="hero"><img src="tmp/hero.png"><h1>Open<br>Toothbrush</h1><p>An electric toothbrush you can print, build and repair at home.</p></section>
+<section id="anatomy"><img src="tmp/anatomy.png"></section>
+<section id="simple"><img src="tmp/simple.png"></section>
+<section id="display"><img src="tmp/plus.png"></section>
+<script>
+  // [x of the part, y of the part, x of the text, above the brush?, title, text]
+  const labels = [
+    [84, 320, 40, 1, "Charging coil", "Charges wirelessly through the sealed end"],
+    [420, 345, 350, 1, "Handle board", "Motor control, charging and protection"],
+    [735, 320, 670, 1, "Motor", "A common 3 V motor, inside the cartridge"],
+    [958, 290, 985, 1, "O-rings", "Two at each end of the plastic tube"],
+    [1484, 320, 1310, 1, "Brush head", "Bought. Drawn here as a plain stand-in"],
+    [262, 322, 150, 0, "Cell", "AA-size LiFePO4, behind the board. Replaceable"],
+    [495, 320, 455, 0, "Button", "A magnet, read through the wall. No hole"],
+    [905, 325, 790, 0, "Crank drive", "Turns the motor's spin into a swing of about 49°"],
+    [1105, 320, 1105, 0, "Rubber boot", "Inside the neck. Twists with the shaft, keeps water out"],
+  ];
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 1600 640");
+  svg.innerHTML = labels.map(([x, y, tx, up]) => {
+    const ty = up ? 160 : 482, sx = Math.max(tx + 1, Math.min(x, tx + 1));
+    return `<path d="M${x} ${y}V${up ? ty + 28 : ty - 28}L${sx + 0} ${ty}"/><circle cx="${x}" cy="${y}" r="6"/>`;
+  }).join("");
+  const a = document.querySelector("#anatomy");
+  a.append(svg, ...labels.map(([, , tx, up, t, d]) => Object.assign(document.createElement("div"), { className: up ? "up" : "", innerHTML: `<b>${t}</b>${d}`, style: `left:${tx}px;top:${up ? 152 : 490}px` })));
+</script>

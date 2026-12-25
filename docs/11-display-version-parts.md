@@ -1,6 +1,6 @@
 # Parts for the display version
 
-Display, joystick and main chips for the [plus version](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/plus.md) of the handle. Prices and stock were read on 25 December 2026 and change daily. Nothing has been bought or tested.
+Display, joystick and main chips for the [plus version](../hardware/plus.md) of the handle. Prices and stock were read on 25 December 2026 and change daily. Nothing has been bought or tested.
 
 ## Picks
 

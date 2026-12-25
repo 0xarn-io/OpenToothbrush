@@ -13,7 +13,7 @@ One path from an empty table to a sealed, tested handle with cartridge A
 > Both were reviewed on paper only. You can do steps 1 to 6 without any board.
 
 > **Do not put this in your mouth, and never charge it unattended.** The
-> [safety plan](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/04-safety-and-waterproofing.md)
+> [safety plan](../docs/04-safety-and-waterproofing.md)
 > has the stop rules and every test. This guide says when to run each stage.
 
 ![The brush on its dock, with a plain stand-in for the head](img/on-dock.png)
@@ -48,7 +48,7 @@ seals and runs the Oral-B drive on the bench, with no electronics.
 
 ## 2. Buy
 
-- Everything except the boards' parts: [parts list](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/05-bill-of-materials.md).
+- Everything except the boards' parts: [parts list](../docs/05-bill-of-materials.md).
 - Boards' parts and coils: [electronics/bom.csv](electronics/bom.csv). Read the
   box above first.
 - The cell must be a **button-top 14500 LiFePO4, 3.2 V**. Not an ordinary 3.7 V one.
@@ -127,10 +127,10 @@ because some plastics stop it curing. Make several and look for bubbles.
 7. Wire the motor to the 4-pin plug: pin 1 M+, pin 2 M-, pin 3 ID, pin 4 GND.
    Solder a **10 kohm 1%** resistor between pins 3 and 4.
 
-**Now run [test stage 1](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/04-safety-and-waterproofing.md#stage-1-parts-alone-no-cell).**
+**Now run [test stage 1](../docs/04-safety-and-waterproofing.md#stage-1-parts-alone-no-cell).**
 Then close a handle with a dummy cell weight, following step 8 without the
 electronics, and run
-**[test stage 2](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/04-safety-and-waterproofing.md#stage-2-sealed-handle-dummy-cell-no-electronics).**
+**[test stage 2](../docs/04-safety-and-waterproofing.md#stage-2-sealed-handle-dummy-cell-no-electronics).**
 
 ### Cartridge B instead, for Sonicare-type heads
 
@@ -151,7 +151,7 @@ electronics, and run
 ![The real handle board on the carrier, tube and grip removed](img/handle-board-in-case.png)
 
 1. [Order](electronics/handle/ORDER.md) and solder the board.
-2. Follow the [first power-up procedure](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-5iunv0/firmware/bring-up.md)
+2. Follow the [first power-up procedure](../firmware/bring-up.md)
    from start to end, including loading the firmware. A current-limited supply, **no cell**.
 3. Use a bought charger (below). **Later**, once the dock's chip has a source, build the dock:
    - Trim the USB socket tabs flush with the back of the board. The pocket has no
@@ -175,7 +175,7 @@ The thermal switch is red. The USB socket is a simplified model.
 ![The brush on a bought round charger, held by the printed ring](img/on-charger.png)
 
 The suggestion is the [IKEA LIVBOJ](https://www.ikea.com/es/es/p/livboj-cargador-inalambrico-blanco-50457488/),
-€4.99. The [third review](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/08-design-review-3.md#charger-for-the-first-prototype) has the reasons.
+€4.99. The [third review](../docs/08-design-review-3.md#charger-for-the-first-prototype) has the reasons.
 **Nobody has tried it with this handle, and it may not charge at all:** its coil size is
 not published, and ours is only 15 mm wide.
 
@@ -189,7 +189,7 @@ not published, and ours is only 15 mm wide.
 5. Look through the windows before each charge: nothing may lie on the charger. IKEA says to
    charge only Qi-certified devices, and this handle is not one. Watch every charge.
 
-**Now run [test stage 3](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/04-safety-and-waterproofing.md#stage-3-electronics-on-the-bench-supply-instead-of-a-cell).**
+**Now run [test stage 3](../docs/04-safety-and-waterproofing.md#stage-3-electronics-on-the-bench-supply-instead-of-a-cell).**
 Do not fit a cell until it passes.
 
 ## 8. Close the handle
@@ -216,8 +216,8 @@ Do not fit a cell until it passes.
 
 ![Section through the closed handle](mechanical/img/section-a.png)
 
-**Now run [test stage 4](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/04-safety-and-waterproofing.md#stage-4-real-cell),
-then [stage 5](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/04-safety-and-waterproofing.md#stage-5-before-first-mouth-use).**
+**Now run [test stage 4](../docs/04-safety-and-waterproofing.md#stage-4-real-cell),
+then [stage 5](../docs/04-safety-and-waterproofing.md#stage-5-before-first-mouth-use).**
 Stay with it whenever it charges.
 
 If every stage passes on this same handle, it is a tested prototype. It is not a

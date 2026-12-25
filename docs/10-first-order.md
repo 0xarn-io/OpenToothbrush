@@ -7,7 +7,7 @@ What to buy first, where, and which parts are hard to find. Checked 2026-12-25 f
 - **First order: about €32 of parts, plus delivery from up to five shops.** Epoxy and a few small items are not priced. It covers the seal test and the Oral-B drive on the bench. No electronics yet.
 - **Ready to order,** with a plain motor instead of one with a crank. Choose an FF-180SH-**2290**.
 - **Everything can be done at home:** 3D printing, a saw, a file, a hand drill and epoxy. No part needs a machine shop.
-- **Print the whole [first print plate](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md) now,** about 2 h 35 and 56 g. The drive changed on 25 December: the current plate has a **crank gauge and shaft collars**. If yours has not, download it again.
+- **Print the whole [first print plate](../hardware/first-print.md) now,** about 2 h 35 and 56 g. The drive changed on 25 December: the current plate has a **crank gauge and shaft collars**. If yours has not, download it again.
 - **Do not order the steel rod from Comment Fer or the O-rings from HUG Technik.** We suggested both before checking delivery. They charge about €37 and €30 to send a few cheap parts to Spain.
 - **Do not buy the €58 casting silicone.** We plan to use a piece of bought silicone tube as the boot instead. It still needs a new neck and a test in water.
 
@@ -89,13 +89,13 @@ About 60 g of PETG, an Oral-B classic head, a caliper, and a bench supply with a
 | Part | When |
 |---|---|
 | Silicone tube, 3 x 5 mm, for the boot | After the neck is measured and redrawn |
-| Handle board, chips, receiver coil, charger and [debug probe](#debug-probe-for-the-handle-board) | After the leak test. See the board's [order guide](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/electronics/handle/ORDER.md) |
+| Handle board, chips, receiver coil, charger and [debug probe](#debug-probe-for-the-handle-board) | After the leak test. See the board's [order guide](../hardware/electronics/handle/ORDER.md) |
 | Cell | Last |
 | Our own dock | Not now. Its main chip has no confirmed seller |
 
 ### Debug probe for the handle board
 
-This is a tool to load and test the firmware, so it is not in the price of a brush. It must speak **CMSIS-DAP** and have a **reset wire**, because the chip cannot be reached while it sleeps. ST-Link reportedly gives mixed results with this chip. See the [bench procedure](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-5iunv0/firmware/bring-up.md).
+This is a tool to load and test the firmware, so it is not in the price of a brush. It must speak **CMSIS-DAP** and have a **reset wire**, because the chip cannot be reached while it sleeps. ST-Link reportedly gives mixed results with this chip. See the [bench procedure](../firmware/bring-up.md).
 
 | Option | Price | Reset wire |
 |---|---:|---|
@@ -107,7 +107,7 @@ Nobody has tried any of these on our board. Do not let the probe power it.
 
 ## Our cost recommendation
 
-**Changed for a better drive:** ball bearings instead of bronze bushes. They add about €5.60 to each brush. Together with a longer crank throw, they cut the [simulated](https://github.com/0xarn-io/OpenToothbrush/tree/claude/project-thread-mysyok/simulation/drive#a-better-drive) current under hard pressing from 0.83 to 0.65 A. Bronze bushes still fit if cost matters more.
+**Changed for a better drive:** ball bearings instead of bronze bushes. They add about €5.60 to each brush. Together with a longer crank throw, they cut the [simulated](../simulation/drive#how-this-drive-was-chosen) current under hard pressing from 0.83 to 0.65 A. Bronze bushes still fit if cost matters more.
 
 **Do this now:**
 
@@ -148,7 +148,7 @@ The first build then costs **about €204** before delivery, or **about €147**
 | M2 screws, 4 x 2 mm magnet | Easy | Standard | None |
 | Ball bearing MR63ZZ, 3 x 6 x 2.5 mm | Easy | In stock at 123Rodamiento and Tormodel. Stainless at 123Rodamiento and NoSoloRodamientos | A 3 x 6 x 5 mm bronze bush fits instead of each pair |
 | Plain motor, FF-180SH-2290 | Medium | Several AliExpress sellers at €4 to €5. No Spanish shop found at a similar price | Match the winding number, not the advertised speed |
-| Crank and rocker | Easy | Printed and glued, with a bought bearing and pin | **The older drive with metal parts is still drawn in the handle.** It is replaced if the [rig test](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/home-build.md) goes well |
+| Crank and rocker | Easy | Printed and glued, with a bought bearing and pin | **The older drive with metal parts is still drawn in the handle.** It is replaced if the [rig test](../hardware/home-build.md) goes well |
 | **Vent patch, 10 mm** | **Hard** | The case now takes this more common size. The only pack found has 100 pieces | Use cut ePTFE sheet for prototypes. It has no waterproof rating |
 | **Casting silicone** | **Hard** | Easy to find, but the food-grade kit is 2 kg for one 10 g boot | Planned: a piece of bought silicone tube. Not proven yet |
 | 14500 LiFePO4 cell, button top | Medium | Two German shops. No Spanish shop with confirmed stock | Keep it. A flat 14500 or an ordinary 3.7 V cell is **not** a substitute |
@@ -156,7 +156,7 @@ The first build then costs **about €204** before delivery, or **about €147**
 
 ### Electronic parts
 
-Stock is from the board thread's [parts file](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/electronics/bom.csv), read from LCSC on 2026-12-25.
+Stock is from the board thread's [parts file](../hardware/electronics/bom.csv), read from LCSC on 2026-12-25.
 
 | Part | Rating | What we found | Suggested change |
 |---|---|---|---|
@@ -169,7 +169,7 @@ Stock is from the board thread's [parts file](https://github.com/0xarn-io/OpenTo
 | CN3058E charger | Medium | 4,185 at LCSC | **Second source:** CN3158 (C559032). Same maker, and charges 2.5% slower |
 | R4, 0.080 ohm, 1 W, 1206 | Easy | 2,890 of the first choice | **Second sources:** C48579210 and C50314688. Keep the value at 0.080 ohm |
 | **IP6831 receiver** | **Hard** | Only at LCSC and its sister JLCPCB: 1,674 and 599 | No part has the same pins. Buy spares with the first board. TI's BQ51013B would need a new board layout |
-| **HY2112-BB cell protection** | **Hard** | 2,250 at LCSC. No second maker found | Buy spares. HY2112-CB is a [fallback with limits](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/electronics/README.md#second-sources). **Never fit HY2112-HB:** it trips at the charge voltage. For a brush others will use, pick a different chip with two sellers |
+| **HY2112-BB cell protection** | **Hard** | 2,250 at LCSC. No second maker found | Buy spares. HY2112-CB is a [fallback with limits](../hardware/electronics/README.md#second-sources). **Never fit HY2112-HB:** it trips at the charge voltage. For a brush others will use, pick a different chip with two sellers |
 | **IP6808 dock chip** | **Not available** | No confirmed seller of the right version | Use a bought charger |
 
 The second sources were compared by the board work on paper, from datasheets. Nobody has tried them. A rating is about buying, not quality. Shops change stock daily, so check again before ordering.

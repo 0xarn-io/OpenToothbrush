@@ -38,7 +38,7 @@ quote with one other factory.
 - You need solder paste, the stencil and a hot plate or hot air. An iron cannot reach the
   pads under U2, U3, U5 and U6.
 
-Then follow the [first power-up procedure](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-5iunv0/firmware/bring-up.md).
+Then follow the [first power-up procedure](../../../firmware/bring-up.md).
 No cell until it passes.
 
 ## Factory assembly, later

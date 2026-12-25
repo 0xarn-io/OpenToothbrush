@@ -32,12 +32,12 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 | 16 | M2 screws, 4 x 2 mm magnet, cell contacts | 1 set | 0.50 | 8.00 | [Supermagnete](https://www.supermagnete.es/) and any hardware shop | Estimate |
 | 17 | PETG or ASA filament, about 87 g of parts by the slicer | 100 g | 2.00 | 20.00 | Any | Estimate |
 | 18 | Silicone grease | 1 g | 0.10 | 5.00 | Any | Estimate |
-| 19 | Slow epoxy and fine sandpaper, for the [printed crank](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md#make-the-crank) and glued joints. An M2 x 3 mm set screw is only a spare | 1 set | 0.30 | 8.00 | Any hardware shop | Estimate |
+| 19 | Slow epoxy and fine sandpaper, for the [printed crank](../hardware/first-print.md#make-the-crank) and glued joints. An M2 x 3 mm set screw is only a spare | 1 set | 0.30 | 8.00 | Any hardware shop | Estimate |
 | | **Total** | | **48.76** | **205.70** | | |
 
 ## What this means for the $25 goal
 
-**We miss it.** €48.76 with VAT is €40.30, or $43.10, without VAT. It counts the slotted drive that is [being tested on the bench rig](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/home-build.md), not the older linkage with metal parts still drawn in the handle. The ball bearings added €5.60. Four stainless ones from the same shop as the O-rings would cost €26.08, so €14.56 more than steel ones from there. This assumes you make the metal crank, link and rocker yourself. We have no machine shop price. The previous version said €48.51, with our own dock. A brush with that dock would now cost about €54, if its chip can be bought at the price of the unconfirmed one.
+**We miss it.** €48.76 with VAT is €40.30, or $43.10, without VAT. It counts the slotted drive that is [being tested on the bench rig](../hardware/home-build.md), not the older linkage with metal parts still drawn in the handle. The ball bearings added €5.60. Four stainless ones from the same shop as the O-rings would cost €26.08, so €14.56 more than steel ones from there. This assumes you make the metal crank, link and rocker yourself. We have no machine shop price. The previous version said €48.51, with our own dock. A brush with that dock would now cost about €54, if its chip can be bought at the price of the unconfirmed one.
 
 [Ways to lower the cost](#ways-to-lower-the-cost) could bring it to about €40, or $35 without VAT.
 
@@ -75,7 +75,7 @@ Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price
 
 ### Step 2: a saving that needs a test first
 
-**Planned, not proven.** The [home-build review](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/home-build.md) wants this boot, because casting is hard at home. The case is still drawn with the cast one. The tube needs a new neck with a printed nipple, and a test in water.
+**Planned, not proven.** The [home-build review](../hardware/home-build.md) wants this boot, because casting is hard at home. The case is still drawn with the cast one. The tube needs a new neck with a printed nipple, and a test in water.
 
 | Option | Saves per brush | Trade-off | What must change |
 |---|---:|---|---|
@@ -116,7 +116,7 @@ For prototypes we suggest the sheet. For anything used in water every day, use a
 
 ### Motor without the crank
 
-**Adopted.** Arnau chose a plain motor on 2026-12-25. It saves €1.90 against the €6.09 motor with a crank. In return, you [make the crank](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md#make-the-crank). It is printed and glued to the 2 mm shaft. The bench rig will show if that is strong enough for daily use.
+**Adopted.** Arnau chose a plain motor on 2026-12-25. It saves €1.90 against the €6.09 motor with a crank. In return, you [make the crank](../hardware/first-print.md#make-the-crank). It is printed and glued to the 2 mm shaft. The bench rig will show if that is strong enough for daily use.
 
 ### Rejected, because they weaken safety or sealing
 
@@ -127,7 +127,7 @@ For prototypes we suggest the sheet. For anything used in water every day, use a
 
 ## Board parts
 
-The full list, with codes, prices and stock, is the board thread's [bom.csv](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/electronics/bom.csv). Prices were read from LCSC on 2026-12-25, in dollars without VAT.
+The full list, with codes, prices and stock, is the board thread's [bom.csv](../hardware/electronics/bom.csv). Prices were read from LCSC on 2026-12-25, in dollars without VAT.
 
 | Group | Per brush | If bought in the listed packs |
 |---|---:|---:|
@@ -162,7 +162,7 @@ The dock coil had only 6 in stock.
 
 ## Order in this sequence
 
-1. **Now, about €32 plus delivery:** the [first order](10-first-order.md#first-order-by-shop), grouped by shop. It covers the seal test and the bench rig: tube, O-rings, ball bearings, rod, dowel pin and one motor. With the [first print](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md), these also allow the head-size test.
+1. **Now, about €32 plus delivery:** the [first order](10-first-order.md#first-order-by-shop), grouped by shop. It covers the seal test and the bench rig: tube, O-rings, ball bearings, rod, dowel pin and one motor. With the [first print](../hardware/first-print.md), these also allow the head-size test.
 2. **For the bench rig,** from a local shop: steel pins, grease and a cable tie. You also need a bench supply with an adjustable current limit. Printed links are fine here.
 3. **After the shaft and neck are measured, and the rig has run:** silicone, and metal for the link and rocker.
 4. **After the leak test:** handle board, its parts, receiver coil and charger. Test charging before anything else. Do not order the dock board.
@@ -185,4 +185,4 @@ Use the main list, but leave out items 1, 5, 7, 8 and 19. Keep the rod, item 6. 
 
 A brush with only cartridge B comes to about **€42**, against €49 with cartridge A.
 
-The front of cartridge B now comes off its [motor bay](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/interface.md#cartridge-space). Another sonic brand would need only a new front, shaft end and boot. The extra joint is one more place to leak, so include it in the leak test.
+The front of cartridge B now comes off its [motor bay](../hardware/interface.md#cartridge-space). Another sonic brand would need only a new front, shaft end and boot. The extra joint is one more place to leak, so include it in the leak test.

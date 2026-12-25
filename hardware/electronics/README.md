@@ -310,7 +310,7 @@ If a part is out of stock. Compared on paper from the datasheets, not tried. Sto
 
 ## First power-up
 
-**Follow the full [bench procedure](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-5iunv0/firmware/bring-up.md).** In short:
+**Follow the full [bench procedure](../../firmware/bring-up.md).** In short:
 
 Do not connect a cell first. Use a current-limited 3.3 V supply on CELL+ and CELL- at
 50 mA. Check TP5 (supply), then program through TP1, TP2, TP3 and TP4. Test the charger with a 5 V

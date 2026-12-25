@@ -1,0 +1,51 @@
+name: Brush head or handle measurements
+description: Tell us the sizes of a real brush, so that ours fits
+title: "Measurements: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Fill in what you can and leave the rest empty. One good number is already useful.
+        The [calliper list](https://github.com/0xarn-io/OpenToothbrush/blob/main/docs/03-head-interface.md#calliper-list) explains each measurement.
+  - type: input
+    id: model
+    attributes:
+      label: Brand and model
+      placeholder: Oral-B Pro 1, or the name on the head's pack
+    validations:
+      required: true
+  - type: dropdown
+    id: what
+    attributes:
+      label: What did you measure?
+      options:
+        - A handle
+        - A brush head
+        - Both
+        - Our printed gauge pins in a head
+    validations:
+      required: true
+  - type: textarea
+    id: sizes
+    attributes:
+      label: Sizes in mm
+      value: |
+        Shaft diameter, round part:
+        Thickness left at the flat:
+        Length of the flat:
+        Shaft length above the neck:
+        Neck diameter, top and bottom:
+        Neck height:
+        Largest gauge pin that slides in:
+    validations:
+      required: true
+  - type: textarea
+    id: photos
+    attributes:
+      label: Photos
+      description: The most useful one looks straight down on the neck, beside a ruler. Drag pictures in here.
+  - type: input
+    id: tool
+    attributes:
+      label: What did you measure with?
+      placeholder: Digital calliper
