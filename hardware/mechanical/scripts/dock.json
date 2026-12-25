@@ -1,0 +1,1775 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tube_od",
+    "expression": "25 mm",
+    "comment": "Bought tube, outside diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tube_id",
+    "expression": "21 mm",
+    "comment": "Bought tube, bore; the O-rings seal on this"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_d",
+    "expression": "16 mm",
+    "comment": "Sonic motor body diameter (listed for the 16 mm motors in the brief)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_len",
+    "expression": "40 mm",
+    "comment": "Sonic motor body length (listed for Constar 1640ZDF)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_gap",
+    "expression": "0.2 mm",
+    "comment": "Motor to sleeve, on diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_shaft_d",
+    "expression": "4 mm",
+    "comment": "UNCONFIRMED: motor shaft diameter, from a similar motor"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_stub",
+    "expression": "6 mm",
+    "comment": "Motor shaft left after shortening"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rod_d",
+    "expression": "3 mm",
+    "comment": "DRAFT, low confidence: Sonicare shaft diameter (docs/03-head-interface.md)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rod_af",
+    "expression": "2.2 mm",
+    "comment": "DRAFT, low confidence: across the two flats"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rod_head_len",
+    "expression": "22 mm",
+    "comment": "DRAFT, low confidence: shaft length above the head seat"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rod_tip_len",
+    "expression": "8 mm",
+    "comment": "DRAFT, low confidence: length of the thinner tip"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rod_tip_t",
+    "expression": "1.7 mm",
+    "comment": "DRAFT, low confidence: thickness of the tip"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "skirt_h",
+    "expression": "7 mm",
+    "comment": "DRAFT, low confidence: slim neck below the head seat; must stay under 8.4 mm diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "coupler_d",
+    "expression": "8 mm",
+    "comment": "Metal collar joining rod and motor shaft"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "coupler_len",
+    "expression": "10 mm",
+    "comment": "Metal collar length"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plug_d",
+    "expression": "tube_id-0.3 mm",
+    "comment": "Printed plugs, 0.15 mm clear of the bore all round"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "groove_d",
+    "expression": "18.6 mm",
+    "comment": "O-ring groove, for 18 x 1.5 mm rings in a 21 mm bore"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "groove_w",
+    "expression": "2 mm",
+    "comment": "O-ring groove width"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "groove_ch",
+    "expression": "0.6 mm",
+    "comment": "45 degree chamfer on the groove side that prints as a ledge"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "chassis_d",
+    "expression": "20.5 mm",
+    "comment": "Chassis, 0.25 mm clear of the bore all round"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "chassis_lip",
+    "expression": "1.2 mm",
+    "comment": "Rails over the board edges; the chassis prints lying on them"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "collar_h",
+    "expression": "0.8 mm",
+    "comment": "Cartridge B motor bay: height of its front face, where the changeable front screws on"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nose_in",
+    "expression": "13.3 mm",
+    "comment": "Nose inside the tube, ahead of the motor; holds the metal collar"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cap_len",
+    "expression": "6 mm",
+    "comment": "Overlap of cartridge sleeve and chassis"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_d",
+    "expression": "13 mm",
+    "comment": "Boss the boot fits on"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_d",
+    "expression": "17 mm",
+    "comment": "Boot base diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bead",
+    "expression": "0.8 mm",
+    "comment": "Depth of the boot bead groove"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_stretch",
+    "expression": "0.3 mm",
+    "comment": "Boot made this much smaller than what it grips, on diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_cone",
+    "expression": "3.2 mm",
+    "comment": "Length of the flexing cone"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shaft_seal_bore",
+    "expression": "5.7 mm",
+    "comment": "Inner shaft O-ring seat, 3 x 1.5 mm ring"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shaft_seal_w",
+    "expression": "2 mm",
+    "comment": "Inner shaft O-ring seat depth"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "face_ring_id",
+    "expression": "10 mm",
+    "comment": "O-ring between motor bay B and its front, 10 x 1.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "face_ring_depth",
+    "expression": "1.15 mm",
+    "comment": "Groove depth for it, 23 % squeeze"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "retainer_t",
+    "expression": "1.2 mm",
+    "comment": "Seal retainer thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_shaft_d",
+    "expression": "2.8 mm",
+    "comment": "DRAFT, low confidence: Oral-B classic shaft diameter (docs/03-head-interface.md)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_shaft_len",
+    "expression": "39 mm",
+    "comment": "DRAFT, low confidence: shaft length beyond the neck"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_flat_len",
+    "expression": "12 mm",
+    "comment": "DRAFT, low confidence: length of the flat at the tip"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_flat_t",
+    "expression": "1.25 mm",
+    "comment": "DRAFT, low confidence: thickness left at the flat"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_neck_d",
+    "expression": "9 mm",
+    "comment": "DRAFT, low confidence: neck outside diameter. Its key is unknown and not modelled"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_y",
+    "expression": "-5.5 mm",
+    "comment": "Cartridge A output shaft, offset from the motor axis"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_face",
+    "expression": "2 mm",
+    "comment": "Cartridge A front face, which the boot gasket seals on"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "neck_base",
+    "expression": "3 mm",
+    "comment": "Neck base plate"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "neck_wall",
+    "expression": "1.3 mm",
+    "comment": "Neck wall"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rod_a_d",
+    "expression": "3 mm",
+    "comment": "Cartridge A stainless shaft; its tip is filed down to fit the head"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bush_od",
+    "expression": "6 mm",
+    "comment": "MR63ZZ ball bearings, 3 x 6 x 2.5 mm, in pairs. One 3 x 6 x 5 mm bronze bush fits instead of a pair"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bush_l",
+    "expression": "5 mm",
+    "comment": "Length of a pair of bearings, or of a bush"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "race_d",
+    "expression": "3.9 mm",
+    "comment": "Raised ring on the rocker, touching only the inner ring of the bearing"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "race_h",
+    "expression": "0.2 mm",
+    "comment": "Its height"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "seal_a_bore",
+    "expression": "4.7 mm",
+    "comment": "Cartridge A inner shaft seal seat, 3 x 1 mm O-ring, greased"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_a_flange",
+    "expression": "10 mm",
+    "comment": "Boot A gasket flange"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_a_t",
+    "expression": "2 mm",
+    "comment": "Boot A gasket thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_a_nip",
+    "expression": "0.4 mm",
+    "comment": "Boot A gasket squeeze under the neck"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_a_wall",
+    "expression": "0.8 mm",
+    "comment": "Boot A sleeve wall"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_a_free",
+    "expression": "8 mm",
+    "comment": "Boot A length that twists"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_a_cuff",
+    "expression": "2.5 mm",
+    "comment": "Boot A length gripping the shaft"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_cuff",
+    "expression": "ob_face+boot_a_t+boot_a_free",
+    "comment": "Start of the boot A cuff"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_neck",
+    "expression": "z_cuff+boot_a_cuff+0.5 mm",
+    "comment": "Top of the neck"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_a_w",
+    "expression": "20.5 mm",
+    "comment": "FF-180SH motor, wide side; sellers list 20.4 to 20.5"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_a_t",
+    "expression": "15.5 mm",
+    "comment": "FF-180SH motor, across its flats; sellers list 15.4 to 15.5"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_a_len",
+    "expression": "32.1 mm",
+    "comment": "FF-180SH motor body length (Weizhen WFF-180SH drawing)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_boss_d",
+    "expression": "6.15 mm",
+    "comment": "Bearing boss on both ends of the motor (same drawing)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_boss_l",
+    "expression": "1.6 mm",
+    "comment": "Height of the front boss (same drawing)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_tag_l",
+    "expression": "2.1 mm",
+    "comment": "Terminals behind the motor (same drawing)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_a_slide",
+    "expression": "2.5 mm",
+    "comment": "Room to push the motor back so its crank pin can enter the link; the two motor shims then fill it, beside the terminals"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_r",
+    "expression": "1.6 mm",
+    "comment": "Throw of our own crank: motor axis to pin"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rocker_r",
+    "expression": "3.93 mm",
+    "comment": "Rocker arm; shorter swings further. Not under 3 mm, or its two holes meet"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "link_l",
+    "expression": "4.8 mm",
+    "comment": "Link, pin to pin. Not under 4.4 mm, or its two ends merge"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_r",
+    "expression": "2.27 mm",
+    "comment": "Bench rig, slotted version: crank throw. Swing is 2*asin(slot_r/5.5 mm)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_od",
+    "expression": "8.4 mm",
+    "comment": "Slotted version: crank diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_brg_d",
+    "expression": "5 mm",
+    "comment": "Slotted version: MR52ZZ ball bearing on the crank pin, 2 x 5 x 2.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_brg_t",
+    "expression": "2.5 mm",
+    "comment": "The same bearing, width"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_gap",
+    "expression": "0.1 mm",
+    "comment": "Slot wider than the bearing by this much. More knocks, less binds"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_t",
+    "expression": "2.6 mm",
+    "comment": "Slotted version: depth of the slot"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_floor",
+    "expression": "1.4 mm",
+    "comment": "Slotted version: closed side of the slot, which ties its two walls together"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_w",
+    "expression": "8.5 mm",
+    "comment": "Slotted version: plate width"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_a",
+    "expression": "0 deg",
+    "comment": "Crank angle the linkage is drawn at"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sp_x",
+    "expression": "slot_r*cos(crank_a)",
+    "comment": "Slotted version: crank pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sp_y",
+    "expression": "slot_r*sin(crank_a)",
+    "comment": "Slotted version: crank pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sp_d",
+    "expression": "sqrt(sp_x*sp_x+(sp_y-ob_y)*(sp_y-ob_y))",
+    "comment": "Slotted version: brush shaft to crank pin"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_od",
+    "expression": "8 mm",
+    "comment": "Crank diameter; leaves 3 mm of thread for the set screw"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_t",
+    "expression": "6.5 mm",
+    "comment": "Crank length: grip on the motor shaft, then the pin hole"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_grip",
+    "expression": "4 mm",
+    "comment": "Depth of the motor shaft hole in the crank"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_gap",
+    "expression": "1.9 mm",
+    "comment": "Motor face to crank; the motor's front boss needs 1.6 mm of it"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_shaft_a_d",
+    "expression": "2 mm",
+    "comment": "FF-180SH motor shaft"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_shaft_a_l",
+    "expression": "8.55 mm",
+    "comment": "Its length from the motor face, uncut (Weizhen WFF-180SH drawing); sellers list 7 to 8.4"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shaft_flat",
+    "expression": "0.6 mm",
+    "comment": "Depth of the flat filed on the brush shaft for a glued rocker"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cross_pin_d",
+    "expression": "1 mm",
+    "comment": "Steel cross-pin locking the rocker to the shaft"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "link_pin_d",
+    "expression": "2 mm",
+    "comment": "Steel linkage pins"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "link_t",
+    "expression": "2 mm",
+    "comment": "Link thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rocker_t",
+    "expression": "3.5 mm",
+    "comment": "Rocker thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rocker_hub",
+    "expression": "6.4 mm",
+    "comment": "Rocker hub diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_plug_a",
+    "expression": "-15.5 mm",
+    "comment": "Rear of cartridge A's solid plug"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_rocker",
+    "expression": "z_plug_a-0.3 mm-rocker_t",
+    "comment": "Rocker"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_link",
+    "expression": "z_rocker-0.3 mm-link_t",
+    "comment": "Link"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_crank",
+    "expression": "z_link-0.3 mm-crank_t",
+    "comment": "Crank disc"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_motor_a",
+    "expression": "z_crank-crank_gap",
+    "comment": "Motor A front face"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cp_x",
+    "expression": "crank_r*cos(crank_a)",
+    "comment": "Crank pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cp_y",
+    "expression": "crank_r*sin(crank_a)",
+    "comment": "Crank pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lk_d",
+    "expression": "sqrt(cp_x*cp_x+(cp_y-ob_y)*(cp_y-ob_y))",
+    "comment": "Output shaft to crank pin"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lk_a",
+    "expression": "(rocker_r*rocker_r-link_l*link_l+lk_d*lk_d)/(2*lk_d)",
+    "comment": "Linkage geometry"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lk_h",
+    "expression": "sqrt(rocker_r*rocker_r-lk_a*lk_a)",
+    "comment": "Linkage geometry"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rk_x",
+    "expression": "(cp_x*lk_a+(cp_y-ob_y)*lk_h)/lk_d",
+    "comment": "Rocker pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rk_y",
+    "expression": "ob_y+((cp_y-ob_y)*lk_a-cp_x*lk_h)/lk_d",
+    "comment": "Rocker pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_motor",
+    "expression": "-nose_in",
+    "comment": "Motor front face"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_sleeve",
+    "expression": "z_motor_a-motor_a_len-motor_a_slide-0.4 mm-cap_len",
+    "comment": "Rear end of either cartridge; cartridge A is the longer one"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_coupler",
+    "expression": "z_motor+1 mm",
+    "comment": "Rear of the metal collar"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_seal",
+    "expression": "z_coupler+coupler_len+0.5 mm+retainer_t",
+    "comment": "Rear of the inner shaft O-ring seat"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_boss",
+    "expression": "4.8 mm",
+    "comment": "Boot seat"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_nose",
+    "expression": "z_boss+3.5 mm",
+    "comment": "Front of the boss"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_boot",
+    "expression": "z_nose+boot_cone+skirt_h",
+    "comment": "Front of the boot, where the head seats"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_tip",
+    "expression": "z_boot+rod_head_len",
+    "comment": "Shaft tip"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_ring1",
+    "expression": "-9.5 mm",
+    "comment": "Front O-ring"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_ring2",
+    "expression": "-13 mm",
+    "comment": "Second O-ring"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "screw_pilot",
+    "expression": "1.6 mm",
+    "comment": "Hole for M2 screws cutting their own thread"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "screw_grip",
+    "expression": "4 mm",
+    "comment": "Depth of the front screw holes in the cartridge"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_screw_f",
+    "expression": "-3.5 mm",
+    "comment": "Front screws, outside the O-rings"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_d",
+    "expression": "1.75 mm",
+    "comment": "Cartridge to chassis pins, cut from filament"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_y",
+    "expression": "5.2 mm",
+    "comment": "Pin offset from the axis"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_pin",
+    "expression": "z_sleeve+cap_len/2",
+    "comment": "Pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cell_d",
+    "expression": "14.5 mm",
+    "comment": "14500 cell diameter, with wrap"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cell_len",
+    "expression": "50.5 mm",
+    "comment": "14500 cell length over the button"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cell_y",
+    "expression": "-2.95 mm",
+    "comment": "Cell axis offset from the tube axis"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "guard_h",
+    "expression": "1.4 mm",
+    "comment": "Height of the reverse-cell guard ring"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_bay_f",
+    "expression": "z_sleeve-4 mm",
+    "comment": "Front wall of the cell bay"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_cell",
+    "expression": "z_bay_f-1 mm",
+    "comment": "Tip of the cell button"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_bay_r",
+    "expression": "z_cell-cell_len-5.5 mm",
+    "comment": "Rear wall of the cell bay, leaves 5.5 mm for the spring"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_rear",
+    "expression": "z_bay_r-2.5 mm",
+    "comment": "Rear end of the chassis"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pcb_w",
+    "expression": "15 mm",
+    "comment": "Handle board width"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pcb_len",
+    "expression": "50 mm",
+    "comment": "Handle board length"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pcb_t",
+    "expression": "1 mm",
+    "comment": "Handle board thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pcb_y",
+    "expression": "5.6 mm",
+    "comment": "Component face of the handle board"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_pcb",
+    "expression": "z_sleeve-6 mm",
+    "comment": "Front edge of the handle board"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tail_len",
+    "expression": "13.5 mm",
+    "comment": "Tail plug length inside the tube"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tube_len",
+    "expression": "-z_rear+1 mm+tail_len",
+    "comment": "Tube cut length; follows from the parts inside"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tail_cap",
+    "expression": "12 mm",
+    "comment": "Tail cap height; leaves room for the vent above the coil"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "vent_patch_d",
+    "expression": "10.2 mm",
+    "comment": "Recess for an adhesive waterproof membrane vent, 10 mm outside diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "vent_hole_d",
+    "expression": "3 mm",
+    "comment": "Hole behind the vent membrane"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "vent_recess",
+    "expression": "1.6 mm",
+    "comment": "Recess depth at the middle, so nothing rubs the membrane"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "floor_t",
+    "expression": "1.2 mm",
+    "comment": "Wall in front of each coil"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "coil_rx_d",
+    "expression": "16 mm",
+    "comment": "Receiver coil with ferrite, diameter limit"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "coil_rx_t",
+    "expression": "2 mm",
+    "comment": "Receiver coil with ferrite, thickness limit"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_vent",
+    "expression": "-tube_len-tail_cap/2+0.3 mm",
+    "comment": "Vent position, clear of the coil"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_screw_r",
+    "expression": "-tube_len+3.5 mm",
+    "comment": "Rear grub screws, outside the O-rings"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dimple",
+    "expression": "1.3 mm",
+    "comment": "Blind dimple the rear grub screws enter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_ring3",
+    "expression": "-tube_len+7 mm",
+    "comment": "Rear O-ring, outer"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_ring4",
+    "expression": "-tube_len+10.5 mm",
+    "comment": "Rear O-ring, inner"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "grip_od",
+    "expression": "29.5 mm",
+    "comment": "Grip outside diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_hall",
+    "expression": "z_pcb-10 mm",
+    "comment": "Hall sensor and button magnet position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_grip",
+    "expression": "z_hall-17 mm",
+    "comment": "Rear end of the grip"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hinge",
+    "expression": "2 mm",
+    "comment": "Solid root of the button spring"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "btn_y",
+    "expression": "14 mm",
+    "comment": "Underside of the button spring; tube surface is at 12.5"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "btn_t",
+    "expression": "1.2 mm",
+    "comment": "Button spring thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "magnet_d",
+    "expression": "4 mm",
+    "comment": "Button magnet diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "magnet_pot",
+    "expression": "0.6 mm",
+    "comment": "Epoxy over the button magnet"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "magnet_t",
+    "expression": "2 mm",
+    "comment": "Button magnet thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "chg_d",
+    "expression": "91 mm",
+    "comment": "Bought round charger, diameter (IKEA LIVBOJ, listed)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "chg_h",
+    "expression": "10 mm",
+    "comment": "Bought round charger, height"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ring_wall",
+    "expression": "2.4 mm",
+    "comment": "Charger ring wall, measured level"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_ring_top",
+    "expression": "chg_h+2 mm+(chg_d+0.2 mm-tube_od)/2",
+    "comment": "Charger ring: where the 45 degree cone meets the collar"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dock_d",
+    "expression": "66 mm",
+    "comment": "Dock base diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dock_h",
+    "expression": "13.4 mm",
+    "comment": "Dock cup floor height"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dock_cup",
+    "expression": "22 mm",
+    "comment": "Dock cup depth"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dock_wall",
+    "expression": "2.4 mm",
+    "comment": "Dock cup wall"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dock_lid_t",
+    "expression": "2 mm",
+    "comment": "Dock lid recess"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dock_pcb_l",
+    "expression": "40 mm",
+    "comment": "Dock board length"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dock_pcb_w",
+    "expression": "20 mm",
+    "comment": "Dock board width"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dock_pcb_t",
+    "expression": "1.6 mm",
+    "comment": "Dock board thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dock_pcb_z",
+    "expression": "6.8 mm",
+    "comment": "Dock board underside, which carries the parts"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tsw_l",
+    "expression": "20 mm",
+    "comment": "Dock thermal switch pocket, length"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tsw_w",
+    "expression": "8 mm",
+    "comment": "Dock thermal switch pocket, width"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tsw_h",
+    "expression": "5 mm",
+    "comment": "Dock thermal switch, height limit"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "coil_tx_d",
+    "expression": "30 mm",
+    "comment": "Transmitter coil with ferrite, diameter limit"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "coil_tx_t",
+    "expression": "3 mm",
+    "comment": "Transmitter coil with ferrite, thickness limit"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "dock_d",
+    "base": [
+     0,
+     0,
+     "0 mm"
+    ],
+    "height": "(dock_pcb_z+dock_pcb_t+1.6 mm)-(0 mm)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Dock",
+    "name": "Dock new 1"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "dock_d",
+    "top_diameter": "40 mm",
+    "base": [
+     0,
+     0,
+     "dock_pcb_z+dock_pcb_t+1.6 mm"
+    ],
+    "height": "(dock_h)-(dock_pcb_z+dock_pcb_t+1.6 mm)",
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Dock"
+    ],
+    "name": "Dock join 2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "tube_od+0.8 mm+2*dock_wall",
+    "base": [
+     0,
+     0,
+     "dock_h-1 mm"
+    ],
+    "height": "(dock_h+dock_cup)-(dock_h-1 mm)",
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Dock"
+    ],
+    "name": "Dock join 3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "tube_od+0.8 mm",
+    "base": [
+     0,
+     0,
+     "dock_h"
+    ],
+    "height": "(dock_h+dock_cup+1 mm)-(dock_h)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Dock"
+    ],
+    "name": "Dock cut 4"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "coil_tx_d+0.4 mm",
+    "base": [
+     0,
+     0,
+     "-1 mm"
+    ],
+    "height": "(dock_h-floor_t)-(-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Dock"
+    ],
+    "name": "Dock cut 5"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-dock_d/2+3.3 mm",
+     "-dock_pcb_w/2-0.3 mm",
+     "-1 mm"
+    ],
+    "length": "(-dock_d/2+3.3 mm+dock_pcb_l+0.6 mm)-(-dock_d/2+3.3 mm)",
+    "width": "(dock_pcb_w/2+0.3 mm)-(-dock_pcb_w/2-0.3 mm)",
+    "height": "(dock_pcb_z+dock_pcb_t)-(-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Dock"
+    ],
+    "name": "Dock cut 6"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-dock_d/2-1 mm",
+     "-4.9 mm",
+     "dock_pcb_z-3.7 mm"
+    ],
+    "length": "(-dock_d/2+4 mm)-(-dock_d/2-1 mm)",
+    "width": "(4.9 mm)-(-4.9 mm)",
+    "height": "(dock_pcb_z+0.1 mm)-(dock_pcb_z-3.7 mm)",
+    "operation": "cut",
+    "targets": [
+     "Dock"
+    ],
+    "name": "Dock cut 7"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "dock_d-6 mm",
+    "base": [
+     0,
+     0,
+     "-1 mm"
+    ],
+    "height": "(dock_lid_t)-(-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Dock"
+    ],
+    "name": "Dock cut 8"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-tsw_w/2",
+     "coil_tx_d/2-4 mm",
+     "-1 mm"
+    ],
+    "length": "(tsw_w/2)-(-tsw_w/2)",
+    "width": "(coil_tx_d/2-4 mm+tsw_l)-(coil_tx_d/2-4 mm)",
+    "height": "(dock_h-floor_t-coil_tx_t)-(-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Dock"
+    ],
+    "name": "Dock cut 9"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-dock_d/2-1 mm",
+     "-dock_d/2",
+     "-1 mm"
+    ],
+    "length": "(-dock_d/2+1.8 mm)-(-dock_d/2-1 mm)",
+    "width": "(dock_d/2)-(-dock_d/2)",
+    "height": "(dock_h)-(-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Dock"
+    ],
+    "name": "Dock cut 10"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-20 mm",
+     "-2 mm",
+     "dock_h"
+    ],
+    "length": "(20 mm)-(-20 mm)",
+    "width": "(2 mm)-(-2 mm)",
+    "height": "(dock_h+4 mm)-(dock_h)",
+    "operation": "cut",
+    "targets": [
+     "Dock"
+    ],
+    "name": "Dock cut 11"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-2 mm",
+     "-20 mm",
+     "dock_h"
+    ],
+    "length": "(2 mm)-(-2 mm)",
+    "width": "(20 mm)-(-20 mm)",
+    "height": "(dock_h+4 mm)-(dock_h)",
+    "operation": "cut",
+    "targets": [
+     "Dock"
+    ],
+    "name": "Dock cut 12"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_pilot",
+    "base": [
+     "-24 mm*cos(60 deg)",
+     "24 mm*sin(60 deg)",
+     "dock_lid_t-0.1 mm"
+    ],
+    "height": "(dock_lid_t+5 mm)-(dock_lid_t-0.1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Dock"
+    ],
+    "name": "Dock cut 13"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_pilot",
+    "base": [
+     "-24 mm*cos(180 deg)",
+     "24 mm*sin(180 deg)",
+     "dock_lid_t-0.1 mm"
+    ],
+    "height": "(dock_lid_t+5 mm)-(dock_lid_t-0.1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Dock"
+    ],
+    "name": "Dock cut 14"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_pilot",
+    "base": [
+     "-24 mm*cos(300 deg)",
+     "24 mm*sin(300 deg)",
+     "dock_lid_t-0.1 mm"
+    ],
+    "height": "(dock_lid_t+5 mm)-(dock_lid_t-0.1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Dock"
+    ],
+    "name": "Dock cut 15"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "dock_d-6.4 mm",
+    "base": [
+     0,
+     0,
+     "0 mm"
+    ],
+    "height": "(dock_lid_t-0.1 mm)-(0 mm)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Dock lid",
+    "name": "Dock lid new 16"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.4 mm",
+    "base": [
+     "-24 mm*cos(60 deg)",
+     "24 mm*sin(60 deg)",
+     "-1 mm"
+    ],
+    "height": "(dock_lid_t+1 mm)-(-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Dock lid"
+    ],
+    "name": "Dock lid cut 17"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.4 mm",
+    "base": [
+     "-24 mm*cos(180 deg)",
+     "24 mm*sin(180 deg)",
+     "-1 mm"
+    ],
+    "height": "(dock_lid_t+1 mm)-(-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Dock lid"
+    ],
+    "name": "Dock lid cut 18"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.4 mm",
+    "base": [
+     "-24 mm*cos(300 deg)",
+     "24 mm*sin(300 deg)",
+     "-1 mm"
+    ],
+    "height": "(dock_lid_t+1 mm)-(-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Dock lid"
+    ],
+    "name": "Dock lid cut 19"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-dock_d/2+3.5 mm",
+     "-dock_pcb_w/2",
+     "dock_pcb_z"
+    ],
+    "length": "(-dock_d/2+3.5 mm+dock_pcb_l)-(-dock_d/2+3.5 mm)",
+    "width": "(dock_pcb_w/2)-(-dock_pcb_w/2)",
+    "height": "(dock_pcb_z+dock_pcb_t)-(dock_pcb_z)",
+    "operation": "new",
+    "body_name": "Dock board",
+    "name": "Dock board new 20"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-tsw_w/2+0.25 mm",
+     "coil_tx_d/2-3.5 mm",
+     "dock_h-floor_t-coil_tx_t-tsw_h"
+    ],
+    "length": "(tsw_w/2-0.25 mm)-(-tsw_w/2+0.25 mm)",
+    "width": "(coil_tx_d/2-4.5 mm+tsw_l)-(coil_tx_d/2-3.5 mm)",
+    "height": "(dock_h-floor_t-coil_tx_t)-(dock_h-floor_t-coil_tx_t-tsw_h)",
+    "operation": "new",
+    "body_name": "Thermal switch (bought)",
+    "name": "Thermal switch (bought) new 21"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "coil_tx_d",
+    "base": [
+     0,
+     0,
+     "dock_h-floor_t-coil_tx_t"
+    ],
+    "height": "(dock_h-floor_t)-(dock_h-floor_t-coil_tx_t)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Transmitter coil (bought)",
+    "name": "Transmitter coil (bought) new 22"
+   }
+  }
+ ]
+}
