@@ -52,7 +52,11 @@ The steel can may raise these by about a third. The sensor resolves about 0.001 
 0.05 mT, so the signal is large enough. **To test:** the feel and life of the three printed spring arms, the
 field of the motor, and accidental presses while brushing.
 
-Suggested use: press for on and off, up and down for speed, left and right for the mode.
+How the [firmware](../firmware/plus/README.md#joystick) uses it:
+
+- **Press:** always starts or stops the motor, also from inside the menu.
+- **While brushing:** up and down change the speed. Left and right do nothing.
+- **With the motor off:** any direction opens the menu. Then left and right choose a setting, and up and down change it.
 
 ## Motor speed
 
@@ -123,7 +127,9 @@ No pin is left over.
 - **GPIO10, awake.** High wakes the motor bridge and feeds the cartridge ID resistor. A resistor holds it low while the chip starts, so the motor is
   off. The dock also forces the bridge off in hardware.
 - **GPIO8 and GPIO9 must be high at a normal start.** The I2C pull-ups do that. Nothing in a cartridge may hold them low.
-- **The button always works.** There is no deep sleep. The 3.3 V supply and joystick sensor never turn
+- **The button always works.** The chip normally rests in light sleep. By default it goes into deep sleep only when
+  the cell is nearly empty, and you can [change that](../firmware/plus/README.md#settings) to never or always. The joystick
+  wakes it from both, but it starts a little slower from deep sleep. The 3.3 V supply and joystick sensor never turn
   off, and the sensor looks every 20 ms and holds its signal until the chip reads it.
 - **Flashing.** A 3.3 V serial adapter goes on the pads. Hold BOOT to ground, touch RESET to ground,
   then release BOOT. Later updates can go over Bluetooth if the firmware supports it.
