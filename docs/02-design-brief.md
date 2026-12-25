@@ -1,11 +1,11 @@
 # Design brief, v0.1
 
 Status: proposal for the first prototype. Nothing has been built or tested.
-Evidence is in the [research summary](01-research-summary.md).
+Evidence is in the [research summary](01-research-summary.md). Shaft dimensions and head motion are in [head interface](03-head-interface.md).
 
 ## The product in one paragraph
 
-A repairable sonic toothbrush handle made from a plastic tube, two printed plugs and a printed chassis. The motor, shaft and seal form a **cartridge** that can be swapped. The first cartridge drives Sonicare-type heads. A later one drives Oral-B round heads in the same handle with the same electronics. It charges wirelessly from a 5 V USB dock, so the handle has no charging port and no button hole. Target parts cost is about $20.
+A repairable sonic toothbrush handle made from a plastic tube, two printed plugs and a printed chassis. The motor, shaft and seal form a **cartridge** that can be swapped. The first cartridge drives Sonicare-type heads. A later one drives Oral-B round heads in the same handle with the same electronics. It charges wirelessly from a 5 V USB dock, so the handle has no charging port and no button hole. Target parts cost is about $21.
 
 ## Goals and how we will judge them
 
@@ -37,13 +37,14 @@ Estimated body length is 130 mm: boot and nose 14, motor 40, wiring 6, cell and 
 
 | Cartridge | Heads | Drive | Status |
 |---|---|---|---|
-| A | Sonicare click-on type and compatibles; other sonic brands where they fit | Off-the-shelf sonic motor with its own shaft | **v1** |
+| A | Sonicare click-on type and compatibles | Off-the-shelf sonic motor with a Sonicare-type shaft end added | **v1** |
 | B | Oral-B round heads, not iO | Small DC gearmotor with a crank | v2; reserve the interface now |
 
 - **Why:** the two groups need different motion, not only a different shape. The cartridge swaps both together, with the seal.
 - **Cartridge interface:** same plug diameter, same O-rings, two motor contacts and one ID resistor so the firmware picks the right drive and refuses an unknown cartridge.
 - **Rejected:** one shaft with printed adapters for everything. It would let an Oral-B head attach but not clean properly, and adds a part that could detach in the mouth.
-- **Adapters** remain allowed inside the sonic family, if measurement shows they are needed.
+- **Shaft end (changed after further research):** the motor's own shaft is probably 4 mm, too big for Sonicare heads. The prototype shortens it and joins a 3 mm steel rod with two flats, using a metal collar inside the sealed cartridge. See [the options](03-head-interface.md#does-the-chosen-motor-fit).
+- Other sonic brands are no longer promised; at least one says its heads do not fit Philips.
 
 ### D2. Drive: bought sonic motor, H-bridge, frequency tuned in firmware
 
@@ -124,6 +125,7 @@ Estimated body length is 130 mm: boot and nose 14, motor 40, wiring 6, cell and 
 | Item | USD | Basis |
 |---|---:|---|
 | Sonic motor with shaft | 5.00 | Listed |
+| Steel rod and collar for the shaft end | 1.00 | Estimate |
 | 14500 LiFePO4 cell | 4.00 | Estimate; listings we saw ran from about 3 to well over 10 |
 | Wireless coil pair and dock electronics | 4.00 | Estimate |
 | Chips and thermistor from D6 | 0.98 | Listed |
@@ -134,7 +136,7 @@ Estimated body length is 130 mm: boot and nose 14, motor 40, wiring 6, cell and 
 | Silicone for boot | 0.50 | Estimate |
 | Screws, magnet, contacts | 0.50 | Estimate |
 | Filament | 1.00 | Estimate |
-| **Total** | **19.78** | Excludes shipping, minimum orders, assembly, USB supply and head |
+| **Total** | **20.78** | Excludes shipping, minimum orders, assembly, USB supply and head |
 
 A first build will cost more, because boards and tube come in minimum quantities.
 
@@ -142,7 +144,8 @@ A first build will cost more, because boards and tube come in minimum quantities
 
 | Risk | Effect | Response |
 |---|---|---|
-| The bought motor's shaft does not fit Sonicare-type heads | v1 loses its main feature | Get the shaft drawing before ordering; keep shaft dimensions as CAD parameters |
+| The bought motor's shaft does not fit Sonicare-type heads (**likely**) | v1 loses its main feature | Add a 3 mm shaft end; get the motor drawing before ordering; keep shaft dimensions as CAD parameters |
+| The added shaft joint slips or loosens | Weak brushing, or a loose head | Metal collar, not printed; torque and pull tests before any use |
 | Boot leaks or stiffens the drive | Water damage or weak brushing | Test the boot alone, first |
 | 3.2 V drive is too weak | Poor cleaning | Compare against a commercial brush; fall back to Li-ion |
 | Coil heating next to the cell | Cell damage | 200 mA limit, thermistor, spacing; measure on the bench |
@@ -150,7 +153,7 @@ A first build will cost more, because boards and tube come in minimum quantities
 
 ## Next stages
 
-**CAD (SolidCraft):** make tube, O-ring, motor, cell and shaft sizes named parameters. Start with the top plug, boot and shaft, then chassis, bottom plug and dock. Use the shaft table in the research summary as a **placeholder only**. Also produce a small set of printed gauge pins, for finding a head's real bore.
+**CAD (SolidCraft):** make tube, O-ring, motor, cell and shaft sizes named parameters. Start with the top plug, boot and shaft, then chassis, bottom plug and dock. Use the Sonicare values in [head interface](03-head-interface.md) as draft parameters, and leave cartridge B's shaft undesigned. Also produce the gauge pins listed there.
 
 **PCB (KiCad or Kelvin):** handle board first, to the outline in D6, then the dock. Read the CN3058E and HY2112 datasheets in full before fixing resistor values and suffix. We used listings and secondary pages for those two.
 

@@ -5,4 +5,5 @@ An open source electric toothbrush, designed from zero. The aims are brush heads
 **Status:** design definition. Nothing has been built or tested yet.
 
 - [Research summary](docs/01-research-summary.md): earlier open projects, how vendor heads attach and move, what is still unknown
+- [Head interface](docs/03-head-interface.md): shaft dimensions, head motion, what still needs a calliper
 - [Design brief](docs/02-design-brief.md): architecture, decisions and alternatives, parts list, risks, next stages

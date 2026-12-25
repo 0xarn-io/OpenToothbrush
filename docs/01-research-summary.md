@@ -17,7 +17,7 @@ The decisions that follow from this are in the [design brief](02-design-brief.md
 2. There is no universal head interface. Heads fall into families that differ in both shape **and motion**, so a printed adapter alone cannot make every head work.
 3. Cheap sonic motors are sold with the output shaft already fitted (from $5). The shaft belongs to the motor, so the practical way to change head family is to change the motor cartridge.
 4. Water entering at the shaft is the recurring failure in the commercial teardowns we read. The shaft seal is the hardest part of the design.
-5. We found no trustworthy published shaft dimensions for Sonicare or Oral-B. **Calliper measurements are needed before the interface CAD can be final.**
+5. We found only second-hand shaft dimensions for Sonicare and none for Oral-B. **Calliper measurements are needed before the interface CAD can be final.** Details are in [head interface](03-head-interface.md).
 
 ## Earlier open projects
 
@@ -45,14 +45,14 @@ The decisions that follow from this are in the [design brief](02-design-brief.md
 ### Evidence for the motion
 
 - Sonicare: an H-bridge drives a coil with alternating pulses, and the magnet twists the shaft by a few degrees ([Shirriff teardown](https://www.righto.com/2016/09/sonicare-toothbrush-teardown.html)) [S]. A Philips patent uses 259 Hz as its worked example ([US7979938B2](https://patents.google.com/patent/US7979938B2/en)) [S]. Another gives a total in-mouth sweep of 9 to 12 degrees, about ±4.5 to ±6 degrees ([US10512529B2](https://patents.google.com/patent/US10512529B2/en)) [S]. Patents describe embodiments, not a given retail model.
-- Oral-B non-iO: replacement-head patents describe a head that turns the shaft's twist into brush rotation about a perpendicular axis ([US9439741B2](https://patents.google.com/patent/US9439741B2/en)) [S]. Review sites quote around 8,800 oscillations per minute; we did not find a primary source [R].
+- Oral-B non-iO: replacement-head patents describe a head that turns the shaft's twist into brush rotation about a perpendicular axis ([US9439741B2](https://patents.google.com/patent/US9439741B2/en)) [S]. A Braun FDA filing gives 63 to 73 Hz and 42 to 60 degrees at the brush ([K061199](https://www.accessdata.fda.gov/cdrh_docs/pdf6/k061199.pdf)) [S].
 - Oral-B iO: a linear magnetic motor and a deflection mechanism in the head ([iFixit teardown](https://www.ifixit.com/News/43726/a-teardown-peek-inside-oral-bs-seriously-connected-io-toothbrush)) [S].
 
 **Consequence [I]:** Sonicare-type heads can share one sonic drive. An Oral-B head on that drive would see only a few degrees of input, so its brush would barely sweep even if it fitted. Oral-B needs its own drive. iO needs a third kind and is not worth supporting.
 
 ### Shaft geometry found so far
 
-These are the only numbers we found. **None is confirmed as a Sonicare or Oral-B dimension.**
+This is one generic sonic motor, **not a Sonicare or Oral-B shaft**. Sonicare draft values and all later findings are in [head interface](03-head-interface.md).
 
 Sonic motor model in the deng-weihong repository [M], distances from the shaft tip:
 
@@ -108,8 +108,8 @@ These motors are resonant, so the head's inertia shifts the best frequency. That
 
 | # | Question | How to close it |
 |---|---|---|
-| 1 | Real Sonicare and Oral-B shaft dimensions | Callipers on a handle and on heads |
-| 2 | Which heads fit a $5 sonic motor's shaft | Ask the seller for the drawing; buy one and try heads |
+| 1 | Real Sonicare and Oral-B shaft dimensions | Callipers; see the [list](03-head-interface.md#calliper-list) |
+| 2 | Whether the $5 motor's shaft is 4 mm, as a similar one is. If so, Sonicare heads do not fit it | Ask the seller for the drawing |
 | 3 | Whether other sonic brands share the Sonicare shaft | Gauge pins in one head of each |
 | 4 | Sweep at the head on a 3.2 V supply | High-speed video or an accelerometer |
 | 5 | Life of a home-made shaft boot | Cycling test, then immersion |
