@@ -68,6 +68,14 @@ On 2026-12-25 Arnau replaced the joystick with five small push buttons, up, down
 - **Curing.** [Formlabs' times](https://formlabs.com/support/form-studio-wash-cure-time-settings/) are 5 minutes under water, then 30 minutes in air. The resin is black, so light cannot cure a joint behind it.
 - **Bottle.** Formlabs lists settings for the Form Studio 1, but its shop sells the litre as a Form 4 bottle. Ask before buying.
 
+### Soft grip, same resin
+
+On 2026-12-25 Arnau chose Flexible 80A for the grip sleeve too, instead of TPU.
+
+- **Black only.** [Formlabs describes it](https://formlabs.com/eu/products/flexible-80a-resin/) as matte black. It also warns that [adding dyes to its resins](https://formlabs.com/support/Can-I-dye-Formlabs-resin/) may stop them from curing properly. A coloured accent has to come from another part.
+- **Coating.** Formlabs accepts a medical-grade coating for long-term skin contact, but names no product, and says coatings may make the rubber stretch less. We found no coating shown to stick to this resin.
+- **Fit.** The resin keeps about a third of a long squeeze, so the sleeve may loosen with time. Let its shape hold it too, not only its stretch.
+
 ## Joystick, replaced
 
 The older handle uses this. The new one does not.

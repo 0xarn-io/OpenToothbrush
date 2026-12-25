@@ -102,7 +102,8 @@ At 1 m depth, water pushes on a plug with only about 3.4 N, or 6.2 N with the co
 |---|---|
 | Head comes off | 20 N pull test on every head type [J]. The neck key and shaft fit are unmeasured, so expect to iterate |
 | Shaft pulls out of the handle | **Add a shoulder or cross-pin.** Friction alone is not enough. Glue alone is not either, unless the joint survives a pull test after soaking and after the jam test |
-| Skin contact with the button pad | **Its resin, Flexible 80A, [has not been tested for skin safety](https://formlabs.com/support/Using-Flexible-Resin/).** Arnau knows and chose it. Wash and cure it fully. Stop using it if the thumb gets red or itchy |
+| **Skin contact with the soft grip and the button pad** | **The hand holds them wet every day, and their resin, Flexible 80A, [has not been tested for skin safety](https://formlabs.com/support/Using-Flexible-Resin/).** Formlabs leaves long-term skin use to the user's own risk, or asks for a medical-grade coating. We found no advice that washing or curing changes this. Arnau chose the resin. Wash and cure it fully, and never use a part that feels sticky. Stop using it if the skin gets red or itchy. Anyone with a known acrylate allergy, for example from nail gel, should not use it |
+| Water stays under the soft grip | Mould can grow there. Make the grip removable, and take it off to rinse and dry |
 | A button sticks, or water bridges it | Holding OK must never start the motor again, and the 3 min limit must stay. Test with a button held down |
 | Joystick magnet, 6 x 2 mm, comes loose (older handle) | **Seal it completely inside the flexible nub with epoxy.** Pull and bend the nub before use, and stop using it if the TPU tears. A swallowed magnet is dangerous, and two are far worse |
 | Screw or spring comes loose | Screws sit below the surface |

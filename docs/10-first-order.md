@@ -40,7 +40,7 @@ All were in stock on 2026-12-25.
 |---|---:|---:|
 | [Tough 1500 V2, 1 L, Form Studio 1 version](https://formlabs.com/eu/products/materials/form-studio-1/), for the body | 1 | €95.59 |
 | [Alpha Clear, 1 L](https://formlabs.com/eu/products/materials/form-studio-1/), for the window and pad frame. Not agreed yet | 1 | €43.56 |
-| [Flexible 80A V2, 1 L](https://formlabs.com/eu/products/flexible-80a-resin/), for the button pad. Ask Formlabs first, because it is sold as a Form 4 bottle | 1 | €240.79 |
+| [Flexible 80A V2, 1 L](https://formlabs.com/eu/products/flexible-80a-resin/), for the button pad and the soft grip. Ask Formlabs first, because it is sold as a Form 4 bottle | 1 | €240.79 |
 
 Wait until the new body is drawn. **Arnau already has Tough 1500 and Alpha Black,** and Alpha Black is good for test prints. This replaces the clear tube we listed before. [How the resins compare](05-bill-of-materials.md#resin-for-the-housing).
 
@@ -126,7 +126,7 @@ Nobody has tried this on our board, because it does not exist yet.
 |---|---:|---|
 | Buy the cell from [Enerprof](https://enerprof.de/en/products/enerpower-14500-aa-3-2v-600-mah-2c-iec-button-top-nuppel), €1.99 instead of €3.60 | €1.61 | Low, if its datasheet and size match. Delivery to Spain is not checked |
 
-The first build then costs **about €602** before delivery, or **about €545** if the silicone tube replaces the casting kit. That includes €380 for three full litres of resin: tough, clear and flexible. A brush holds about €71 of parts.
+The first build then costs **about €602** before delivery, or **about €545** if the silicone tube replaces the casting kit. That includes €380 for three full litres of resin: tough, clear and flexible. A brush holds about €76 of parts.
 
 **Do these when making about ten:**
 
@@ -135,7 +135,7 @@ The first build then costs **about €602** before delivery, or **about €545**
 | O-rings from [SEIN](https://www.sein.es/neum%C3%A1tica-hidr%C3%A1ulica-y-conducci%C3%B3n-de-fluidos/estanqueidad/juntas-t%C3%B3ricas/junta-t%C3%B3rica-18x1-5-28or15001800), €0.19 before VAT | €3.20 | Low. Same size and hardness. Delivery not checked |
 | TDK receiver coil instead of Würth | €3.85 | Medium. It is thicker and needs different tuning parts. First prove charging with the Würth coil |
 
-**With these three, a brush comes to about €63 with VAT, or $56 without.** That still misses the $25 goal. Leaving the €4.99 charger out of the price, for people who already own a suitable Qi pad, would bring it to about $51. We have not proved that any bought pad works with our small coil.
+**With these three, a brush comes to about €68 with VAT, or $60 without.** That still misses the $25 goal. Leaving the €4.99 charger out of the price, for people who already own a suitable Qi pad, would bring it to about $55. We have not proved that any bought pad works with our small coil.
 
 **Planned, not proven: a boot cut from [silicone tube](https://serveiestacio.com/es/tubo-de-silicona-alimentaria.html).** It saves €57 on the first build and €0.53 per brush, and nobody has to cast silicone at home. The case work now calculates that it twists about as easily as the cast boot. Earlier we said 5 to 7 times stiffer. It needs a new neck and a test in water.
 
@@ -157,7 +157,7 @@ The first build then costs **about €602** before delivery, or **about €545**
 | Steel dowel pin 2 x 8 mm | Medium | A standard size, but we found no shop with a confirmed price and small order | Ask a local screw or bearing shop |
 | Ball bearing MR52ZZ, 2 x 5 x 2.5 mm | Easy | In stock at 123Rodamiento, and listed at NoSoloRodamientos | None |
 | M2 screws | Easy | Standard | None |
-| Flexible 80A resin for the button pad | Easy, but €240.79 a litre | [Formlabs](https://formlabs.com/eu/products/flexible-80a-resin/) | Printed TPU, which can leak between layers |
+| Flexible 80A resin for the button pad and grip | Easy, but €240.79 a litre | [Formlabs](https://formlabs.com/eu/products/flexible-80a-resin/) | Printed TPU, which can leak between layers |
 | Display, bare 0.87 inch panel | Medium | BuyDisplay and AliExpress. No Spanish shop found | A [0.69 inch panel](11-display-version-parts.md#display) uses the same pads, but shows less |
 | Ball bearing MR63ZZ, 3 x 6 x 2.5 mm | Easy | In stock at 123Rodamiento and Tormodel. Stainless at 123Rodamiento and NoSoloRodamientos | A 3 x 6 x 5 mm bronze bush fits instead of each pair |
 | Plain motor, FF-180SH-2290 | Medium | Several AliExpress sellers at €4 to €5. No Spanish shop found at a similar price | Match the winding number, not the advertised speed |
