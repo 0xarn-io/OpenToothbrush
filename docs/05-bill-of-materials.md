@@ -16,12 +16,12 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 |---:|---|---:|---:|---:|---|---|
 | 1 | Motor FF-180SH-2282 with brass crank | 1 | 6.09 | 6.09 | [AliExpress](https://es.aliexpress.com/item/1005006113128843.html) | Listed |
 | 2 | 14500 LiFePO4 cell, 600 mAh, **button top** | 1 | 3.60 | 3.60 | [Akkuteile, Germany](https://www.akkuteile.de/en/ifr-14500j-aa-600mah-3-2v-lifepo4-battery-button-top-unprotected_100111_1128) | Listed |
-| 3 | Clear acrylic tube, 25 x 21 mm, 20 cm | 1 | 2.18 | 2.18 | [Evolution Shop, Catalonia](https://evolutionshop.cat/es/72-tubo-metacrilato-25x21-mm.html) | Listed |
+| 3 | Clear acrylic tube, 25 x 21 mm, 20 cm. Cut 145.5 mm for the handle and 40 mm for the first leak test | 1 | 2.18 | 2.18 | [Evolution Shop, Catalonia](https://evolutionshop.cat/es/72-tubo-metacrilato-25x21-mm.html) | Listed |
 | 4 | O-ring 18 x 1.5 mm, 70 Shore | 4 | 4.12 | 4.12 | [123Rodamiento, NBR](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-18x1.50-nbr70) or [EPDM](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-18x1.50-epdm70) | Listed |
 | 5 | O-ring 3 x 1 mm for the shaft | 1 | 1.03 | 1.03 | [Same shop](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-3x1-nbr70) | Listed |
 | 6 | Stainless rod, 3 mm, 1 m | 0.1 | 0.14 | 1.39 | [Comment Fer, ships to Spain](https://www.commentfer.es/hierro-redondo-inox/605-varilla-redonda-acero-inoxidable-diametro-3-mm-3701102705851.html) | Listed |
 | 7 | Plain bush, 3 x 4.5 x 3 mm, igus GSM-0304-03 | 2 | 2.88 | 22.26 | [ERIKS](https://shop.eriks.be/en/bearings-plain-bushes/straight-bushing-maintenance-free-iglidur-g-iglidur-g-series-gsm-pr2412787353808458/), pack of 10. [RS Spain](https://es.rs-online.com/web/p/rodamientos-lineales/6671419) sells 30 for about €43 | Search |
-| 8 | Steel pins, 2 mm and 1 mm, and a 2.3 mm E-clip | 1 set | 0.70 | 3.00 | Any hardware shop | Estimate |
+| 8 | Steel pins, 2 mm and 1 mm, and a 2.3 mm E-clip: 0.70. **Metal for the link and rocker:** 2 mm brass or steel strip, and a 3.5 mm thick piece: 1.00. [Why metal](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/mechanical/drive-check.md) | 1 set | 1.70 | 11.00 | Any hardware shop | Estimate |
 | 9 | Charging: [IKEA LIVBOJ charger](https://www.ikea.com/es/es/p/livboj-cargador-inalambrico-blanco-50457488/) 4.99, [15 mm receiver coil](https://www.digikey.fi/en/products/detail/wurth-electronics-inc/760308101219/732-9675-ND/5870482) 7.99. **Not yet tried together**, see the [review](08-design-review-3.md#charger-for-the-first-prototype) | 1 set | 12.98 | 12.98 | IKEA Spain and DigiKey | Listed; receiver coil from search |
 | 10 | Handle board parts, with two thermistors: see [below](#board-parts) | 1 set | 4.17 | 25.39 | LCSC. Small parts come in packs of 20 to 100 | Listed |
 | 11 | Cable plugs and wire for the cartridge, coil and cell | 1 set | 0.50 | 5.00 | LCSC | Estimate |
@@ -32,15 +32,15 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 | 16 | M2 screws, 4 x 2 mm magnet, cell contacts | 1 set | 0.50 | 8.00 | [Supermagnete](https://www.supermagnete.es/) and any hardware shop | Estimate |
 | 17 | PETG or ASA filament, about 87 g of parts by the slicer | 100 g | 2.00 | 20.00 | Any | Estimate |
 | 18 | Silicone grease | 1 g | 0.10 | 5.00 | Any | Estimate |
-| | **Total** | | **43.79** | **205.12** | | |
+| | **Total** | | **44.79** | **213.12** | | |
 
 ## What this means for the $25 goal
 
-**We miss it.** €43.79 with VAT is €36.19, or $38.71, without VAT. The previous version said €48.51, with our own dock. That dock would now cost about €49 in total, if its chip can be bought at the price of the unconfirmed one.
+**We miss it.** €44.79 with VAT is €37.02, or $39.59, without VAT. The previous version said €48.51, with our own dock. A brush with that dock would now cost about €50, if its chip can be bought at the price of the unconfirmed one.
 
-[Ways to lower the cost](#ways-to-lower-the-cost) could bring it to about €35, or $31 without VAT.
+[Ways to lower the cost](#ways-to-lower-the-cost) could bring it to about €36, or $32 without VAT.
 
-**A first build costs far more than the share.** You pay about €205 because silicone, bushes, filament, boards and small electronic parts come in packs. Shipping from six or more shops comes on top.
+**A first build costs far more than the share.** You pay about €213 because silicone, bushes, filament, boards and small electronic parts come in packs. Shipping from six or more shops comes on top.
 
 ## Ways to lower the cost
 
@@ -52,20 +52,20 @@ Value of the parts in one brush, with VAT, before shipping, import charges and a
 
 | Version | 1 brush | 10 brushes | Without VAT, for 1 |
 |---|---:|---:|---:|
-| First prototype, as listed | €43.79 | about €42 | $38.71 |
-| **Step 1:** cheaper O-rings, bushes and receiver coil | €35.63 | about €34 | $31.49 |
-| **Step 2:** also a tube boot | €35.13 | about €34 | $31.05 |
+| First prototype, as listed | €44.79 | about €43 | $39.59 |
+| **Step 1:** cheaper O-rings, bushes and receiver coil | €36.63 | about €35 | $32.38 |
+| **Step 2:** also a tube boot | €36.13 | about €35 | $31.93 |
 
 Making ten saves little on parts, because we found few volume discounts at this size. It mainly spreads the packs, parcels and assembly fees:
 
 | Extra cost per brush | 1 brush | 10 brushes |
 |---|---:|---:|
-| Left-over packs, as listed | about €160 | small |
-| Left-over packs, after step 2 | about €85 | small |
+| Left-over packs, as listed | about €170 | small |
+| Left-over packs, after step 2 | about €90 | small |
 | Shipping, our estimate of €40 in total | €40 | €4 |
 | Factory assembly of the handle board | €46 | €5 |
 
-Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price): $8.18 setup, $1.53 stencil and $3.07 per special part type. We assumed ten special types. Hand assembly avoids it, but the board has chips with hidden pads, so it needs a hot plate or hot air. **A realistic figure for ten brushes after step 2, with one assembled board each, is about €43 with VAT, plus import charges.** Factory assembly also avoids most left-over electronic parts.
+Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price): $8.18 setup, $1.53 stencil and $3.07 per special part type. We assumed ten special types. Hand assembly avoids it, but the board has chips with hidden pads, so it needs a hot plate or hot air. **A realistic figure for ten brushes after step 2, with one assembled board each, is about €44 with VAT, plus import charges.** Factory assembly also avoids most left-over electronic parts.
 
 ### Step 1: small changes
 
@@ -162,10 +162,11 @@ The dock coil had only 6 in stock.
 
 ## Order in this sequence
 
-1. **Now, about €20:** tube, O-rings, rod and one motor. These allow the fit and leak tests, which decide everything else.
-2. **After the shaft and neck are measured:** bushes, pins and silicone.
-3. **After the leak test:** handle board, its parts, receiver coil and charger. Test charging before anything else. Do not order the dock board.
-4. **Last:** the cell. It is not needed until [stage 4](04-safety-and-waterproofing.md#stage-4-real-cell) of the test plan.
+1. **Now, about €20:** tube, O-rings, rod, one motor and some PETG if you have none (extra). With the [first print](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md), these allow the head-size and seal tests.
+2. **For the bench rig:** bushes, steel pins and the E-clip, plus grease and a cable tie. You also need a bench supply with an adjustable current limit. Printed links are fine here.
+3. **After the shaft and neck are measured, and the rig has run:** silicone, and metal for the link and rocker.
+4. **After the leak test:** handle board, its parts, receiver coil and charger. Test charging before anything else. Do not order the dock board.
+5. **Last:** the cell. It is not needed until [stage 4](04-safety-and-waterproofing.md#stage-4-real-cell) of the test plan.
 
 Not included: the brush head, a certified USB supply, tools, and test equipment.
 
