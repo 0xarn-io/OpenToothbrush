@@ -54,7 +54,7 @@ The CAD gives 163.3 mm for the tube with both ends. With cartridge A it is 176.3
 
 ```text
   motor shaft ---- crank pin ---- link ---- rocker arm on the output shaft
-  turns 4,200 rpm  throw 1.2 mm   5.5 mm    3.0 mm, swings 50 degrees in total
+  turns 4,200 rpm  throw 1.6 mm   4.8 mm    3.93 mm, swings 49 degrees in total
 ```
 
 One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,400 rpm.
@@ -62,19 +62,20 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 | Item | Starting value | Notes |
 |---|---:|---|
 | Motor | [FF-180SH-2290](10-first-order.md#4-aliexpress-the-motor), plain 2 mm shaft | Body about 20 x 15 x 32 mm, about 6,200 rpm at 3 V by a seller's figures. We [make the crank](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md#make-the-crank) |
-| Motor speed, no load | about 6,200 rpm at 3 V | Seller's figure. About 6,600 rpm at 3.2 V by scaling. That is enough for normal brushing. Hard brushing needs 2.8 to 2.9 V on paper, so a low cell leaves little or no margin |
+| Motor speed, no load | about 6,200 rpm at 3 V | Seller's figure. About 6,600 rpm at 3.2 V by scaling. That is enough for normal brushing. Hard brushing needs 3.0 to 3.1 V on paper, so the brush slows down, more so with a low cell |
 | Motor axis to output shaft axis | 5.5 mm | Puts the shaft off-centre in the nose |
-| Crank throw `crank_r` | 1.2 mm | Our own crank: an 8 mm cylinder, held by an M2 x 3 mm set screw on a filed flat |
-| Rocker arm `rocker_r` | 3.0 mm | About 2.5 times the throw gives 50 degrees. Shorter gives more |
-| Link, centre to centre | 5.5 mm | 2 mm steel pins |
+| Crank throw `crank_r` | 1.6 mm | Our own crank: an 8 mm cylinder, held by an M2 x 3 mm set screw on a filed flat |
+| Rocker arm `rocker_r` | 3.93 mm | About 2.5 times the throw gives 49 degrees. Shorter gives more |
+| Link, centre to centre | 4.8 mm | 2 mm steel pins |
+| Shaft bearings | four MR63ZZ ball bearings | 3 x 6 x 2.5 mm, in two pairs. Stainless for a brush in use |
 | Output shaft | 3.0 mm stainless rod | At the top of the estimated range, so the tip can be filed down to fit. It cannot be made larger |
 
-- **Calculated:** total swing 49 degrees, worst transmission angle 51 degrees, and forward and return strokes within 8% of equal time. A 1.45 mm throw gives 60 degrees with everything else unchanged.
+- **Calculated:** total swing 49 degrees, worst transmission angle 52 degrees, and forward and return strokes within 8% of equal time. The [simulation compared several drives](https://github.com/0xarn-io/OpenToothbrush/tree/claude/project-thread-mysyok/simulation/drive#a-better-drive) and recommended these sizes.
 - **Why 50 degrees:** Braun reports 42 to 60 degrees **at the brush**. The angle at the handle shaft of current models is unknown, so the rocker length must stay a named parameter.
 - **Why no gears:** the usual reason for gears is a motor that is too fast. This one is slow enough. An [independent teardown](https://pallavaggarwal.in/2024/01/17/teardown-electric-toothbrush-oral-b/) of a battery Oral-B shows a 180-size motor with a narrow lever mechanism directly in front of it and no gear visible, though the housing hides part of it.
 - **Precedent:** Braun's [US5311633A](https://patents.google.com/patent/US5311633A/en) describes the same crank, link and rocker, with a gear stage before it and the crank supported at both ends.
-- **Print or buy:** print the bracket. Printed cranks, links and rockers are for the bench only. **Any brush you use needs them in metal**, for example a brass crank with a steel pin, because the link's hole wears and a jam could break the rocker. Buy the pins, the shaft and two plain bushes.
-- **Calculated motor current:** about 0.26 A in normal brushing and 0.58 A when pressing hard. Friction and other inputs are assumed, so [measure it on the rig](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md#3-bench-rig). The full calculation is the [drive check](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/mechanical/drive-check.md).
+- **Print or buy:** print the bracket. Printed cranks, links and rockers are for the bench only. **Any brush you use needs them in metal**, for example a brass crank with a steel pin, because the link's hole wears and a jam could break the rocker. Buy the pins, the shaft and four ball bearings.
+- **Simulated motor current:** about 0.34 A in normal brushing and 0.65 A when pressing hard. Friction and other inputs are assumed, so [measure it on the rig](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md#3-bench-rig). The simple calculation, without seal and bearing friction, is the [drive check](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/mechanical/drive-check.md).
 - **Main weakness:** the crank hangs on the end of the motor shaft, so the motor's own bearing takes the side load. If it wears or rattles, add an outer support for the crank pin.
 - **Fallbacks, in order:** a gear stage of about 2:1 with a separate crank spindle, as in the patent; or, for a first test only, the drive unit from a dead Oral-B handle, as [ArsonBrush](https://github.com/Smartlinuxcoder/arsonbrush) does.
 - **Rejected:** ready-made N20 gearmotors, because every one we found is far too slow; the 3 V FK-180SH-3240, because it draws 1.5 A at its rated load.
@@ -169,7 +170,7 @@ Parts for one brush come to €48.51 with VAT, or about $43 without. **That miss
 | Risk | Effect | Response |
 |---|---|---|
 | Our shaft or neck does not fit Oral-B classic heads (**likely at first**) | v1 loses its main feature | Measure a real handle or head; print gauge pins; file the tip to fit; keep dimensions as CAD parameters |
-| Crank, link or bushes wear, rattle or get loud | Short life, weak brushing | Bench run of 10 hours before use; metal or acetal parts; outer crank support |
+| Crank, link or bearings wear, rust, rattle or get loud | Short life, weak brushing | Bench run of 10 hours before use; metal or acetal parts; outer crank support |
 | The motor barely fits: 20.2 mm in a 21 mm bore | Cannot assemble, or rubs | Measure motor and tube first; no printed wall around its wide side; larger tube if needed |
 | The rocker or shaft comes loose | Weak brushing, or a loose head | Pin or flat on the shaft, not friction alone; a shoulder inside the plug so the shaft cannot pull out |
 | Boot leaks, tires or stiffens the drive | Water damage or weak brushing | Test the boot alone, first |

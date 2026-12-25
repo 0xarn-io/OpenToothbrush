@@ -4,7 +4,7 @@ What to buy first, where, and which parts are hard to find. Checked 2026-12-25 f
 
 ## Short answer
 
-- **First order: about €28 of parts, plus delivery from up to five shops.** Epoxy and a few small items are not priced. It covers the seal test and the Oral-B drive on the bench. No electronics yet.
+- **First order: about €30 of parts, plus delivery from up to five shops.** Epoxy and a few small items are not priced. It covers the seal test and the Oral-B drive on the bench. No electronics yet.
 - **Ready to order,** with a plain motor instead of one with a crank. Choose an FF-180SH-**2290**.
 - **Print the whole [first print plate](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md) now.** The bench rig fits the plain motor and includes a crank to [finish by hand](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md#make-the-crank). If your copy has no cranks on it, it is an old one, so download it again.
 - **Do not order the steel rod from Comment Fer or the O-rings from HUG Technik.** We suggested both before checking delivery. They charge about €37 and €30 to send a few cheap parts to Spain.
@@ -18,12 +18,18 @@ What to buy first, where, and which parts are hard to find. Checked 2026-12-25 f
 |---|---:|---:|---:|
 | [O-ring 18 x 1.5 mm, NBR](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-18x1.50-nbr70) | 4 | €1.03 | €4.12 |
 | [O-ring 3 x 1 mm, NBR](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-3x1-nbr70), one spare | 2 | €1.03 | €2.06 |
-| [Bronze bush 3 x 6 x 5 mm](https://www.123rodamiento.es/accessorios/casquillos/bronce/bnz3-6-5) | 2 | €4.68 | €9.36 |
+| [Ball bearing MR63ZZ, 3 x 6 x 2.5 mm](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/mr63-zz) | 4 | €2.88 | €11.52 |
 | [E-clip, 2.3 mm](https://www.123rodamiento.es/accessorios/anillos-seguridad/e-clip/e-clip-2.3) | 1 | €1.03 | €1.03 |
-| Parts | | | **€16.57** |
+| Parts | | | **€18.73** |
 | Delivery, as given in the shop's page data | | | €8.94 |
 
-All were in stock. The bush costs [€1.10 at Adajusa](https://adajusa.es/es/casquillos-de-friccion-en-bronce-sinterizado/24388-casquillo-de-bronce-sinterizado-autolubricado-3x6x5mm-selfoil-a-3-6-5-8445340243885.html), but a second parcel would probably cost more than the €7 saved.
+All were in stock on 2026-12-25.
+
+- **Choose the 2.5 mm wide bearing with metal shields.** The shop also sells an open MR63 that is only 2 mm wide.
+- **Steel or stainless?** Steel is fine for the bench rig. For a brush in use, prefer stainless [SMR63ZZ](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/smr63-zz-inox), €6.52 each, because steel rusts if the shaft seal leaks.
+- **Other shops:** [Tormodel](https://www.tormodel.com/rodamientos/2945-rodamiento-3x6x25-mr63zz.html), Spain, asks €1.95. [NoSoloRodamientos](https://nosolorodamientos.com/1-hilera-de-bolas/1678-rodamiento-inox-smr63-zz-3x6x25.html) asks €4.99 for the stainless one, but showed only 2 in stock. A second parcel may cost more than it saves.
+- **Already bought bronze bushes?** Two of 3 x 6 x 5 mm still fit, one for each pair of bearings. They add friction, so the motor works harder.
+- **Optional second test:** the first print also holds a [slotted rocker](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md#optional-the-slotted-rocker). It needs one [MR52ZZ bearing, 2 x 5 x 2.5 mm](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/mr52-zz), €3.93, plus another 4.8 mm piece of 2 mm rod and another set screw.
 
 ### 2. Evolution Shop, Catalonia
 
@@ -100,7 +106,7 @@ Nobody has tried any of these on our board. Do not let the probe power it.
 
 ## Our cost recommendation
 
-**Already done:** common bronze bushes instead of igus ones. That saves €12.90 on the first build.
+**Changed for a better drive:** ball bearings instead of bronze bushes. They add about €5.60 to each brush. Together with a longer crank throw, they cut the [simulated](https://github.com/0xarn-io/OpenToothbrush/tree/claude/project-thread-mysyok/simulation/drive#a-better-drive) current under hard pressing from 0.83 to 0.65 A. Bronze bushes still fit if cost matters more.
 
 **Do this now:**
 
@@ -108,7 +114,7 @@ Nobody has tried any of these on our board. Do not let the probe power it.
 |---|---:|---|
 | Buy the cell from [Enerprof](https://enerprof.de/en/products/enerpower-14500-aa-3-2v-600-mah-2c-iec-button-top-nuppel), €1.99 instead of €3.60 | €1.61 | Low, if its datasheet and size match. Delivery to Spain is not checked |
 
-The first build then costs **about €207** before delivery. A brush holds about €41 of parts. Our totals assume you make the metal crank, link and rocker yourself. We have no machine shop price.
+The first build then costs **about €209** before delivery. A brush holds about €47 of parts. Our totals assume you make the metal crank, link and rocker yourself. We have no machine shop price.
 
 **Do these when making about ten:**
 
@@ -117,9 +123,9 @@ The first build then costs **about €207** before delivery. A brush holds about
 | O-rings from [SEIN](https://www.sein.es/neum%C3%A1tica-hidr%C3%A1ulica-y-conducci%C3%B3n-de-fluidos/estanqueidad/juntas-t%C3%B3ricas/junta-t%C3%B3rica-18x1-5-28or15001800), €0.19 before VAT | €3.20 | Low. Same size and hardness. Delivery not checked |
 | TDK receiver coil instead of Würth | €3.85 | Medium. It is thicker and needs different tuning parts. First prove charging with the Würth coil |
 
-**With these three, a brush comes to about €34 with VAT, or $30 without.** That still misses the $25 goal. Leaving the €4.99 charger out of the price, for people who already own a suitable Qi pad, would bring it to about $26. We have not proved that any bought pad works with our small coil.
+**With these three, a brush comes to about €40 with VAT, or $35 without.** That still misses the $25 goal. Leaving the €4.99 charger out of the price, for people who already own a suitable Qi pad, would bring it to about $31. We have not proved that any bought pad works with our small coil.
 
-**Not settled: a boot cut from [silicone tube](https://serveiestacio.com/es/tubo-de-silicona-alimentaria.html).** It would save €57 on the first build and €0.53 per brush. It needs a new shaft seal and a clamp, and may be 5 to 7 times stiffer by our calculation. Try it on the bench rig before counting on it. If it works, the first build drops to about €149.
+**Not settled: a boot cut from [silicone tube](https://serveiestacio.com/es/tubo-de-silicona-alimentaria.html).** It would save €57 on the first build and €0.53 per brush. It needs a new shaft seal and a clamp, and may be 5 to 7 times stiffer by our calculation. Try it on the bench rig before counting on it. If it works, the first build drops to about €152.
 
 **Do not save on** the number of O-rings, the fuse, the vent, the thermistors or a branded cell. Those protect the user.
 
@@ -136,7 +142,7 @@ The first build then costs **about €207** before delivery. A brush holds about
 | Stainless rod 3 mm | Easy | Common, but delivery can cost far more than the rod | Buy it locally |
 | E-clip 2.3 mm, DIN 6799 | Easy | Two Spanish shops | None |
 | M2 screws, 4 x 2 mm magnet | Easy | Standard | None |
-| Bush 3 x 6 x 5 mm, sintered bronze | Easy | Listed at 123Rodamiento, Adajusa and Ibinsa | **Done.** It replaces an igus size sold only in packs of 10 or 30 |
+| Ball bearing MR63ZZ, 3 x 6 x 2.5 mm | Easy | In stock at 123Rodamiento and Tormodel. Stainless at 123Rodamiento and NoSoloRodamientos | A 3 x 6 x 5 mm bronze bush fits instead of each pair |
 | Plain motor, FF-180SH-2290 | Medium | Several AliExpress sellers at €4 to €5. No Spanish shop found at a similar price | Match the winding number, not the advertised speed |
 | **Metal crank, link and rocker** | **Hard** | Must be made. For tests, all three are printed, and the crank is finished by hand | [STEP files](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/mechanical/README.md#made-easy-to-source) are ready for a machine shop. No price yet |
 | **Vent patch, 10 mm** | **Hard** | The case now takes this more common size. The only pack found has 100 pieces | Use cut ePTFE sheet for prototypes. It has no waterproof rating |
