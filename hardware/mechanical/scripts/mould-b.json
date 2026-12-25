@@ -1035,6 +1035,38 @@
   {
    "command": "parameters.add",
    "params": {
+    "name": "chg_d",
+    "expression": "91 mm",
+    "comment": "Bought round charger, diameter (IKEA LIVBOJ, listed)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "chg_h",
+    "expression": "10 mm",
+    "comment": "Bought round charger, height"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ring_wall",
+    "expression": "2.4 mm",
+    "comment": "Charger ring wall, measured level"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_ring_top",
+    "expression": "chg_h+2 mm+(chg_d+0.2 mm-tube_od)/2",
+    "comment": "Charger ring: where the 45 degree cone meets the collar"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
     "name": "dock_d",
     "expression": "66 mm",
     "comment": "Dock base diameter"

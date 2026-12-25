@@ -1,8 +1,8 @@
 # Mechanical design, v0.1
 
 One handle, two swappable cartridges, and a dock. Nothing has been printed,
-assembled or tested. **Do not order the boards yet**; see the
-[build guide](../build-guide.md).
+assembled or tested. Read the [build guide](../build-guide.md) before
+ordering any circuit board.
 
 ![The brush on its dock, with a plain stand-in for the head](../img/on-dock.png)
 
@@ -62,6 +62,7 @@ for a Bambu X1 Carbon, strength profile, generic PETG:
 | Tail plug | 25 min | 5.7 g |
 | Grip | 1 h 42 | 21.5 g |
 | Dock, with support | 1 h 14 | 30.5 g |
+| Charger ring, for a bought charger | 1 h 10 | 29.5 g |
 | Dock lid | 10 min | 6.2 g |
 | Mould A core and cup, once | 27 min | 10.0 g |
 | Mould B core and cup, once | 33 min | 13.2 g |

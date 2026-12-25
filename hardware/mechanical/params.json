@@ -142,6 +142,10 @@
   "magnet_pot": ["0.6 mm", "Epoxy over the button magnet"],
   "magnet_t": ["2 mm", "Button magnet thickness"],
 
+  "chg_d": ["91 mm", "Bought round charger, diameter (IKEA LIVBOJ, listed)"],
+  "chg_h": ["10 mm", "Bought round charger, height"],
+  "ring_wall": ["2.4 mm", "Charger ring wall, measured level"],
+  "z_ring_top": ["chg_h+2 mm+(chg_d+0.2 mm-tube_od)/2", "Charger ring: where the 45 degree cone meets the collar"],
   "dock_d": ["66 mm", "Dock base diameter"],
   "dock_h": ["13.4 mm", "Dock cup floor height"],
   "dock_cup": ["22 mm", "Dock cup depth"],

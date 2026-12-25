@@ -38,18 +38,22 @@ async function shoot(name, design, commands, looks, args) {
 const painted = Object.fromEntries(Object.entries(colors).map(([b, c]) => [b, `color=${c}`]));
 
 const short = (b) => b.replace(/ \(.*| 14500.*/, "").replace("Motor A", "Motor").replace("Shaft A", "Shaft").replace("Boot A", "Boot").replace("Neck A", "Neck").replace("Receiver coil", "Coil");
+// The assembled brush on something, with a plain stand-in for the bought head.
+function standing(name, up, stand, looks, middle) {
+  const all = Object.keys(colors);
+  return [name, "handle-a", [
+    cmd("solid.cylinder", { diameter: 9, base: [0, -5.5, 15.4], axis: "Z", height: 56, operation: "new", body_name: "Head" }),
+    cmd("solid.cylinder", { diameter: 13, base: [0, -8.5, 76], axis: [0, 1, 0], height: 6, operation: "new", body_name: "Head disc" }),
+    cmd("solid.cylinder", { diameter: 11, base: [0, -2.5, 76], axis: [0, 1, 0], height: 8, operation: "new", body_name: "Bristles" }),
+    move([...all, "Head", "Head disc", "Bristles"], [0, 0, up]), ...stand,
+  ], { ...painted, Head: "color=#f4f6f8", "Head disc": "color=#f4f6f8", Bristles: "color=#7fb8e6", ...looks },
+  ["--width", "1000", "--height", "1500", "--camera", '{"target":[0,0,'+middle+'],"yaw":2.3,"pitch":0.35,"distance":420}']];
+}
 const shots = {
-  // A plain stand-in for the bought head, so the picture reads as a toothbrush.
-  "on-dock": () => {
-    const all = Object.keys(colors), up = 166.4;
-    return ["on-dock", "handle-a", [
-      cmd("solid.cylinder", { diameter: 9, base: [0, -5.5, 15.4], axis: "Z", height: 56, operation: "new", body_name: "Head" }),
-      cmd("solid.cylinder", { diameter: 13, base: [0, -8.5, 76], axis: [0, 1, 0], height: 6, operation: "new", body_name: "Head disc" }),
-      cmd("solid.cylinder", { diameter: 11, base: [0, -2.5, 76], axis: [0, 1, 0], height: 8, operation: "new", body_name: "Bristles" }),
-      move([...all, "Head", "Head disc", "Bristles"], [0, 0, up]), step("step/dock.step"),
-    ], { ...painted, Head: "color=#f4f6f8", "Head disc": "color=#f4f6f8", Bristles: "color=#7fb8e6", Dock: "color=#39434b" },
-    ["--width", "1000", "--height", "1500", "--camera", '{"target":[0,0,122],"yaw":2.3,"pitch":0.35,"distance":420}']];
-  },
+  "on-dock": () => standing("on-dock", 166.4, [step("step/dock.step")], { Dock: "color=#39434b" }, 122),
+  "on-charger": () => standing("on-charger", 163, [step("step/charger-ring.step"),
+    cmd("solid.cylinder", { diameter: 91, base: [0, 0, 0], axis: "Z", height: 10, operation: "new", body_name: "Charger" })],
+  { "Charger ring": "color=#e8833a", Charger: "color=#f4f6f8" }, 122),
   // Lying on its side, head to the left. Each part: [distance from the left, row height].
   exploded: () => {
     const front = { // position of each part's head end in the assembly

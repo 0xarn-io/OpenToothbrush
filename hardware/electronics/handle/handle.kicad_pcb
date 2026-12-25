@@ -14932,7 +14932,7 @@
 				)
 			)
 		)
-		(property "Value" "0.12 1%"
+		(property "Value" "0.08 1%"
 			(at 0 1.83 90)
 			(layer "F.Fab")
 			(uuid "3e865d51-9bc6-400c-b77b-f504c17e7ade")
@@ -14977,7 +14977,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C24435"
+		(property "LCSC" "C2924519"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")

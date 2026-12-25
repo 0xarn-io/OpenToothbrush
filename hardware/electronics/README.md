@@ -1,8 +1,11 @@
 # Electronics, v0.1
 
-> **Do not order these boards yet.** The dock's main chip has no
-> confirmed source, and both boards changed after their review. Several points below
-> need a bench test.
+> **Handle board:** reviewed twice on paper. Order it only as five bare boards for
+> bench prototypes. Leave factory assembly until a real motor has been measured, because
+> R4 may change again.
+>
+> **Dock board: do not order.** Its main chip has no confirmed source. Use a bought
+> charger first, as the [build guide](../build-guide.md) describes.
 
 Two boards, designed for KiCad 10. **Nothing here has been built, powered or
 measured.** The checks below prove that the drawings agree with themselves and with
@@ -16,7 +19,7 @@ the datasheets we read. They do not prove that the toothbrush is safe.
 | kicad-cli ERC | 0 errors, 0 warnings | 0 errors, 0 warnings |
 | kicad-cli DRC | 0 errors, 1 warning (silkscreen of U2 touches a pad opening) | 0 errors, 2 warnings (USB socket outline crosses the board edge, on purpose) |
 | Unrouted, parity | 0, 0 | 0, 0 |
-| Parts cost, single-unit prices, without coils, cell and board | $3.52 | $2.10, **without U1** and without the two parts wired to the coil |
+| Parts cost, single-unit prices, without coils, cell and board | $3.58 | $2.10, **without U1** and without the two parts wired to the coil |
 
 Prices and stock: [bom.csv](bom.csv), read from LCSC on 2026-12-25. Many parts have a
 minimum order quantity, so a first order costs more. For assembly use `fab/bom.csv` and
@@ -49,7 +52,7 @@ One bridge drives both cartridges: a brushed motor in one direction with PWM
 | 7 | PA1 | IN2 | TIM1_CH4, AF13 |
 | 8 | PA2 | STAT | ADC2, charger state, see below |
 | 9 | PA3 | IN1 | TIM1_CH1, AF13 |
-| 10 | PA4 | ISEN_F | ADC4, motor current, 0.12 ohm shunt |
+| 10 | PA4 | ISEN_F | ADC4, motor current, 0.08 ohm shunt |
 | 11 | PA5 | ID_F | ADC5, cartridge ID |
 | 12 | PA6 | HALL_F | ADC6, linear Hall button |
 | 13 | PA7 | NTC_B | ADC7, controller's own cell thermistor |
@@ -71,7 +74,7 @@ STAT voltage at 5 V receiver output: 0 V off dock; 1.3 V charging; 2.1 V finishe
 | IN1 | PA0, TIM1_CH3 | PA3, TIM1_CH1 |
 | IN2 | PA1, TIM1_CH4 | unchanged |
 | Bridge sleep | PA2 | PB0 |
-| Motor current | PA3, ADC3, 0.10 ohm | PA4, ADC4, **0.12 ohm** (`CFG_SHUNT_MOHM` = 120) |
+| Motor current | PA3, ADC3, 0.10 ohm | PA4, ADC4, **0.08 ohm** (`CFG_SHUNT_MOHM` = 80) |
 | Cell thermistor | PA4, ADC4 | PA7, ADC7 |
 | Cartridge ID | PA5, ADC5 | unchanged |
 | Sensor supply | PA6, polarity not stated | PA0, **active low** |
@@ -91,10 +94,13 @@ The charger turns about 0.30 W into heat at a 3.3 V cell.
 of about 3 to 42 C. R22 (1k in series) makes a shorted thermistor read "too hot".
 The thermistor is a separate pair of pads from the controller's.
 
-**Motor limit.** The HR8833 cuts current at 200 mV (160 to 240) / 0.12 ohm = 1.67 A
-(1.33 to 2.0 A). Firmware stops at once at 1.25 A, and after 0.3 s above 0.9 A
+**Motor limit.** The HR8833 cuts current at 200 mV (160 to 240) / 0.08 ohm = 2.5 A
+(2.0 to 3.0 A). That is above cartridge A's estimated stall current of about 1.9 A, on
+purpose: while the driver limits, it adds pauses the firmware cannot see, and the current
+reads too low to trip the stall stop. R4 is 80 milliohm, 1 W, because no 82 milliohm 1 %
+part was in stock. Firmware stops at once at 1.2 A, and after 0.3 s above 0.9 A
 (cartridge A) or 0.8 A (cartridge B). Supported motor: 2.4 to 3.7 V, **no more than about
-0.6 A under brushing load**, any stall current (it is clipped). The connector contacts are
+0.6 A under brushing load**, stall current below about 2 A. The connector contacts are
 rated 1 A. The real running currents of both motors are **unmeasured**, and we found no
 source for either one under load. Measure them before trusting these limits.
 
@@ -107,7 +113,13 @@ current limit works, and at what current, with the shared shunt.
 
 **Cell overcurrent.** HY2112-BB trips at 135 to 165 mV over two FS8205A transistors,
 19.5 to 31.5 milliohm each: about 3 A typical, 2.1 A worst case at 25 C, less when hot.
-An early trip stops the brush, which is the safe direction. HY2112-CB is the fallback if
+The trip takes 9 to 15 ms (12 typical, datasheet p. 9). The firmware's own stop also takes
+up to about 15 ms, so in a hard jam **either may act first**. A short circuit trips in 200
+to 400 us. After a trip the chip **recovers by itself, without the dock**, once the
+resistance across the battery output is high enough (p. 12). The datasheet does not give
+that resistance. It should be reached, because the controller loses power and R7 then turns
+the bridge off, but **test it on the bench**: jam the motor, then see that the brush starts
+again off the dock. HY2112-CB is the fallback if
 nuisance trips appear. HB must not be used: it trips at 3.65 V, the charge voltage.
 
 **1.5 A fuse against a 2 A motor.** It trips at 3 A, so 2.0 A for 0.3 s does not trip it.
@@ -196,7 +208,7 @@ None was tested, and their coils differ from the 30 mm coil in the dock drawing.
 |---|---|---|
 | Firmware hangs | Watchdog resets; bridge sleep pin is pulled low | R7, HR8833 current limit |
 | Bridge transistor shorted | Motor may run on, up to stall current | Bridge thermal shutdown, HY2112, F1. **No independent motor switch** |
-| Motor stalls | Current clipped at 1.33 to 2.0 A | Firmware stop at 0.3 s |
+| Motor stalls | Firmware stops at once above 1.2 A, or after 0.3 s above 0.9 A (A) or 0.8 A (B) | HR8833 limit at 2.0 to 3.0 A, HY2112, F1. **Test by holding a real shaft**, at a full and a nearly empty cell |
 | Motor output shorted | HR8833 overcurrent stop | HY2112, F1 |
 | Charger fails shorted | Cell pulled towards 5 V | HY2112 opens at 3.75 V; controller opens Q5 |
 | HY2112 or FS8205A fails | No second-level protection | Charger limit, controller, F1 |
@@ -237,6 +249,7 @@ None was tested, and their coils differ from the 30 mm coil in the dock drawing.
 | HR8833: external 20 kHz PWM | **Not confirmed.** No limit stated; timing figures allow it |
 | HR8833: two bridges in parallel | Confirmed, datasheet p. 11, but drawn with grounded sense pins. **Shared shunt: bench check** |
 | HY2112-BB voltages and 150 mV trip | Confirmed, datasheet p. 6 table 1 |
+| HY2112-BB overcurrent delay 9 to 15 ms, recovery without a charger | Confirmed, p. 9 and 12. Release resistance **not stated** |
 | FS8205A resistance and pinout | Confirmed, Tech Public datasheet p. 1 and 2 |
 | CN3058E current formula, end voltage, 6.5 V maximum, TEMP limits | Confirmed |
 | Shorted thermistor stops the CN3058E | **Not settled**, calculated only. Bench test |
@@ -264,7 +277,7 @@ None was tested, and their coils differ from the 30 mm coil in the dock drawing.
    else refused; cell above 3.0 V; cell temperature valid.
 4. **Running:** A in one direction, 20 to 50 kHz PWM, soft ramp. B alternates at 220 to
    360 Hz. Pause every 30 s, stop at 2 min, hard stop at 3 min.
-5. **Stop on:** 1.25 A at once; more than 0.9 A (A) or 0.8 A (B) for 0.3 s; cell low, too hot, ID change, dock present.
+5. **Stop on:** 1.2 A at once; more than 0.9 A (A) or 0.8 A (B) for 0.3 s; cell low, too hot, ID change, dock present.
    The bridge needs 2.7 V at its supply pin, so stop slightly above 2.7 V, not below it.
 6. **Charging:** read own thermistor; PA12 high if it is out of range, if the cell passes
    3.8 V, or after 5 h. **Never** pull the charger's TEMP pin low to stop charging.

@@ -387,18 +387,35 @@ export function gaugeB() {
   return d;
 }
 
+// Centres the handle on a bought round charger. It stands on the table around the charger,
+// and its 45 degree walls print without support. The tail rests directly on the charger.
+export function chargerRing() {
+  const d = new Design(), G = "Charger ring", w = "2*ring_wall";
+  d.cyl(G, "new", `chg_d+1 mm+${w}`, "0 mm", "chg_h+2 mm")
+    .cone(G, "join", `chg_d+1 mm+${w}`, `tube_od+0.8 mm+${w}`, "chg_h+2 mm", "z_ring_top")
+    .cyl(G, "join", `tube_od+0.8 mm+${w}`, "z_ring_top", "z_ring_top+7 mm")
+    .cyl(G, "cut", "chg_d+1 mm", "-1 mm", "chg_h+2 mm")
+    .cone(G, "cut", "chg_d+1 mm", "tube_od+0.8 mm", "chg_h+2 mm", "z_ring_top")
+    .cyl(G, "cut", "tube_od+0.8 mm", "z_ring_top-1 mm", "z_ring_top+8 mm")
+    // Cable opening, and three windows to see that nothing lies on the charger.
+    .box(G, "cut", "-8 mm", "8 mm", "-chg_d", "0 mm", "-1 mm", "chg_h-1 mm");
+  for (const [x, y] of [["26 mm", "0 mm"], ["-13 mm", "22.5 mm"], ["-13 mm", "-22.5 mm"]]) d.cyl(G, "cut", "18 mm", "chg_h+3 mm", "z_ring_top+8 mm", x, y);
+  return d;
+}
+
 // ---------- printing ----------
 // Print orientation per part: the world direction that points up on the printer.
 const up = [0, 0, 1], down = [0, 0, -1];
 const shared = { Chassis: up, "Tail plug": up, Grip: up };
 export const designs = {
-  "handle-a": handleA, "handle-b": handleB, dock,
+  "handle-a": handleA, "handle-b": handleB, dock, "charger-ring": chargerRing,
   "mould-a": mouldA, "mould-b": mouldB, "gauge-a": gaugeA, "gauge-b": gaugeB,
 };
 export const prints = {
   "handle-a": { "Cartridge A": down, "Neck A": up, Rocker: up, Link: up, ...shared },
   "handle-b": { "Cartridge B": down, "Seal retainer": up, "Motor spacer": up },
   dock: { Dock: up, "Dock lid": up },
+  "charger-ring": { "Charger ring": up },
   "mould-a": { "Mould A core": up, "Mould A cup": down },
   "mould-b": { "Mould B core": up, "Mould B cup": down },
   "gauge-a": Object.fromEntries(gaugeANames.map(([n]) => [n, up])),

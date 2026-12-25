@@ -3,11 +3,14 @@
 One path from an empty table to a sealed, tested handle with cartridge A
 (Oral-B classic). Nobody has followed it yet. Expect to correct it as you go.
 
-> ## Do not order the circuit boards yet
-> They have had one independent review and were changed after it. Some details are
-> unconfirmed. **The dock's main chip has no confirmed source**: the only version we
-> found for sale probably arrives without its program. You can do steps 1 to 6 without
-> the boards.
+> ## Circuit boards: read before ordering
+> **Handle board:** order only five **bare** boards, for bench tests. No factory assembly
+> until a real motor has been measured, because one resistor (R4) may change again.
+>
+> **Dock board: do not order.** Its main chip has no confirmed source. Use a
+> [bought charger](#a-bought-charger-for-the-first-prototype) first.
+>
+> Both were reviewed on paper only. You can do steps 1 to 6 without any board.
 
 > **Do not put this in your mouth, and never charge it unattended.** The
 > [safety plan](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/04-safety-and-waterproofing.md)
@@ -43,8 +46,8 @@ One path from an empty table to a sealed, tested handle with cartridge A
 ## 2. Buy
 
 - Everything except the boards' parts: [parts list](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/05-bill-of-materials.md).
-- Boards' parts and coils: [electronics/bom.csv](electronics/bom.csv). Wait until the
-  boards are reviewed.
+- Boards' parts and coils: [electronics/bom.csv](electronics/bom.csv). Read the
+  box above first.
 - The cell must be a **button-top 14500 LiFePO4, 3.2 V**. Not an ordinary 3.7 V one.
 
 ## 3. Measure, then rebuild
@@ -68,7 +71,8 @@ node build.mjs && node check.mjs
 ## 4. Print
 
 Print the parts in the [print table](mechanical/README.md#printing), in PETG or ASA.
-Only cartridge A and the dock need support.
+Only cartridge A and the dock need support. For the first prototype, print the charger
+ring instead of the dock.
 
 Smooth or coat the O-ring grooves, the whole tail plug, and the neck. The plug's
 1.2 mm floor is the only wall in front of the charging coil.
@@ -133,7 +137,7 @@ electronics, and run
 
 ## 7. Boards
 
-**Order them only after the review.**
+**Handle board only, as bare boards. Do not order the dock board.**
 
 ![The real handle board on the carrier, tube and grip removed](img/handle-board-in-case.png)
 
@@ -141,12 +145,9 @@ electronics, and run
    supply, **no cell**.
 2. Load the firmware through test pads TP1 to TP4. It is in
    [PR 3](https://github.com/0xarn-io/OpenToothbrush/pull/3).
-3. Build the dock:
+3. Use a bought charger (below). **Later**, once the dock's chip has a source, build the dock:
    - Trim the USB socket tabs flush with the back of the board. The pocket has no
      room for them.
-   - For a first prototype, a bought 5 V Qi transmitter with metal detection is a
-     cheaper way out. It needs its own housing, because its coil is usually too wide
-     for this dock.
    - Glue the coil to the floor of the cup, ferrite side away from the handle.
      Solder it to the two pads.
    - Glue the thin thermistor in the open centre of the coil, against the cup floor,
@@ -161,6 +162,25 @@ electronics, and run
 
 The thermal switch is red. The USB socket is missing because its 3D model is not
 available.
+
+### A bought charger for the first prototype
+
+![The brush on a bought round charger, held by the printed ring](img/on-charger.png)
+
+The suggestion is the [IKEA LIVBOJ](https://www.ikea.com/es/es/p/livboj-cargador-inalambrico-blanco-50457488/),
+€4.99. The [third review](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/08-design-review-3.md#charger-for-the-first-prototype) has the reasons.
+**Nobody has tried it with this handle, and it may not charge at all:** its coil size is
+not published, and ours is only 15 mm wide.
+
+1. Measure the charger. Set `chg_d` and `chg_h` in `params.json` if it is not 91 x 10 mm,
+   and rebuild.
+2. Print `stl/charger-ring.stl` and stand it over the charger, cable through the opening.
+   The handle's tail rests on the charger itself.
+3. Test the charger with the receiver coil and board on a bench load, **no cell**. Measure
+   the receiver's voltage in the centre and 2, 4 and 6 mm to the side. It must never pass 6.5 V.
+4. Do the coin test in the safety plan. The charger's manual does not promise metal detection.
+5. Look through the windows before each charge: nothing may lie on the charger. IKEA says to
+   charge only Qi-certified devices, and this handle is not one. Watch every charge.
 
 **Now run [test stage 3](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/04-safety-and-waterproofing.md#stage-3-electronics-on-the-bench-supply-instead-of-a-cell).**
 Do not fit a cell until it passes.
@@ -184,7 +204,7 @@ Do not fit a cell until it passes.
    through grip and tube into the cartridge.
 9. Plug in the coil. Push in the tail plug and lock it with three M2 x 3 grub screws.
 10. Stick the vent patch into its recess.
-11. **Place the handle on the dock once**, and watch it. The protection chip may keep a
+11. **Place the handle on the charger or dock once**, and watch it. The protection chip may keep a
     new cell switched off until it first sees a charger.
 
 ![Section through the closed handle](mechanical/img/section-a.png)
