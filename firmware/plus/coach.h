@@ -53,7 +53,7 @@ typedef struct {
 } coach_t;
 
 void coach_init(coach_t *c, const calibration_t *cal);
-/* Every ms, after app_step(). `moved`: the joystick is away from rest, which shakes the brush.
+/* Every ms, after app_step(). `moved`: a button is held, which shakes the brush.
  * True: the calibration changed and should be saved once the motor is off. */
 bool coach_step(coach_t *c, const app_t *a, const settings_t *s, const gauge_t *g, bool moved);
 bool coach_gauge_ok(const coach_t *c);

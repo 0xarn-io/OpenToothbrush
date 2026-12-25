@@ -1,7 +1,9 @@
 /* The display version's own parts. */
 #include "check.h"
 #include "config.h"
-#include "joystick.h"
+#include "buttons.h"
+#include "config.h"
+#include "sim.h"
 #include "readings.h"
 #include "sense.h"
 #include "settings.h"
@@ -50,11 +52,11 @@ static void bad_readings_stay_bad(void)
 
 static void sensor_temperature(void)
 {
-    CHECK_EQ(tmag_temp_c(17508), 25);
-    CHECK_EQ(tmag_temp_c(17508 + 58 * 25), 50);
-    CHECK_EQ(tmag_temp_c(17508 - 58 * 25), 0);
-    CHECK_EQ(tmag_temp_c(0), TEMP_INVALID); /* a dead bus reads all zeros or all ones */
-    CHECK_EQ(tmag_temp_c(0xFFFF), TEMP_INVALID);
+    CHECK_EQ(chip_temp_c(25.4f), 25);
+    CHECK_EQ(chip_temp_c(49.6f), 50);
+    CHECK_EQ(chip_temp_c(-3.4f), -3);
+    CHECK_EQ(chip_temp_c(-40.0f), TEMP_INVALID);
+    CHECK_EQ(chip_temp_c(120.0f), TEMP_INVALID);
 }
 
 static bool watch(charge_watch_t *w, uint16_t mv, uint32_t ms)
@@ -181,122 +183,202 @@ static void jam_stops_at_every_level(void)
             }
 }
 
-/* Field in 0.01 mT, with some noise, sampled every 10 ms for `ms`. */
-static joystick_t joy;
-static int joy_events[5];
-static void joy_field(int x, int y, int z, int ms)
+/* The board's direction pin, with 1 % resistors, a slightly wrong supply and a noisy reading. */
+static buttons_t btn;
+static int btn_events[5];
+static double pin_mv(unsigned held, double off)
 {
-    for (; ms > 0; ms -= 10) {
-        int n = rand() % 9 - 4;
-        joy_events[joystick_update(&joy, (int16_t)((x + n) * 41 / 5), (int16_t)((y - n) * 41 / 5),
-                                   (int16_t)((z + n) * 41 / 5), 10)]++;
-    }
+    static const double r[] = { 0.03, 5.1, 12, 22 }; /* up, down, left, right; contacts 30 ohm */
+    double g = 0;
+    for (int i = 0; i < 4; i++) if (held & 1u << i) g += 1.0 / (r[i] * (1 + off));
+    double mv = g > 0 ? 3300 * (1 + off) / (1 + 100 * (1 - off) * g) : 950;
+    return mv > 950 ? 950 : mv; /* the end of the range */
 }
-static void joy_rest(int x, int y, int z)
+static void btn_hold(bool ok, unsigned held, int ms)
 {
-    memset(&joy, 0, sizeof joy);
-    joy_field(x, y, z, 2000);
-    memset(joy_events, 0, sizeof joy_events);
+    static const double offs[] = { -0.01, 0, 0.01 };
+    double mv = pin_mv(held, offs[rand() % 3]);
+    while (ms--) btn_events[buttons_update(&btn, ok, (uint16_t)(mv + rand() % 11))]++;
 }
+static void btn_begin(bool ok)
+{
+    buttons_init(&btn, ok);
+    btn_hold(ok, 0, 100);
+    memset(btn_events, 0, sizeof btn_events);
+}
+static int btn_total(void) { return btn_events[1] + btn_events[2] + btn_events[3] + btn_events[4]; }
 
-static void joystick_moves(void)
+static void each_direction_counts_once(void)
 {
-    static const int rest[] = { 1250, 1450, 1700, 1520 }, side[] = { 160, 190, 220, 180 }, in[] = { 2000, 2350, 2700, 2250 };
-    for (int i = 0; i < 4; i++)
-        for (int flip = -1; flip <= 1; flip += 2)
-            for (int off = -200; off <= 200; off += 100) { /* sensor or magnet out of place */
-                int z = rest[i] * flip, zs = z - 50 * flip;
-                joy_rest(off, -off, z);
-                for (int n = 1; n <= 20; n++) {
-                    joy_field(off, -off + side[i], zs, 300); joy_field(off, -off, z, 200);
-                    joy_field(off, -off - side[i], zs, 300); joy_field(off, -off, z, 200);
-                    joy_field(off - side[i], -off, zs, 300); joy_field(off, -off, z, 200);
-                    joy_field(off + side[i], -off, zs, 300); joy_field(off, -off, z, 200);
-                    CHECK(!joy.press.pressed);
-                    for (int d = JOY_UP; d <= JOY_RIGHT; d++) CHECK_EQ(joy_events[d], n);
-                }
-                joy_field(off + 60, -off, in[i] * flip, 200);
-                CHECK(joy.press.pressed);
-                joy_field(off, -off, z, 100);
-                CHECK(!joy.press.pressed);
-                CHECK_EQ(joy_events[JOY_UP] + joy_events[JOY_DOWN] + joy_events[JOY_LEFT] + joy_events[JOY_RIGHT], 80);
-            }
-}
-
-static void joystick_drift_and_jam(void)
-{
-    joy_rest(0, 0, 1450);
-    for (int i = 0; i <= 300; i++) joy_field(i, -i, 1450 + i, 1000); /* 3 mT over five minutes */
-    CHECK_EQ(joy_events[JOY_NONE], 301 * 100);
-    CHECK(!joy.press.pressed);
-    joy_field(300, -100, 1750, 11000); /* stuck to one side: becomes the new rest */
-    CHECK_EQ(joy.dir, JOY_NONE);
-    joy_field(300, -100, 2700, 11000); /* stuck in */
-    CHECK(!joy.press.pressed);
-}
-
-/* The sensor compares by itself while the chip sleeps. */
-static void joystick_wakes(void)
-{
-    uint8_t l[3];
-    memset(&joy, 0, sizeof joy);
-    CHECK(!joystick_wake_levels(&joy, l));
-    for (int z = 1250; z <= 1700; z += 50) {
-        joy_rest(40, -30, -z);
-        CHECK(joystick_wake_levels(&joy, l));
-        CHECK(l[2] * 3125 / 100 > z + 200);         /* not at rest */
-        CHECK(l[2] * 3125 / 100 < z * 148 / 100);   /* but on a press */
-        CHECK(l[0] * 3125 / 100 > 90 && l[0] * 3125 / 100 < 180);
-        CHECK(joystick_woke_by_press(&joy, (int16_t)(-z * 148 / 100 * 41 / 5)));
-        CHECK(!joystick_woke_by_press(&joy, (int16_t)(-z * 41 / 5)));
-    }
-}
-
-/* Woken from deep sleep, with only what the sensor still knows. */
-static void joystick_after_deep_sleep(void)
-{
-    uint8_t l[3];
-    for (int z = 1250; z <= 1700; z += 25)
-        for (int off = -100; off <= 100; off += 50) {
-            joy_rest(off, 0, z);
-            CHECK(joystick_wake_levels(&joy, l));
-            /* by a press */
-            int in = z * 148 / 100;
-            joystick_restore(&joy, l, (int16_t)(off * 41 / 5), 0);
-            CHECK(joystick_woke_by_press(&joy, (int16_t)(in * 41 / 5)));
-            CHECK(!joystick_woke_by_press(&joy, (int16_t)(z * 41 / 5)));
-            memset(joy_events, 0, sizeof joy_events);
-            joy_field(off, 0, in, 50);
-            CHECK(joy.press.pressed);
-            joy_field(off, 0, z, 100);
-            CHECK(!joy.press.pressed);
-            CHECK_EQ(joy_events[JOY_UP] + joy_events[JOY_DOWN] + joy_events[JOY_LEFT] + joy_events[JOY_RIGHT], 0);
+    btn_begin(false);
+    for (int n = 1; n <= 200; n++)
+        for (int d = 0; d < 4; d++) {
+            for (int i = 0; i < 6; i++) { btn_hold(false, 1u << d, 2); btn_hold(false, 0, 1); } /* bounces */
+            btn_hold(false, 1u << d, 60);
+            CHECK(btn.active && !btn.ok);
+            for (int i = 0; i < 6; i++) { btn_hold(false, 0, 2); btn_hold(false, 1u << d, 1); }
+            btn_hold(false, 0, 40);
+            CHECK(!btn.active);
+            CHECK_EQ(btn_events[DIR_UP + d], n);
         }
-    /* by a push to one side, still held */
-    joy_rest(0, 0, 1450);
-    joystick_wake_levels(&joy, l);
-    joystick_restore(&joy, l, 180 * 41 / 5, 0);
-    memset(joy_events, 0, sizeof joy_events);
-    joy_field(180, 0, 1400, 100);
-    joy_field(0, 0, 1450, 100);
-    CHECK_EQ(joy_events[JOY_UP], 1);
-    CHECK_EQ(joy_events[JOY_DOWN], 0);
+    CHECK_EQ(btn_total(), 800);
+    for (int off = -1; off <= 1; off++) /* low enough to wake the chip: a quarter of its supply */
+        for (int d = 0; d < 4; d++) CHECK(pin_mv(1u << d, off / 100.0) < 825);
 }
 
-/* Directions on the board, whichever way up the magnet is fitted. */
-static void joystick_directions(void)
+static void two_buttons_at_once(void)
 {
-    for (int flip = -1; flip <= 1; flip += 2) {
-        joy_rest(0, 0, 1450 * flip);
-        joy_field(180 * flip, 0, 1400 * flip, 100);
-        CHECK_EQ(joy.dir, JOY_UP);
-        joy_field(-180 * flip, 0, 1400 * flip, 100);
-        CHECK_EQ(joy.dir, JOY_DOWN);
-        joy_field(0, 180 * flip, 1400 * flip, 100);
-        CHECK_EQ(joy.dir, JOY_RIGHT);
-        joy_field(0, -180 * flip, 1400 * flip, 100);
-        CHECK_EQ(joy.dir, JOY_LEFT);
+    for (int d = 0; d < 4; d++)
+        for (int e = 0; e < 4; e++) {
+            if (d == e) continue;
+            btn_begin(false);
+            btn_hold(false, 1u << d, 50);
+            btn_hold(false, 1u << d | 1u << e, 50);
+            btn_hold(false, 1u << d, 50);
+            CHECK(btn_events[DIR_UP + d] >= 1 && btn_total() <= 3);
+            btn_hold(false, 0, 50);
+            btn_hold(false, 1u << e, 50);
+            CHECK(btn_events[DIR_UP + e] >= 1);
+        }
+}
+
+static void ok_comes_first(void)
+{
+    /* A press is seen at once, whatever the other pin says. */
+    for (unsigned held = 0; held < 16; held++) {
+        btn_begin(false);
+        btn_hold(true, held, 1);
+        CHECK(btn.ok);
+        btn_hold(true, held, 500);
+        CHECK(btn.ok && btn.active);
+        btn_hold(false, held, 500); /* let go of OK first */
+        CHECK(!btn.ok);
+        CHECK_EQ(btn_total(), 0);
+        btn_hold(false, 0, 50);
+        btn_hold(false, 1, 50);
+        CHECK_EQ(btn_events[DIR_UP], 1);
     }
+}
+
+static void stuck_buttons(void)
+{
+    /* Held down at power-on is not a press. */
+    btn_begin(true);
+    btn_hold(true, 0, 3000);
+    CHECK(!btn.ok && !btn.active);
+    btn_hold(false, 0, 210);
+    btn_hold(true, 0, 1);
+    CHECK(btn.ok);
+    /* Stuck later: ignored, so that the brush can sleep, until it is released. */
+    btn_hold(true, 0, 11000);
+    CHECK(!btn.ok && !btn.active && btn.ok_stuck);
+    btn_hold(false, 0, 5); /* bouncing */
+    btn_hold(true, 0, 1);
+    CHECK(!btn.ok);
+    btn_hold(false, 0, 100); /* a wet contact flickers */
+    btn_hold(true, 0, 1);
+    CHECK(!btn.ok);
+    btn_hold(false, 0, 210);
+    btn_hold(true, 0, 1);
+    CHECK(btn.ok);
+    /* A stuck direction doesn't disturb OK. */
+    btn_begin(false);
+    btn_hold(false, 4, 11000);
+    CHECK(btn.dirs_stuck && !btn.active);
+    CHECK_EQ(btn_total(), 1);
+    btn_hold(true, 4, 1);
+    CHECK(btn.ok);
+    btn_hold(false, 0, 50);
+    CHECK(!btn.dirs_stuck);
+    btn_hold(false, 2, 50);
+    CHECK_EQ(btn_events[DIR_DOWN], 1);
+}
+
+/* The buttons together with core/. */
+static sim_t brush;
+static uint32_t on_ms, off_ms, most_on_ms;
+static void brush_hold(bool ok, unsigned held, uint32_t ms)
+{
+    while (ms--) {
+        bool was = btn.ok;
+        buttons_update(&btn, ok, (uint16_t)pin_mv(held, 0));
+        /* Asleep, a press starts core/ again, as the chip layer does. */
+        if (brush.out.sleep && btn.ok && !was) app_init(&brush.app, WAKE_BUTTON);
+        brush.in.button = btn.ok;
+        sim_step(&brush);
+        if (brush.out.drive.mode != DRIVE_OFF) { on_ms++; off_ms = 0; }
+        else if (++off_ms >= GUARD_OFF_RESET_MS) on_ms = 0;
+        if (on_ms > most_on_ms) most_on_ms = on_ms;
+    }
+}
+static void brush_begin(void)
+{
+    btn_begin(false);
+    sim_init(&brush, WAKE_BUTTON);
+    brush.ignore_sleep = true;
+    on_ms = off_ms = most_on_ms = 0;
+}
+
+static void held_ok_runs_once(void)
+{
+    /* Held down for good, with or without stuck directions: one session, then nothing. */
+    for (unsigned held = 0; held < 16; held += 5) {
+        brush_begin();
+        brush_hold(true, held, 1000);
+        CHECK_EQ(brush.app.state, ST_RUN);
+        brush_hold(true, held, 200000);
+        CHECK(brush.app.state != ST_RUN && !btn.active);
+        uint32_t ran = brush.motor_ms;
+        CHECK(ran > 100000 && ran <= GUARD_MAX_ON_MS);
+        brush_hold(true, held, 600000);
+        CHECK_EQ(brush.motor_ms, ran);
+    }
+    /* The press that stops the motor, held for good. */
+    brush_begin();
+    brush_hold(true, 0, 150);
+    brush_hold(false, 0, 5000);
+    CHECK_EQ(brush.app.state, ST_RUN);
+    brush_hold(true, 0, 200);
+    uint32_t ran = brush.motor_ms;
+    brush_hold(true, 0, 600000);
+    CHECK_EQ(brush.motor_ms, ran);
+    /* Still held when core/ starts again, because of the dock. */
+    btn_begin(false);
+    btn_hold(true, 0, 500);
+    buttons_ok_done(&btn);
+    sim_init(&brush, WAKE_DOCK);
+    brush.ignore_sleep = true;
+    brush_hold(true, 0, 60000);
+    CHECK_EQ(brush.motor_ms, 0);
+    brush_hold(false, 0, 300);
+    buttons_ok_done(&btn); /* nothing is held: the next press counts */
+    brush_hold(true, 0, 150);
+    brush_hold(false, 0, 1000);
+    CHECK_EQ(brush.app.state, ST_RUN);
+}
+
+static void stuck_direction_leaves_ok_alone(void)
+{
+    for (unsigned held = 1; held < 16; held++) {
+        brush_begin();
+        brush_hold(false, held, 15000);
+        CHECK(!btn.active);
+        brush_hold(true, held, 150);
+        brush_hold(false, held, 3000);
+        CHECK_EQ(brush.app.state, ST_RUN);
+        brush_hold(true, held, 150);
+        brush_hold(false, held, 100);
+        CHECK(brush.app.state != ST_RUN);
+    }
+}
+
+static void motor_limit_holds(void)
+{
+    brush_begin();
+    for (int i = 0; i < 20000; i++)
+        brush_hold(rand() % 3 == 0, rand() % 2 ? 0 : (unsigned)rand() % 16, 1 + (uint32_t)rand() % (i % 50 ? 300 : 15000));
+    CHECK(brush.starts > 10);
+    CHECK(most_on_ms <= GUARD_MAX_ON_MS);
 }
 
 void test_plus(void)
@@ -305,11 +387,13 @@ void test_plus(void)
     RUN(bad_readings_stay_bad);
     RUN(sensor_temperature);
     RUN(full_is_recognised);
-    RUN(joystick_moves);
-    RUN(joystick_drift_and_jam);
-    RUN(joystick_wakes);
-    RUN(joystick_after_deep_sleep);
-    RUN(joystick_directions);
+    RUN(each_direction_counts_once);
+    RUN(two_buttons_at_once);
+    RUN(ok_comes_first);
+    RUN(stuck_buttons);
+    RUN(held_ok_runs_once);
+    RUN(stuck_direction_leaves_ok_alone);
+    RUN(motor_limit_holds);
     RUN(when_to_sleep_deeply);
     RUN(settings_are_sane);
     RUN(settings_reach_the_motor);

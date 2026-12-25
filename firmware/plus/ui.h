@@ -1,13 +1,13 @@
-/* What the display shows, and what the joystick does besides pressing.
+/* What the display shows, and what the four directions do.
  *
  * Pressing always starts or stops brushing, whatever is on the display. Up and down
- * change the speed while brushing. With the motor off, the joystick opens the menu:
+ * change the speed while brushing. With the motor off, they open the menu:
  * left and right choose a setting, up and down change it. */
 #ifndef UI_H
 #define UI_H
 #include "app.h"
 #include "coach.h"
-#include "joystick.h"
+#include "buttons.h"
 #include "screen.h"
 #include "settings.h"
 
@@ -25,8 +25,8 @@ typedef struct {
 typedef enum { PAIR_NONE, PAIR_WAITING, PAIR_CODE, PAIR_DONE, PAIR_FAILED } pair_t;
 
 typedef struct {
-    joy_dir_t dir;
-    bool moved;       /* joystick away from rest */
+    direction_t dir;
+    bool moved;       /* a button is held */
     bool full;        /* charging has finished */
     pair_t pair;
     uint32_t code;    /* PAIR_CODE: to be typed on the phone */
