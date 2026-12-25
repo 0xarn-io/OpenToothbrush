@@ -50,7 +50,7 @@ The [Waveshare 0.91 inch module](https://www.waveshare.com/0.91inch-oled-module.
 
 ## Touch controls
 
-On 2026-12-25 Arnau chose **touch only**: no buttons, no rubber pad and no hole in the wall. The thumb swipes in four directions or taps. **Nothing here is tested.** The board is drawn in [draft PR 11](https://github.com/0xarn-io/OpenToothbrush/pull/11), but it needs a [change](05-bill-of-materials.md#before-ordering-the-boards) before anyone orders it. Arnau has not approved the shape either.
+On 2026-12-25 Arnau chose **touch only**: no buttons, no rubber pad and no hole in the wall. The thumb swipes in four directions or taps. **Nothing here is tested.** The board is drawn in [draft PR 11](https://github.com/0xarn-io/OpenToothbrush/pull/11), but it is [not ready to order](05-bill-of-materials.md#before-ordering-the-boards). Arnau has not approved the shape either.
 
 **The chip: Microchip MTCH2120-V/REB,** [C45606479](https://www.lcsc.com/product-detail/C45606479.html), $3.17 for one, 128 at LCSC. A search showed about 3,600 at DigiKey for about $1. The facts below are from its [datasheet](https://datasheet.lcsc.com/datasheet/pdf/ba73ee23bc7d27512874526285c92c58.pdf?productCode=C45606479).
 
@@ -68,8 +68,8 @@ On 2026-12-25 Arnau chose **touch only**: no buttons, no rubber pad and no hole 
 
 **Pads and wall,** as drawn, following [Microchip's design guide](https://ww1.microchip.com/downloads/en/Appnotes/Capacitive-Touch-Sensor-Design-Guide-DS00002934-B.pdf):
 
-- Five pads in a 15 x 19 mm area with 0.5 mm gaps. Up and down are 15 x 5.5 mm. Left and right are 4.5 x 7 mm, and the centre is 5 x 7 mm.
-- A 0.7 mm shield ring around them, open at the chip end. The board is 19 x 24.4 mm. **Ground must stay at least 1 mm from every pad.** Next to the lower pad it is only 0.35 mm away now, so that part has to be redrawn.
+- Five pads in a 15 x 17.5 mm area with 0.5 mm gaps. Up and down are 15 x 4.75 mm. Left and right are 4.5 x 7 mm, and the centre is 5 x 7 mm.
+- A 0.7 mm shield ring around them with one 0.6 mm break, and shield copper between the lower pad and the parts. The board is 19 x 24.4 mm. **Ground must stay at least 1 mm from every pad.** The drawn board keeps that.
 - A flat, rigid board with two copper layers, 0.8 mm thick, glued behind the wall with no air gap. The chip and small parts sit on the back at one end. Behind the pads there is only a light copper hatch on the shield signal, and no ground.
 - A wall of 1.0 to 1.5 mm. As drawn it is 1.25 mm in the hollow and 2.0 mm at the edges. We set 2.0 mm as the limit until a test shows more. Microchip gives no maximum.
 - No metallic or carbon-filled paint over the pads.

@@ -8,7 +8,7 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 - **Search:** the price came from a search summary, not the page.
 - **Estimate:** our guess. Check before ordering.
 
-**The case is being redrawn, with a housing printed in resin.** On 2026-12-25 Arnau dropped the bought tube. The [pressure light and strain gauge](11-display-version-parts.md#pressure-light-and-strain-gauge) are in this list. Arnau also chose [touch controls only](11-display-version-parts.md#touch-controls): no buttons, no rubber pad and no hole. **Provisional: Arnau has not approved the new shape yet.** Both boards are drawn in [draft PR 11](https://github.com/0xarn-io/OpenToothbrush/pull/11), but the touch board needs a [change](#before-ordering-the-boards) first. Sizes can still change, so do not buy O-rings, boards or resin yet.
+**The case is being redrawn, with a housing printed in resin.** On 2026-12-25 Arnau dropped the bought tube. The [pressure light and strain gauge](11-display-version-parts.md#pressure-light-and-strain-gauge) are in this list. Arnau also chose [touch controls only](11-display-version-parts.md#touch-controls): no buttons, no rubber pad and no hole. **Provisional: Arnau has not approved the new shape yet.** Both boards are drawn in [draft PR 11](https://github.com/0xarn-io/OpenToothbrush/pull/11), but [neither is ready to order](#before-ordering-the-boards). Sizes can still change, so do not buy O-rings, boards or resin yet.
 
 ## Parts for one brush
 
@@ -186,7 +186,7 @@ Three parts were short that day. LCSC had 56 of the main chip, and JLCPCB had 21
 **Do not order either board yet.** On 2026-12-25 Claude checked both designs in [draft PR 11](https://github.com/0xarn-io/OpenToothbrush/pull/11) on a computer, against the firmware, the datasheets and Microchip's design guide. No person has reviewed them, and nobody has built them.
 
 - **Both boards:** the wiring is right. KiCad finds no errors, and the copper in the order files matches the drawings.
-- **The touch board needs a change first.** Around the chip, ground comes within 0.35 mm of the lower touch pad, on the side that faces the window. Microchip asks for at least 1 mm. Water there could look like a touch.
+- **The touch board was changed the same day.** Ground was too close to the lower touch pad. The new layout has shield copper there, and ground, supply and data lines are now more than 1 mm from every pad, as Microchip asks. Four pad lines still pass behind other pads, so touching one pad may show a little on another. Test that on a real board.
 - **Main board:** we found nothing to change. The antenna and the charging coil still have to be tuned on a real board.
 - **Before assembly,** compare the direction of every part in the factory's preview. Nobody has done that yet.
 
