@@ -25,18 +25,21 @@
 #define CFG_BTN_MS                30u
 #define CFG_BTN_RUN_MS            80u  /* more filtering beside a running motor */
 
-/* Linear Hall sensor, in ADC codes. SS39ET at 3.2 V, estimated: 5 codes per mT
- * at the low end, so a 4 mT press is at least 20 to 40 codes. MEASURE. */
-#define CFG_HALL_PRESS            16
-#define CFG_HALL_RELEASE           8
+/* Linear Hall sensor (DRV5053RA), mV. A press is calculated to give at least 82,
+ * typically 200. MEASURE. */
+#define CFG_HALL_PRESS_MV         45
+#define CFG_HALL_RELEASE_MV       22
 #define CFG_HALL_AGREE             2   /* samples in a row */
+#define CFG_HALL_LEARN_MS         50u
+#define CFG_HALL_STUCK_MS      10000u
+#define CFG_HALL_RISING         true   /* magnet's north pole faces the board */
 
 /* --- Cell: LiFePO4, mV --- */
 #define CFG_BATT_START_MV       3000u  /* at rest, needed to start */
 #define CFG_BATT_LOW_MV         3150u  /* at rest, warn */
-#define CFG_BATT_STOP_MV        2700u  /* under load */
+#define CFG_BATT_STOP_MV        2800u  /* under load; the motor driver needs 2700 */
 #define CFG_BATT_STOP_MS         500u
-#define CFG_BATT_CRIT_MV        2400u
+#define CFG_BATT_CRIT_MV        2600u
 #define CFG_BATT_CRIT_MS          60u
 #define CFG_BATT_OVER_MV        3900u  /* not a LiFePO4 cell, or a bad reading */
 #define CFG_VREFINT_MV          1200u
@@ -61,9 +64,10 @@
 #define CFG_HOLD_MAX_MS (4u * 3600u * 1000u) /* too hot or cold to charge: give up and sleep */
 
 /* --- Current sense --- */
-#define CFG_SHUNT_MOHM           100u  /* low-side shunt, no amplifier */
+#define CFG_SHUNT_MOHM           120u  /* low-side shunt, no amplifier */
+#define CFG_I_DUTY_MIN           150u  /* per mille; see read_sensors() */
 #define CFG_I_ZERO_MAX            40u  /* ADC codes; more means a broken sense path */
-#define CFG_HARD_OC_SAMPLES        3u
+#define CFG_HARD_OC_SAMPLES       10u  /* the driver itself clips at 1.33 to 2.0 A */
 #define CFG_ENV_BAD_MS           100u  /* cartridge or temperature wrong for this long */
 #define CFG_OPEN_MS              500u
 #define CFG_SENSE_LOST_MS         20u

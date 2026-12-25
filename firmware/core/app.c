@@ -29,7 +29,12 @@ static void read_sensors(app_t *a, const in_t *in)
     a->temp_c = sense_temp_c(in->ntc_code);
 
     if (in->i_fresh) {
-        a->i_ma = sense_current_ma(in->i_code, a->i_zero, a->batt_mv);
+        /* The board's filter averages the shunt over whole PWM cycles, and no current
+         * passes through the shunt in the off part. Dividing by the duty gives the
+         * motor current. At very low duty that would only amplify noise. */
+        uint32_t duty = a->duty_pm > CFG_I_DUTY_MIN ? a->duty_pm : CFG_I_DUTY_MIN;
+        uint32_t ma = sense_current_ma(in->i_code, a->i_zero, a->batt_mv) * 1000u / duty;
+        a->i_ma = ma > UINT16_MAX ? UINT16_MAX : (uint16_t)ma;
         a->i_avg += a->i_ma - a->i_avg / 16u;
     }
 }
@@ -211,7 +216,10 @@ void app_step(app_t *a, const in_t *in, out_t *out)
             break;
         }
         if (a->low_batt) out->led_red = a->t % 500u < 250u;
-        else if (a->wake == WAKE_POWER_ON) out->led_red = out->led_green = a->t < 500u;
+        else if (a->wake == WAKE_POWER_ON) {
+            out->led_red = a->t < 250u;
+            out->led_green = a->t >= 250u && a->t < 500u;
+        }
         if (a->t >= CFG_IDLE_SLEEP_MS && !a->start_req) enter(a, ST_SLEEP);
         break;
 
@@ -238,6 +246,7 @@ void app_step(app_t *a, const in_t *in, out_t *out)
     /* Whatever happened above, the motor is off with dock power present. */
     if (in->dock || a->state != ST_RUN) out->drive = (drive_t){ 0 };
 
+    a->duty_pm = out->drive.duty_pm;
     if (out->drive.mode != DRIVE_OFF) { a->on_ms++; a->off_ms = 0; }
     else if (a->off_ms < GUARD_OFF_RESET_MS + 100u) a->off_ms++;
     else a->on_ms = 0;

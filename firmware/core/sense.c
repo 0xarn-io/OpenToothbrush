@@ -1,6 +1,22 @@
 #include "sense.h"
 #include "config.h"
 
+uint16_t sense_mv(uint16_t code, uint16_t vref_code)
+{
+    if (sense_batt_mv(vref_code) == 0) return 0;
+    return (uint16_t)((uint32_t)code * CFG_VREFINT_MV / vref_code);
+}
+
+/* The board turns the charger's two outputs into one level: 1.3 V charging,
+ * 2.1 V finished, 3.0 V neither. */
+charger_t sense_charger(uint16_t mv)
+{
+    if (mv < 650u) return CHG_NONE;
+    if (mv < 1730u) return CHG_ACTIVE;
+    if (mv < 2550u) return CHG_DONE;
+    return CHG_IDLE;
+}
+
 uint16_t sense_batt_mv(uint16_t vref_code)
 {
     /* Below this the supply would read above 6.5 V, which is impossible here. */

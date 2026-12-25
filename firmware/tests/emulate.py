@@ -15,13 +15,16 @@ from unicorn import Uc, UcError, UC_ARCH_ARM, UC_MODE_THUMB, UC_MODE_MCLASS, UC_
 from unicorn.arm_const import *
 
 RCC, PWR, IWDG, EXTI = 0x40021000, 0x40007000, 0x40003000, 0x40021800
-PA, PB, PF, T1, T16, ADC = 0x50000000, 0x50000400, 0x50001400, 0x40012C00, 0x40014400, 0x40012400
+PA, PB, PF, T1, T16, ADC, LPT = 0x50000000, 0x50000400, 0x50001400, 0x40012C00, 0x40014400, 0x40012400, 0x40007C00
 STOP = 0x0800FFF0
 REGS = [UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3, UC_ARM_REG_R12, UC_ARM_REG_LR, UC_ARM_REG_XPSR]
 
 
 class Reset(Exception): pass
 class Done(Exception): pass
+
+
+def uc_ram(chip): return chip.uc.mem_read(0x20000000, 0x1000)
 
 
 class Chip:
@@ -33,7 +36,10 @@ class Chip:
         for i in range(0, len(self.image), 2):
             if self.image[i:i + 2] == b"\x30\xbf":
                 self.wfi.add(0x08000000 + i)
-        self.button = self.dock = self.chrg = self.done = False
+        self.button = self.dock = False
+        self.stat = 3.0                # charger level on the dock, volts
+        self.hall_rest, self.hall_press = 1000, 110
+        self.looks = 0
         self.cell, self.temp, self.idr = 3300, 25, 2048
         self.load_ma = 300
         self.ms = 0
@@ -41,37 +47,46 @@ class Chip:
         self.resets, self.max_wdog = [], 0
         self.log, self.script, self.end = [], [], 0
         self.freeze_main = False
+        self.ram = b"\xA5" * 0x1000     # rubbish at power-on
 
     # --- memory-mapped registers ---
     def rd(self, a): return struct.unpack("<I", self.uc.mem_read(a, 4))[0]
     def wr(self, a, v): self.uc.mem_write(a, struct.pack("<I", v & 0xFFFFFFFF))
 
     def pins(self):
-        a = b = 0
-        if not self.chrg: a |= 1 << 7
-        if not self.done: b |= 1 << 0
-        if self.dock: b |= 1 << 1
-        if not self.button: b |= 1 << 2
-        return a, b
+        """Input levels of port A and port B."""
+        return 0, (0 if self.dock else 1 << 1)
+
+    def driven(self, port, n):
+        """Output level of a pin, or None if the firmware is not driving it."""
+        return self.rd(port + 0x14) >> n & 1 if self.rd(port) >> 2 * n & 3 == 1 else None
 
     def adc_value(self, ch):
-        on = self.bridge()[0]
-        if ch == 3: return int(5 + (self.load_ma * 0.1 / self.cell * 4095 if on else 0))
-        if ch == 12: return int(1200 * 4095 / self.cell)
-        if not self.rd(PA + 0x14) >> 6 & 1: return 0   # bias off
+        def volts(mv): return min(4095, int(mv * 4095 / self.cell))
+        assert self.rd(PA) >> 2 * ch & 3 == 3 or ch == 12, "ADC pin %d not in analog mode" % ch
+        if ch == 4:                    # filtered, so the average over whole cycles
+            on, duty = self.bridge()
+            return 5 + volts(self.load_ma * abs(duty) * 0.12 if on else 0)
+        if ch == 12:
+            assert self.rd(ADC + 0x308) >> 22 & 1, "reference off"
+            return volts(1200)
+        if ch == 2: return volts(self.stat * 1000 if self.dock else 0)
+        if self.driven(PA, 0) != 0: return 0   # sensor supply off
         if ch == 5: return self.idr
+        if ch == 6: return volts(self.hall_rest + self.hall_press * self.button)
+        assert ch == 7, ch
         r = 10000 * math.exp(3950 * (1 / (self.temp + 273.15) - 1 / 298.15))
         return int(4095 * r / (r + 10000))
 
     def bridge(self):
         """(driving, signed duty) as the DRV8837 would see it."""
-        en = self.rd(PA + 0x14) >> 2 & 1
+        en = self.driven(PB, 0)
         moe = self.rd(T1 + 0x44) >> 15 & 1
         if not en or not moe or not self.rd(T1) & 1: return False, 0.0
-        af = self.rd(PA + 0x20) & 0xFF
-        assert af == 0xDD and self.rd(PA) & 0xF == 0xA, "motor pins not on the timer"
+        af = self.rd(PA + 0x20) & 0xF0F0
+        assert af == 0xD0D0 and self.rd(PA) & 0xCC == 0x88, "motor pins not on the timer"
         n = self.rd(T1 + 0x2C) + 1
-        i1, i2 = min(self.rd(T1 + 0x3C), n), min(self.rd(T1 + 0x40), n)
+        i1, i2 = min(self.rd(T1 + 0x34), n), min(self.rd(T1 + 0x40), n)
         return i1 != i2, (i1 - i2) / n
 
     def on_read(self, uc, _t, a, _n, _v, _d):
@@ -89,6 +104,9 @@ class Chip:
         elif a == IWDG:
             if v == 0xCCCC: self.wdog = 0
             if v == 0xAAAA and self.wdog is not None: self.wdog = 0
+        elif a == LPT + 0x10:
+            assert not v & 2 or v & 1 and self.rd(LPT + 0x18), "sleep timer started before it was set up"
+            self.lpt = self.rd(LPT + 0x18) * 32 / 32.768 if v & 2 else None
         elif a == ADC + 8: self.pending_adc = v
         elif a == ADC: self.isr_clear = v
 
@@ -101,6 +119,11 @@ class Chip:
             v &= ~(1 << 31)
             if v & 1 << 4: v &= ~(1 << 4 | 1 << 2)
             self.wr(ADC + 8, v)
+            # asleep, the firmware waits for the result instead of for a tick
+            if v & 4 and not self.rd(0xE000E010) & 1:
+                assert v & 1, "ADC not enabled"
+                self.looks += self.rd(ADC + 0x28) == 1 << 6
+                self.convert()
 
     def convert(self):
         if not self.rd(ADC + 8) & 4: return
@@ -108,8 +131,8 @@ class Chip:
         assert sel and sel & sel - 1 == 0, "one channel at a time"
         hw = self.rd(ADC + 0x0C) >> 10 & 3
         if hw:
-            assert self.rd(T1) & 1 and self.rd(T1 + 4) >> 4 & 7 == 4, "no ADC trigger"
-            assert 0 < self.rd(T1 + 0x34) <= self.rd(T1 + 0x2C), "trigger never fires"
+            assert self.rd(T1) & 1 and self.rd(T1 + 4) >> 4 & 7 == 5, "no ADC trigger"
+            assert 0 < self.rd(T1 + 0x38) <= self.rd(T1 + 0x2C), "trigger never fires"
         else: self.wr(ADC + 8, self.rd(ADC + 8) & ~4)
         self.wr(ADC + 0x40, self.adc_value(sel.bit_length() - 1))
         self.adc_isr |= 4; self.wr(ADC, self.adc_isr)
@@ -143,6 +166,8 @@ class Chip:
         self.wdog = self.pending_adc = self.isr_clear = None
         self.adc_isr, self.at_wfi, self.why, self.t16 = 0, False, None, 0
         self.asleep = self.freeze_main = False
+        self.lpt, self.slept_docked = None, self.dock
+        if self.ram: uc.mem_write(0x20000000, self.ram)   # RAM survives a reset
         sp, pc = struct.unpack("<II", self.image[:8])
         uc.reg_write(UC_ARM_REG_SP, sp)
         self.pc = pc
@@ -156,18 +181,28 @@ class Chip:
         if self.rd(0xE000ED10) & 4:                       # Stop mode
             self.asleep = True
             assert self.wdog is None, "asleep with the watchdog running"
-            assert not self.bridge()[0] and not self.rd(PA + 0x14) >> 6 & 1, "current drawn in sleep"
-            assert self.rd(PF + 0x14) & 1, "charging allowed in sleep"
+            assert not self.bridge()[0] and self.driven(PB, 0) == 0, "motor driver awake in sleep"
+            assert self.driven(PA, 0) == 1 and self.driven(PA, 8) is None, "current drawn in sleep"
+            assert not self.rd(ADC + 8) & 1 and not self.rd(ADC + 0x308), "ADC on in sleep"
+            assert self.driven(PA, 12) == (1 if self.slept_docked else None), "charger pin wrong in sleep"
+            assert self.rd(0xE000E100) & (1 << 5 | 1 << 17) == 1 << 5 | 1 << 17, "wake interrupts off"
+            assert self.rd(RCC + 0x54) >> 18 & 3 == 1 and self.rd(LPT + 8) == 2 and self.rd(LPT + 0xC) == 5 << 9, "sleep timer setup"
             pend = 0
-            for line, port in ((2, 1), (1, 1)):
+            for line, port in ((1, 1),):
                 was, new = before[port] >> line & 1, now[port] >> line & 1
                 sel = self.rd(EXTI + 0x60 + line // 4 * 4) >> 8 * (line % 4) & 3
                 if sel == port and self.rd(EXTI + 0x80) >> line & 1:
                     if new > was and self.rd(EXTI) >> line & 1: pend |= 1 << line
                     if new < was and self.rd(EXTI + 4) >> line & 1: pend |= 1 << line
             self.wr(EXTI + 0x0C, pend)
-            return pend != 0
+            timer = False
+            if self.lpt is not None and self.rd(EXTI + 0x80) >> 29 & 1:
+                self.lpt -= 1
+                timer = self.lpt <= 0
+            if timer: self.lpt = None
+            return pend != 0 or timer
         self.asleep = False
+        self.slept_docked = self.dock
         self.convert()
         if self.wdog is not None:
             self.wdog += 1
@@ -192,12 +227,12 @@ class Chip:
                 self.uc.emu_start(pc | 1, 0xFFFFFFFE, count=5_000_000)
                 self.settle()
                 if self.why:
-                    self.resets.append((self.ms, self.why)); self.flags = 1 << 28; self.boot(); pc = self.pc; continue
+                    self.resets.append((self.ms, self.why)); self.flags = 1 << 28; self.ram = bytes(uc_ram(self)); self.boot(); pc = self.pc; continue
                 assert self.at_wfi, "ran away at %#x" % self.uc.reg_read(UC_ARM_REG_PC)
                 pc = self.uc.reg_read(UC_ARM_REG_PC)
             while self.ms < end and not self.tick():
                 if self.why:
-                    self.resets.append((self.ms, self.why)); self.flags = 1 << 29; self.boot(); pc = self.pc - 0; break
+                    self.resets.append((self.ms, self.why)); self.flags = 1 << 29; self.ram = bytes(uc_ram(self)); self.boot(); pc = self.pc - 0; break
                 self.note()
             else:
                 self.note()
@@ -206,8 +241,8 @@ class Chip:
 
     def note(self):
         on, duty = self.bridge()
-        a, b = self.rd(PA + 0x14), self.rd(PB + 0x14)
-        self.log.append((self.ms, on, duty, self.asleep, b >> 3 & 1, b >> 6 & 1))
+        led = self.driven(PA, 8)
+        self.log.append((self.ms, on, duty, self.asleep, led == 0, led == 1))
 
 
 def put(name, value): return lambda c: setattr(c, name, value)
@@ -217,7 +252,7 @@ def cartridge_a(elf):
     # Power on, self-test, sleep, wake by button, run, dock, charge.
     c = Chip(elf)
     c.run([(5000, put("button", True)), (5150, put("button", False)),
-           (9000, put("dock", True)), (9000, put("chrg", True))], 12000)
+           (9000, put("dock", True)), (9000, put("stat", 1.3))], 12000)
     at = {r[0]: r for r in c.log}
     assert not any(r[1] for r in c.log if r[0] < 5000)
     assert at[4900][3], "should be asleep before the press"
@@ -225,9 +260,22 @@ def cartridge_a(elf):
     assert all(r[2] >= 0 for r in c.log), "cartridge A must not reverse"
     assert not any(r[1] for r in c.log if r[0] > 9001), "motor on while docked"
     assert any(r[4] for r in c.log if r[0] > 9500), "no charging light"
-    assert not c.rd(PF + 0x14) & 1, "charging not allowed"
+    assert c.driven(PA, 12) == 0, "charging not allowed"
     assert [w for _, w in c.resets] == ["soft"], c.resets
     return ("ok   A: sleep, wake, run, dock. duty %.2f, watchdog margin %d of 500 ms" % (at[7000][2], c.max_wdog))
+
+def dock_and_undock_asleep(elf):
+    # Docked while asleep, finished charge, taken off, then a button press.
+    c = Chip(elf)
+    c.run([(3000, put("dock", True)), (3000, put("stat", 1.3)), (6000, put("stat", 2.1)),
+           (9000, put("dock", False)), (15000, put("button", True)), (15150, put("button", False))], 17500)
+    at = {r[0]: r for r in c.log}
+    assert at[2990][3] and at[14990][3], "should be asleep before the dock and before the press"
+    assert any(r[4] for r in c.log if 3200 < r[0] < 5900), "no charging light"
+    assert not any(r[1] for r in c.log if r[0] < 15000), "motor ran on its own"
+    first = min(r[0] for r in c.log if r[1])
+    assert first < 15400 and at[17000][1], first
+    return "ok   docked and undocked while asleep; press to motor in %d ms, %d looks at the button" % (first - 15000, c.looks)
 
 def cartridge_b(elf):
     # Alternates at 260 Hz.
@@ -253,5 +301,5 @@ def hung_main_loop(elf):
 
 if __name__ == "__main__":
     with ProcessPoolExecutor() as pool:
-        for job in [pool.submit(t, sys.argv[1]) for t in (cartridge_a, cartridge_b, hung_main_loop)]:
+        for job in [pool.submit(t, sys.argv[1]) for t in (cartridge_a, dock_and_undock_asleep, cartridge_b, hung_main_loop)]:
             print(job.result())

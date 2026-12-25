@@ -30,8 +30,8 @@ static void battery_voltage(void)
 
 static void current_scaling(void)
 {
-    /* 500 mA through 0.1 ohm is 50 mV, or 64 codes at 3.2 V. */
-    uint16_t ma = sense_current_ma(64 + 5, 5, 3200);
+    /* 500 mA through 0.12 ohm is 60 mV, or 77 codes at 3.2 V. */
+    uint16_t ma = sense_current_ma(77 + 5, 5, 3200);
     CHECK(ma >= 490 && ma <= 510);
     CHECK_EQ(sense_current_ma(3, 5, 3200), 0);
     CHECK(sense_current_ma(4095, 0, 6500) > 30000); /* no overflow */
@@ -119,54 +119,71 @@ static void tune_finds_dip(void)
     CHECK(t.done && t.freq == 260);
 }
 
-#define LONG_PRESS 200u /* 10 s at 20 samples a second */
-
-/* Any rest level the parts can give, both magnet directions, with noise. */
+/* Any resting level the parts can give, both magnet directions, with noise, at the
+ * sample rates used asleep and awake. */
 static void hall_learns_and_detects(void)
 {
-    for (int rising = 0; rising < 2; rising++)
-        for (int rest = 1800; rest <= 2300; rest += 50)
-            for (int press = 24; press <= 60; press += 12) {
-                hall_t h = { 0 };
-                int sign = rising ? 1 : -1, n = 0, presses = 0;
-                bool last = false;
-                for (int round = 0; round < 5; round++)
-                    for (int i = 0; i < 100; i++) {
-                        bool finger = i >= 60 && i < 66; /* 0.3 s */
-                        int noise = (n++ * 7) % 5 - 2;
-                        bool p = hall_update(&h, (uint16_t)(rest + sign * (finger ? press : 0) + noise), rising != 0, LONG_PRESS);
-                        if (p) CHECK(i >= 61 && i <= 68);
+    static const uint16_t rates[] = { 50, 24, 6 };
+    for (int r = 0; r < 3; r++)
+        for (int rising = 0; rising < 2; rising++)
+            for (int rest = 700; rest <= 1400; rest += 100)
+                for (int press = 82; press <= 300; press += 72) {
+                    hall_t h = { 0 };
+                    int ms = rates[r], sign = rising ? 1 : -1, n = 0, presses = 0;
+                    bool last = false;
+                    for (int t = 0; t < 25000; t += ms) {
+                        int phase = t % 5000;
+                        int finger = phase < 3000 ? 0 : phase < 3100 ? phase - 3000 : phase < 3300 ? 100 : 0;
+                        int noise = (n++ * 7) % 13 - 6;
+                        bool p = hall_update(&h, (uint16_t)(rest + sign * press * finger / 100 + noise), rising != 0, (uint16_t)ms);
+                        if (p) CHECK(phase >= 3000 && phase <= 3300 + 3 * ms);
                         presses += p && !last;
                         last = p;
                     }
-                CHECK_EQ(presses, 5);
-            }
+                    CHECK_EQ(presses, 5);
+                }
 }
 
 static void hall_ignores_drift_and_spikes(void)
 {
     hall_t h = { 0 };
-    for (int i = 0; i < 20000; i++) /* 100 codes over 17 minutes */
-        CHECK(!hall_update(&h, (uint16_t)(2000 + i / 200), true, LONG_PRESS));
+    for (int i = 0; i < 20000; i++) /* 200 mV over 17 minutes */
+        CHECK(!hall_update(&h, (uint16_t)(1000 + i / 100), true, 50));
     for (int i = 0; i < 1000; i++)
-        CHECK(!hall_update(&h, i % 20 ? 2100 : 2200, true, LONG_PRESS));
+        CHECK(!hall_update(&h, i % 20 ? 1200 : 1500, true, 50));
 }
 
 static void hall_recovers(void)
 {
     hall_t h = { 0 };
     int on = 0;
-    for (int i = 0; i < 1000; i++) on += hall_update(&h, i < 50 ? 2000 : 2040, true, LONG_PRESS);
-    CHECK_EQ(on, LONG_PRESS - 1); /* a stuck button lets go once */
-    for (int i = 0; i < 100; i++) CHECK(!hall_update(&h, 2000, true, LONG_PRESS));
-    for (int i = 0; i < 3; i++) on = hall_update(&h, 2040, true, LONG_PRESS);
+    for (int i = 0; i < 1000; i++) on += hall_update(&h, i < 50 ? 1000 : 1200, true, 50);
+    CHECK(on > 190 && on <= 200); /* a stuck button lets go once, after 10 s */
+    for (int i = 0; i < 100; i++) CHECK(!hall_update(&h, 1000, true, 50));
+    for (int i = 0; i < 3; i++) on = hall_update(&h, 1200, true, 50);
     CHECK(on);
 
     h = (hall_t){ 0 }; /* powered up with a finger on it */
-    for (int i = 0; i < 10; i++) hall_update(&h, 2040, true, LONG_PRESS);
-    for (int i = 0; i < 40; i++) CHECK(!hall_update(&h, 2000, true, LONG_PRESS));
-    for (int i = 0; i < 3; i++) on = hall_update(&h, 2040, true, LONG_PRESS);
+    for (int i = 0; i < 10; i++) hall_update(&h, 1200, true, 50);
+    for (int i = 0; i < 40; i++) CHECK(!hall_update(&h, 1000, true, 50));
+    for (int i = 0; i < 3; i++) on = hall_update(&h, 1200, true, 50);
     CHECK(on);
+}
+
+/* 0 V, 1.3, 2.1 and 3.0 V at a 5 V receiver, over cell voltage and 5 % error. */
+static void charger_levels(void)
+{
+    static const struct { int mv; charger_t s; } level[] = {
+        { 0, CHG_NONE }, { 1320, CHG_ACTIVE }, { 2140, CHG_DONE }, { 3000, CHG_IDLE } };
+    for (int cell = 2300; cell <= 3650; cell += 50)
+        for (int i = 0; i < 4; i++)
+            for (int pc = 95; pc <= 105; pc += 5) {
+                int mv = level[i].mv * pc / 100;
+                uint16_t vref = (uint16_t)(1200L * 4095 / cell);
+                if (mv > cell) mv = cell;
+                if (level[i].s == CHG_IDLE && cell < 2650) continue; /* reads as full below this */
+                CHECK_EQ(sense_charger(sense_mv((uint16_t)((long)mv * 4095 / cell), vref)), level[i].s);
+            }
 }
 
 void test_core(void)
@@ -181,5 +198,6 @@ void test_core(void)
     RUN(hall_learns_and_detects);
     RUN(hall_ignores_drift_and_spikes);
     RUN(hall_recovers);
+    RUN(charger_levels);
     RUN(tune_finds_dip);
 }

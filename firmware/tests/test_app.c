@@ -191,11 +191,11 @@ static void expect_stop(fault_t f, uint32_t ms)
 static void stops_on_faults(void)
 {
 #define BEGIN() do { sim_init(&s, WAKE_BUTTON); CHECK(sim_start(&s)); } while (0)
-    BEGIN(); s.motor_ma = 2500; expect_stop(FAULT_OVERCURRENT, 6);     /* short */
+    BEGIN(); s.motor_ma = 2500; expect_stop(FAULT_OVERCURRENT, 15);    /* short */
     BEGIN(); s.motor_ma = 1500; expect_stop(FAULT_OVERCURRENT, 400);   /* stall */
     BEGIN(); s.motor_ma = 0; expect_stop(FAULT_MOTOR_OPEN, 700);
     BEGIN(); s.temp_c = 60; expect_stop(FAULT_TEMPERATURE, 110);
-    BEGIN(); s.cell_mv = 2650; expect_stop(FAULT_BATTERY_EMPTY, 600);
+    BEGIN(); s.cell_mv = 2800; expect_stop(FAULT_BATTERY_EMPTY, 600);
     BEGIN(); s.cell_mv = 2200; expect_stop(FAULT_BATTERY_EMPTY, 150);
     BEGIN(); s.in.id_code = 4095; expect_stop(FAULT_CARTRIDGE, 110);
     BEGIN(); s.in.id_code = ID_SONIC; expect_stop(FAULT_CARTRIDGE, 110);

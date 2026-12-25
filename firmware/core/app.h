@@ -16,7 +16,7 @@ typedef struct {
     debounce_t button, dock;
 
     uint32_t vref_avg, i_avg; /* filtered, x16 */
-    uint16_t batt_mv, i_ma;
+    uint16_t batt_mv, i_ma, duty_pm;
     int16_t temp_c;
     uint16_t sense_lost;
 

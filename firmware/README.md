@@ -16,9 +16,15 @@ It follows the [design brief](../docs/02-design-brief.md) (D6, D7) and the [safe
 | Cell above 50 °C | Stops. Won't start again until it is below 45 °C |
 | Two full sessions in a row | The second starts once the motor has rested for about 2 s |
 | On the dock | Motor locked out. Charging stops below 2 °C, above 43 °C, after 5 h, or if the thermistor is open or shorted. After a fault, or 4 h too hot or cold, it sleeps with charging cut |
-| Idle for 2 s, or full for 1 min | Sleeps. The charger input is cut during sleep, so nothing charges unwatched. A handle left on the dock is not topped up until it is lifted and put back, or the button is pressed |
+| Idle for 2 s, or full for 1 min | Sleeps. The charger is held off during sleep on the dock, so nothing charges unwatched. A handle left on the dock is not topped up until it is lifted and put back, or the button is pressed |
+
+### Button
+
+The button is a magnet and a linear Hall sensor, which gives a voltage rather than on or off. The firmware learns the resting level and looks for a rise of 45 mV. Asleep, the controller wakes 20 times a second, powers the sensor for a fraction of a millisecond and looks. A button held for 10 s is treated as stuck and ignored until released.
 
 ### Lights
+
+Both colours share one pin, so only one can be on at a time. At power-on, red and then green light for a quarter of a second each.
 
 | Light | Meaning |
 |---|---|
@@ -47,7 +53,7 @@ Each layer works without the ones above it.
 1. **Application:** stops the motor on any fault.
 2. **Guard, in the 1 ms interrupt:** cuts the motor if the main loop is silent for 50 ms, or after 3 minutes. Only a reset clears it.
 3. **Watchdog:** resets the chip after 0.5 s. The motor stays off and the fault is shown.
-4. **Board:** needs a pull-down on the driver's sleep pin, so the motor is off while the controller is in reset.
+4. **Board:** a pull-down on the driver's sleep pin keeps the motor off while the controller is in reset.
 
 ## Layout
 
@@ -82,25 +88,27 @@ For the bench tests in the safety plan, add for example `-DCMAKE_C_FLAGS=-DCFG_C
 ## What was checked
 
 - **PC tests:** full sessions, every fault, charging, and 600 random sessions checked at each millisecond against safety rules, such as "the motor is never on with dock power present".
-- **Emulator:** the compiled firmware sleeps, wakes on the button, drives both cartridges, locks out on the dock and recovers from a hung main loop. The chip model is ours, so it can repeat our own misreadings of the manual.
+- **Emulator:** the compiled firmware sleeps, wakes on the button and on the dock, drives both cartridges, locks out on the dock and recovers from a hung main loop. The chip model is ours, so it can repeat our own misreadings of the manual.
 - **Registers:** addresses and bits match Puya's header at compile time.
-- **Size:** about 5 KB of 20 KB flash, and 148 bytes of static RAM out of 3 KB.
+- **Size:** about 6 KB of 20 KB flash, and 184 bytes of static RAM out of 3 KB.
 
 ## What is assumed
 
-- **Pinout:** provisional. It was chosen before the board was drawn.
-- **Button:** the port still reads a digital Hall switch. The board will use a linear sensor (`hardware/interface.md`). The code that learns its resting level is in `core/hall.c` and tested, but not connected until the pins are fixed.
-- **Board:** 0.1 ohm low-side motor shunt; the cell thermistor on its own divider; dock power sensed before the charger's input switch; that switch on by default, so a flat cell can recover.
+- **Pinout:** matches the handle board in `hardware/electronics`, read from its schematic.
+- **Motor current:** the board averages the shunt signal over 100 us, about two PWM cycles, and the shunt carries nothing in the off part of each cycle. The firmware divides by the duty to get the motor current. Below 15% duty it divides by 15%, so it reads low there.
+- **Charger state:** read as one voltage. 0.65 to 1.73 V is charging, 1.73 to 2.55 V is finished, anything else is neither.
+- **Button:** a press raises the sensor output by at least 82 mV, with the magnet's north pole facing the board. If it is fitted the other way round, change `CFG_HALL_RISING`.
 - **Cartridge ID:** 10k for A, 3.3k for B, each against a 10k pull-up.
 - **Cartridge A speed:** calculated from the seller's 6,300 rpm at 3 V and an estimated 2 A stall current: about 70 Hz lightly loaded and 64 Hz at 0.5 A.
-- **Current limits:** 1.4 A stops at once; 0.9 A for A or 0.8 A for B stops after 0.3 s. These are guesses until a motor is measured.
-- **Cell limits:** starts above 3.0 V, warns below 3.15 V, stops below 2.7 V under load.
+- **Current limits:** 1.25 A stops within about 15 ms, below the 1.33 A at which the driver starts to limit by itself; 0.9 A for A or 0.8 A for B stops after 0.3 s. These are guesses until a motor is measured.
+- **Cell limits:** starts above 3.0 V, warns below 3.15 V, stops below 2.8 V under load, because the driver needs 2.7 V.
 
 ## What needs a board
 
-1. Sleep current. The datasheet suggests roughly 5 uA for the controller, plus about 3 uA for the Hall switch.
-2. That a software reset stops the watchdog, which sleep depends on. If not, the brush would blink fault 9 repeatedly instead of sleeping.
-3. That the ADC trigger lands in the driven part of the PWM cycle, and that a 0.1 ohm shunt gives a clean reading without an amplifier. Below about 15% duty it will read low.
-4. Head speed, stall current and the current limits, with a real motor.
-5. Whether the button misreads beside a running motor. A false press stops the motor.
-6. The frequency search for cartridge B.
+1. Sleep current. Our estimate is about 25 uA for the controller and the button sensor, plus up to 6 for the cell protection.
+2. That the low-power timer wakes the chip. If it doesn't, the button is dead in sleep, but the dock still wakes the handle.
+3. That a software reset stops the watchdog, which sleep depends on. If not, the brush would blink fault 9 repeatedly instead of sleeping.
+4. The motor current reading, which has no amplifier, against a meter.
+5. Head speed, stall current and the current limits, with a real motor.
+6. Whether the button misreads beside a running motor or on the dock, and the real size of a press. A false press stops the motor.
+7. The frequency search for cartridge B.

@@ -28,7 +28,8 @@ void sim_step(sim_t *s)
     s->in.adc_ready = s->ms > 20 && !s->adc_dead;
     s->in.adc_ok = !s->adc_dead;
     s->in.i_fresh = s->ms % 8 != 0;
-    s->in.i_code = (uint16_t)(5 + ma * CFG_SHUNT_MOHM / 1000.0 / mv * 4095.0);
+    /* the shunt sees the motor current only for the driven part of each cycle */
+    s->in.i_code = (uint16_t)(5 + ma * d.duty_pm / 1000.0 * CFG_SHUNT_MOHM / 1000.0 / mv * 4095.0);
     s->in.vref_code = (uint16_t)(1200.0 * 4095.0 / mv);
     s->in.ntc_code = sim_ntc_code(s->temp_c);
 

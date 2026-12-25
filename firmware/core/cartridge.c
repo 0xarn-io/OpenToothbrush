@@ -5,6 +5,7 @@
  *   A  Oral-B classic round head   10k    code 2048
  *   B  Sonicare-type               3.3k   code 1016
  *   spare for the next one         33k    code 3143
+ * The driver clips at 1.33 A or more, so every current limit must be below that.
  * All voltages, currents and times are MEASURE values: no motor has been tested. */
 static const cartridge_t table[] = {
     { /* A: FF-180SH motor with a crank, one motor turn per oscillation. 70 Hz at
@@ -15,12 +16,12 @@ static const cartridge_t table[] = {
          is used. */
       .id_code = 2048, .mode = DRIVE_DC, .motor_mv = 2100,
       .r_comp_mohm = 1400, .boost_max_mv = 800,
-      .i_hard_ma = 1400, .i_stall_ma = 900, .stall_ms = 300, .i_min_ma = 20,
+      .i_hard_ma = 1250, .i_stall_ma = 900, .stall_ms = 300, .i_min_ma = 20,
       .i_press_ma = 0 },
     { /* B: sonic motor, reversed at the head's frequency. */
       .id_code = 1016, .mode = DRIVE_AC, .motor_mv = 2900, .freq_hz = 260,
       .sweep_lo_hz = 0, .sweep_hi_hz = 0, /* 220 to 360 once proven on a bench */
-      .i_hard_ma = 1400, .i_stall_ma = 800, .stall_ms = 300, .i_min_ma = 30,
+      .i_hard_ma = 1250, .i_stall_ma = 800, .stall_ms = 300, .i_min_ma = 30,
       .i_press_ma = 0 },
 };
 #define ID_TOLERANCE 200u /* 1 % resistors move the code by about 20 */

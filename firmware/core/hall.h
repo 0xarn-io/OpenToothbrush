@@ -8,13 +8,15 @@
 #define HALL_H
 #include "types.h"
 typedef struct {
-    int32_t rest_x64;  /* learned resting level, ADC codes x 64 */
-    uint16_t held;     /* samples spent pressed */
+    int32_t rest_x64;  /* learned resting level, mV x 64 */
+    uint16_t held;     /* ms spent pressed */
+    uint16_t since;    /* ms since the level was last adjusted */
     uint8_t agree;
     bool primed, pressed;
 } hall_t;
 
-/* `rising`: the ADC code goes up when the magnet comes closer. `long_press`:
- * samples after which a press is taken as the new resting level. */
-bool hall_update(hall_t *h, uint16_t code, bool rising, uint16_t long_press);
+/* `mv`: sensor output. It must be a true voltage, because the sensor doesn't
+ * follow the supply. `rising`: it goes up when the magnet comes closer. `ms`:
+ * time since the last sample. */
+bool hall_update(hall_t *h, uint16_t mv, bool rising, uint16_t ms);
 #endif

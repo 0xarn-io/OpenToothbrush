@@ -13,5 +13,6 @@ SECTIONS
   .data : { _sdata = .; *(.data*) . = ALIGN(4); _edata = .; } > RAM AT > FLASH
   _sidata = LOADADDR(.data);
   .bss (NOLOAD) : { _sbss = .; *(.bss*) *(COMMON) . = ALIGN(4); _ebss = .; } > RAM
-  ASSERT(_estack - _ebss >= 1024, "less than 1 KB left for the stack")
+  .noinit (NOLOAD) : { *(.noinit*) . = ALIGN(4); _enoinit = .; } > RAM  /* survives a reset */
+  ASSERT(_estack - _enoinit >= 1024, "less than 1 KB left for the stack")
 }
