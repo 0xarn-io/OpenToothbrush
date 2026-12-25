@@ -57,7 +57,7 @@ The joystick, menu and Bluetooth can ask for a speed level or a session length. 
 Bluetooth can't start the motor. Pairing has to be opened with the joystick.
 
 Build it with ESP-IDF 6.1.1: `idf.py build` in `port/esp32c2`. GitHub also builds it for every pull request.
-Bluetooth will use the NimBLE library that comes with it.
+Bluetooth uses the NimBLE library that comes with it.
 
 **Display:** 0.91 inch, 128 x 32, SSD1306. The start-up commands follow the [datasheet of such a panel](https://cdn-shop.adafruit.com/datasheets/UG-2832HSWEG02.pdf).
 The brush works the same if the display is missing or fails.
