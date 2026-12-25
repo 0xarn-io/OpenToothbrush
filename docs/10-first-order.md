@@ -5,9 +5,9 @@ What to buy first, where, and which parts are hard to find. Checked 2026-12-25 f
 ## Short answer
 
 - **First order: about €26 of parts, plus delivery from up to four shops.** It covers the seal test and the Oral-B drive on the bench. No electronics yet.
-- **Wait for one change before ordering:** the case must accept a more common bush, 3 x 6 x 5 mm. Otherwise you would buy the wrong size or a €22 pack.
+- **Ready to order.** The case and first print now use a common 3 x 6 x 5 mm bush. Print the current [first print plate](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md), not an older copy.
 - **Do not order the steel rod from Comment Fer or the O-rings from HUG Technik.** We suggested both before checking delivery. They charge about €37 and €30 to send a few cheap parts to Spain.
-- **Main saving:** a boot cut from silicone tube instead of a €58 casting kit. It needs a test first.
+- **Biggest saving still open:** the casting silicone for the boot costs €58. A boot cut from silicone tube could avoid it, but it needs a new seal design and tests.
 
 ## First order, by shop
 
@@ -17,7 +17,7 @@ What to buy first, where, and which parts are hard to find. Checked 2026-12-25 f
 |---|---:|---:|---:|
 | [O-ring 18 x 1.5 mm, NBR](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-18x1.50-nbr70) | 4 | €1.03 | €4.12 |
 | [O-ring 3 x 1 mm, NBR](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-3x1-nbr70), one spare | 2 | €1.03 | €2.06 |
-| [Bronze bush 3 x 6 x 5 mm](https://www.123rodamiento.es/accessorios/casquillos/bronce/bnz3-6-5). **Only after the case change** | 2 | €4.68 | €9.36 |
+| [Bronze bush 3 x 6 x 5 mm](https://www.123rodamiento.es/accessorios/casquillos/bronce/bnz3-6-5) | 2 | €4.68 | €9.36 |
 | [E-clip, 2.3 mm](https://www.123rodamiento.es/accessorios/anillos-seguridad/e-clip/e-clip-2.3) | 1 | €1.03 | €1.03 |
 | Parts | | | **€16.57** |
 | Delivery, as given in the shop's page data | | | €8.94 |
@@ -48,7 +48,7 @@ Ask for **stainless**. Piano wire looks the same but rusts.
 |---|---:|---:|
 | [FF-180SH-2282 motor with brass crank](https://es.aliexpress.com/item/1005006113128843.html) | 1 | €6.09 |
 
-Import charges may add about €5. The page did not let us recheck the price today. Check that the photo shows the **crank with an off-centre pin**. If you expect to build a second brush, buy two, because the crank is not a standard part.
+Import charges may add about €5. The page did not let us recheck the price today. Check that the photo shows the **crank with an off-centre pin**. If you expect to build a second brush, buy two, because the crank is not a standard part. Any FF-180 motor with a 2 mm shaft and about 6,300 rpm at 3 V also fits, but then you must have a [crank](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/mechanical/step/crank.step) made.
 
 ### What you also need
 
@@ -59,7 +59,7 @@ About 50 g of PETG, an Oral-B classic head, a caliper, and a bench supply with a
 | Part | When |
 |---|---|
 | Silicone, metal for the link and rocker | After the shaft and neck are measured and the rig has run |
-| Handle board, chips, receiver coil, charger and [debug probe](#debug-probe-for-the-handle-board) | After the leak test |
+| Handle board, chips, receiver coil, charger and [debug probe](#debug-probe-for-the-handle-board) | After the leak test. See the board's [order guide](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/electronics/handle/ORDER.md) |
 | Cell | Last |
 | Our own dock | Not now. Its main chip has no confirmed seller |
 
@@ -77,24 +77,26 @@ Nobody has tried any of these on our board. Do not let the probe power it.
 
 ## Our cost recommendation
 
-**Do these three now:**
+**Already done:** common bronze bushes instead of igus ones. That saves €12.90 on the first build.
 
-| Change | Saves on the first build | Saves per brush | Risk |
-|---|---:|---:|---|
-| **Bronze bushes, 3 x 6 x 5 mm,** instead of igus 3 x 4.5 x 3 mm | €12.90 | €0.68 at Adajusa's price | Low. They are bigger, so the shaft bore and first print plate must change |
-| **Boot from [3 x 5 mm food-grade silicone tube](https://serveiestacio.com/es/tubo-de-silicona-alimentaria.html),** €0.67 a metre | €57.41 | €0.53 | **Medium.** It may be 5 to 7 times stiffer, by our calculation, which costs battery and motor force. It needs a new clamped joint. Keep the moulded boot as the fallback |
-| **Another cell shop:** [Enerprof](https://enerprof.de/en/products/enerpower-14500-aa-3-2v-600-mah-2c-iec-button-top-nuppel), €1.99 instead of €3.60 | €1.61 | €1.61 | Low, if its datasheet and size match. Delivery to Spain is not checked |
+**Do this now:**
 
-Together they cut the first build from about €213 to **about €141**, before delivery. They do little for the value of one brush.
+| Change | Saves per brush | Risk |
+|---|---:|---|
+| Buy the cell from [Enerprof](https://enerprof.de/en/products/enerpower-14500-aa-3-2v-600-mah-2c-iec-button-top-nuppel), €1.99 instead of €3.60 | €1.61 | Low, if its datasheet and size match. Delivery to Spain is not checked |
 
-**Do these only when making about ten:**
+The first build then costs **about €199** before delivery. A brush holds about €43 of parts.
+
+**Do these when making about ten:**
 
 | Change | Saves per brush | Risk |
 |---|---:|---|
 | O-rings from [SEIN](https://www.sein.es/neum%C3%A1tica-hidr%C3%A1ulica-y-conducci%C3%B3n-de-fluidos/estanqueidad/juntas-t%C3%B3ricas/junta-t%C3%B3rica-18x1-5-28or15001800), €0.19 before VAT | €3.20 | Low. Same size and hardness. Delivery not checked |
 | TDK receiver coil instead of Würth | €3.85 | Medium. It is thicker and needs different tuning parts. First prove charging with the Würth coil |
 
-**With all five, a brush comes to about €35 with VAT, or $31 without.** That still misses the $25 goal. Leaving the €4.99 charger out of the price, for people who already own a suitable Qi pad, would bring it to about $26. We have not proved that any bought pad works with our small coil.
+**With these three, a brush comes to about €35 with VAT, or $31 without.** That still misses the $25 goal. Leaving the €4.99 charger out of the price, for people who already own a suitable Qi pad, would bring it to about $27. We have not proved that any bought pad works with our small coil.
+
+**Not settled: a boot cut from [silicone tube](https://serveiestacio.com/es/tubo-de-silicona-alimentaria.html).** It would save €57 on the first build and €0.53 per brush. It needs a new shaft seal and a clamp, and may be 5 to 7 times stiffer by our calculation. Try it on the bench rig before counting on it. If it works, the first build drops to about €141.
 
 **Do not save on** the number of O-rings, the fuse, the vent, the thermistors or a branded cell. Those protect the user.
 
@@ -111,10 +113,11 @@ Together they cut the first build from about €213 to **about €141**, before 
 | Stainless rod 3 mm | Easy | Common, but delivery can cost far more than the rod | Buy it locally |
 | E-clip 2.3 mm, DIN 6799 | Easy | Two Spanish shops | None |
 | M2 screws, 4 x 2 mm magnet | Easy | Standard | None |
-| **Bush 3 x 4.5 x 3 mm** | **Hard** | Small igus size, only found in packs of 10 or 30 | **3 x 6 x 5 mm sintered bronze.** Listed at 123Rodamiento, Adajusa and Ibinsa |
-| **Motor with crank** | **Hard** | Seen in two AliExpress listings and one on Amazon. No maker's drawing of the crank | Design the case around the plain FF-180 motor with its 2 mm shaft, which many sellers have, and a separate crank that can be made or bought |
-| **Vent patch, 8 mm** | **Hard** | No rated patch found in a small quantity | Widen the recess to take a 10 mm round patch, a size [Gergonne](https://www.gergonne.com/en/standard-products/gergovent/) makes. No small pack found there either, so use cut ePTFE sheet for prototypes |
-| **Casting silicone** | **Hard** | Easy to find, but the food-grade kit is 2 kg for one 10 g boot | The silicone tube boot above |
+| Bush 3 x 6 x 5 mm, sintered bronze | Easy | Listed at 123Rodamiento, Adajusa and Ibinsa | **Done.** It replaces an igus size sold only in packs of 10 or 30 |
+| **Motor with crank** | **Hard** | Seen in two AliExpress listings and one on Amazon. No seller found for a crank alone | **Partly solved.** The case takes any FF-180 motor with a 2 mm shaft cut to 4.4 mm, if it runs at about 6,300 rpm at 3 V |
+| **Metal crank, link and rocker** | **Hard** | Must be made. The bought motor includes a crank, so only the link and rocker are needed with it | [STEP files](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/mechanical/README.md#made-easy-to-source) are ready for a machine shop. No price yet |
+| **Vent patch, 10 mm** | **Hard** | The case now takes this more common size. The only pack found has 100 pieces | Use cut ePTFE sheet for prototypes. It has no waterproof rating |
+| **Casting silicone** | **Hard** | Easy to find, but the food-grade kit is 2 kg for one 10 g boot | None yet. The silicone tube boot is not proven |
 | 14500 LiFePO4 cell, button top | Medium | Two German shops. No Spanish shop with confirmed stock | Keep it. A flat 14500 or an ordinary 3.7 V cell is **not** a substitute |
 | 16 mm sonic motor, cartridge B | Medium | One shop checked | Look for a second seller before finishing cartridge B |
 
@@ -128,12 +131,12 @@ Stock is from the board thread's [parts file](https://github.com/0xarn-io/OpenTo
 | JST-SH connectors and 4-pin cables | Easy | Common, and sold ready-made as STEMMA QT or Qwiic cables | None |
 | DRV5053RA button sensor | Easy | Listed at LCSC, Mouser and DigiKey | None |
 | Würth receiver coil | Easy | DigiKey and RS | None |
-| HR8833 motor driver | Medium | 8,100 at LCSC. One maker | Check whether TI's DRV8833PWPR fits the same pads with the same current limit, and list it as the second source |
+| HR8833 motor driver | Easy | 8,100 at LCSC | **Second source:** TI's DRV8833PWPR (C50506), about $1.59, sold by many shops |
 | PY32F002A controller | Medium | 49,650 at LCSC. One maker | Keep. Changing it means changing the firmware |
-| CN3058E charger | Medium | 4,185 at LCSC. One maker | Keep, and list the CN3158 as an alternative once its pins are checked |
-| **R4, 0.080 ohm, 1 W, 1206** | **Hard** | 2,890 of one part. The only other one found is rated 0.25 W | Name a second 1 W part, or let the design accept the more common 0.082 ohm |
-| **IP6831 receiver** | **Hard** | Only at LCSC and its sister JLCPCB: 1,674 and 599 | Buy spares with the first board. For a later board, consider TI's BQ51013B, which costs about $3.50 more |
-| **HY2112-BB cell protection** | **Hard** | 2,250 at LCSC, no other shop found. It is for prototypes only anyway | Pick its replacement for the next board, and require two sellers |
+| CN3058E charger | Medium | 4,185 at LCSC | **Second source:** CN3158 (C559032). Same maker, and charges 2.5% slower |
+| R4, 0.080 ohm, 1 W, 1206 | Easy | 2,890 of the first choice | **Second sources:** C48579210 and C50314688. Keep the value at 0.080 ohm |
+| **IP6831 receiver** | **Hard** | Only at LCSC and its sister JLCPCB: 1,674 and 599 | No part has the same pins. Buy spares with the first board. TI's BQ51013B would need a new board layout |
+| **HY2112-BB cell protection** | **Hard** | 2,250 at LCSC. No second maker found | Buy spares. HY2112-CB is a [fallback with limits](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/electronics/README.md#second-sources). **Never fit HY2112-HB:** it trips at the charge voltage. For a brush others will use, pick a different chip with two sellers |
 | **IP6808 dock chip** | **Not available** | No confirmed seller of the right version | Use a bought charger |
 
-A rating is about buying, not quality. Shops change stock daily, so check again before ordering.
+The second sources were compared by the board work on paper, from datasheets. Nobody has tried them. A rating is about buying, not quality. Shops change stock daily, so check again before ordering.

@@ -162,7 +162,7 @@ Changes marked "brief" are already written into the [design brief](02-design-bri
 | 3 | Receiver output regulated or clamped below 6.5 V | Brief, PCB |
 | 4 | Resettable fuse, about 1.5 A hold, beside the cell contact | Brief, PCB |
 | 5 | Button-top cell only; mark polarity inside the tube | Brief, CAD |
-| 6 | Vent is required, not optional. The draft CAD already has a 2.5 mm hole and 8 mm patch; use 3 mm or more if there is room, and confirm gas can get past the cell and coil to reach it | Brief, CAD |
+| 6 | Vent is required, not optional. The draft CAD already has a 2.5 mm hole and 8 mm patch (now 3 mm and 10 mm); use 3 mm or more if there is room, and confirm gas can get past the cell and coil to reach it | Brief, CAD |
 | 7 | Shaft held by a shoulder or cross-pin, not friction | Brief, CAD |
 | 8 | Insulating film between cell and board; button magnet potted or capped | Brief, CAD |
 | 9 | Thermal cut-out in the dock | Brief, dock PCB |

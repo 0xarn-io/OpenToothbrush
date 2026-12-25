@@ -33,7 +33,7 @@ Out of scope for v1: building cartridge B, Oral-B iO, apps, wireless data, displ
                                                                  [ USB dock ]
 ```
 
-The CAD gives 157.5 mm for the tube with both ends, plus 13 mm for the head neck. The tube itself is cut to 145.5 mm. The shaft sticks out beyond that.
+The CAD gives 159.5 mm for the tube with both ends. With cartridge A it is 172.5 mm to the top of the neck and 211.5 mm to the tip of the shaft. The tube itself is cut to 145.5 mm.
 
 ## Decisions
 
