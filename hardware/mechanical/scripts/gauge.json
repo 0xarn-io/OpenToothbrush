@@ -492,8 +492,32 @@
    "command": "parameters.add",
    "params": {
     "name": "tail_cap",
-    "expression": "3 mm",
-    "comment": "Tail cap thickness"
+    "expression": "10 mm",
+    "comment": "Tail cap height; leaves room for the vent above the coil"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "vent_patch_d",
+    "expression": "8.2 mm",
+    "comment": "Recess for an adhesive waterproof membrane vent, 8 mm outside diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "vent_hole_d",
+    "expression": "2.5 mm",
+    "comment": "Hole behind the vent membrane"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "vent_recess",
+    "expression": "1.6 mm",
+    "comment": "Recess depth at the middle, so nothing rubs the membrane"
    }
   },
   {
@@ -518,6 +542,14 @@
     "name": "coil_rx_t",
     "expression": "2 mm",
     "comment": "Receiver coil with ferrite, thickness limit"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_vent",
+    "expression": "-tube_len-tail_cap/2+0.3 mm",
+    "comment": "Vent position, clear of the coil"
    }
   },
   {

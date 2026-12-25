@@ -45,9 +45,9 @@ if (!process.argv.includes("--no-sizes")) {
   check(near(box["Handle board"].min[1] - box["Cell 14500 (bought)"].max[1], 0.3), "0.3 mm between cell and board");
   const stick = box["Shaft end"].max[2] - box["Boot (silicone)"].max[2];
   check(near(stick, 22), `22 mm of shaft above the head seat, measured ${stick.toFixed(2)}`);
-  // Sum of the stack: nose 8.3 + tube 136 + cap 3.
+  // Sum of the stack: nose 8.3 + tube 136 + cap 10.
   const body = box["Cartridge"].max[2] - box["Tail plug"].min[2];
-  check(near(body, 147.3), `sealed body length 147.3 mm, measured ${body.toFixed(1)}`);
+  check(near(body, 154.3), `sealed body length 154.3 mm, measured ${body.toFixed(1)}`);
   check(["Dock", "Cartridge", "Chassis", "Tail plug", "Grip", "Mould cup"].every((n) => [0, 1, 2].every((k) => size(n, k) < 180)), "every print fits a 180 mm bed");
 }
 console.log(failed ? `${failed} FAILED` : "all passed");

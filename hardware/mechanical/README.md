@@ -45,7 +45,8 @@ The board outline and positions shared with the electronics are in
    into the cartridge, outside its O-rings.
 7. Connect the coil, push in the tail plug, and lock it with three M2 x 3 grub
    screws. They thread into the tube and press into blind dimples in the plug.
-8. Stretch the cast boot over the nose and the shaft.
+8. Stick the membrane vent into the recess in the tail cap.
+9. Stretch the cast boot over the nose and the shaft.
 
 ## Printing
 
@@ -56,7 +57,7 @@ for a Bambu X1 Carbon, strength profile, generic PETG:
 |---|---:|---:|
 | Cartridge, nose down | 1 h 09 | 13.3 g |
 | Chassis | 1 h 05 | 8.4 g |
-| Tail plug | 17 min | 3.5 g |
+| Tail plug | 25 min | 5.7 g |
 | Grip | 1 h 34 | 19.9 g |
 | Seal retainer | 1 min | 0.4 g |
 | Dock, with support | 1 h 10 | 28.3 g |
@@ -77,8 +78,8 @@ for a Bambu X1 Carbon, strength profile, generic PETG:
 - No unintended overlap in the handle, dock, mould or gauges.
 - The same checks pass with a 22 mm bore tube, a 3.2 mm shaft and a 45 mm motor.
 - O-rings: 1.5 mm section in a 1.2 mm gap, 20% squeeze.
-- Body length without the shaft: 147.3 mm. The brief estimated 130 mm. The metal
-  collar adds 6 mm, and the boot seat, contacts and tail take the rest.
+- Body length without the shaft: 154.3 mm. The brief estimated 130 mm. The metal
+  collar adds 6 mm and the vent 7 mm. The boot seat, contacts and tail take the rest.
 
 ## Assumed or unresolved
 
@@ -92,7 +93,7 @@ for a Bambu X1 Carbon, strength profile, generic PETG:
 | Boot shape and stiffness | Guess. Test it first |
 | Coils: 16 mm receiver, 30 mm transmitter | Limits set by the space, not by a chosen part |
 | Button magnet: 3 x 1 mm | Depends on the Hall sensor and needs a bench test |
-| **Cell gas release** | **Not designed.** There is no flat dry area for a vent patch in the tail plug. Do not charge a sealed handle until this is solved |
+| **Cell gas release** | The tail cap has a recess for an 8 mm adhesive waterproof membrane vent over a 2.5 mm hole. This equalises pressure. **Whether it can relieve a failing cell fast enough is not calculated or tested**, so never charge unattended |
 | Strength, drop, sealing, noise | Not analysed |
 
 The gap between the shaft O-ring and the boot is closed, not drained as the

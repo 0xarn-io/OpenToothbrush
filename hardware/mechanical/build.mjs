@@ -123,6 +123,10 @@ export function handle() {
   for (const [cx, cy] of [["1", "0"], ["cos(120 deg)", "sin(120 deg)"], ["cos(240 deg)", "sin(240 deg)"]])
     d.rod(T, "cut", "2.2 mm", [`(plug_d/2+1 mm)*${cx}`, `(plug_d/2+1 mm)*${cy}`, "z_screw_r"], [`-${cx}`, `-${cy}`, "0"], "dimple+1 mm");
 
+  // Pressure vent, facing away from the button.
+  d.rod(T, "cut", "vent_patch_d", [0, "-tube_od/2+vent_recess", "z_vent"], [0, -1, 0], "vent_recess+1 mm")
+    .rod(T, "cut", "vent_hole_d", [0, "-tube_od/2-1 mm", "z_vent"], [0, 1, 0], "tube_od/2-coil_rx_d/2+2 mm");
+
   // Tube: bought, only cut to length and drilled.
   const U = "Tube (bought)";
   d.ring(U, "new", "tube_od", "tube_id", "-tube_len", "0 mm")
