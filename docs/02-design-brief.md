@@ -33,7 +33,7 @@ Out of scope for v1: building cartridge B, Oral-B iO, apps, wireless data, displ
                                                                  [ USB dock ]
 ```
 
-The CAD gives 159.5 mm for the tube with both ends. With cartridge A it is 172.5 mm to the top of the neck and 211.5 mm to the tip of the shaft. The tube itself is cut to 145.5 mm.
+The CAD gives 163.3 mm for the tube with both ends. With cartridge A it is 176.3 mm to the top of the neck and about 215 mm to the tip of the shaft. The tube itself is cut to 149.3 mm.
 
 ## Decisions
 
@@ -61,10 +61,10 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 
 | Item | Starting value | Notes |
 |---|---:|---|
-| Motor | [FF-180SH-2290](10-first-order.md#4-aliexpress-the-motor), plain 2 mm shaft | Body about 20 x 15 x 32 mm, about 6,200 rpm at 3 V by a seller's figures. The crank is self-made |
-| Motor speed, no load | 6,300 rpm at 3 V | Seller's figure. About 6,700 rpm at 3.2 V by scaling, so there is margin under load |
+| Motor | [FF-180SH-2290](10-first-order.md#4-aliexpress-the-motor), plain 2 mm shaft | Body about 20 x 15 x 32 mm, about 6,200 rpm at 3 V by a seller's figures. We [make the crank](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md#make-the-crank) |
+| Motor speed, no load | about 6,200 rpm at 3 V | Seller's figure. About 6,600 rpm at 3.2 V by scaling. That is enough for normal brushing. Hard brushing needs 2.8 to 2.9 V on paper, so a low cell leaves little or no margin |
 | Motor axis to output shaft axis | 5.5 mm | Puts the shaft off-centre in the nose |
-| Crank throw `crank_r` | 1.2 mm | The crank is now self-made, so its throw is our choice. The case work is redrawing it |
+| Crank throw `crank_r` | 1.2 mm | Our own crank: an 8 mm cylinder, held by an M2 x 3 mm set screw on a filed flat |
 | Rocker arm `rocker_r` | 3.0 mm | About 2.5 times the throw gives 50 degrees. Shorter gives more |
 | Link, centre to centre | 5.5 mm | 2 mm steel pins |
 | Output shaft | 3.0 mm stainless rod | At the top of the estimated range, so the tip can be filed down to fit. It cannot be made larger |
@@ -73,8 +73,8 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 - **Why 50 degrees:** Braun reports 42 to 60 degrees **at the brush**. The angle at the handle shaft of current models is unknown, so the rocker length must stay a named parameter.
 - **Why no gears:** the usual reason for gears is a motor that is too fast. This one is slow enough. An [independent teardown](https://pallavaggarwal.in/2024/01/17/teardown-electric-toothbrush-oral-b/) of a battery Oral-B shows a 180-size motor with a narrow lever mechanism directly in front of it and no gear visible, though the housing hides part of it.
 - **Precedent:** Braun's [US5311633A](https://patents.google.com/patent/US5311633A/en) describes the same crank, link and rocker, with a gear stage before it and the crank supported at both ends.
-- **Print or buy:** print the bracket. Printed links and rockers are for the bench only. **Any brush you use needs a metal link and rocker**, because the link's hole wears and a jam could break the rocker. Buy the pins, the shaft and two plain bushes.
-- **Calculated motor current:** about 0.31 A in normal brushing and 0.64 A when pressing hard. Friction and other inputs are assumed, so [measure it on the rig](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md#3-bench-rig). The full calculation is the [drive check](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/mechanical/drive-check.md).
+- **Print or buy:** print the bracket. Printed cranks, links and rockers are for the bench only. **Any brush you use needs them in metal**, for example a brass crank with a steel pin, because the link's hole wears and a jam could break the rocker. Buy the pins, the shaft and two plain bushes.
+- **Calculated motor current:** about 0.26 A in normal brushing and 0.58 A when pressing hard. Friction and other inputs are assumed, so [measure it on the rig](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md#3-bench-rig). The full calculation is the [drive check](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/mechanical/drive-check.md).
 - **Main weakness:** the crank hangs on the end of the motor shaft, so the motor's own bearing takes the side load. If it wears or rattles, add an outer support for the crank pin.
 - **Fallbacks, in order:** a gear stage of about 2:1 with a separate crank spindle, as in the patent; or, for a first test only, the drive unit from a dead Oral-B handle, as [ArsonBrush](https://github.com/Smartlinuxcoder/arsonbrush) does.
 - **Rejected:** ready-made N20 gearmotors, because every one we found is far too slow; the 3 V FK-180SH-3240, because it draws 1.5 A at its rated load.
