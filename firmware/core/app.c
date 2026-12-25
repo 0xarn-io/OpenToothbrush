@@ -202,7 +202,8 @@ void app_step(app_t *a, const in_t *in, out_t *out)
     read_sensors(a, in);
     debounce(&a->dock, in->dock, CFG_DOCK_MS);
     bool pressed = debounce(&a->button, in->button, a->state == ST_RUN ? CFG_BTN_RUN_MS : CFG_BTN_MS)
-                   && a->button.state;
+                   && a->button.state && !in->hold_off;
+    if (in->hold_off) a->start_req = false;
 
     if (a->dock.state && (a->state == ST_BOOT || a->state == ST_IDLE || a->state == ST_RUN)
         && a->wake != WAKE_WATCHDOG) {
@@ -245,7 +246,7 @@ void app_step(app_t *a, const in_t *in, out_t *out)
         a->wake = WAKE_BUTTON;
         fault_t f = run_check(a, in);
         if (f) { fail(a, f); break; }
-        if (pressed || a->t >= a->session_ms) { enter(a, ST_IDLE); break; }
+        if (pressed || in->hold_off || a->t >= a->session_ms) { enter(a, ST_IDLE); break; }
         drive(a, in, &out->drive);
         out->led_red = a->pressing || (a->low_batt && a->t % 1000u < 500u);
         out->led_green = !out->led_red;

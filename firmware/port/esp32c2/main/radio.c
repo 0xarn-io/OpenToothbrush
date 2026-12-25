@@ -1,5 +1,5 @@
 /* Reading needs a paired phone. Pairing only works after the user has opened it with the
- * joystick, and needs the code shown on the display. */
+ * touch pads, and needs the code shown on the display. */
 #include "radio.h"
 #include "esp_bt.h"
 #include "esp_log.h"

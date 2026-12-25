@@ -4,11 +4,11 @@
 #include "driver/gpio.h"
 
 #define PIN_CURRENT    GPIO_NUM_0  /* 0.08 ohm shunt behind 1k and 100 nF */
-/* GPIO1 is free. The display module has no reset line. */
+#define PIN_TOUCH_RESET_N GPIO_NUM_1 /* 10k to 3.3 V */
 #define PIN_ID         GPIO_NUM_2
 #define PIN_CELL       GPIO_NUM_3  /* half the cell voltage */
 #define PIN_DOCK_N     GPIO_NUM_4  /* low: on the dock */
-#define PIN_JOY_N      GPIO_NUM_5  /* low: the joystick sensor wants attention */
+#define PIN_TOUCH_N    GPIO_NUM_5  /* low: a touch began or ended. 10k to 3.3 V */
 #define PIN_IN1        GPIO_NUM_6
 #define PIN_IN2        GPIO_NUM_7
 #define PIN_SDA        GPIO_NUM_8

@@ -8,7 +8,7 @@
 
 #define ADDRESS  0x3C
 #define I2C_MS   10
-#define CHUNK    64      /* 1.6 ms on the bus, so the joystick never waits long */
+#define CHUNK    64      /* 1.6 ms on the bus, so the touch chip never waits long */
 #define CHUNKS   (SCREEN_BYTES / CHUNK)
 #define PANEL_W  SCREEN_H /* the panel lies on its side, see screen.h */
 #define RETRY_MS 1000
@@ -30,6 +30,7 @@ static const uint8_t turn_on[] = { COMMAND, 0xAF };
 /* Also stops the charge pump, which would drain the cell. */
 static const uint8_t turn_off[] = { COMMAND, 0xAE, 0x8D, 0x10 };
 
+static i2c_master_bus_handle_t the_bus;
 static i2c_master_dev_handle_t dev;
 static TaskHandle_t task;
 static SemaphoreHandle_t went_off;
@@ -55,6 +56,7 @@ static bool start(void)
         if (send(turn_off, sizeof turn_off)) return true;
         vTaskDelay(pdMS_TO_TICKS(10));
     }
+    i2c_master_bus_reset(the_bus); /* in case something holds it */
     return false;
 }
 
@@ -113,6 +115,7 @@ void display_init(i2c_master_bus_handle_t bus)
     i2c_device_config_t d = {
         .dev_addr_length = I2C_ADDR_BIT_LEN_7, .device_address = ADDRESS, .scl_speed_hz = 400000,
     };
+    the_bus = bus;
     ESP_ERROR_CHECK(i2c_master_bus_add_device(bus, &d, &dev));
     went_off = xSemaphoreCreateBinary();
     assert(went_off);

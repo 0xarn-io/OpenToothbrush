@@ -1,11 +1,12 @@
 /* ESP8684H4X (ESP32-C2) version. NOT YET RUN ON HARDWARE.
  *
  * One task runs core/ every millisecond, as on the simple board. Between uses the chip
- * is in light sleep: it keeps its memory, and the joystick sensor or the dock wakes it.
+ * is in light sleep: it keeps its memory, and a touch or the dock wakes it.
  * Deep sleep forgets everything and starts through app_main() again. */
 #include "analog.h"
 #include "app.h"
 #include "board.h"
+#include "bus.h"
 #include "config.h"
 #include "display.h"
 #include "esp_check.h"
@@ -21,18 +22,22 @@
 #include "radio.h"
 #include "readings.h"
 #include "sense.h"
-#include "sensor.h"
 #include "store.h"
+#include "temperature.h"
+#include "touchpad.h"
 #include "ui.h"
 
 #define WATCHDOG_MS 500
-#define PRESS_MS    (CFG_BTN_MS + 15u) /* a press that woke the chip counts for at least this long */
-#define BLIND_SLEEP_US 1000000         /* sensor not answering: look again every second */
+#define PRESS_MS    (CFG_BTN_MS + 15u) /* core/ expects a button, so a start is a press this long */
 
-#define CELL_CHECK_US (3600ull * 1000000u) /* asleep, look at the cell once an hour */
+#define MINUTE_US (60ull * 1000000u)  /* asleep, look at the touch chip once a minute */
+#define CELL_CHECK 60                /* and at the cell once an hour */
+#define DEEP_CHECK_US (30 * MINUTE_US) /* each look costs a whole start here */
 
 static const char *TAG = "control";
 static settings_t settings;
+static bool locked; /* travel lock */
+static touch_t touch;
 static bool unsaved, new_calibration;
 static coach_t coach;
 static link_t phone_link;
@@ -73,11 +78,10 @@ static void pins_init(void)
     gpio_set_level(PIN_CHG_OFF, 0);
     gpio_config_t out = { .pin_bit_mask = BIT64(PIN_CHG_OFF), .mode = GPIO_MODE_OUTPUT };
     ESP_ERROR_CHECK(gpio_config(&out));
-    gpio_config_t in = { .pin_bit_mask = BIT64(PIN_DOCK_N) | BIT64(PIN_JOY_N), .mode = GPIO_MODE_INPUT };
+    gpio_config_t in = { .pin_bit_mask = BIT64(PIN_DOCK_N), .mode = GPIO_MODE_INPUT };
     ESP_ERROR_CHECK(gpio_config(&in));
     /* Without this, pins let go in light sleep, and the charger would switch on. */
-    static const gpio_num_t keep[] = { PIN_DOCK_N, PIN_JOY_N, PIN_IN1, PIN_IN2,
-                                       PIN_AWAKE, PIN_CHG_OFF };
+    static const gpio_num_t keep[] = { PIN_DOCK_N, PIN_IN1, PIN_IN2, PIN_AWAKE, PIN_CHG_OFF };
     for (unsigned i = 0; i < sizeof keep / sizeof keep[0]; i++)
         ESP_ERROR_CHECK(gpio_sleep_sel_dis(keep[i]));
 }
@@ -88,46 +92,44 @@ static void deep_sleep(void)
 {
     ESP_ERROR_CHECK(esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_ALL));
     ESP_ERROR_CHECK(esp_sleep_enable_gpio_wakeup_on_hp_periph_powerdown(
-        BIT64(PIN_DOCK_N) | BIT64(PIN_JOY_N), ESP_GPIO_WAKEUP_GPIO_LOW));
+        BIT64(PIN_DOCK_N) | BIT64(PIN_TOUCH_N), ESP_GPIO_WAKEUP_GPIO_LOW));
+    ESP_ERROR_CHECK(esp_sleep_enable_timer_wakeup(DEEP_CHECK_US));
     esp_deep_sleep_start(); /* wakes at once if a pin is low already */
 }
 
 /* Returns when the user or the dock wants something. */
-static wake_t sleep_until_wanted(bool *press)
+static wake_t sleep_until_wanted(void)
 {
     display_sleep();
     light_sleep();
     gauge_sleep();
-    bool was_docked = docked(), can_wake = sensor_sleep();
+    temperature_sleep();
     motor_asleep();
+    bool was_docked = docked();
+    uint16_t cell_mv = rest_mv;
     /* On the dock, charging stays off while nobody is watching. */
     gpio_set_level(PIN_CHG_OFF, was_docked);
     watchdog_stop();
-
+    touchpad_sleep();
     ESP_ERROR_CHECK(gpio_wakeup_enable(PIN_DOCK_N, was_docked ? GPIO_INTR_HIGH_LEVEL : GPIO_INTR_LOW_LEVEL));
-    if (can_wake) ESP_ERROR_CHECK(gpio_wakeup_enable(PIN_JOY_N, GPIO_INTR_LOW_LEVEL));
-    else gpio_wakeup_disable(PIN_JOY_N);
     ESP_ERROR_CHECK(esp_sleep_enable_gpio_wakeup());
 
-    if (can_wake && settings_deep_sleep(&settings, was_docked, rest_mv)) deep_sleep();
-    while (docked() == was_docked && !(can_wake && !gpio_get_level(PIN_JOY_N))) {
-        if (!can_wake) {
-            esp_sleep_enable_timer_wakeup(BLIND_SLEEP_US);
-            esp_light_sleep_start();
-            esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_TIMER);
-            if (sensor_answers()) break; /* wake up fully, to learn its resting level */
-        } else {
-            /* Refused if a wake-up is already waiting; the loop condition sees it. */
-            if (!was_docked) esp_sleep_enable_timer_wakeup(CELL_CHECK_US);
-            esp_light_sleep_start();
-            if (was_docked) continue;
-            esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_TIMER);
-            if (settings_deep_sleep(&settings, docked(), analog_cell_mv())
-                && gpio_get_level(PIN_JOY_N)) deep_sleep();
-        }
+    uint32_t minutes = 0;
+    while (!touchpad_wanted() && docked() == was_docked) {
+        if (touchpad_armed() && ((locked && !was_docked) || settings_deep_sleep(&settings, was_docked, cell_mv)))
+            deep_sleep();
+        esp_sleep_enable_timer_wakeup(MINUTE_US);
+        esp_light_sleep_start(); /* refused if something changed just now; the loop sees it */
+        esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_TIMER);
+        if (!(esp_sleep_get_wakeup_causes() & BIT(ESP_SLEEP_WAKEUP_TIMER))) continue;
+        touchpad_check();
+        if (!was_docked && ++minutes % CELL_CHECK == 0) cell_mv = analog_cell_mv();
     }
     bool dock_changed = docked() != was_docked;
-    *press = sensor_wake();
+    touchpad_wake();
+    if (dock_changed && !was_docked) touchpad_restart(); /* a way out if it hangs */
+    touch_init(&touch, false);
+    temperature_wake();
     gauge_wake();
     light_wake();
     watchdog_start();
@@ -161,7 +163,7 @@ static void phone(const app_t *app, const ui_t *ui)
 }
 
 /* From waking up until there is nothing left to do. The display can stay on after core/
- * has finished. False: a press or the dock came in that time, so start again at once. */
+ * has finished. False: a start or the dock came in that time, so start again at once. */
 static bool run(wake_t *wake, bool *press)
 {
     static app_t app;
@@ -170,9 +172,10 @@ static bool run(wake_t *wake, bool *press)
     charge_watch_t charge = { 0 };
     in_t in = { 0 };
     out_t out = { 0 };
-    bool seen = false, was_pressed = false, dock_at_sleep = false;
+    bool dock_at_sleep = false;
+    uint32_t press_ms = *press ? PRESS_MS : 0;
 
-    ui_init(&ui);
+    ui_init(&ui, locked);
     radio_set_pairing(PAIR_NONE); /* forget how the last try ended */
     app_init(&app, *wake);
     settings_apply(&settings, &app);
@@ -180,15 +183,20 @@ static bool run(wake_t *wake, bool *press)
     for (uint32_t ms = 0;; ms++) {
         ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
 
-        sensor_t s;
-        sensor_read(&s);
-        seen |= s.ok;
         in.adc_ok = in.i_fresh = analog_read(&r);
-        in.adc_ready = analog_ready() && seen;
+        in.adc_ready = analog_ready();
+        touch_sample_t t;
+        bool is_new = touchpad_read(&t);
+        touch_update(&touch, is_new ? &t : NULL, app.state == ST_RUN);
+        if (touch.restart) touchpad_restart();
+        bool start = touch.start && !ui.locked;
+        if (start) press_ms = PRESS_MS;
         in.guard_trip = motor_guard_tripped();
         in.dock = docked();
-        in.button = s.pressed || (*press && ms < PRESS_MS);
-        r.temp_c = s.temp_c;
+        in.button = press_ms > 0;
+        if (press_ms) press_ms--;
+        in.hold_off = touch.stop || ui.locked;
+        r.temp_c = temperature_read();
         readings_to_inputs(&r, &in);
         charge_watch(&charge, in.dock, out.charge_inhibit, r.cell_mv);
         in.chg_done = in.dock && charge.done;
@@ -202,15 +210,20 @@ static bool run(wake_t *wake, bool *press)
 
         gauge_t g;
         gauge_read(&g);
-        new_calibration |= coach_step(&coach, &app, &settings, &g, s.moved);
+        new_calibration |= coach_step(&coach, &app, &settings, &g, touch.active);
         light_show(coach_light(coach.state, ms));
 
-        ui_in_t u = { .dir = sensor_direction(), .moved = s.moved, .full = in.chg_done };
+        ui_in_t u = { .dir = touch.dir, .moved = touch.active, .full = in.chg_done };
         u.pair = radio_pairing(&u.code);
         u.gauge = coach_gauge_ok(&coach);
         u.coach = coach.state;
         u.cal = coach.step;
+        u.touch = touch.state;
         unsaved |= ui_step(&ui, &app, &settings, &u);
+        if (ui.locked != locked) {
+            locked = ui.locked;
+            store_save_lock(locked);
+        }
         if (ui.end_cal) coach_cal_cancel(&coach);
         if (ui.ask_cal) coach_cal_push(&coach);
         phone(&app, &ui);
@@ -225,7 +238,7 @@ static bool run(wake_t *wake, bool *press)
         }
         if (!out.sleep) {
             dock_at_sleep = in.dock;
-        } else if (s.pressed && !was_pressed) {
+        } else if (press_ms) { /* also if core/ fell asleep in the middle of it */
             *wake = WAKE_BUTTON;
             *press = true;
             return false;
@@ -233,11 +246,10 @@ static bool run(wake_t *wake, bool *press)
             *wake = WAKE_DOCK;
             *press = false;
             return false;
-        } else if (!s.moved && !ui.view.on && radio_is_off()) {
+        } else if (!touch.active && !ui.view.on && radio_is_off() && touchpad_settled()) {
             rest_mv = app.batt_mv;
             return true;
         }
-        was_pressed = s.pressed;
     }
 }
 
@@ -245,20 +257,29 @@ static void control(void *arg)
 {
     (void)arg;
     wake_t wake = reset_reason();
-    bool press;
+    bool press = false, deep = esp_reset_reason() == ESP_RST_DEEPSLEEP;
     store_load(&settings);
+    locked = store_load_lock();
     store_load_record(&record);
     calibration_t c;
     store_load_calibration(&c);
     coach_init(&coach, &c);
     radio_init();
     analog_init();
-    i2c_master_bus_handle_t bus = sensor_init(esp_reset_reason() == ESP_RST_DEEPSLEEP, &press);
+    temperature_init();
+    i2c_master_bus_handle_t bus = bus_init();
+    touchpad_init(bus, deep);
+    touch_init(&touch, !deep);
     display_init(bus);
     gauge_init(bus);
     motor_init(xTaskGetCurrentTaskHandle());
+    /* Only time for a look at the touch chip? Then stay dark. */
+    bool look = deep && !(esp_sleep_get_wakeup_causes() & BIT(ESP_SLEEP_WAKEUP_GPIO)) && !docked();
+    for (int ms = 0; look && ms < 3000 && !touchpad_settled(); ms += 10) vTaskDelay(pdMS_TO_TICKS(10));
+    if (look) rest_mv = analog_cell_mv();
     watchdog_start();
     motor_awake();
+    if (look) wake = sleep_until_wanted();
     for (;;) {
         if (!run(&wake, &press)) {
             /* A new start resets the guard, as waking up does. */
@@ -266,8 +287,9 @@ static void control(void *arg)
             motor_awake();
             continue;
         }
-        wake = sleep_until_wanted(&press);
-        ESP_LOGI(TAG, "awake: %s", wake == WAKE_DOCK ? "dock" : press ? "press" : "joystick");
+        wake = sleep_until_wanted();
+        press = false;
+        ESP_LOGI(TAG, "awake: %s", wake == WAKE_DOCK ? "dock" : "touch");
     }
 }
 

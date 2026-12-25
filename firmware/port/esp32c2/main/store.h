@@ -10,4 +10,9 @@ void store_load_record(record_t *r);   /* after store_load(). Empty if none is s
 void store_save_record(const record_t *r);
 void store_load_calibration(calibration_t *c); /* not valid if none is stored */
 void store_save_calibration(const calibration_t *c);
+typedef struct { uint8_t version; } touch_store_t; /* which settings the touch chip holds */
+void store_load_touch(touch_store_t *t);
+void store_save_touch(const touch_store_t *t);
+bool store_load_lock(void);            /* the travel lock */
+void store_save_lock(bool on);
 #endif

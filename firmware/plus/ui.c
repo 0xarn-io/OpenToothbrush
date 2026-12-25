@@ -4,14 +4,17 @@
 #include <string.h>
 
 #define NOTE_MS 1500u
+#define LOCKING_MS 2000u /* how long the screen says that it is locked now */
+#define UNLOCK_MS 3000u
 #define CAL_PATIENCE_MS 60000u /* for finding the kitchen scale */
 
-enum { PAIR_PHONE = SET_COUNT, CALIBRATE }; /* actions, not settings */
+enum { PAIR_PHONE = SET_COUNT, TRAVEL_LOCK, CALIBRATE }; /* actions, not settings */
 /* The last ones are only there with a strain gauge. */
-static const uint8_t menu[] = { SET_SPEED, SET_SESSION, SET_SCREEN, SET_BLUETOOTH, PAIR_PHONE, SET_DEEP_SLEEP, SET_LIGHT,
+static const uint8_t menu[] = { SET_SPEED, SET_SESSION, SET_SCREEN, SET_BLUETOOTH, PAIR_PHONE, TRAVEL_LOCK, SET_DEEP_SLEEP, SET_LIGHT,
                                 SET_LEAST, SET_MOST, CALIBRATE };
 #define GAUGE_ITEMS 3
 #define PAIR_TITLE "Pair phone"
+#define LOCK_TITLE "Travel lock"
 #define CAL_TITLE "Set gauge"
 #define MENU_COUNT ((int)sizeof menu)
 
@@ -37,7 +40,7 @@ uint8_t ui_bars(uint16_t mv)
     return n;
 }
 
-void ui_init(ui_t *ui) { *ui = (ui_t){ .before = ST_BOOT }; }
+void ui_init(ui_t *ui, bool locked) { *ui = (ui_t){ .before = ST_BOOT, .locked = locked }; }
 
 static void put(char *to, const char *text) { snprintf(to, 17, "%s", text); }
 static void put_time(char *to, uint32_t ms)
@@ -46,11 +49,11 @@ static void put_time(char *to, uint32_t ms)
     snprintf(to, 17, "%u:%02u", s / 60u, s % 60u);
 }
 
-static bool user(ui_t *ui, app_t *a, settings_t *s, joy_dir_t dir)
+static bool user(ui_t *ui, app_t *a, settings_t *s, direction_t dir)
 {
-    if (dir == JOY_NONE) return false;
-    int step = dir == JOY_UP || dir == JOY_RIGHT ? 1 : -1;
-    bool vertical = dir == JOY_UP || dir == JOY_DOWN, changed = false;
+    if (dir == DIR_NONE) return false;
+    int step = dir == DIR_UP || dir == DIR_RIGHT ? 1 : -1;
+    bool vertical = dir == DIR_UP || dir == DIR_DOWN, changed = false;
 
     if (a->state == ST_RUN) {
         if (!vertical) return false;
@@ -60,10 +63,13 @@ static bool user(ui_t *ui, app_t *a, settings_t *s, joy_dir_t dir)
         ui->menu = true;       /* the first movement only opens it */
         ui->item = 0;
     } else if (vertical && menu[ui->item] == PAIR_PHONE) {
-        ui->ask_pair = dir == JOY_UP && settings_value(s, SET_BLUETOOTH) != BT_OFF;
+        ui->ask_pair = dir == DIR_UP && settings_value(s, SET_BLUETOOTH) != BT_OFF;
+    } else if (vertical && menu[ui->item] == TRAVEL_LOCK) {
+        ui->locked = dir == DIR_UP;
+        ui->note_ms = LOCKING_MS;
     } else if (vertical && menu[ui->item] == CALIBRATE) {
-        ui->ask_cal = dir == JOY_UP;
-        ui->end_cal = dir == JOY_DOWN;
+        ui->ask_cal = dir == DIR_UP;
+        ui->end_cal = dir == DIR_DOWN;
     } else if (vertical) {
         changed = settings_step(s, menu[ui->item], step);
     } else {
@@ -84,7 +90,7 @@ static void show_pairing(view_t *v, const settings_t *s, const ui_in_t *in)
         break;
     case PAIR_DONE: put(v->main, "Paired"); break;
     case PAIR_FAILED: put(v->main, "Failed"); break;
-    default: put(v->main, settings_value(s, SET_BLUETOOTH) == BT_OFF ? "Blue tooth off" : "Push up"); break;
+    default: put(v->main, settings_value(s, SET_BLUETOOTH) == BT_OFF ? "Blue tooth off" : "Swipe up"); break;
     }
 }
 
@@ -92,19 +98,20 @@ static void show_calibration(view_t *v, const ui_in_t *in)
 {
     put(v->title, CAL_TITLE);
     switch (in->cal) {
-    case CAL_ZERO: put(v->title, "Don't touch"); put(v->main, "Push up"); break;
-    case CAL_LOAD: put(v->title, "Press 200 g"); put(v->main, "Push up"); break;
+    case CAL_ZERO: put(v->title, "Don't touch"); put(v->main, "Swipe up"); break;
+    case CAL_LOAD: put(v->title, "Press 200 g"); put(v->main, "Swipe up"); break;
     case CAL_ZERO_BUSY: case CAL_LOAD_BUSY: put(v->title, "Hold still"); put(v->main, "Wait"); break;
-    case CAL_AIR: put(v->title, "Hold in air"); put(v->main, "Press start"); break;
+    case CAL_AIR: put(v->title, "Hold in air"); put(v->main, "Double tap"); break;
     case CAL_DONE: put(v->main, "Done"); break;
     case CAL_FAILED: put(v->main, "Failed"); break;
-    default: put(v->main, "Push up"); break;
+    default: put(v->main, "Swipe up"); break;
     }
 }
 
 /* While brushing. In words too, because not everybody can tell the light's colours apart. */
 static const char *advice(const ui_t *ui, const app_t *a, const ui_in_t *in)
 {
+    if (in->touch == TOUCH_LIFT) return "Lift thumb";
     if (ui->note_ms) return "Speed";
     if (in->cal == CAL_AIR) return "Hold in air";
     if (in->cal == CAL_DONE) return "Gauge is set";
@@ -125,6 +132,7 @@ static void show(ui_t *ui, const app_t *a, const settings_t *s, const ui_in_t *i
     v->items = ui->menu ? ui->items : 0;
     if (ui->menu && menu[ui->item] == PAIR_PHONE) { show_pairing(v, s, in); return; }
     if (ui->menu && menu[ui->item] == CALIBRATE) { show_calibration(v, in); return; }
+    if (ui->menu && menu[ui->item] == TRAVEL_LOCK) { put(v->title, LOCK_TITLE); put(v->main, "Swipe up"); return; }
     if (ui->menu) {
         const setting_def_t *d = &setting_defs[menu[ui->item]];
         put(v->title, d->name);
@@ -140,12 +148,18 @@ static void show(ui_t *ui, const app_t *a, const settings_t *s, const ui_in_t *i
         break;
     case ST_CHARGE:
         /* The voltage says little during a charge, so no level is shown. */
-        put(v->title, a->charge_hold && !full ? "Too hot or cold" : "On the dock");
+        put(v->title, a->charge_hold && !full ? "Too hot or cold" : "Charge pad");
         put(v->main, full ? "Full" : a->charge_hold ? "Wait" : "Not full yet");
         v->bars = full ? BARS : NO_BATTERY;
         break;
     default:
-        if (ui->fault) {
+        if (in->touch == TOUCH_LOST) {
+            put(v->title, "Touch");
+            put(v->main, "Not working");
+        } else if (in->touch == TOUCH_LIFT) {
+            put(v->title, "Ended");
+            put(v->main, "Lift thumb");
+        } else if (ui->fault) {
             snprintf(v->title, sizeof v->title, "Error %u", (unsigned)ui->fault % 100u);
             put(v->main, fault_text[ui->fault]);
         } else if (ui->last_run_ms) {
@@ -153,17 +167,46 @@ static void show(ui_t *ui, const app_t *a, const settings_t *s, const ui_in_t *i
             put_time(v->main, ui->last_run_ms + 500u);
         } else {
             put(v->title, a->low_batt || ui->bars == 0 ? "Charge soon" : "Hello");
-            put(v->main, "Ready");
+            put(v->main, "Double tap");
         }
     }
+}
+
+/* Dark, so that touches in a bag use little. True: still locked. */
+static bool locked(ui_t *ui, const app_t *a, direction_t dir)
+{
+    if (a->state == ST_CHARGE || (dir == DIR_LEFT && ui->unlock_ms)) {
+        ui_init(ui, false);
+        return false;
+    }
+    if (dir) ui->unlock_ms = dir == DIR_RIGHT ? UNLOCK_MS : 0;
+    else if (ui->unlock_ms) ui->unlock_ms--;
+    if (dir) ui->note_ms = 0;
+    else if (ui->note_ms) ui->note_ms--;
+    ui->view = (view_t){ .on = ui->unlock_ms || ui->note_ms, .bars = NO_BATTERY };
+    put(ui->view.title, ui->unlock_ms ? "Locked" : LOCK_TITLE);
+    put(ui->view.main, ui->unlock_ms ? "Swipe left" : "On");
+    ui->before = a->state;
+    return true;
 }
 
 bool ui_step(ui_t *ui, app_t *a, settings_t *s, const ui_in_t *in)
 {
     ui->ask_pair = ui->ask_cal = ui->end_cal = false;
+    direction_t dir = in->dir;
+    if (ui->locked) {
+        if (locked(ui, a, dir)) return false;
+        dir = DIR_NONE;
+    }
     ui->items = (uint8_t)(in->gauge ? MENU_COUNT : MENU_COUNT - GAUGE_ITEMS);
     if (ui->item >= ui->items) ui->item = 0;
-    bool changed = user(ui, a, s, in->dir);
+    bool changed = user(ui, a, s, dir);
+    if (ui->locked) {
+        ui->menu = false;
+        ui->end_cal = in->cal != CAL_OFF;
+        locked(ui, a, DIR_NONE);
+        return changed;
+    }
     bool new_state = a->state != ui->before;
 
     if (a->state == ST_FAULT) ui->fault = a->fault;
@@ -241,7 +284,7 @@ void ui_draw(const view_t *v, screen_t *s)
     else digits(s, y, v->main);
     if (v->menu) {
         for (int i = 0; i < v->items; i++) /* which of the settings this is */
-            screen_fill(s, i * 3 + 1, i == v->item ? 124 : 126, 2, i == v->item ? 4 : 1);
+            screen_fill(s, i * 3, i == v->item ? 124 : 126, 2, i == v->item ? 4 : 1);
     } else if (v->progress) {
         screen_fill(s, 0, 125, SCREEN_W * v->progress / 100, 3);
     }

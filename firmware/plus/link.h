@@ -30,7 +30,7 @@ typedef struct {
 
 /* Every ms, after app_step(). True: the record changed and should be saved. */
 bool link_step(link_t *l, const app_t *a, record_t *r);
-void link_pair(link_t *l);      /* the user asked for it with the joystick */
+void link_pair(link_t *l);      /* the user asked for it by touch */
 void link_paired(link_t *l);    /* done: leaves the radio on as after brushing */
 radio_t link_radio(const link_t *l, const app_t *a, const settings_t *s);
 

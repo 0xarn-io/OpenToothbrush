@@ -1,13 +1,13 @@
-/* What the display shows, and what the joystick does besides pressing.
+/* What the display shows, and what swipes do.
  *
- * Pressing always starts or stops brushing, whatever is on the display. Up and down
- * change the speed while brushing. With the motor off, the joystick opens the menu:
+ * Two taps start brushing and one stops it, whatever is on the display. Up and down
+ * change the speed while brushing. With the motor off, they open the menu:
  * left and right choose a setting, up and down change it. */
 #ifndef UI_H
 #define UI_H
 #include "app.h"
 #include "coach.h"
-#include "joystick.h"
+#include "touch.h"
 #include "screen.h"
 #include "settings.h"
 
@@ -25,14 +25,15 @@ typedef struct {
 typedef enum { PAIR_NONE, PAIR_WAITING, PAIR_CODE, PAIR_DONE, PAIR_FAILED } pair_t;
 
 typedef struct {
-    joy_dir_t dir;
-    bool moved;       /* joystick away from rest */
+    direction_t dir;
+    bool moved;       /* the pads are touched */
     bool full;        /* charging has finished */
     pair_t pair;
     uint32_t code;    /* PAIR_CODE: to be typed on the phone */
     bool gauge;       /* there is a working strain gauge */
     coach_state_t coach;
     cal_step_t cal;
+    touch_state_t touch;
 } ui_in_t;
 
 #define BARS 4
@@ -50,11 +51,13 @@ typedef struct {
     bool ask_cal, end_cal; /* the same for calibrating: go on, or give up */
     uint8_t items;        /* how many the menu has now */
     uint8_t bars;
+    bool locked;          /* travel lock: swipe right, then left, or put it on a charging pad */
+    uint32_t unlock_ms;   /* left for the second swipe */
     fault_t fault;        /* the last one, until the next start or charge */
 } ui_t;
 
-void ui_init(ui_t *ui);
-/* Every ms, after app_step(). True: a setting changed. */
+void ui_init(ui_t *ui, bool locked);
+/* Every ms, after app_step(). True: a setting changed. While `locked`, don't start the motor. */
 bool ui_step(ui_t *ui, app_t *a, settings_t *s, const ui_in_t *in);
 void ui_draw(const view_t *v, screen_t *s);
 uint8_t ui_bars(uint16_t rest_mv);

@@ -14,7 +14,7 @@
 #define AIR_PERCENT    115u   /* less load than this, compared with air, is air */
 #define TOUCH_PERCENT  125u   /* and more than this is brushing */
 #define SPAN_MIN       200    /* counts. Less can't be told from noise */
-#define SETTLE_MS      700u   /* after letting go of the joystick */
+#define SETTLE_MS      700u   /* after the last touch */
 #define MEASURE_MS     1500u
 #define MEASURE_MIN_N  10u
 #define AIR_MS         3000u
