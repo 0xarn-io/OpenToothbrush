@@ -38,9 +38,11 @@ All were in stock on 2026-12-25.
 
 | Part | Qty | Total |
 |---|---:|---:|
-| [Alpha Clear Resin, 1 L](https://formlabs.com/eu/products/materials/form-studio-1/), for the Form Studio 1 | 1 | €43.56 |
+| [Tough 1500 V2, 1 L, Form Studio 1 version](https://formlabs.com/eu/products/materials/form-studio-1/), for the body | 1 | €95.59 |
+| [Alpha Clear, 1 L](https://formlabs.com/eu/products/materials/form-studio-1/), for the window and pad frame. Not agreed yet | 1 | €43.56 |
+| [Flexible 80A V2, 1 L](https://formlabs.com/eu/products/flexible-80a-resin/), for the button pad. Ask Formlabs first, because it is sold as a Form 4 bottle | 1 | €240.79 |
 
-Wait until the new body is drawn. This replaces the clear tube we listed before. [How the resins compare](05-bill-of-materials.md#resin-for-the-housing).
+Wait until the new body is drawn. **Arnau already has Tough 1500 and Alpha Black,** and Alpha Black is good for test prints. This replaces the clear tube we listed before. [How the resins compare](05-bill-of-materials.md#resin-for-the-housing).
 
 ### 3. A hardware or metal shop
 
@@ -124,7 +126,7 @@ Nobody has tried this on our board, because it does not exist yet.
 |---|---:|---|
 | Buy the cell from [Enerprof](https://enerprof.de/en/products/enerpower-14500-aa-3-2v-600-mah-2c-iec-button-top-nuppel), €1.99 instead of €3.60 | €1.61 | Low, if its datasheet and size match. Delivery to Spain is not checked |
 
-The first build then costs **about €519** before delivery, or **about €462** if the silicone tube replaces the casting kit. That includes €284 for two full litres of resin, one clear and one flexible. A brush holds about €64 of parts.
+The first build then costs **about €614** before delivery, or **about €557** if the silicone tube replaces the casting kit. That includes €380 for three full litres of resin: tough, clear and flexible. A brush holds about €69 of parts.
 
 **Do these when making about ten:**
 
@@ -133,7 +135,7 @@ The first build then costs **about €519** before delivery, or **about €462**
 | O-rings from [SEIN](https://www.sein.es/neum%C3%A1tica-hidr%C3%A1ulica-y-conducci%C3%B3n-de-fluidos/estanqueidad/juntas-t%C3%B3ricas/junta-t%C3%B3rica-18x1-5-28or15001800), €0.19 before VAT | €3.20 | Low. Same size and hardness. Delivery not checked |
 | TDK receiver coil instead of Würth | €3.85 | Medium. It is thicker and needs different tuning parts. First prove charging with the Würth coil |
 
-**With these three, a brush comes to about €56 with VAT, or $49 without.** That still misses the $25 goal. Leaving the €4.99 charger out of the price, for people who already own a suitable Qi pad, would bring it to about $45. We have not proved that any bought pad works with our small coil.
+**With these three, a brush comes to about €61 with VAT, or $54 without.** That still misses the $25 goal. Leaving the €4.99 charger out of the price, for people who already own a suitable Qi pad, would bring it to about $49. We have not proved that any bought pad works with our small coil.
 
 **Planned, not proven: a boot cut from [silicone tube](https://serveiestacio.com/es/tubo-de-silicona-alimentaria.html).** It saves €57 on the first build and €0.53 per brush, and nobody has to cast silicone at home. The case work now calculates that it twists about as easily as the cast boot. Earlier we said 5 to 7 times stiffer. It needs a new neck and a test in water.
 

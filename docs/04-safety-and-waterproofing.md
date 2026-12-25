@@ -91,8 +91,8 @@ Do the loose thermistor test in [stage 4](#stage-4-real-cell). Until it has pass
 | Joystick, older handle | None through the wall. The nub moves outside the housing, and a sensor reads its magnet through it | Water gets behind the nub, so rinse it. Look for mould and rust |
 | Display | None through the wall. It sits inside the clear housing | Damp or fog under the window means a leak: stop using it |
 | Longer handle, about 12 mm more than the first design | More length to bend or crack when dropped | Repeat the drop test on the final length |
-| Printed resin housing cracks | Clear resin is much more brittle than [tough resin](05-bill-of-materials.md#resin-for-the-housing). Not tested yet | Round every inside corner; no threadlocker on the resin. Drop-test the final body, then repeat the leak test. Do not use a cracked body |
-| Printed resin housing leaks | A print flaw or a rough O-ring face | Sand the O-ring faces smooth. Test every body alone before any electronics go in |
+| Printed resin housing cracks | The body is [tough resin](05-bill-of-materials.md#resin-for-the-housing), but the clear window is more brittle. Not tested yet | Round every inside corner; no threadlocker on the resin. Drop-test the final body, then repeat the leak test. Do not use a cracked body |
+| Printed resin housing leaks | A print flaw, a rough O-ring face, or the joint around the window | Sand the O-ring faces smooth. Test every body alone before any electronics go in |
 
 At 1 m depth, water pushes on a plug with only about 3.4 N, or 6.2 N with the cooling suction added [C]. The screws hold easily; leakage is the problem, not strength.
 
