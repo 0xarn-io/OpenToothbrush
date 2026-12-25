@@ -95,7 +95,7 @@ One chip runs everything: an **ESP8684H4X** (ESP32-C2) with Bluetooth and Wi-Fi.
 | Pin | Signal | Pin | Signal |
 |---|---|---|---|
 | GPIO0 | Motor current | GPIO7 | Motor bridge IN2 |
-| GPIO1 | Cell thermistor | GPIO8 | I2C data |
+| GPIO1 | Display reset, low = reset | GPIO8 | I2C data |
 | GPIO2 | Cartridge ID | GPIO9 | I2C clock, and BOOT pad |
 | GPIO3 | Cell voltage, halved by two 1 Mohm resistors | GPIO10 | Awake, see below |
 | GPIO4 | Dock present, low = on the dock | GPIO18 | Charger off, high = off |
@@ -104,8 +104,7 @@ One chip runs everything: an **ESP8684H4X** (ESP32-C2) with Bluetooth and Wi-Fi.
 
 No pin is left over.
 
-- **GPIO10, awake.** High wakes the motor bridge, feeds the cartridge ID and thermistor resistors and
-  takes the display out of reset. A resistor holds it low while the chip starts, so the motor is
+- **GPIO10, awake.** High wakes the motor bridge and feeds the cartridge ID resistor. A resistor holds it low while the chip starts, so the motor is
   off. The dock also forces the bridge off in hardware.
 - **GPIO8 and GPIO9 must be high at a normal start.** The I2C pull-ups do that. Nothing in a cartridge may hold them low.
 - **The button always works.** There is no deep sleep. The 3.3 V supply and joystick sensor never turn
@@ -116,16 +115,22 @@ No pin is left over.
 **Battery safety does not depend on the chip.** The cell protection, the charger's own full-charge
 stop and its temperature input work without firmware. The chip can only turn the charger off.
 
+**Temperature.** The charger has its own thermistor on the cell and pauses outside about 3 to 42 C by
+itself. The chip has no thermistor. For the 50 C motor stop it reads the board temperature from the
+joystick sensor over I2C. The heat of a jammed motor comes from the motor and its bridge, not
+the cell, so the board shows it sooner. The sensor's datasheet gives no accuracy
+limit for temperature, so the stop must be checked against a thermometer.
+
 **Left out compared with the simple board:** the small controller, status light, charger state signal,
-switched sensor supply and the Hall switch.
+switched sensor supply, second cell thermistor and the Hall switch.
 
 **Standby, estimated:** about 0.2 mA, nearly all of it the ESP in light sleep (140 uA typical). The
 sensor needs about 13 uA and the voltage divider under 2 uA. The display datasheet gives no
-sleep current. Firmware should turn the panel off before GPIO10 goes low. To be measured.
+sleep current. Firmware must turn the panel off before sleeping. To be measured.
 
-**The motor pins of the plug are rated [1 A](https://www.jst-mfg.com/product/pdf/eng/eSH.pdf).** The firmware allows 1.5 A for 0.8 s at a start and 1.2 A after that,
-so both are above the rating. Normal brushing should stay below it. The 4-pin plug of the simple board has
-the same limit. To be settled with the bench rig's measured current.
+**The motor pins of the plug are rated [1 A](https://www.jst-mfg.com/product/pdf/eng/eSH.pdf)**, the
+same as on the simple board. Starts and jams pass it for under a second. More than 0.9 A
+for longer must stop the motor. JST gives no short-time rating, so check the plug's warmth on the bench rig.
 
 **Radio.** Keep Bluetooth off while the motor starts, because both load the cell. The plastic case, cell
 and charging coil will shift the antenna, so range must be measured in a closed handle.
