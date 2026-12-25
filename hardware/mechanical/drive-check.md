@@ -14,8 +14,10 @@ are fine for the bench rig and the first few hours of testing.
 - **Motor: strong enough on paper**, with little to spare when the cell is low and the user
   presses hard.
 
-Use different metals for a pin and its hole, for example a steel pin in brass. If the
-bought crank's pin is brass, make the link from steel.
+- **Crank: metal** for use, for example brass with a steel pin. The printed one holds on with a
+  screw in a plastic thread and is for the bench only.
+
+Use different metals for a pin and its hole, for example a steel pin in brass.
 
 ## Numbers
 
@@ -23,10 +25,10 @@ At 70 Hz, from [`drive-check.mjs`](drive-check.mjs):
 
 | Case | Brush force, friction | Torque at the head | Motor current | Motor voltage needed | Link force, peak |
 |---|---|---:|---:|---:|---:|
-| Light | 1.0 N, 0.1 | 0.4 mN m | 0.17 A | 2.1 V | 0.3 N |
-| Normal | 1.5 N, 0.3 | 1.9 mN m | 0.31 A | 2.3 to 2.4 V | 0.9 N |
-| Hard | 2.5 N, 0.5 | 5.4 mN m | **0.64 A** | 2.7 to 2.8 V | 2.3 N |
-| Shaft held still, 3.0 V | | | 2.0 to 2.5 A | | 25 N or more |
+| Light | 1.0 N, 0.1 | 0.4 mN m | 0.12 A | 2.1 V | 0.3 N |
+| Normal | 1.5 N, 0.3 | 1.9 mN m | 0.26 A | 2.3 to 2.4 V | 0.9 N |
+| Hard | 2.5 N, 0.5 | 5.4 mN m | **0.58 A** | 2.8 to 2.9 V | 2.3 N |
+| Shaft held still, 3.0 V | | | 1.8 to 2.0 A | | about 21 N |
 
 - The electronics notes plan for no more than about 0.6 A. Normal brushing stays well
   under it. Hard pressing may reach it.
@@ -47,9 +49,8 @@ Wear of the crank hole in the normal case, to 0.2 mm of play:
 
 | Input | Source |
 |---|---|
-| 6,300 rpm at 3 V | The motor seller |
-| No-load current 0.13 A | [A sister motor](https://www.dswbrand.com/images/electromotor/FF-180PH.htm), FF-180SH-2657, not ours. Its stall torque, 10.5 mN m at 2.4 V, is close to our 8 to 10 mN m |
-| Winding 1.2 to 1.5 ohm | Estimate from the design reviews |
+| 6,223 rpm and 0.08 A without load at 3 V | Seller of the plain FF-180SH-2290. Not measured |
+| Winding 1.5 to 1.7 ohm | From the same seller's 1.8 A when held still |
 | Brushing force 1 to 2.5 N | Oral-B warns at 2.4 N ([head interface](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/03-head-interface.md)) |
 | Friction, brush size, moving mass, boot stiffness | **Assumed** |
 | Head turns as far as the shaft does | **Assumed**; the real gearing inside a head is unknown |

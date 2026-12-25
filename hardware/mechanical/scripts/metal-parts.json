@@ -444,24 +444,48 @@
    "command": "parameters.add",
    "params": {
     "name": "motor_a_w",
-    "expression": "20.2 mm",
-    "comment": "FF-180SH motor, wide side"
+    "expression": "20.5 mm",
+    "comment": "FF-180SH motor, wide side; sellers list 20.4 to 20.5"
    }
   },
   {
    "command": "parameters.add",
    "params": {
     "name": "motor_a_t",
-    "expression": "15.3 mm",
-    "comment": "FF-180SH motor, across its flats"
+    "expression": "15.5 mm",
+    "comment": "FF-180SH motor, across its flats; sellers list 15.4 to 15.5"
    }
   },
   {
    "command": "parameters.add",
    "params": {
     "name": "motor_a_len",
-    "expression": "31.6 mm",
-    "comment": "FF-180SH motor body length"
+    "expression": "32.1 mm",
+    "comment": "FF-180SH motor body length (Weizhen WFF-180SH drawing)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_boss_d",
+    "expression": "6.15 mm",
+    "comment": "Bearing boss on both ends of the motor (same drawing)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_boss_l",
+    "expression": "1.6 mm",
+    "comment": "Height of the front boss (same drawing)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_tag_l",
+    "expression": "2.1 mm",
+    "comment": "Terminals behind the motor (same drawing)"
    }
   },
   {
@@ -469,7 +493,7 @@
    "params": {
     "name": "motor_a_slide",
     "expression": "2.5 mm",
-    "comment": "Room to push the motor back so its crank pin can enter the link; the motor shim then fills it"
+    "comment": "Room to push the motor back so its crank pin can enter the link; the two motor shims then fill it, beside the terminals"
    }
   },
   {
@@ -477,7 +501,7 @@
    "params": {
     "name": "crank_r",
     "expression": "1.2 mm",
-    "comment": "UNCONFIRMED: throw of the bought crank. Measure it, then set rocker_r"
+    "comment": "Throw of our own crank: motor axis to pin"
    }
   },
   {
@@ -508,24 +532,40 @@
    "command": "parameters.add",
    "params": {
     "name": "crank_od",
-    "expression": "6.4 mm",
-    "comment": "UNCONFIRMED: crank disc diameter"
+    "expression": "8 mm",
+    "comment": "Crank diameter; leaves 3 mm of thread for the set screw"
    }
   },
   {
    "command": "parameters.add",
    "params": {
     "name": "crank_t",
-    "expression": "2.5 mm",
-    "comment": "UNCONFIRMED: crank disc thickness"
+    "expression": "6.5 mm",
+    "comment": "Crank length: grip on the motor shaft, then the pin hole"
    }
   },
   {
    "command": "parameters.add",
    "params": {
-    "name": "crank_hub",
-    "expression": "1 mm",
-    "comment": "Extra length of a self-made crank towards the motor, for a longer grip on its shaft"
+    "name": "crank_grip",
+    "expression": "4 mm",
+    "comment": "Depth of the motor shaft hole in the crank"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_gap",
+    "expression": "1.9 mm",
+    "comment": "Motor face to crank; the motor's front boss needs 1.6 mm of it"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_shaft_a_d",
+    "expression": "2 mm",
+    "comment": "FF-180SH motor shaft"
    }
   },
   {
@@ -604,7 +644,7 @@
    "command": "parameters.add",
    "params": {
     "name": "z_motor_a",
-    "expression": "z_crank-2.6 mm",
+    "expression": "z_crank-crank_gap",
     "comment": "Motor A front face"
    }
   },
@@ -1518,6 +1558,24 @@
    "command": "solid.box",
    "params": {
     "corner": [
+     "-tube_od",
+     "-tube_od",
+     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm"
+    ],
+    "length": "(3.6 mm)-(-tube_od)",
+    "width": "(tube_od)-(-tube_od)",
+    "height": "(z_motor_a-motor_a_len-0.2 mm+1 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Motor shim"
+    ],
+    "name": "Motor shim cut 16"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
      "motor_a_t/2-0.1 mm",
      "-tube_od",
      "z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm"
@@ -1529,7 +1587,41 @@
     "targets": [
      "Motor shim"
     ],
-    "name": "Motor shim cut 16"
+    "name": "Motor shim cut 17"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "motor_a_w-0.2 mm",
+    "base": [
+     0,
+     0,
+     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm"
+    ],
+    "height": "(z_motor_a-motor_a_len-0.2 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Motor shim 2",
+    "name": "Motor shim 2 new 18"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-3.6 mm",
+     "-tube_od",
+     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm"
+    ],
+    "length": "(tube_od)-(-3.6 mm)",
+    "width": "(tube_od)-(-tube_od)",
+    "height": "(z_motor_a-motor_a_len-0.2 mm+1 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Motor shim 2"
+    ],
+    "name": "Motor shim 2 cut 19"
    }
   },
   {
@@ -1545,27 +1637,9 @@
     "height": "(z_motor_a-motor_a_len-0.2 mm+1 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm)",
     "operation": "cut",
     "targets": [
-     "Motor shim"
+     "Motor shim 2"
     ],
-    "name": "Motor shim cut 17"
-   }
-  },
-  {
-   "command": "solid.box",
-   "params": {
-    "corner": [
-     "-4.5 mm",
-     "-6 mm",
-     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm"
-    ],
-    "length": "(4.5 mm)-(-4.5 mm)",
-    "width": "(tube_od)-(-6 mm)",
-    "height": "(z_motor_a-motor_a_len-0.2 mm+1 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm)",
-    "operation": "cut",
-    "targets": [
-     "Motor shim"
-    ],
-    "name": "Motor shim cut 18"
+    "name": "Motor shim 2 cut 20"
    }
   },
   {
@@ -1581,7 +1655,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Motor A (bought)",
-    "name": "Motor A (bought) new 19"
+    "name": "Motor A (bought) new 21"
    }
   },
   {
@@ -1599,7 +1673,7 @@
     "targets": [
      "Motor A (bought)"
     ],
-    "name": "Motor A (bought) cut 20"
+    "name": "Motor A (bought) cut 22"
    }
   },
   {
@@ -1617,25 +1691,97 @@
     "targets": [
      "Motor A (bought)"
     ],
-    "name": "Motor A (bought) cut 21"
+    "name": "Motor A (bought) cut 23"
    }
   },
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": "2 mm",
+    "diameter": "motor_boss_d",
     "base": [
      0,
      0,
      "z_motor_a-0.5 mm"
     ],
-    "height": "(z_crank+0.5 mm)-(z_motor_a-0.5 mm)",
+    "height": "(z_motor_a+motor_boss_l)-(z_motor_a-0.5 mm)",
     "axis": "Z",
     "operation": "join",
     "targets": [
      "Motor A (bought)"
     ],
-    "name": "Motor A (bought) join 22"
+    "name": "Motor A (bought) join 24"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "motor_boss_d",
+    "base": [
+     0,
+     0,
+     "z_motor_a-motor_a_len-1.6 mm"
+    ],
+    "height": "(z_motor_a-motor_a_len+0.5 mm)-(z_motor_a-motor_a_len-1.6 mm)",
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Motor A (bought)"
+    ],
+    "name": "Motor A (bought) join 25"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "motor_shaft_a_d",
+    "base": [
+     0,
+     0,
+     "z_motor_a-0.5 mm"
+    ],
+    "height": "(z_crank+crank_grip-0.2 mm)-(z_motor_a-0.5 mm)",
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Motor A (bought)"
+    ],
+    "name": "Motor A (bought) join 26"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-3 mm",
+     "-9.2 mm",
+     "z_motor_a-motor_a_len-motor_tag_l"
+    ],
+    "length": "(3 mm)-(-3 mm)",
+    "width": "(-6.6 mm)-(-9.2 mm)",
+    "height": "(z_motor_a-motor_a_len+0.5 mm)-(z_motor_a-motor_a_len-motor_tag_l)",
+    "operation": "join",
+    "targets": [
+     "Motor A (bought)"
+    ],
+    "name": "Motor A (bought) join 27"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-3 mm",
+     "6.6 mm",
+     "z_motor_a-motor_a_len-motor_tag_l"
+    ],
+    "length": "(3 mm)-(-3 mm)",
+    "width": "(9.2 mm)-(6.6 mm)",
+    "height": "(z_motor_a-motor_a_len+0.5 mm)-(z_motor_a-motor_a_len-motor_tag_l)",
+    "operation": "join",
+    "targets": [
+     "Motor A (bought)"
+    ],
+    "name": "Motor A (bought) join 28"
    }
   },
   {
@@ -1650,26 +1796,26 @@
     "height": "(z_crank+crank_t)-(z_crank)",
     "axis": "Z",
     "operation": "new",
-    "body_name": "Crank (bought)",
-    "name": "Crank (bought) new 23"
+    "body_name": "Crank",
+    "name": "Crank new 29"
    }
   },
   {
    "command": "solid.cylinder",
    "params": {
-    "diameter": "2 mm",
+    "diameter": "motor_shaft_a_d",
     "base": [
      0,
      0,
      "z_crank-1 mm"
     ],
-    "height": "(z_crank+0.5 mm)-(z_crank-1 mm)",
+    "height": "(z_crank+crank_grip)-(z_crank-1 mm)",
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Crank (bought)"
+     "Crank"
     ],
-    "name": "Crank (bought) cut 24"
+    "name": "Crank cut 30"
    }
   },
   {
@@ -1679,15 +1825,53 @@
     "base": [
      "cp_x",
      "cp_y",
-     "z_crank+crank_t-0.5 mm"
+     "z_crank+crank_grip"
     ],
-    "height": "(z_link+link_t)-(z_crank+crank_t-0.5 mm)",
+    "height": "(z_crank+crank_t+1 mm)-(z_crank+crank_grip)",
     "axis": "Z",
-    "operation": "join",
+    "operation": "cut",
     "targets": [
-     "Crank (bought)"
+     "Crank"
     ],
-    "name": "Crank (bought) join 25"
+    "name": "Crank cut 31"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_pilot",
+    "base": [
+     0,
+     0,
+     "z_crank+crank_grip/2"
+    ],
+    "axis": [
+     "-cos(crank_a)",
+     "-sin(crank_a)",
+     "0"
+    ],
+    "height": "crank_od",
+    "operation": "cut",
+    "targets": [
+     "Crank"
+    ],
+    "name": "Crank cut 32"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "link_pin_d",
+    "base": [
+     "cp_x",
+     "cp_y",
+     "z_crank+crank_grip"
+    ],
+    "height": "(z_link+link_t)-(z_crank+crank_grip)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Crank pin",
+    "name": "Crank pin new 33"
    }
   },
   {
@@ -1703,7 +1887,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Shaft A",
-    "name": "Shaft A new 26"
+    "name": "Shaft A new 34"
    }
   },
   {
@@ -1721,7 +1905,7 @@
     "targets": [
      "Shaft A"
     ],
-    "name": "Shaft A join 27"
+    "name": "Shaft A join 35"
    }
   },
   {
@@ -1739,7 +1923,7 @@
     "targets": [
      "Shaft A"
     ],
-    "name": "Shaft A cut 28"
+    "name": "Shaft A cut 36"
    }
   },
   {
@@ -1761,7 +1945,7 @@
     "targets": [
      "Shaft A"
     ],
-    "name": "Shaft A cut 29"
+    "name": "Shaft A cut 37"
    }
   },
   {
@@ -1777,7 +1961,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "clip tool",
-    "name": "clip tool new 30"
+    "name": "clip tool new 38"
    }
   },
   {
@@ -1795,7 +1979,7 @@
     "targets": [
      "clip tool"
     ],
-    "name": "clip tool cut 31"
+    "name": "clip tool cut 39"
    }
   },
   {
@@ -1822,7 +2006,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Bush front",
-    "name": "Bush front new 32"
+    "name": "Bush front new 40"
    }
   },
   {
@@ -1840,7 +2024,7 @@
     "targets": [
      "Bush front"
     ],
-    "name": "Bush front cut 33"
+    "name": "Bush front cut 41"
    }
   },
   {
@@ -1856,7 +2040,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Bush rear",
-    "name": "Bush rear new 34"
+    "name": "Bush rear new 42"
    }
   },
   {
@@ -1874,7 +2058,7 @@
     "targets": [
      "Bush rear"
     ],
-    "name": "Bush rear cut 35"
+    "name": "Bush rear cut 43"
    }
   },
   {
@@ -1882,65 +2066,14 @@
    "params": {
     "bodies": [
      "Rocker pin",
+     "Crank pin",
      "Motor shim",
+     "Motor shim 2",
      "Motor A (bought)",
-     "Crank (bought)",
      "Shaft A",
      "Bush front",
      "Bush rear"
     ]
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "crank_od",
-    "base": [
-     0,
-     0,
-     "z_crank-crank_hub"
-    ],
-    "height": "(z_crank+crank_t)-(z_crank-crank_hub)",
-    "axis": "Z",
-    "operation": "new",
-    "body_name": "Crank",
-    "name": "Crank new 36"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "2 mm",
-    "base": [
-     0,
-     0,
-     "z_crank-crank_hub-1 mm"
-    ],
-    "height": "(z_crank+crank_t-0.6 mm)-(z_crank-crank_hub-1 mm)",
-    "axis": "Z",
-    "operation": "cut",
-    "targets": [
-     "Crank"
-    ],
-    "name": "Crank cut 37"
-   }
-  },
-  {
-   "command": "solid.cylinder",
-   "params": {
-    "diameter": "link_pin_d",
-    "base": [
-     "cp_x",
-     "cp_y",
-     "z_crank+crank_t-0.5 mm"
-    ],
-    "height": "(z_link+link_t)-(z_crank+crank_t-0.5 mm)",
-    "axis": "Z",
-    "operation": "join",
-    "targets": [
-     "Crank"
-    ],
-    "name": "Crank join 38"
    }
   }
  ]

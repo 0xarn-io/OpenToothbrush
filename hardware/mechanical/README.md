@@ -32,6 +32,7 @@ space every cartridge must fit is in [interface.md](../interface.md#cartridge-sp
 | `build.mjs` | Builds everything with SolidCraft |
 | `dfm.mjs` | Checks each printed part for overhangs, bridges and thin walls |
 | `check.mjs` | Checks fits, sizes, overhangs, and cartridge A through a full motor turn |
+| `params-plus.json` | Extra sizes for the [version with a display and joystick](../plus.md) |
 | `drive-check.mjs` | Calculates the crank drive's forces, current and wear. Results in [drive-check.md](drive-check.md) |
 | `pictures.mjs` | Draws the pictures in `hardware/img` and the sections above |
 | `design/*.sc` | SolidCraft designs, parameters included |
@@ -58,14 +59,15 @@ for a Bambu X1 Carbon, strength profile, generic PETG:
 
 | Part | Time | Filament |
 |---|---:|---:|
-| **[First print](../first-print.md)**: gauges, fit tests and bench rig on one plate | 2 h 15 | 49.6 g |
-| Cartridge A | 56 min | 9.2 g |
-| Motor shim | 3 min | 0.7 g |
+| **[First print](../first-print.md)**: gauges, fit tests and bench rig on one plate | 2 h 18 | 50.6 g |
+| Cartridge A | 57 min | 9.1 g |
+| Two motor shims | 4 min | 1.1 g |
+| Crank, for tests | 4 min | 0.7 g |
 | Neck A | 8 min | 2.1 g |
 | Rocker and link | 3 min | 0.9 g |
-| Cartridge B, motor bay | 1 h 13 | 13.0 g |
+| Cartridge B, motor bay | 1 h 17 | 13.6 g |
 | Front B | 10 min | 2.3 g |
-| Seal retainer and motor spacer | 8 min | 1.5 g |
+| Seal retainer and motor spacer | 12 min | 1.7 g |
 | Chassis, lying on its flat side | 22 min | 8.4 g |
 | Tail plug | 27 min | 6.3 g |
 | Grip | 1 h 44 | 22.0 g |
@@ -82,7 +84,7 @@ for a Bambu X1 Carbon, strength profile, generic PETG:
   little area.
 - Put the layer seam in one line at the back, not at random. Then there is one line per
   O-ring groove to sand and coat. An untreated seam is a leak path under the ring.
-- Print the rocker and link solid, and only for testing. A brush you use needs
+- Print the crank, rocker and link solid, and only for testing. A brush you use needs
   [metal ones](drive-check.md).
 - Coat or smooth the O-ring grooves and the whole outside of the tail plug. Its
   1.2 mm floor is the only wall in front of the coil.
@@ -117,15 +119,14 @@ What remains, and why it is acceptable:
 |---|---|
 | Shaft bushes | **3 x 6 x 5 mm sintered bronze**, stocked by several bearing shops. Before: a 4.5 mm igus size sold in packs |
 | Vent patch | **10 mm** instead of 8 mm. The tail is 2 mm longer for it. One [100-piece pack](https://www.aliexpress.us/item/3256808954606325.html) of this size was listed as IP67; ePTFE sheet cut to size also fits |
-| Motor with crank | Any FF-180 motor with a 2 mm shaft now works, with a crank made from `step/crank.step` |
+| Motor | **Plain FF-180SH, 2 mm shaft, about 6,200 rpm at 3 V**, instead of one sold with a crank. Our own crank fits it: print `stl/crank.stl` for tests and [finish it by hand](../first-print.md#make-the-crank) |
 | Tube, O-rings, rod, E-clip, screws, magnet, cell | Already common sizes |
 
 **Still hard:** the metal crank, link and rocker must be made. `step/crank.step`, `link.step`
 and `rocker.step` are ready for a machine shop. JLC's metal 3D printing [starts at 5 mm in every
 direction](https://jlc3dp.com/help/article/3D-Printing-Design-Guideline) and is accurate to 0.3 mm, so
-it does not suit them. The 2 mm bore of the crank must be a press fit; cut the motor shaft to
-4.4 mm, and check that the motor's front bearing leaves 1.6 mm of room. The motor winding must
-still give about 6,300 rpm at 3 V.
+it does not suit them. The crank is an 8 mm cylinder with two 2 mm holes and an M2 thread, so a small
+lathe or a drill press can make it.
 
 **Not changed yet:** the boot still needs casting silicone, sold as a large kit. A boot cut from
 3 x 5 mm silicone tube needs a new seal at the shaft's E-clip and may be much stiffer, so it waits for
@@ -144,10 +145,12 @@ the bench rig.
   3 mm arm the swing drops to about 39 degrees.
 - Every printed part is a closed mesh and slices.
 - O-rings: 1.5 mm section in a 1.2 mm gap, 20% squeeze.
-- With the shim out, cartridge A's motor slides back far enough to free the link, by
+- The motor space follows a [maker's drawing](https://p.globalsources.com/IMAGES/PDT/SPEC/155/K1169737155.pdf)
+  of the FF-180SH: body 32.1 mm, a 1.6 mm raised ring in front and 2.1 mm terminals behind.
+- With the shims out, cartridge A's motor slides back far enough to free the link, by
   0.5 mm. Before this change it could not be assembled with a crank whose pin is fixed.
-- Tube with both ends is 159.5 mm. The brief estimated 130 mm. Cartridge A's neck
-  adds 13 mm. The tube is 145.5 mm for both cartridges.
+- Tube with both ends is 163.3 mm. The plain motor and our crank took 3.8 mm of that. The brief estimated 130 mm. Cartridge A's neck
+  adds 13 mm. The tube is 149.3 mm for both cartridges.
 
 ## Assumed or unresolved
 

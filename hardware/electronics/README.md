@@ -266,7 +266,7 @@ None was tested, and their coils differ from the 30 mm coil in the dock drawing.
 | IP6808 thermistor used by the 5 W firmware | **Unknown**, p. 8 says not needed |
 | KSD9700-60 DC rating | **Not stated** by its maker |
 | Running current of both motors under load | **Unmeasured**, no source found |
-| FF-180SH-2282 stall current | **Not confirmed**, no manufacturer datasheet found |
+| FF-180SH-2290 stall current | 1.8 A at 3 V from the seller, **not measured**  |
 | 0.4/0.2 mm vias on 4 layers | JLCPCB makes them, but [they cost more](https://jlcpcb.com/capabilities/pcb-capabilities) than 0.45 mm ones. Amount not stated |
 
 ## Firmware requirements

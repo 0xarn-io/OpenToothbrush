@@ -13,7 +13,7 @@ towards negative Z. +Y is the button side.
 | Item | Value |
 |---|---|
 | Outline | 15.0 x 50.0 mm rectangle, 1.0 mm thick, 4 copper layers (the brief said 16 mm; that left too little rail wall) |
-| Position in the handle | Front edge at Z = -73.5, rear edge at Z = -123.5, with either cartridge; component face at Y = +5.6, facing +Y |
+| Position in the handle | Front edge at Z = -77.3, rear edge at Z = -127.3, with either cartridge; component face at Y = +5.6, facing +Y |
 | Components | One side only. **No through-hole parts or pins on the back**: the cell is 0.3 mm behind it |
 | Mounting | Slides from the rear into two slots along the long edges, up to a front stop. No screws or holes |
 | Slot keep-out | Outer 1.0 mm of both long edges, component side: no parts, pads or tracks |
@@ -59,13 +59,13 @@ board and cell never change. `mechanical/check.mjs` checks the length and width.
 
 | Item | Value |
 |---|---|
-| Room inside the tube | Z = 0 to **-67.5 mm**, in a 21.0 mm bore |
+| Room inside the tube | Z = 0 to **-71.3 mm**, in a 21.0 mm bore |
 | Plug and sleeve | 20.7 mm diameter |
 | Front collar | At most 25 mm diameter, flush with the tube. It rests on the tube end at Z = 0 |
 | O-rings | Two 18 x 1.5 mm, in 18.6 mm grooves 2 mm wide, centred at Z = -9.5 and -13 |
 | Front screws | Two M2 along X, one on each side, at Z = -3.5. 1.6 mm pilot holes, 4 mm deep |
 | Rear joint | Socket 16.2 mm diameter and 6 mm deep, open to the rear. Takes the chassis spigot |
-| Joint pins | Two of 1.75 mm filament along X, at Y = +5.2 and -5.2, Z = -64.5 |
+| Joint pins | Two of 1.75 mm filament along X, at Y = +5.2 and -5.2, Z = -68.3 |
 | Wires | Leave through the socket to the 4-pin plug. No fifth wire, so no position sensor |
 | Ahead of Z = 0 | Free. **Neck, shaft, boot and front opening always belong to the cartridge**, never to the handle |
 

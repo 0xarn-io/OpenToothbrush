@@ -14,7 +14,7 @@ for (const d of [img, tmp]) mkdirSync(d, { recursive: true });
 
 const colors = {
   "Cartridge A": "#e8833a", "Neck A": "#f4b27a", "Boot A (silicone)": "#d64541", Rocker: "#f2d16b", Link: "#c9a227",
-  "Rocker pin": "#dfe6ea", "Motor A (bought)": "#9aa5ad", "Motor shim": "#8e6bbf", "Crank (bought)": "#c9a227", "Shaft A": "#dfe6ea",
+  "Rocker pin": "#dfe6ea", "Motor A (bought)": "#9aa5ad", "Motor shim": "#8e6bbf", "Motor shim 2": "#8e6bbf", Crank: "#c9a227", "Crank pin": "#dfe6ea", "Shaft A": "#dfe6ea",
   "Bush front": "#8a6d3b", "Bush rear": "#8a6d3b", Chassis: "#4a90d9", "Tail plug": "#e8833a", "Tube (bought)": "#b9d9ea",
   Grip: "#5b6770", "Cell 14500 (bought)": "#6bbf59", "Handle board": "#1e7f4f", "Receiver coil (bought)": "#b5651d",
 };
@@ -24,7 +24,7 @@ const step = (path, matrix) => cmd("file.insert_step", { path: join(here, path),
 // Lays the handle on its side, head to the left when seen from the button side.
 const layDown = (bodies) => cmd("solid.move", { bodies, axis: [0, 1, 0], origin: [0, 0, 0], angle: 90 });
 // Where the real boards sit in the handle (laid down) and in the dock.
-const handleBoard = step("../electronics/handle/handle.step", [[0, 1, 0, -73.5], [0, 0, 1, 4.69], [1, 0, 0, -7.5], [0, 0, 0, 1]]);
+const handleBoard = step("../electronics/handle/handle.step", [[0, 1, 0, -77.3], [0, 0, 1, 4.69], [1, 0, 0, -7.5], [0, 0, 0, 1]]);
 const dockBoard = step("../electronics/dock/dock.step", [[1, 0, 0, -129.5], [0, -1, 0, -110], [0, 0, -1, 8.4], [0, 0, 0, 1]]);
 
 async function shoot(name, design, commands, looks, args) {
@@ -37,7 +37,7 @@ async function shoot(name, design, commands, looks, args) {
 }
 const painted = Object.fromEntries(Object.entries(colors).map(([b, c]) => [b, `color=${c}`]));
 
-const short = (b) => b.replace(/ \(.*| 14500.*/, "").replace("Motor A", "Motor").replace("Shaft A", "Shaft").replace("Boot A", "Boot").replace("Neck A", "Neck").replace("Receiver coil", "Coil");
+const short = (b) => b.replace(/ \(.*| 14500.*/, "").replace("Motor A", "Motor").replace("Shaft A", "Shaft").replace("Boot A", "Boot").replace("Neck A", "Neck").replace("Receiver coil", "Coil").replace("Motor shim 2", "Shim 2").replace("Motor shim", "Shims");
 // The assembled brush on something, with a plain stand-in for the bought head.
 function standing(name, up, stand, looks, middle) {
   const all = Object.keys(colors);
@@ -49,7 +49,7 @@ function standing(name, up, stand, looks, middle) {
   ], { ...painted, Head: "color=#f4f6f8", "Head disc": "color=#f4f6f8", Bristles: "color=#7fb8e6", ...looks },
   ["--width", "1000", "--height", "1500", "--camera", '{"target":[0,0,'+middle+'],"yaw":2.3,"pitch":0.35,"distance":420}']];
 }
-const rig = ["Bench rig", "Neck A", "Rocker", "Link", "Rocker pin", "Motor A (bought)", "Motor shim", "Crank (bought)", "Shaft A", "Bush front", "Bush rear"];
+const rig = ["Bench rig", "Neck A", "Rocker", "Link", "Rocker pin", "Motor A (bought)", "Motor shim", "Motor shim 2", "Crank", "Crank pin", "Shaft A", "Bush front", "Bush rear"];
 // Cut along the middle, head to the left, button side up.
 const colorsB = { "Cartridge B": "#e8833a", "Front B": "#f4b27a", "Boot B (silicone)": "#d64541", "Motor B (bought)": "#9aa5ad", "Shaft end": "#dfe6ea", "Metal collar": "#c9a227", "Seal retainer": "#f2d16b", "Motor spacer": "#8e6bbf",
   ...Object.fromEntries(["Chassis", "Tail plug", "Tube (bought)", "Grip", "Cell 14500 (bought)", "Handle board", "Receiver coil (bought)"].map((b) => [b, colors[b]])) };
@@ -62,26 +62,38 @@ const alone = (letter, looks) => {
   return [`cartridge-${letter}`, `handle-${letter}`, [cmd("solid.remove", { bodies: handleParts }), layDown(keep)],
     Object.fromEntries(keep.map((b) => [b, `color=${looks[b]}`])), ["--width", "1800", "--height", "900", "--camera", '{"target":[-8,0,0],"yaw":3.6,"pitch":0.6,"distance":135}']];
 };
+// The version with a display and a joystick, whole and cut open.
+const plusColors = { ...Object.fromEntries(Object.entries(colors).filter(([b]) => !["Grip", "Handle board"].includes(b))),
+  "Grip plus": colors.Grip, "Handle board plus": colors["Handle board"], "Display (bought)": "#111418", "Display frame": "#e8d9b0", Joystick: "#d64541", "Joystick magnet (bought)": "#c0c6cc", "Joystick seat": "#f4b27a" };
+// The tube is clear but drawn solid, so the picture shows the lit dots on the tube's surface.
+const lit = (h) => cmd("solid.box", { corner: ["-1.6 mm", "tube_od/2-0.05 mm", "z_oled_r+2.27 mm"], length: 3.2, width: h, height: 17.3, operation: "new", body_name: "Screen" });
 const shots = {
+  "plus-front": () => ["plus-front", "handle-plus", [lit(0.2), layDown([...Object.keys(plusColors), "Screen"])],
+    { ...Object.fromEntries(Object.entries(plusColors).map(([b, c]) => [b, `color=${c}`])), Screen: "color=#7fd4ff" },
+    ["--width", "2000", "--height", "760", "--camera", '{"target":[-52,0,0],"yaw":3.0,"pitch":0.45,"distance":190}']],
+  "plus-section": () => {
+    const [, , c, looks, args] = section("a", plusColors, 48);
+    return ["plus-section", "handle-plus", c, looks, args];
+  },
   "cartridge-a": () => alone("a", colors),
   "cartridge-b": () => alone("b", colorsB),
   "section-a": () => section("a", colors, 48),
   "section-b": () => section("b", colorsB, 60),
-  "on-dock": () => standing("on-dock", 170.9, [step("step/dock.step")], { Dock: "color=#39434b" }, 122),
-  "on-charger": () => standing("on-charger", 167.5, [step("step/charger-ring.step"),
+  "on-dock": () => standing("on-dock", 174.7, [step("step/dock.step")], { Dock: "color=#39434b" }, 122),
+  "on-charger": () => standing("on-charger", 171.3, [step("step/charger-ring.step"),
     cmd("solid.cylinder", { diameter: 91, base: [0, 0, 0], axis: "Z", height: 10, operation: "new", body_name: "Charger" })],
   { "Charger ring": "color=#e8833a", Charger: "color=#f4f6f8" }, 122),
   // Lying on its side, head to the left. Each part: [distance from the left, row height].
   exploded: () => {
     const front = { // position of each part's head end in the assembly
-      "Neck A": 15, "Boot A (silicone)": 14.5, "Cartridge A": 2, "Motor A (bought)": -23.9, Chassis: -61.8, "Tail plug": -132,
-      "Receiver coil (bought)": -154.3, "Shaft A": 54, "Bush front": -1, "Bush rear": -12.5, Rocker: -15.8, Link: -19.6, "Rocker pin": -15.8,
-      "Crank (bought)": -19.6, "Motor shim": -58.7, "Handle board": -73.5, "Cell 14500 (bought)": -72.5, Grip: 0, "Tube (bought)": 0,
+      "Neck A": 15, "Boot A (silicone)": 14.5, "Cartridge A": 2, "Motor A (bought)": -25.6, Chassis: -65.6, "Tail plug": -135.8,
+      "Receiver coil (bought)": -158.1, "Shaft A": 54, "Bush front": -1, "Bush rear": -12.5, Rocker: -15.8, Link: -19.6, "Rocker pin": -15.8,
+      Crank: -21.9, "Crank pin": -19.6, "Motor shim": -62.5, "Motor shim 2": -62.5, "Handle board": -77.3, "Cell 14500 (bought)": -76.3, Grip: 0, "Tube (bought)": 0,
     };
     const to = {
       "Neck A": [0, 0], "Boot A (silicone)": [27, 0], "Cartridge A": [54, 0], "Motor A (bought)": [136, 0], Chassis: [186, 0],
       "Tail plug": [270, 0], "Receiver coil (bought)": [304, 0], "Shaft A": [0, 40], "Bush front": [84, 40], "Bush rear": [98, 40],
-      Rocker: [116, 40], "Rocker pin": [133, 40], Link: [151, 40], "Crank (bought)": [166, 40], "Motor shim": [180, 40], "Handle board": [198, 34], "Cell 14500 (bought)": [198, -34],
+      Rocker: [116, 40], "Rocker pin": [133, 40], Link: [151, 40], Crank: [174, 40], "Crank pin": [162, 40], "Motor shim": [188, 40], "Motor shim 2": [188, 40], "Handle board": [204, 34], "Cell 14500 (bought)": [198, -34],
       Grip: [0, -42], "Tube (bought)": [110, -72],
     };
     return ["exploded", "handle-a", [

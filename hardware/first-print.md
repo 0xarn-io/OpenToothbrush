@@ -5,14 +5,14 @@ It tells you which head sizes fit, whether the seals fit your tube, and how much
 the Oral-B drive really takes.
 
 Print [`mechanical/stl/first-print.stl`](mechanical/stl/first-print.stl) in PETG, 0.2 mm
-layers, no support. About **2 h 15 and 50 g**, on a bed of at least 180 x 180 mm. If your
+layers, no support. About **2 h 20 and 51 g**, on a bed of at least 180 x 180 mm. If your
 slicer allows it, split it into objects first, so that one bad part does not spoil the rest.
 
 | On the plate | For |
 |---|---|
 | 5 + 9 gauge pins | Head sizes, Oral-B classic and Sonicare-type |
 | 2 seal plugs, 1 fit block | O-rings, bushes, shaft seal and screws |
-| Bench rig, neck, motor shim, 2 rockers, 2 links | Running the Oral-B drive in the open |
+| Bench rig, neck, 2 motor shims, 2 rockers, 2 links, 2 cranks | Running the Oral-B drive in the open |
 
 You can do parts 1 and 2 today with a head, a caliper, the tube and O-rings. Part 3
 needs the motor.
@@ -39,20 +39,39 @@ Sonicare-type pins, read the holes as the [mechanical notes](mechanical/README.m
 
 ![The bench rig with motor, crank, link and rocker](img/bench-rig.png)
 
-Also needed: the motor with its crank, two 3 x 6 x 5 mm bronze bushes, 3 mm steel rod, one 2 mm
-and one 1 mm steel pin, a 2.3 mm E-clip, a cable tie, grease, and a **bench supply with an
+Also needed: a plain FF-180SH motor with a 2 mm shaft, **about 6,200 rpm at 3 V**, two 3 x 6 x 5 mm
+bronze bushes, 3 mm steel rod, 2 mm steel rod for two pins, a 1 mm steel pin, an M2 x 3 set screw
+(headless), epoxy, a 2.3 mm E-clip, a cable tie, grease, and a **bench supply with an
 adjustable current limit**. Do not run it from a lithium cell.
 
-First measure the crank and motor, and rebuild if they differ
+First measure the motor, and rebuild if it differs
 ([step 3 of the build guide](build-guide.md#3-measure-then-rebuild)).
 
+### Make the crank
+
+The plate has two, so there is a spare. It holds on with a screw against a flat on the motor
+shaft. A plain push fit would slip.
+
+1. Turn a 2 mm drill through both holes by hand, and a 1.6 mm drill through the small side hole.
+2. Cut 4.8 mm of 2 mm steel rod and round its ends. Roughen it and glue it into the off-centre
+   hole, so that **2.3 mm sticks out**. Wipe away any glue inside the centre hole.
+3. Shorten the motor shaft to **5.7 mm, measured from the motor's flat face**. Hold the shaft, not
+   the motor, and cover the motor with tape so that no filings get in.
+4. File a flat about 0.4 mm deep along the last 3.5 mm of the shaft. Remove the tape.
+5. Push the crank on until its back is **1.9 mm from the motor's flat face**. It must not touch the
+   raised ring around the shaft. Turn the M2 x 3 screw in from the side, onto the flat. The plastic
+   thread is weak, so stop when it is snug, and put a drop of epoxy on the screw's end.
+6. Hold the motor and try to turn the crank with your fingers. It must not slip.
+
+### Assemble
+
 1. Press in the bushes. Make the shaft as in [step 5](build-guide.md#5-make-the-shaft-tube-and-boot).
-2. Press the 2 mm pin into the rocker. Put the link on it.
+2. Cut 5.8 mm of 2 mm rod and press it into the rocker. Put the link on it.
 3. Lay the motor in the cradle, pushed fully **back**.
 4. Hold rocker and link in the gap. Push the shaft in from the front, through the rocker, up
    to its E-clip. Drive in the 1 mm cross-pin.
-5. Lead the crank pin into the link while sliding the motor **forward**. Drop the shim in
-   behind it. Tie the motor down through the groove under the base.
+5. Lead the crank pin into the link while sliding the motor **forward**. Drop the two
+   shims in behind it, one on each side of the terminals. Tie the motor down through the groove under the base.
 6. Grease the pins. Turn the crank by hand. It must go right round.
 7. Fit the neck with M2 screws if you want to run a head. Its real key is unknown, so hold
    the head's collar still.
@@ -67,15 +86,16 @@ For the brush cases, press a wet head on a kitchen scale.
 
 | Case | Voltage at 70 Hz | Current | Expected on paper |
 |---|---|---|---|
-| Motor alone, link off, at 3.0 V | | | about 0.13 A, 6,300 rpm |
+| Motor alone, link off, at 3.0 V | | | about 0.08 A, 6,200 rpm |
 | With the linkage | | | under 0.2 A |
 | Brush at 100 g | | | 0.2 A |
 | Brush at 150 g | | | 0.3 A |
 | Brush at 250 g | | | 0.6 A |
-| Shaft held with pliers, 3.0 V, **under 1 second** | | | 2.0 to 2.5 A |
+| Shaft held with pliers, 3.0 V, **under 1 second** | | | 1.8 to 2.0 A |
 
 Please send these numbers back. They set the firmware's stop limits and may change one
 resistor on the board. If 250 g takes more than 0.9 A, the firmware would stop the brush.
 
-Then let it run at 150 g for an hour, watching it, and measure the link's crank hole again. The
+Then let it run at 150 g for an hour, watching it, and measure the link's crank hole again,
+and check that the crank has not worked loose. The
 [calculation](mechanical/drive-check.md) expects printed links to wear, but cannot say how fast.

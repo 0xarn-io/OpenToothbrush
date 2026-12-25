@@ -2,6 +2,7 @@
 //   node build.mjs                      build, check and export everything
 //   node build.mjs --param "tube_id=20 mm"   try another value, repeatable
 //   node build.mjs --out DIR            write somewhere other than this folder
+//   node build.mjs --only handle-plus   build one design, repeatable
 // All sizes are in params.json. Needs SolidCraft 0.72 or newer.
 import { execFile } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -13,20 +14,24 @@ const here = dirname(fileURLToPath(import.meta.url));
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 const args = isMain ? process.argv.slice(2) : [];
 const overrides = [];
+const only = [];
 let out = here;
 for (let i = 0; i < args.length; i++) {
   if (args[i] === "--param") overrides.push(args[++i]);
   else if (args[i] === "--out") out = resolve(args[++i]);
+  else if (args[i] === "--only") only.push(args[++i]);
   else throw new Error(`unknown option ${args[i]}`);
 }
 const installed = "C:/Program Files/SolidCraft/solidcraft-cli.exe";
 const cli = process.env.SOLIDCRAFT_CLI ?? (existsSync(installed) ? installed : "solidcraft-cli");
 const params = JSON.parse(readFileSync(join(here, "params.json"), "utf8"));
+const plusParams = JSON.parse(readFileSync(join(here, "params-plus.json"), "utf8"));
 for (const o of overrides) {
   const at = o.indexOf("=");
   const name = o.slice(0, at).trim();
-  if (!(name in params)) throw new Error(`unknown parameter ${name}`);
-  params[name][0] = o.slice(at + 1).trim();
+  const set = [params, plusParams].find((p) => name in p);
+  if (!set) throw new Error(`unknown parameter ${name}`);
+  set[name][0] = o.slice(at + 1).trim();
 }
 
 const exec = promisify(execFile);
@@ -222,21 +227,30 @@ function driveA(d, frontBush = "ob_face-3 mm-bush_l") {
     .cyl(I, "cut", "link_pin_d+0.1 mm", "z_link-1 mm", "z_link+link_t+1 mm", "rk_x", "rk_y");
   d.cyl("Rocker pin", "new", "link_pin_d", "z_link", "z_rocker+rocker_t", "rk_x", "rk_y");
 
-  // Goes in behind the motor once the crank pin is in the link.
-  const W = "Motor shim", w0 = "z_motor_a-motor_a_len-motor_a_slide-0.2 mm", w1 = "z_motor_a-motor_a_len-0.2 mm";
-  d.cyl(W, "new", "motor_a_w-0.2 mm", w0, w1)
-    .box(W, "cut", "motor_a_t/2-0.1 mm", "tube_od", "-tube_od", "tube_od", `${w0}-1 mm`, `${w1}+1 mm`)
-    .box(W, "cut", "-tube_od", "-motor_a_t/2+0.1 mm", "-tube_od", "tube_od", `${w0}-1 mm`, `${w1}+1 mm`)
-    .box(W, "cut", "-4.5 mm", "4.5 mm", "-6 mm", "tube_od", `${w0}-1 mm`, `${w1}+1 mm`);
+  // Two, one on each side of the terminals. They go in behind the motor once the crank pin is in the link.
+  const w0 = "z_motor_a-motor_a_len-motor_a_slide-0.2 mm", w1 = "z_motor_a-motor_a_len-0.2 mm";
+  for (const [W, inner, outer] of [["Motor shim", "3.6 mm", "motor_a_t/2-0.1 mm"], ["Motor shim 2", "-3.6 mm", "-motor_a_t/2+0.1 mm"]])
+    d.cyl(W, "new", "motor_a_w-0.2 mm", w0, w1)
+      .box(W, "cut", inner[0] === "-" ? inner : "-tube_od", inner[0] === "-" ? "tube_od" : inner, "-tube_od", "tube_od", `${w0}-1 mm`, `${w1}+1 mm`)
+      .box(W, "cut", inner[0] === "-" ? "-tube_od" : outer, inner[0] === "-" ? outer : "tube_od", "-tube_od", "tube_od", `${w0}-1 mm`, `${w1}+1 mm`);
 
   // Stand-ins for bought and metal parts.
   const M = "Motor A (bought)";
   d.cyl(M, "new", "motor_a_w", "z_motor_a-motor_a_len", "z_motor_a")
     .box(M, "cut", "motor_a_t/2", "tube_od", "-tube_od", "tube_od", "z_motor_a-motor_a_len-1 mm", "z_motor_a+1 mm")
     .box(M, "cut", "-tube_od", "-motor_a_t/2", "-tube_od", "tube_od", "z_motor_a-motor_a_len-1 mm", "z_motor_a+1 mm")
-    .cyl(M, "join", "2 mm", "z_motor_a-0.5 mm", "z_crank+0.5 mm");
-  d.cyl("Crank (bought)", "new", "crank_od", "z_crank", "z_crank+crank_t").cyl("Crank (bought)", "cut", "2 mm", "z_crank-1 mm", "z_crank+0.5 mm")
-    .cyl("Crank (bought)", "join", "link_pin_d", "z_crank+crank_t-0.5 mm", "z_link+link_t", "cp_x", "cp_y");
+    .cyl(M, "join", "motor_boss_d", "z_motor_a-0.5 mm", "z_motor_a+motor_boss_l")
+    .cyl(M, "join", "motor_boss_d", "z_motor_a-motor_a_len-1.6 mm", "z_motor_a-motor_a_len+0.5 mm")
+    .cyl(M, "join", "motor_shaft_a_d", "z_motor_a-0.5 mm", "z_crank+crank_grip-0.2 mm");
+  for (const [a, b] of [["-9.2 mm", "-6.6 mm"], ["6.6 mm", "9.2 mm"]]) d.box(M, "join", "-3 mm", "3 mm", a, b, "z_motor_a-motor_a_len-motor_tag_l", "z_motor_a-motor_a_len+0.5 mm");
+  // Our own crank: plastic for tests, brass or steel for use. A steel pin goes in the front and an
+  // M2 set screw, opposite the pin, presses on a flat filed on the motor shaft.
+  const K = "Crank";
+  d.cyl(K, "new", "crank_od", "z_crank", "z_crank+crank_t")
+    .cyl(K, "cut", "motor_shaft_a_d", "z_crank-1 mm", "z_crank+crank_grip")
+    .cyl(K, "cut", "link_pin_d", "z_crank+crank_grip", "z_crank+crank_t+1 mm", "cp_x", "cp_y")
+    .rod(K, "cut", "screw_pilot", [0, 0, "z_crank+crank_grip/2"], ["-cos(crank_a)", "-sin(crank_a)", "0"], "crank_od");
+  d.cyl("Crank pin", "new", "link_pin_d", "z_crank+crank_grip", "z_link+link_t", "cp_x", "cp_y");
   const R = "Shaft A";
   d.cyl(R, "new", "rod_a_d", "z_rocker", "z_neck", 0, y)
     .cyl(R, "join", "ob_shaft_d", "z_neck-0.5 mm", "z_neck+ob_shaft_len", 0, y)
@@ -276,15 +290,9 @@ export function mouldA() {
   return d;
 }
 
-// The three metal parts of the drive, for a machine shop or a lathe and a file. The crank fits a
-// plain FF-180 motor with a 2 mm shaft, so nobody depends on the one motor sold with a crank.
+// The three parts of the drive that should be metal in a brush that is used, for a machine shop.
 export function metalParts() {
-  const d = driveA(new Design()), K = "Crank";
-  d.add("solid.remove", { bodies: ["Rocker pin", "Motor shim", "Motor A (bought)", "Crank (bought)", "Shaft A", "Bush front", "Bush rear"] });
-  d.cyl(K, "new", "crank_od", "z_crank-crank_hub", "z_crank+crank_t")
-    .cyl(K, "cut", "2 mm", "z_crank-crank_hub-1 mm", "z_crank+crank_t-0.6 mm")
-    .cyl(K, "join", "link_pin_d", "z_crank+crank_t-0.5 mm", "z_link+link_t", "cp_x", "cp_y");
-  return d;
+  return driveA(new Design()).add("solid.remove", { bodies: ["Rocker pin", "Crank pin", "Motor shim", "Motor shim 2", "Motor A (bought)", "Shaft A", "Bush front", "Bush rear"] });
 }
 
 // Cartridge A's drive in the open: same motor, linkage and shaft positions, no seals.
@@ -297,7 +305,7 @@ export function benchRig() {
     .box(B, "cut", "-motor_a_t/2-0.1 mm", "motor_a_t/2+0.1 mm", "-motor_a_w/2-0.1 mm", "tube_od", `${back}-0.3 mm`, "z_motor_a")
     .cyl(B, "cut", "crank_od+1 mm", "z_motor_a-1 mm", "z_motor_a+3 mm")
     .box(B, "cut", "-crank_od/2-0.5 mm", "crank_od/2+0.5 mm", "0 mm", "tube_od", "z_motor_a-1 mm", "z_motor_a+3 mm")
-    .box(B, "cut", "-6 mm", "6 mm", "-8 mm", "tube_od", `${back}-5 mm`, `${back}+1 mm`)
+    .box(B, "cut", "-6 mm", "6 mm", "-9.7 mm", "tube_od", `${back}-5 mm`, `${back}+1 mm`)
     // Groove under the base for a cable tie over the motor.
     .box(B, "cut", "-17 mm", "17 mm", "-16 mm", "-13 mm", "z_motor_a-motor_a_len/2-3 mm", "z_motor_a-motor_a_len/2+3 mm")
     // Shaft block, with the cartridge's front face for the neck.
@@ -422,6 +430,64 @@ function common(d) {
 export const handleA = () => common(cartridgeA(new Design()));
 export const handleB = () => common(cartridgeB(new Design()));
 
+// Plus version, a sketch: display, joystick and a longer board in the same tube, chassis,
+// cartridge and tail. Only the grip changes, and three small parts are new.
+export function handlePlus() {
+  const d = handleA();
+  for (const [name, [expression, comment]] of Object.entries(plusParams)) d.add("parameters.add", { name, expression, comment });
+  d.add("solid.remove", { bodies: ["Grip", "Handle board"] });
+  d.box("Handle board plus", "new", "-pcb_w/2", "pcb_w/2", "pcb_y-pcb_t", "pcb_y", "z_pcb-plus_pcb_len", "z_pcb");
+  d.box("Display (bought)", "new", "-oled_w/2", "oled_w/2", "oled_y", "oled_y+oled_t", "z_oled_r", "z_oled");
+
+  // Carries the panel: feet on the chassis rails, tube wall above.
+  const F = "Display frame", z0 = "z_oled_r-1.2 mm";
+  d.cyl(F, "new", "tube_id-0.4 mm", z0, "z_oled")
+    .box(F, "cut", "-tube_od", "tube_od", "-tube_od", "pcb_y+chassis_lip+0.1 mm", `${z0}-1 mm`, "z_oled+1 mm")
+    .box(F, "cut", "-6.4 mm", "6.4 mm", "0 mm", "7.3 mm", `${z0}-1 mm`, "z_oled+1 mm")
+    .box(F, "cut", "-oled_w/2-0.1 mm", "oled_w/2+0.1 mm", "oled_y-0.05 mm", "tube_od", "z_oled_r-0.1 mm", "z_oled+1 mm")
+    .box(F, "cut", "-2.9 mm", "2.9 mm", "0 mm", "tube_od", "z_oled_r+2.5 mm", "z_oled+1 mm")
+    // Between the end bars only two rails remain, so parts below may be taller.
+    .box(F, "cut", "-tube_od", "tube_od", "0 mm", "7.3 mm", "z_oled_r+2.5 mm", "z_oled-3 mm");
+  for (const s of ["-", ""]) d.box(F, "cut", s ? "-tube_od" : "5.8 mm", s ? "-5.8 mm" : "tube_od", "0 mm", "tube_od", "z_oled_r+2.5 mm", "z_oled-3 mm");
+
+  const G = "Grip plus";
+  d.cyl(G, "new", "grip_od", "z_grip_p", "0 mm")
+    .rod(G, "join", "20 mm", [0, "5 mm", "z_stick"], [0, 1, 0], "lip_y+1.2 mm-5 mm")
+    // Runs down to the print bed, so the round boss needs no support.
+    .prism(G, "join", "XZ", [["-10 mm", "z_stick"], ["-7.5 mm", "z_grip_p"], ["7.5 mm", "z_grip_p"], ["10 mm", "z_stick"]], "5 mm", "lip_y+1.2 mm")
+    .cyl(G, "cut", "tube_od+0.3 mm", "z_grip_p-1 mm", "1 mm")
+    .rod(G, "cut", "stick_od+0.4 mm", [0, "5 mm", "z_stick"], [0, 1, 0], "lip_y-5 mm")
+    .rod(G, "cut", "hub_d+2*stick_travel", [0, "5 mm", "z_stick"], [0, 1, 0], "tube_od")
+    .box(G, "cut", "-3.4 mm", "3.4 mm", "5 mm", "tube_od", "z_oled_r+1.6 mm", "z_oled_r+20.2 mm")
+    .rod(G, "cut", "3 mm", ["5.3 mm", "5 mm", "z_pcb-5 mm"], [0, 1, 0], "tube_od"); // status light
+  for (const s of [1, -1])
+    d.rod(G, "cut", "2.2 mm", [`${s}*tube_od/4`, 0, "z_screw_f"], [s, 0, 0], "tube_od")
+      .rod(G, "cut", "4.2 mm", [`${s}*(tube_od/2+0.15 mm+0.8 mm)`, 0, "z_screw_f"], [s, 0, 0], "tube_od");
+
+  // Joystick, TPU: slides 1.2 mm any way and presses 1.5 mm on three curved arms.
+  const J = "Joystick", at = (y) => [0, y, "z_stick"], Y = [0, 1, 0];
+  d.rod(J, "new", "hub_d", at("stick_y"), Y, "4.4 mm");
+  for (const a0 of [0, 120, 240]) {
+    const p = (r, a) => { const t = (a0 + a) * Math.PI / 180; return [`${(r * Math.cos(t)).toFixed(3)} mm`, `z_stick+(${(r * Math.sin(t)).toFixed(3)} mm)`]; };
+    const arc = (r, from, to) => Array.from({ length: 9 }, (_, i) => p(r, from + (to - from) * i / 8));
+    // From the stem outwards, round by about 85 degrees, then out to the flange.
+    d.prism(J, "join", "XZ", [p(3, 0), ...arc(5, 13, 95), p(7.5, 95), p(7.5, 84), ...arc(6, 82, 0), p(6, -3), p(3, -20)], "stick_y", "stick_y+stick_t");
+  }
+  const K = "Joystick flange";
+  d.rod(K, "new", "stick_od", at("stick_y"), Y, "stick_t").rod(K, "cut", "stick_id", at("stick_y-1 mm"), Y, "stick_t+2 mm")
+    .add("solid.combine", { target: J, tools: [K], operation: "join", name: K })
+    .add("solid.cone", { diameter: "hub_d", top_diameter: "hub_d+2 mm", base: at("stick_y+3.4 mm"), height: "1 mm", axis: Y, ...d.how(J, "join") })
+    .rod(J, "join", "hub_d+2 mm", at("stick_y+4.4 mm"), Y, "0.8 mm")
+    .rod(J, "cut", "mag6_d+0.1 mm", at("stick_y-1 mm"), Y, "mag6_y+mag6_t-stick_y+1 mm");
+  d.rod("Joystick magnet (bought)", "new", "mag6_d", at("mag6_y"), Y, "mag6_t");
+
+  // Fills the gap between the round tube and the flat joystick flange. Trapped by the grip.
+  const A = "Joystick seat";
+  d.rod(A, "new", "stick_od", at("8 mm"), Y, "stick_y-0.05 mm-8 mm").rod(A, "cut", "stick_id", at("7 mm"), Y, "tube_od")
+    .cyl(A, "cut", "tube_od+0.1 mm", "z_stick-10 mm", "z_stick+10 mm");
+  return d;
+}
+
 function boot(d, B) {
   d.cyl(B, "new", "boot_d", "z_boss", "z_nose+0.5 mm")
     .cone(B, "join", "boot_d", "rod_d+3 mm", "z_nose+0.5 mm", "z_nose+0.5 mm+boot_cone")
@@ -519,7 +585,7 @@ export function chargerRing() {
 
 // ---------- printing ----------
 // Joins finished STL files side by side on one plate.
-const plate = { name: "first-print", bed: 170, gap: 5, parts: ["gauge-a", "gauge-b", "bench-rig", "neck-a", "seal-plug-1", "seal-plug-2", "fit-block", "motor-shim", "rocker", "link", "rocker", "link"] };
+const plate = { name: "first-print", bed: 170, gap: 5, parts: ["gauge-a", "gauge-b", "bench-rig", "neck-a", "seal-plug-1", "seal-plug-2", "fit-block", "motor-shim", "motor-shim-2", "rocker", "link", "crank", "rocker", "link", "crank"] };
 function writePlate() {
   let x = 0, y = 0, row = 0;
   const all = plate.parts.map((part) => {
@@ -544,16 +610,17 @@ function writePlate() {
 const up = [0, 0, 1], down = [0, 0, -1];
 const shared = { Chassis: [0, -1, 0], "Tail plug": up, Grip: up };
 export const designs = {
-  "handle-a": handleA, "handle-b": handleB, dock, "charger-ring": chargerRing, "bench-rig": benchRig, "metal-parts": metalParts, "fit-tests": fitTests,
+  "handle-a": handleA, "handle-b": handleB, "handle-plus": handlePlus, dock, "charger-ring": chargerRing, "bench-rig": benchRig, "metal-parts": metalParts, "fit-tests": fitTests,
   "mould-a": mouldA, "mould-b": mouldB, "gauge-a": gaugeA, "gauge-b": gaugeB,
 };
 export const prints = {
-  "handle-a": { "Cartridge A": down, "Neck A": up, Rocker: up, Link: up, "Motor shim": up, ...shared },
+  "handle-a": { "Cartridge A": down, "Neck A": up, Rocker: up, Link: up, Crank: up, "Motor shim": up, "Motor shim 2": up, ...shared },
   "handle-b": { "Cartridge B": down, "Front B": down, "Seal retainer": up, "Motor spacer": up },
   dock: { Dock: up, "Dock lid": up },
   "charger-ring": { "Charger ring": up },
   "bench-rig": { "Bench rig": [0, 1, 0] },
   "metal-parts": {},
+  "handle-plus": { "Grip plus": up, Joystick: [0, 1, 0], "Joystick seat": [0, -1, 0], "Display frame": [0, 0, 1] },
   "fit-tests": { "Seal plug 1": up, "Seal plug 2": up, "Fit block": up },
   "mould-a": { "Mould A core": up, "Mould A cup": down },
   "mould-b": { "Mould B core": up, "Mould B cup": down },
@@ -566,7 +633,7 @@ const slug = (s) => s.toLowerCase().replace(/ /g, "-");
 if (isMain) {
   for (const f of ["step", "stl", "design"]) mkdirSync(join(out, f), { recursive: true });
   // The designs do not depend on each other, so they build side by side.
-  await Promise.all(Object.entries(designs).map(async ([file, make]) => {
+  await Promise.all(Object.entries(designs).filter(([f]) => !only.length || only.includes(f)).map(async ([file, make]) => {
     const design = join(out, "design", `${file}.sc`);
     await make().run(file, ["--quiet", "--save", design, "--out", join(out, "step", `${file}.step`)]);
     // Turn each printed part to its print direction and export it alone.
@@ -583,5 +650,5 @@ if (isMain) {
     await solidcraft(["run", "-", "--in", design, "--quiet"], JSON.stringify({ commands: steps }));
     console.log("built", file);
   }));
-  writePlate();
+  if (!only.length) writePlate();
 }

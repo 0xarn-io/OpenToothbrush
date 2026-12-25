@@ -7,8 +7,8 @@ const mm = (n) => parseFloat(p[n][0]) / 1000;
 const r = mm("crank_r"), R = mm("rocker_r"), L = mm("link_l"), Y = mm("ob_y"), pin = mm("link_pin_d"), tLink = mm("link_t");
 
 const f = 70, w = 2 * Math.PI * f; // Hz, docs/02
-const motor = { v: 3, rpm: 6300, i0: 0.13, ohm: [1.2, 1.5] }; // speed: seller. i0: a sister motor, FF-180SH-2657. ohm: estimate, docs/08
-const kt = (motor.v - motor.i0 * 1.35) / (motor.rpm * Math.PI / 30); // N m per A
+const motor = { v: 3, rpm: 6223, i0: 0.08, ohm: [1.5, 1.7] }; // seller of the FF-180SH-2290: 6,223 rpm, 80 mA, 1.8 A stalled. Winding: 3 V / 1.8 A, and 10 % less
+const kt = (motor.v - motor.i0 * 1.6) / (motor.rpm * Math.PI / 30); // N m per A
 const contact = 4.3e-3; // m, 2/3 of an assumed 6.5 mm brush radius
 const cases = { light: { force: 1.0, mu: 0.1 }, normal: { force: 1.5, mu: 0.3 }, hard: { force: 2.5, mu: 0.5 } }; // N; friction is an assumption
 const boot = 0.4e6 * 2 * Math.PI * (2.2e-3) ** 3 * 0.8e-3 / mm("boot_a_free"); // N m per rad, thin sleeve, soft silicone (0.4 MPa assumed)

@@ -444,24 +444,48 @@
    "command": "parameters.add",
    "params": {
     "name": "motor_a_w",
-    "expression": "20.2 mm",
-    "comment": "FF-180SH motor, wide side"
+    "expression": "20.5 mm",
+    "comment": "FF-180SH motor, wide side; sellers list 20.4 to 20.5"
    }
   },
   {
    "command": "parameters.add",
    "params": {
     "name": "motor_a_t",
-    "expression": "15.3 mm",
-    "comment": "FF-180SH motor, across its flats"
+    "expression": "15.5 mm",
+    "comment": "FF-180SH motor, across its flats; sellers list 15.4 to 15.5"
    }
   },
   {
    "command": "parameters.add",
    "params": {
     "name": "motor_a_len",
-    "expression": "31.6 mm",
-    "comment": "FF-180SH motor body length"
+    "expression": "32.1 mm",
+    "comment": "FF-180SH motor body length (Weizhen WFF-180SH drawing)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_boss_d",
+    "expression": "6.15 mm",
+    "comment": "Bearing boss on both ends of the motor (same drawing)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_boss_l",
+    "expression": "1.6 mm",
+    "comment": "Height of the front boss (same drawing)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_tag_l",
+    "expression": "2.1 mm",
+    "comment": "Terminals behind the motor (same drawing)"
    }
   },
   {
@@ -469,7 +493,7 @@
    "params": {
     "name": "motor_a_slide",
     "expression": "2.5 mm",
-    "comment": "Room to push the motor back so its crank pin can enter the link; the motor shim then fills it"
+    "comment": "Room to push the motor back so its crank pin can enter the link; the two motor shims then fill it, beside the terminals"
    }
   },
   {
@@ -477,7 +501,7 @@
    "params": {
     "name": "crank_r",
     "expression": "1.2 mm",
-    "comment": "UNCONFIRMED: throw of the bought crank. Measure it, then set rocker_r"
+    "comment": "Throw of our own crank: motor axis to pin"
    }
   },
   {
@@ -508,24 +532,40 @@
    "command": "parameters.add",
    "params": {
     "name": "crank_od",
-    "expression": "6.4 mm",
-    "comment": "UNCONFIRMED: crank disc diameter"
+    "expression": "8 mm",
+    "comment": "Crank diameter; leaves 3 mm of thread for the set screw"
    }
   },
   {
    "command": "parameters.add",
    "params": {
     "name": "crank_t",
-    "expression": "2.5 mm",
-    "comment": "UNCONFIRMED: crank disc thickness"
+    "expression": "6.5 mm",
+    "comment": "Crank length: grip on the motor shaft, then the pin hole"
    }
   },
   {
    "command": "parameters.add",
    "params": {
-    "name": "crank_hub",
-    "expression": "1 mm",
-    "comment": "Extra length of a self-made crank towards the motor, for a longer grip on its shaft"
+    "name": "crank_grip",
+    "expression": "4 mm",
+    "comment": "Depth of the motor shaft hole in the crank"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_gap",
+    "expression": "1.9 mm",
+    "comment": "Motor face to crank; the motor's front boss needs 1.6 mm of it"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_shaft_a_d",
+    "expression": "2 mm",
+    "comment": "FF-180SH motor shaft"
    }
   },
   {
@@ -604,7 +644,7 @@
    "command": "parameters.add",
    "params": {
     "name": "z_motor_a",
-    "expression": "z_crank-2.6 mm",
+    "expression": "z_crank-crank_gap",
     "comment": "Motor A front face"
    }
   },
