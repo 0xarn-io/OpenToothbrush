@@ -130,6 +130,17 @@ The rig's parts need to be stronger for daily use. Rough stresses from `diy.py`,
 "Stronger" means a 4 mm plate that is 8.5 mm wide, and the crank pin glued 6 mm deep instead of 2 mm, beside the motor shaft. A hard jam may
 still crack the rocker or dent the slot. If the parts turn out stiffer than assumed, the jam force could be about twice as high.
 
+**The slot redrawn for the rig** (CAD commit 54035dd) is 2.6 mm deep with a 1.4 mm floor that ties the walls together. A small
+finite element model (`plate.py`) of a 54 N jam gives:
+
+| Plate | Highest stress, N/mm2 | Pulling the layers apart, N/mm2 |
+|---|---:|---:|
+| Open slot, 4 mm | 80 to 100, in one small corner by the hub; about 50 around it | 44 to 54 |
+| **Slot with a floor, 2.6 + 1.4 mm** | **35 to 40** | **about 18** |
+
+So the floor helps, and the new plate stays below the assumed 45 in that jam, with little to spare. In brushing it sees under 10.
+With 102 N, if parts are stiffer than assumed, it would reach 70 to 75 and could crack. The corner figures still rise with finer cells.
+
 - **No holes drilled in steel:** glue the rocker to a flat filed on the brush shaft, instead of the 1 mm cross-pin. The glue carries
   about 2 N/mm2 in use and 8 in a jam.
 - **Unknown: wear of the slot.** The bearing passes over the same plastic millions of times a year. Only a long run on the rig can show how long it lasts.
@@ -153,6 +164,7 @@ linkage, then with a wet brush at 100, 150 and 250 g. The rig has no shaft seal,
 | `knock.py` | Compares knocking in the link and the slotted rocker, writes `knock.json` |
 | `simplify.py` | Compares drives with fewer parts, writes `simplify.json` |
 | `diy.py` | Rough strength of printed parts, writes `diy.json` |
+| `plate.py` | Jam stress in the slotted plate, writes `plate.json` |
 | `charts.py`, `animate.py`, `compare.py` | Draw the pictures |
 | `params-used.json` | Copy of the CAD sizes behind these results (`params.json` of commit 99bacb2) |
 
@@ -163,7 +175,7 @@ mechanics, not the assumptions.
 ```bash
 pip install -r requirements.txt
 python run.py && python charts.py && python animate.py
-python improve.py && python compare.py && python knock.py && python simplify.py && python diy.py
+python improve.py && python compare.py && python knock.py && python simplify.py && python diy.py && python plate.py
 ```
 
 Sizes come from `hardware/mechanical/params.json` when it is there, otherwise from the saved copy.
