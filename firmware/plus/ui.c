@@ -46,11 +46,11 @@ static void put_time(char *to, uint32_t ms)
     snprintf(to, 17, "%u:%02u", s / 60u, s % 60u);
 }
 
-static bool user(ui_t *ui, app_t *a, settings_t *s, joy_dir_t dir)
+static bool user(ui_t *ui, app_t *a, settings_t *s, direction_t dir)
 {
-    if (dir == JOY_NONE) return false;
-    int step = dir == JOY_UP || dir == JOY_RIGHT ? 1 : -1;
-    bool vertical = dir == JOY_UP || dir == JOY_DOWN, changed = false;
+    if (dir == DIR_NONE) return false;
+    int step = dir == DIR_UP || dir == DIR_RIGHT ? 1 : -1;
+    bool vertical = dir == DIR_UP || dir == DIR_DOWN, changed = false;
 
     if (a->state == ST_RUN) {
         if (!vertical) return false;
@@ -60,10 +60,10 @@ static bool user(ui_t *ui, app_t *a, settings_t *s, joy_dir_t dir)
         ui->menu = true;       /* the first movement only opens it */
         ui->item = 0;
     } else if (vertical && menu[ui->item] == PAIR_PHONE) {
-        ui->ask_pair = dir == JOY_UP && settings_value(s, SET_BLUETOOTH) != BT_OFF;
+        ui->ask_pair = dir == DIR_UP && settings_value(s, SET_BLUETOOTH) != BT_OFF;
     } else if (vertical && menu[ui->item] == CALIBRATE) {
-        ui->ask_cal = dir == JOY_UP;
-        ui->end_cal = dir == JOY_DOWN;
+        ui->ask_cal = dir == DIR_UP;
+        ui->end_cal = dir == DIR_DOWN;
     } else if (vertical) {
         changed = settings_step(s, menu[ui->item], step);
     } else {
@@ -84,7 +84,7 @@ static void show_pairing(view_t *v, const settings_t *s, const ui_in_t *in)
         break;
     case PAIR_DONE: put(v->main, "Paired"); break;
     case PAIR_FAILED: put(v->main, "Failed"); break;
-    default: put(v->main, settings_value(s, SET_BLUETOOTH) == BT_OFF ? "Blue tooth off" : "Push up"); break;
+    default: put(v->main, settings_value(s, SET_BLUETOOTH) == BT_OFF ? "Blue tooth off" : "Press up"); break;
     }
 }
 
@@ -92,13 +92,13 @@ static void show_calibration(view_t *v, const ui_in_t *in)
 {
     put(v->title, CAL_TITLE);
     switch (in->cal) {
-    case CAL_ZERO: put(v->title, "Don't touch"); put(v->main, "Push up"); break;
-    case CAL_LOAD: put(v->title, "Press 200 g"); put(v->main, "Push up"); break;
+    case CAL_ZERO: put(v->title, "Don't touch"); put(v->main, "Press up"); break;
+    case CAL_LOAD: put(v->title, "Press 200 g"); put(v->main, "Press up"); break;
     case CAL_ZERO_BUSY: case CAL_LOAD_BUSY: put(v->title, "Hold still"); put(v->main, "Wait"); break;
-    case CAL_AIR: put(v->title, "Hold in air"); put(v->main, "Press start"); break;
+    case CAL_AIR: put(v->title, "Hold in air"); put(v->main, "Press OK"); break;
     case CAL_DONE: put(v->main, "Done"); break;
     case CAL_FAILED: put(v->main, "Failed"); break;
-    default: put(v->main, "Push up"); break;
+    default: put(v->main, "Press up"); break;
     }
 }
 

@@ -47,10 +47,10 @@ static bool fits(const char *text)
     return true;
 }
 
-static bool one(joy_dir_t d)
+static bool one(direction_t d)
 {
     sim_step(&s);
-    bool changed = ui_step(&ui, &s.app, &set, &(ui_in_t){ .dir = d, .moved = d != JOY_NONE, .full = full, .pair = pair, .code = 1234,
+    bool changed = ui_step(&ui, &s.app, &set, &(ui_in_t){ .dir = d, .moved = d != DIR_NONE, .full = full, .pair = pair, .code = 1234,
                                                              .gauge = gauge, .coach = verdict, .cal = cal });
     saves += link_step(&lnk, &s.app, &rec);
     if (ui.ask_pair) link_pair(&lnk);
@@ -59,7 +59,7 @@ static bool one(joy_dir_t d)
     if (s.app.state == ST_RUN || s.app.state == ST_FAULT) CHECK(ui.view.on);
     return changed;
 }
-static void wait(uint32_t ms) { while (ms--) one(JOY_NONE); }
+static void wait(uint32_t ms) { while (ms--) one(DIR_NONE); }
 /* After core/ has gone to sleep with the display still on, control.c starts it again. */
 static void press(void)
 {
@@ -68,7 +68,7 @@ static void press(void)
 }
 static void until_running(void)
 {
-    for (int i = 0; i < 3000 && s.app.state != ST_RUN; i++) one(JOY_NONE);
+    for (int i = 0; i < 3000 && s.app.state != ST_RUN; i++) one(DIR_NONE);
     CHECK_EQ(s.app.state, ST_RUN);
 }
 static bool shows(const char *title, const char *text)
@@ -139,15 +139,15 @@ static void a_normal_session(void)
     CHECK(shows("Time left", "1:32"));
     CHECK_EQ(ui.view.bars, ui_bars(3300));
     picture("brushing");
-    CHECK(one(JOY_DOWN));
+    CHECK(one(DIR_DOWN));
     CHECK(shows("Speed", "Medium"));
     CHECK_EQ(s.app.level, 1);
     picture("speed");
-    CHECK(one(JOY_DOWN) && !one(JOY_DOWN) && !one(JOY_LEFT));
+    CHECK(one(DIR_DOWN) && !one(DIR_DOWN) && !one(DIR_LEFT));
     CHECK(shows("Speed", "Gentle"));
     wait(2000);
     CHECK(!strcmp(ui.view.title, "Time left"));
-    while (s.app.state == ST_RUN) one(JOY_NONE);
+    while (s.app.state == ST_RUN) one(DIR_NONE);
     wait(1500);
     CHECK(shows("All done", "2:00"));
     picture("done");
@@ -163,7 +163,7 @@ static void stopped_early(void)
     begin(WAKE_BUTTON);
     press();
     until_running();
-    while (s.app.t < 65000) one(JOY_NONE);
+    while (s.app.t < 65000) one(DIR_NONE);
     press();
     CHECK(shows("Ended", "1:05"));
 }
@@ -174,30 +174,30 @@ static void the_menu(void)
     wait(500);
     CHECK(shows("Hello", "Ready"));
     picture("ready");
-    CHECK(!one(JOY_UP));             /* only opens it */
+    CHECK(!one(DIR_UP));             /* only opens it */
     CHECK(shows("Speed", "Normal"));
-    CHECK(!one(JOY_RIGHT));
+    CHECK(!one(DIR_RIGHT));
     CHECK(shows("Brush time", "2 min"));
     picture("menu");
-    CHECK(one(JOY_UP));
+    CHECK(one(DIR_UP));
     CHECK(shows("Brush time", "2.5 min"));
-    CHECK(!one(JOY_UP));
-    CHECK(!one(JOY_RIGHT));
+    CHECK(!one(DIR_UP));
+    CHECK(!one(DIR_RIGHT));
     CHECK(shows("Screen stays on", "10 s"));
-    CHECK(one(JOY_DOWN));
-    one(JOY_RIGHT);
+    CHECK(one(DIR_DOWN));
+    one(DIR_RIGHT);
     CHECK(shows("Blue tooth", "After use"));
     picture("bluetooth");
-    CHECK(!one(JOY_UP));             /* "Always" isn't offered yet */
-    one(JOY_RIGHT);
-    CHECK(shows("Pair phone", "Push up"));
-    one(JOY_RIGHT);
+    CHECK(!one(DIR_UP));             /* "Always" isn't offered yet */
+    one(DIR_RIGHT);
+    CHECK(shows("Pair phone", "Press up"));
+    one(DIR_RIGHT);
     CHECK(shows("Deep sleep", "Nearly empty"));
-    one(JOY_RIGHT);
+    one(DIR_RIGHT);
     CHECK(shows("Light", "On"));
-    one(JOY_RIGHT);                  /* round to the start; the rest needs a strain gauge */
+    one(DIR_RIGHT);                  /* round to the start; the rest needs a strain gauge */
     CHECK(shows("Speed", "Normal"));
-    for (int i = 0; i < 5; i++) one(JOY_LEFT);
+    for (int i = 0; i < 5; i++) one(DIR_LEFT);
     CHECK(shows("Screen stays on", "5 s"));
     wait(4900);
     CHECK(ui.view.on);
@@ -206,7 +206,7 @@ static void the_menu(void)
 
     /* A press starts brushing from inside the menu, with the new length. */
     begin(WAKE_BUTTON);
-    one(JOY_UP); one(JOY_RIGHT); one(JOY_DOWN);
+    one(DIR_UP); one(DIR_RIGHT); one(DIR_DOWN);
     CHECK(ui.view.menu);
     press();
     until_running();
@@ -233,7 +233,7 @@ static void problems_and_charging(void)
     picture("charging");
     wait(12000);
     CHECK(!ui.view.on);              /* dark on the bathroom shelf */
-    one(JOY_NONE);
+    one(DIR_NONE);
     CHECK_EQ(s.app.state, ST_CHARGE);
     ui_step(&ui, &s.app, &set, &(ui_in_t){ .moved = true, .full = true });
     CHECK(shows("On the dock", "Full"));
@@ -268,7 +268,7 @@ static void after_brushing_the_phone_can_read(void)
     CHECK_EQ(link_radio(&lnk, &s.app, &set), RADIO_OFF);
     press();
     until_running();
-    while (s.app.state == ST_RUN) one(JOY_NONE);
+    while (s.app.state == ST_RUN) one(DIR_NONE);
     CHECK_EQ(link_radio(&lnk, &s.app, &set), RADIO_ON);
     CHECK(saves == 1 && rec.count == 1 && rec.finished && rec.seconds == 120 && rec.level == 2 && rec.problem == 0);
     uint8_t b[REPORT_BYTES];
@@ -286,7 +286,7 @@ static void after_brushing_the_phone_can_read(void)
     settings_put(&set, SET_BLUETOOTH, BT_OFF);
     press();
     until_running();
-    while (s.app.t < 20000) one(JOY_NONE);
+    while (s.app.t < 20000) one(DIR_NONE);
     press();
     CHECK(rec.count == 1 && !rec.finished && rec.seconds == 20);
     CHECK_EQ(link_radio(&lnk, &s.app, &set), RADIO_OFF);
@@ -309,17 +309,17 @@ static void pairing(void)
     begin(WAKE_BUTTON);
     wait(100);
     CHECK_EQ(link_radio(&lnk, &s.app, &set), RADIO_OFF);
-    for (int i = 0; i < 5; i++) one(JOY_RIGHT);
-    CHECK(shows("Pair phone", "Push up"));
-    one(JOY_DOWN);
+    for (int i = 0; i < 5; i++) one(DIR_RIGHT);
+    CHECK(shows("Pair phone", "Press up"));
+    one(DIR_DOWN);
     CHECK_EQ(link_radio(&lnk, &s.app, &set), RADIO_OFF);
-    one(JOY_UP);
+    one(DIR_UP);
     CHECK_EQ(link_radio(&lnk, &s.app, &set), RADIO_PAIR);
     pair = PAIR_WAITING;
     wait(20000);
     CHECK(shows("Pair phone", "Wait"));   /* the screen stays on */
     pair = PAIR_CODE;
-    one(JOY_NONE);
+    one(DIR_NONE);
     CHECK(shows("Type on phone", "001234"));
     picture("pairing");
     press();                                 /* brushing always wins */
@@ -333,57 +333,57 @@ static void coaching(void)
     begin(WAKE_BUTTON);
     gauge = true;
     wait(100);
-    one(JOY_UP); one(JOY_LEFT);
-    CHECK(shows("Set gauge", "Push up"));
-    one(JOY_UP);
+    one(DIR_UP); one(DIR_LEFT);
+    CHECK(shows("Set gauge", "Press up"));
+    one(DIR_UP);
     CHECK(ui.ask_cal && !ui.end_cal);
     static const char *const text[][2] = {
-        [CAL_ZERO] = { "Don't touch", "Push up" }, [CAL_ZERO_BUSY] = { "Hold still", "Wait" },
-        [CAL_LOAD] = { "Press 200 g", "Push up" }, [CAL_LOAD_BUSY] = { "Hold still", "Wait" },
-        [CAL_AIR] = { "Hold in air", "Press start" }, [CAL_DONE] = { "Set gauge", "Done" },
+        [CAL_ZERO] = { "Don't touch", "Press up" }, [CAL_ZERO_BUSY] = { "Hold still", "Wait" },
+        [CAL_LOAD] = { "Press 200 g", "Press up" }, [CAL_LOAD_BUSY] = { "Hold still", "Wait" },
+        [CAL_AIR] = { "Hold in air", "Press OK" }, [CAL_DONE] = { "Set gauge", "Done" },
         [CAL_FAILED] = { "Set gauge", "Failed" },
     };
     for (cal = CAL_ZERO; cal <= CAL_FAILED; cal++) {
-        one(JOY_NONE);
+        one(DIR_NONE);
         CHECK(shows(text[cal][0], text[cal][1]) && !ui.end_cal);
         if (cal == CAL_LOAD) picture("calibrate");
     }
     cal = CAL_LOAD;
     wait(30000);                     /* time to find the scale */
-    CHECK(shows("Press 200 g", "Push up"));
-    one(JOY_RIGHT);                  /* leaving the page gives up */
+    CHECK(shows("Press 200 g", "Press up"));
+    one(DIR_RIGHT);                  /* leaving the page gives up */
     CHECK(ui.end_cal);
-    one(JOY_LEFT);
+    one(DIR_LEFT);
 
     /* The press that the last step asks for must not end it. */
     cal = CAL_AIR;
     if (s.app.state == ST_SLEEP) app_init(&s.app, WAKE_BUTTON);
     s.in.button = true;
-    for (int i = 0; i < 3000 && s.app.state != ST_RUN; i++) { one(JOY_NONE); CHECK(!ui.end_cal); }
+    for (int i = 0; i < 3000 && s.app.state != ST_RUN; i++) { one(DIR_NONE); CHECK(!ui.end_cal); }
     s.in.button = false;
     CHECK_EQ(s.app.state, ST_RUN);
     wait(10);
     CHECK(!strcmp(ui.view.title, "Hold in air") && !ui.end_cal);
     cal = CAL_DONE;
-    one(JOY_NONE);
+    one(DIR_NONE);
     CHECK(!strcmp(ui.view.title, "Gauge is set"));
 
     cal = CAL_OFF;
     static const char *const say[] = { "Time left", "Press more", "Just right", "Press softer" };
     for (verdict = COACH_NONE; verdict <= COACH_HARD; verdict++) {
-        one(JOY_NONE);
+        one(DIR_NONE);
         CHECK(!strcmp(ui.view.title, say[verdict]));
         if (verdict == COACH_GOOD) picture("just-right");
     }
 }
 
-/* The joystick must not be able to disturb anything that matters. */
-static void random_joystick(void)
+/* The buttons must not be able to disturb anything that matters. */
+static void random_buttons(void)
 {
     begin(WAKE_BUTTON);
     for (int i = 0; i < 400000; i++) {
         if (rand() % 4000 == 0) s.in.button = !s.in.button;
-        one(rand() % 200 ? JOY_NONE : (joy_dir_t)(1 + rand() % 4));
+        one(rand() % 200 ? DIR_NONE : (direction_t)(1 + rand() % 4));
         CHECK(s.app.level < LEVELS);
         CHECK(s.app.session_ms <= CFG_SESSION_MAX_MS);
         CHECK(!s.guard.tripped);
@@ -404,5 +404,5 @@ void test_ui(const char *pictures)
     RUN(pairing);
     RUN(coaching);
     RUN(every_text_fits);
-    RUN(random_joystick);
+    RUN(random_buttons);
 }

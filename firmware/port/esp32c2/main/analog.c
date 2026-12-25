@@ -5,6 +5,7 @@
 #include "esp_check.h"
 
 #define CH_CURRENT ADC_CHANNEL_0
+#define CH_DIRS    ADC_CHANNEL_1
 #define CH_ID      ADC_CHANNEL_2
 #define CH_CELL    ADC_CHANNEL_3
 #define SAMPLES    4   /* of the current, each ms */
@@ -22,6 +23,7 @@ void analog_init(void)
     ESP_ERROR_CHECK(adc_oneshot_new_unit(&u, &adc));
     adc_oneshot_chan_cfg_t c = { .atten = ADC_ATTEN_DB_0, .bitwidth = ADC_BITWIDTH_12 };
     ESP_ERROR_CHECK(adc_oneshot_config_channel(adc, CH_CURRENT, &c));
+    ESP_ERROR_CHECK(adc_oneshot_config_channel(adc, CH_DIRS, &c));
     c.atten = ADC_ATTEN_DB_12;
     ESP_ERROR_CHECK(adc_oneshot_config_channel(adc, CH_CELL, &c));
     ESP_ERROR_CHECK(adc_oneshot_config_channel(adc, CH_ID, &c));
@@ -50,11 +52,14 @@ bool analog_read(readings_t *r)
     }
     r->shunt_uv = (uint32_t)((uint64_t)sum * (uint32_t)low_full_mv * 1000u / (RAW_FULL * SAMPLES));
 
-    bool cell = count & 1u;
-    if (adc_oneshot_get_calibrated_result(adc, cal_high, cell ? CH_CELL : CH_ID, &mv) != ESP_OK || mv < 0)
+    /* The cell every other time, the cartridge and the buttons in turn between. */
+    static const adc_channel_t turn[] = { CH_ID, CH_CELL, CH_DIRS, CH_CELL };
+    adc_channel_t ch = turn[count % 4u];
+    if (adc_oneshot_get_calibrated_result(adc, ch == CH_DIRS ? cal_low : cal_high, ch, &mv) != ESP_OK || mv < 0)
         return false;
-    if (cell) r->cell_mv = (uint16_t)(2 * mv);
-    else r->id_mv = (uint16_t)mv;
+    if (ch == CH_CELL) r->cell_mv = (uint16_t)(2 * mv);
+    else if (ch == CH_ID) r->id_mv = (uint16_t)mv;
+    else r->dirs_mv = (uint16_t)mv; /* released is above this range, and reads as its end */
     count++;
     return true;
 }

@@ -1,4 +1,4 @@
-/* What the user can change on the display version. The joystick menu, Bluetooth and
+/* What the user can change on the display version. The menu, Bluetooth and
  * the stored copy all use this one table. Motor, temperature and charging limits
  * are not here on purpose. */
 #ifndef SETTINGS_H

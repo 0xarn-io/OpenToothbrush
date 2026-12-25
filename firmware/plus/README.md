@@ -1,30 +1,50 @@
 # Display version
 
-One **ESP8684H4X** (ESP32-C2, 4 MB flash) runs the motor, charging, joystick, display, light and Bluetooth.
+One **ESP8684H4X** (ESP32-C2, 4 MB flash) runs the motor, charging, buttons, display, light and Bluetooth.
 The board is described in `hardware/plus.md`. This is the only version still being developed.
 
 **State on 2026-12-25:** everything below is written, except changing settings and updates over Bluetooth,
 and the Bluetooth choice "Always". The shared code, settings, menu and
-joystick are tested on a PC. The chip layer compiles on GitHub. **Nothing has run on a chip.**
+buttons are tested on a PC. The chip layer compiles on GitHub. **Nothing has run on a chip.**
 
 ![What the display shows](screens.png)
 
 These pictures come from the tests (`tests <folder>` writes them), not from a real display. The screen stands upright: 32 dots wide and 128 tall,
 about 5.6 x 22 mm. Only six small letters fit side by side, so every word on it has at most six and the times are large digits.
 
-## Joystick
+## Buttons
+
+Five buttons sit under a rubber pad: OK in the middle, and up, down, left and right.
 
 | | Motor off | Brushing |
 |---|---|---|
-| Press | Start | Stop |
+| OK | Start | Stop |
 | Up, down | Open the menu, then change the setting | Speed |
 | Left, right | Open the menu, then choose the setting | Nothing |
 
-A press always starts or stops the motor, also from inside the menu.
+OK always starts or stops the motor, also from inside the menu.
+
+| Button | Pin | Resistor to ground | Level when pressed |
+|---|---|---|---|
+| OK | GPIO5 | None | 0 V |
+| Up | GPIO1 | None | 0 V |
+| Down | GPIO1 | 5.1k | 0.16 V |
+| Left | GPIO1 | 12k | 0.35 V |
+| Right | GPIO1 | 22k | 0.60 V |
+
+OK has 10k to 3.3 V, against moisture, and GPIO1 has 100k. Both have 10 nF to ground, and the resistors on GPIO1 are 1 %. Every level counts as low, so each button also wakes the chip.
+
+- **OK depends on nothing else.** It doesn't use the I2C bus, and the directions are ignored while it is held.
+- **A button that is stuck down,** by a leak or a trapped pad, is ignored after 10 seconds, so the brush can sleep. It works again once it has been
+  released for 0.2 seconds. Until then the brush stays in light sleep, never deep sleep. A stuck OK also draws about 0.33 mA.
+- **A stuck OK can't start the motor again.** One press gives one session at most. If OK is already down at power-on, it doesn't count.
+- **A stuck direction doesn't affect OK,** but the other three directions stop working.
+- **Two limits don't depend on the buttons:** the brushing time and the 3 minute motor guard.
+- **What the firmware can't tell:** a broken OK wire, or a wet contact that opens for longer than 0.2 seconds and closes again. That counts as a new press.
 
 ## Settings
 
-Changed from the joystick menu, and later over Bluetooth. Standard choices are in bold.
+Changed from the menu, and later over Bluetooth. Standard choices are in bold.
 **Bluetooth "Always" isn't written yet,** so the menu doesn't offer it. The chip has to sleep between radio signals for that, which needs a real board.
 
 | Setting | Choices | Effect on the battery |
@@ -36,11 +56,11 @@ Changed from the joystick menu, and later over Bluetooth. Standard choices are i
 | Light | Off, **On** | Small. Only lit while brushing |
 | Least press | 50 g, **80 g**, 110 g | None. Only shown with a strain gauge |
 | Most press | 150 g, 200 g, **250 g** | None. Only shown with a strain gauge |
-| Deep sleep | Never, **Nearly empty**, Always | "Always" saves about 3 to 4 mAh a day, so about 23 days instead of 20. The joystick still wakes it, but it starts a little slower |
+| Deep sleep | Never, **Nearly empty**, Always | "Always" saves about 3 to 4 mAh a day, so about 23 days instead of 20. The buttons still wake it, but it starts a little slower |
 
 All battery figures are estimates for a 600 mAh cell and brushing twice a day. The cell only guarantees 480 mAh, about a fifth less.
 
-- **Speed changes at once,** also with joystick up and down while brushing. Brushing time changes from the next start.
+- **Speed changes at once,** also with up and down while brushing. Brushing time changes from the next start.
 - On Sonicare-type heads the speed setting changes strength, because the frequency must stay at the head's own.
 - **Not in the settings:** motor current, temperature, charging and cell voltage limits, and the 3 minute motor guard.
 - 2.5 minutes is the longest choice because of that guard.
@@ -57,8 +77,8 @@ All battery figures are estimates for a 600 mAh cell and brushing twice a day. T
 | Chip layer | `port/esp32c2/` |
 | Updates and settings over Bluetooth | planned |
 
-The joystick, menu and Bluetooth can ask for a speed level or a session length. They can't drive the motor or change a limit.
-Bluetooth can't start the motor. Pairing has to be opened with the joystick.
+The buttons, menu and Bluetooth can ask for a speed level or a session length. They can't drive the motor or change a limit.
+Bluetooth can't start the motor. Pairing has to be opened with the buttons.
 
 Build it with ESP-IDF 6.1.1: `idf.py build` in `port/esp32c2`. GitHub also builds it for every pull request.
 Bluetooth uses the NimBLE library that comes with it.
@@ -69,10 +89,9 @@ The panel's own supply is limited to 7.5 V and is switched off whenever the disp
 To turn the picture by 180 degrees, change `SCREEN_TURNED` in `board.h`.
 The brush works the same if the display is missing or fails.
 
-**First bench test:** a development board with an ESP32-C2, the Waveshare display module and a TMAG5273A1 breakout, wired to the pins in
+**First bench test:** a development board with an ESP32-C2, the Waveshare display module and five buttons with their resistors, wired to the pins in
 `port/esp32c2/main/board.h`. Many C2 boards have a 26 MHz crystal. For those, set `CONFIG_XTAL_FREQ_26=y` instead of 40.
 For serial output, build with `idf.py -DBENCH_LOG=1 build`. The light shares that pin and stays dark then.
-If the joystick sensor sits differently on the breakout, change `JOY_TO_HEAD` and `JOY_TO_RIGHT` in `plus/joystick.h`.
 
 ## The light: are you brushing well?
 
@@ -96,13 +115,15 @@ Colour is never the only sign: only "too hard" blinks, and "too light" is much d
 
 **Calibration,** once for each brush, with a kitchen scale. Choose the speed you brush at first, then "Set gauge" at the end of the menu:
 
-1. Push up. Leave the brush untouched, push up again and wait.
-2. Press the brush head on the scale until it shows 200 g. Push up, and hold it there for about 2 seconds.
-3. Hold the brush in the air and press to start. After about 4 seconds the screen says "Gauge is set".
+1. Press up. Leave the brush untouched, press up again and wait.
+2. Press the brush head on the scale until it shows 200 g. Press up, and hold it there for about 2 seconds.
+3. Hold the brush in the air and press OK. After about 4 seconds the screen says "Gauge is set".
 
-Pushing down, or leaving the page, gives up and keeps the old calibration. So does a failed step.
+Pressing down, or leaving the page, gives up and keeps the old calibration. So does a failed step.
 At each start the zero is corrected by up to 30 g if the brush runs in the air for the first two seconds or so. A larger difference is ignored, because
 then you are probably pressing already.
+
+The first LED in the chain is on your left when the screen faces you, the second on your right. Both always show the same colour.
 
 **Parts:** two WS2812B-2020-**V6** in a chain and a NAU7802 amplifier. Older WS2812B types don't work well from 3.3 V and use too much current when dark.
 The LEDs share the pin that is used for flashing (TXD), so they flicker while flashing. At power-on the chip prints a few lines there, which can light them for
@@ -115,7 +136,7 @@ A paired phone can **read** the last session, the battery and problems. It can't
 
 - **On** for 2 minutes after brushing. It switches off completely before the chip sleeps.
 - **Switched off when the motor starts.** The motor doesn't wait for it, so both can overlap for a moment.
-- **Pairing:** choose "Pair phone" in the menu and push the joystick up. The brush is open for pairing for 1 minute and shows a new 6 digit code to type on the
+- **Pairing:** choose "Pair phone" in the menu and press up. The brush is open for pairing for 1 minute and shows a new 6 digit code to type on the
   phone. At any other time, pairing is refused.
 - **To read it without an app:** use a general Bluetooth tool such as nRF Connect. The name is "Open Toothbrush", the service
   `6820bd24-0f5f-47b1-9320-e1d59b117764` and the value `e18a1fc4-d398-405c-96d7-fb3d6876a936`. `plus/link.h` describes its 15 bytes.
@@ -123,29 +144,30 @@ A paired phone can **read** the last session, the battery and problems. It can't
 
 ## How it differs from the first, simple board
 
-- **Sleep:** light sleep, which keeps memory and wakes on the joystick or the dock.
-- **Deep sleep:** forgets everything and starts the program again. The joystick sensor still holds its wake-up levels and the
-  measurement that woke the chip, so a press still counts. Never used on the dock. In light sleep the chip looks at the cell once an hour, and moves to
+- **Sleep:** light sleep, which keeps memory and wakes on a button or the dock.
+- **Deep sleep:** forgets everything and starts the program again. The chip remembers which
+  pin woke it, so a press of OK still counts. Never used on the dock. In light sleep the chip looks at the cell once an hour, and moves to
   deep sleep when it is nearly empty (below 3.1 V), if the setting allows it.
-- **A press is never lost:** the joystick sensor looks every 20 ms and holds its signal until the chip reads it.
-- **Joystick failure:** if the sensor stops answering, the motor stops.
 - **Motor guard:** the same guard, in a timer interrupt that keeps running while flash is written.
 - **Motor current:** read with averaging instead of in step with the PWM. The board's 100 us filter makes that possible.
 - **"Full":** worked out from the cell voltage, because the charger's own signal isn't wired to the chip. The 5 hour limit stays.
-- **Temperature:** the firmware reads the joystick sensor, which measures **the board and not the cell**. A failed or impossible reading stops the
-  motor and the charge.
+- **Temperature:** the firmware reads the chip's own sensor, which measures **the chip, not the board or the cell**. After a failed or impossible
+  reading the motor doesn't start, and a running motor or a charge stops. The chip sits at the head end, far from the motor bridge, so the 50 °C
+  stop is a check that the whole handle isn't too warm. **It doesn't protect the bridge.** The current limits do that: above 0.9 A for 0.3 seconds, or
+  above 1.2 A at once, the motor stops.
 - **Charging too hot or cold:** the charger's own thermistor sits on the cell and comes first, without the chip. As a second check the firmware pauses
-  charging below 5 °C or above 45 °C on the board. While charging, the board is usually warmer than the cell. So the upper limit acts early and may pause a
-  charge that was fine, and the lower one is only a rough check once the board has warmed up. To be measured.
+  charging below 5 °C or above 45 °C on the chip. While charging, the chip is usually warmer than the cell. So the upper limit acts early and may pause a
+  charge that was fine, and the lower one is only a rough check once the chip has warmed up. To be measured.
 - **Radio:** off while the motor runs, at 0 dBm (1 mW).
 
 ## To measure on a board
 
-1. Which way up the picture is, and which way each joystick direction goes. How well the small letters can be read through the case.
+1. Which way up the picture is, and whether each button does what its place says. How well the small letters can be read through the case.
 2. Time from a press to the motor starting, awake and asleep.
 3. Standby current, and current with Bluetooth on.
 4. Motor current reading against a meter.
-5. The joystick sensor's temperature against a thermometer on the cell, brushing and charging.
+5. How far the chip's temperature reads above the board and above the cell, right after waking, brushing, charging and with Bluetooth on. Then set
+   `CHIP_WARMER_C` in `plus/readings.c`, which is 0 until then: the upper limits act early and the lower ones late.
 6. The cell voltage at the end of a charge, which decides when the screen says "full".
 7. Speed at each level.
 8. How long the radio takes to switch off when the motor starts, and whether the supply holds up meanwhile.
@@ -155,3 +177,5 @@ A paired phone can **read** the last session, the battery and problems. It can't
 11. Motor current in the air and on teeth, at every speed. One calibration has to fit them all, or it needs one for each speed.
 12. Standby current of the light and the amplifier. Their datasheets say at most 1 uA each.
 13. The display module: its supply behind its own regulator with every dot lit, its standby current, and whether it comes back after a short dip.
+14. The buttons: the level of each direction on GPIO1, that every button ends light and deep sleep, and what a wet or trapped pad does.
+15. How warm the motor bridge, the motor and the cell get: a full session pressed just below the 0.9 A limit, and several jams in a row.
