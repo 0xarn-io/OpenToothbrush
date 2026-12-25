@@ -12,7 +12,7 @@ Evidence is in the [research summary](01-research-summary.md). Shaft dimensions 
 
 ## The product in one paragraph
 
-A repairable electric toothbrush handle made from a plastic tube, two printed plugs and a printed chassis. The motor, shaft and seal form a **cartridge** that can be swapped. The first cartridge drives Oral-B classic round heads. A second one drives Sonicare-type heads in the same handle with the same electronics, and more can follow. It charges wirelessly from a 5 V USB dock, so the handle has no charging port and no button hole. The goal is $25 in parts. The [priced list](05-bill-of-materials.md) currently comes to about $54 without VAT.
+A repairable electric toothbrush handle with a housing printed in resin and a printed chassis. The motor, shaft and seal form a **cartridge** that can be swapped. The first cartridge drives Oral-B classic round heads. A second one drives Sonicare-type heads in the same handle with the same electronics, and more can follow. It charges wirelessly from a 5 V USB dock, so the handle has no charging port and no button hole. The goal is $25 in parts. The [priced list](05-bill-of-materials.md) currently comes to about $55 without VAT.
 
 ## Goals and how we will judge them
 
@@ -114,6 +114,8 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 
 ### D5. Sealing: smooth tube, printed plugs, rubber boot
 
+**Changed on 2026-12-25:** Arnau chose a housing printed in resin instead of the bought tube. The new body is being drawn. The wall, plug and O-ring notes below still describe the tube. Every printed body must pass the [immersion test](04-safety-and-waterproofing.md#stage-1-parts-alone-no-cell) before any electronics go in.
+
 | Leak path | Solution |
 |---|---|
 | Wall | Extruded polycarbonate or acrylic tube, not a printed wall. Polycarbonate preferred for drops |
@@ -174,7 +176,7 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 
 The priced list, with shops that deliver to Spain, is the [bill of materials](05-bill-of-materials.md). It is the only place prices are kept.
 
-Parts for one brush come to €61.16 with VAT, or about $54 without. **That misses the $25 goal.** The list shows [options](05-bill-of-materials.md#ways-to-lower-the-cost) that could bring it to about $46. A first build costs much more, because many parts come in packs.
+Parts for one brush come to €62.48 with VAT, or about $55 without. **That misses the $25 goal.** The list shows [options](05-bill-of-materials.md#ways-to-lower-the-cost) that could bring it to about $47. A first build costs much more, because many parts come in packs.
 
 ## Main risks
 

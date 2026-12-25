@@ -26,7 +26,7 @@ Tags: **[S]** source read by us, **[R]** seen only in search results or a summar
 | Short circuit | Protection chip, then a resettable fuse at the cell contact | Fuse is in the circuit. Test it on the bench |
 | Cell fitted backwards | A guard ring stops a flat end touching the front contact | **It needs a button-top cell.** Some 14500 LiFePO4 cells are flat-top [S] and will not connect |
 | Ordinary Li-ion cell fitted | It is only undercharged. Firmware refuses above 3.9 V | A partly charged one still looks normal |
-| Cell vents in a sealed tube | Membrane vent in the tail cap | Flow is neither calculated nor tested. The gas is flammable, mainly hydrogen [R] |
+| Cell vents in a sealed housing | Membrane vent in the tail cap | Flow is neither calculated nor tested. The gas is flammable, mainly hydrogen [R] |
 | Brushed motor sparks near vented gas | Cartridge A's motor shares the sealed space with the cell. The motor is locked out on the dock, and stops when the cell is hot | Lower the running limit to 50 °C. A gas barrier has not been studied |
 | Cell slowly emptied in storage | Standby is estimated at 0.2 mA, so a full cell lasts about 3 to 4 months [C]. The protection chip then disconnects | Charge before storing. Recharge a cell found empty only while watching it |
 | Cell rubs on the board | 0.3 mm gap, no exposed pads on the back | Add insulating film at least 0.1 mm thick |
@@ -55,7 +55,7 @@ The earlier board had two thermistors on the cell. The display version keeps onl
 
 **What limits the danger of a loose thermistor today.** None of these detects it:
 
-- **Fixing.** A soft printed plug presses the thermistor on the middle of the cell, and the closed tube holds the plug in place. **Print the plug 0.4 mm longer than drawn,** or it only touches and does not press. It is drawn, but not printed or tested. It has to be put back whenever the cell is changed.
+- **Fixing.** A soft printed plug presses the thermistor on the middle of the cell, and the closed housing holds the plug in place. **Print the plug 0.4 mm longer than drawn,** or it only touches and does not press. It is drawn, but not printed or tested. It has to be put back whenever the cell is changed.
 - **Time.** The firmware stops charging after 5 hours. A normal charge takes 3 to 4, so a cell can be hot for hours first. The charger chip has no timer of its own that we found.
 - **Current and voltage.** Charging is limited to about 0.2 A, and ends at 3.65 V at most, whatever the thermistor says.
 - **Board temperature.** The controller reads the temperature inside the joystick sensor. Its present limit is 55 °C, and that is not the cell, so it helps only when the whole handle is hot.
@@ -84,13 +84,14 @@ Do the loose thermistor test in [stage 4](#stage-4-real-cell). Until it has pass
 | Boot | Tears or tires. It twists ±25 degrees at 70 Hz, about 6 million times a year [C] | Test it alone first. Replace on a schedule once life is known |
 | Backup shaft seal | Rubs on the shaft, about 20 m per session [C] | Silicone grease; smooth steel shaft |
 | Tail and front plugs | Printed walls can weep between layers, and the wall behind the coil is only 1.2 mm | Coat them. Test each plug alone |
-| O-rings | Scratches from a rough bore or a sharp edge | Chamfer the tube; grease |
+| O-rings | Scratches from a rough bore or a sharp edge | Chamfer the housing; grease |
 | Warm to cold | A handle closed at 40 °C and cooled to 15 °C pulls about 8 kPa of suction, like 0.8 m more water [C] | The vent equalises it; the cycle test below checks it |
 | Vent membrane | Toothpaste clogs it or lifts its edge | Recess it; rinse; include it in the soak test |
-| Joystick | None through the wall. The nub moves outside the tube, and a sensor reads its magnet through it | Water gets behind the nub, so rinse it. Look for mould and rust |
-| Display | None through the wall. It sits inside the clear tube | Damp or fog under the tube means a leak: stop using it |
-| Longer tube, about 12 mm more | More length to bend or crack when dropped | Repeat the drop test on the final length |
-| Tube cracks | Polycarbonate can crack near drilled holes and with some threadlockers [J] | No threadlocker on the tube; deburr holes; inspect |
+| Joystick | None through the wall. The nub moves outside the housing, and a sensor reads its magnet through it | Water gets behind the nub, so rinse it. Look for mould and rust |
+| Display | None through the wall. It sits inside the clear housing | Damp or fog under the window means a leak: stop using it |
+| Longer handle, about 12 mm more than the first design | More length to bend or crack when dropped | Repeat the drop test on the final length |
+| Printed resin housing cracks | Clear resin is much more brittle than [tough resin](05-bill-of-materials.md#resin-for-the-housing). Not tested yet | Round every inside corner; no threadlocker on the resin. Drop-test the final body, then repeat the leak test. Do not use a cracked body |
+| Printed resin housing leaks | A print flaw or a rough O-ring face | Sand the O-ring faces smooth. Test every body alone before any electronics go in |
 
 At 1 m depth, water pushes on a plug with only about 3.4 N, or 6.2 N with the cooling suction added [C]. The screws hold easily; leakage is the problem, not strength.
 
@@ -105,11 +106,11 @@ At 1 m depth, water pushes on a plug with only about 3.4 N, or 6.2 N with the co
 | Joystick pressed by accident, or by another magnet | The motor is off on the dock by hardware, and stops after 3 min at most. A failed sensor stops it too |
 | The pressure light is wrong | It is a hint, not a protection. It stays dark if the gauge is missing, fails or was never calibrated. It must never change a safety limit. The motor's own stall stop works without it |
 | The gauge's metal strip bends for good or breaks | A hard stop limits how far it bends [not drawn in the final case yet]. After a hard drop, check that the light still reads right on a kitchen scale |
-| Display glass breaks | It is inside the tube. If the tube or glass is cracked, do not use the brush |
+| Display glass breaks | It is inside the housing. If the housing or glass is cracked, do not use the brush |
 | Bluetooth starts or changes something | It must never start the motor or change a safety limit. Pairing needs a joystick press. The radio stays off while the motor runs |
 | Head jams or bites | Firmware stops on a stall within about 0.3 s. The output is limited by the motor's small power |
 | Pinch at the neck | Keep the gap around the shaft covered by the boot |
-| Materials near the mouth | Only commercial heads go in the mouth. Boot: platinum-cure silicone sold for food or skin contact |
+| Materials near the mouth | Only commercial heads go in the mouth. Boot: platinum-cure silicone sold for food or skin contact. **Housing resin: the makers' claims we found cover skin, not the mouth,** and only for parts washed and cured as instructed. The neck gets wet with saliva, so its material is still open |
 | Hygiene of printed parts | Layer lines hold water and paste. Coat and smooth the neck, which sits under the head. Remove the head and rinse after use; do not share |
 | Grease and metal dust | They must stay behind the boot. Look for grey residue at the neck after the wear test |
 | Heat | Running heats the handle little: under 2 K for a 2 min session at 1 W [C]. Charging is the hotter case, about 0.4 W in the charger chip [C] |
@@ -139,7 +140,8 @@ Write down the date, handle number, print settings and result for each. A failed
 
 | Test | Method | Pass |
 |---|---|---|
-| Plug leak | Plug in a short tube, indicator paper inside, 30 min at 1 m | Paper dry |
+| Housing leak | The empty housing, closed with its real plugs, indicator paper inside, 30 min at 1 m. Repeat for every printed body | Paper dry |
+| Plug leak | Plug in a short printed piece of the housing, indicator paper inside, 30 min at 1 m | Paper dry |
 | Boot leak | Same, with the shaft fitted | Paper dry |
 | Crank life | Run the drive on a bench supply for 10 h with a head on, brush lightly loaded | Under 10% change in speed or current; no metal dust; no new rattle |
 | Boot life | Run 10 h in water with a little toothpaste, then repeat the boot leak test | Paper dry; no tears at 10x magnification |
@@ -179,9 +181,9 @@ Use a supply with a resistor load across it, so it can absorb charge current. Li
 
 ### Stage 4. Real cell
 
-1. **Open tube, outdoors or on a tile, watched.** Full charge. Log cell temperature and voltage every 5 min. Pass: cell stays under 40 °C, ends at 3.55 to 3.65 V, finishes within 5 h. Stop at 45 °C.
+1. **Open housing, outdoors or on a tile, watched.** Full charge. Log cell temperature and voltage every 5 min. Pass: cell stays under 40 °C, ends at 3.55 to 3.65 V, finishes within 5 h. Stop at 45 °C.
 2. **Closed handle, vent fitted, watched.** Same limits. The outside stays under 40 °C.
-3. **Loose thermistor, open tube, watched.** Only after steps 1 and 2 pass. Lift the thermistor about 2 mm off the cell and charge again with a separate thermometer on the cell. Note the difference between the two. Stop at 45 °C. This shows how much a loose thermistor hides. It does not make one safe.
+3. **Loose thermistor, open housing, watched.** Only after steps 1 and 2 pass. Lift the thermistor about 2 mm off the cell and charge again with a separate thermometer on the cell. Note the difference between the two. Stop at 45 °C. This shows how much a loose thermistor hides. It does not make one safe.
 4. **Run time.** Full charge, then 2 min on and 2 min off until it stops. Pass: at least 28 minutes of running, or a week at two sessions a day. The estimate is 60 to 100 minutes.
 5. **Hot run.** Run 10 min without a break in a 25 °C room, with the time limit removed. Outside under 40 °C, motor case under 60 °C.
 
@@ -204,7 +206,7 @@ Changes marked "brief" are already written into the [design brief](02-design-bri
 | 2 | Controller reads a second thermistor and can cut the charger's input. 5 h timer | Brief, PCB, firmware. **Replaced in the display version** by [tighter charger limits](#one-thermistor-on-the-cell) |
 | 3 | Receiver output regulated or clamped below 6.5 V | Brief, PCB |
 | 4 | Resettable fuse, about 1.5 A hold, beside the cell contact | Brief, PCB |
-| 5 | Button-top cell only; mark polarity inside the tube | Brief, CAD |
+| 5 | Button-top cell only; mark polarity inside the housing | Brief, CAD |
 | 6 | Vent is required, not optional. The draft CAD already has a 2.5 mm hole and 8 mm patch (now 3 mm and 10 mm); use 3 mm or more if there is room, and confirm gas can get past the cell and coil to reach it | Brief, CAD |
 | 7 | Shaft held by a shoulder or cross-pin, not friction | Brief, CAD |
 | 8 | Insulating film between cell and board; joystick magnet sealed inside its nub | Brief, CAD |

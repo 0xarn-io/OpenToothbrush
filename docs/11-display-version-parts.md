@@ -2,7 +2,7 @@
 
 Display, joystick and main chips for the [handle](../hardware/plus.md). This is now the only version. Prices and stock were read on 25 December 2026 and change daily. Nothing has been bought or tested.
 
-**The case is being redrawn** as a thicker, 161 mm handle. The screen in this list is the one for the older, 25 mm handle. The new one takes a [0.91 inch screen](#display), and the tube size decides whether that is the bare panel or a ready-made module. The [pressure light and strain gauge](#pressure-light-and-strain-gauge) are new.
+**The case is being redrawn** as a thicker, 161 mm handle. The screen in this list is the one for the older, 25 mm handle. The new one takes a [0.91 inch screen](#display), and the plan is now the ready-made Waveshare module, if the new resin housing has room for it. The [pressure light and strain gauge](#pressure-light-and-strain-gauge) are new.
 
 ## Picks
 

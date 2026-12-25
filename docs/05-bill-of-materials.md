@@ -8,7 +8,7 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 - **Search:** the price came from a search summary, not the page.
 - **Estimate:** our guess. Check before ordering.
 
-**The case is being redrawn.** On 2026-12-25 Arnau picked a thicker, 161 mm handle with a [pressure light and strain gauge](11-display-version-parts.md#pressure-light-and-strain-gauge). The light and gauge parts are in this list. **The tube, O-rings, screen and board rows still show the older, 25 mm handle,** so do not buy those yet. The tube size decides them, and it is not settled.
+**The case is being redrawn, with a housing printed in resin.** On 2026-12-25 Arnau dropped the bought tube. The [pressure light and strain gauge](11-display-version-parts.md#pressure-light-and-strain-gauge) are in this list. **The O-ring, screen and board rows still show the older, 25 mm handle,** so do not buy those yet. The resin row is an estimate until the new body is drawn.
 
 ## Parts for one brush
 
@@ -18,7 +18,7 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 |---:|---|---:|---:|---:|---|---|
 | 1 | Plain motor FF-180SH-**2290**, 2 mm shaft, no crank | 1 | 4.19 | 4.19 | [AliExpress](https://es.aliexpress.com/item/1005005239476385.html). [How to choose](10-first-order.md#4-aliexpress-the-motor). You print the crank | Listed |
 | 2 | 14500 LiFePO4 cell, 600 mAh, **button top** | 1 | 3.60 | 3.60 | [Akkuteile, Germany](https://www.akkuteile.de/en/ifr-14500j-aa-600mah-3-2v-lifepo4-battery-button-top-unprotected_100111_1128) | Listed |
-| 3 | Clear acrylic tube, 25 x 21 mm, 20 cm. **You need both pieces:** one for the handle, 160.8 mm in the drawing, and 40 mm of the other for the first leak test. Do not cut the handle tube until the printed parts have been tried | 1, buy 2 | 2.18 | 4.36 | [Evolution Shop, Catalonia](https://evolutionshop.cat/es/72-tubo-metacrilato-25x21-mm.html) | Listed |
+| 3 | Clear printing resin for the housing, about 80 ml with supports and waste. The choice of [resin](#resin-for-the-housing) is a suggestion, not tested | 80 ml | 3.50 | 43.56 | [Formlabs Alpha Clear, 1 L](https://formlabs.com/eu/products/materials/form-studio-1/), for the Form Studio 1 | Price listed, amount estimated |
 | 4 | O-ring 18 x 1.5 mm, 70 Shore | 4 | 4.12 | 4.12 | [123Rodamiento, NBR](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-18x1.50-nbr70) or [EPDM](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-18x1.50-epdm70) | Listed |
 | 5 | O-ring 3 x 1 mm for the shaft | 1 | 1.03 | 1.03 | [Same shop](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-3x1-nbr70) | Listed |
 | 6 | Stainless rod, 3 mm, 1 m | 0.1 | 0.15 | 1.50 | Local shop, or [Leroy Merlin](https://www.leroymerlin.es/productos/varilla-hierro-redondo-acero-inoxidable-3mm-longitud-1-metro-88312428.html). Not Comment Fer: about €37 delivery | Search |
@@ -42,15 +42,15 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 | 24 | Strain gauge, full bridge, 350 ohm, [BF350-3EB](11-display-version-parts.md#pressure-light-and-strain-gauge) | 1 | 1.61 | 8.06 | [AliExpress](https://es.aliexpress.com/item/1005010445048863.html), pack of 5 | Listed |
 | 25 | Aluminium flat bar, 10 x 2 mm, 1 m. A 21 mm piece carries the gauge. The shop does not state the alloy, so [check it](11-display-version-parts.md#gauge-and-strip) | 1 | 0.10 | 2.19 | [Leroy Merlin](https://www.leroymerlin.es/productos/plano-de-aluminio-gris-alt-0-2-x-an-1-x-l-100-cm-80109372.html) | Listed |
 | 26 | Thin superglue for the strain gauge | 1 drop | 0.05 | 3.00 | Any hardware shop | Estimate |
-| | **Total** | | **61.16** | **243.17** | | |
+| | **Total** | | **62.48** | **282.37** | | |
 
 ## What this means for the $25 goal
 
-**We miss it.** One brush costs **€61.16 with VAT**. That is €50.55, or about $54, without VAT, so twice the goal. The light and gauge add about €4.20 of it. The largest new cost is the joystick sensor, at €3.83. The total counts the slotted drive that is [being tested on the bench rig](../hardware/home-build.md), not the metal crank still drawn in the handle. The ball bearings added €5.60. Four stainless ones from the same shop as the O-rings would cost €26.08, so €14.56 more than steel ones from there. You print the crank and rocker yourself. The dropped version without a display came to €48.76. Our own dock would add about €5, if its chip can be bought at the price of the unconfirmed one.
+**We miss it.** One brush costs **€62.48 with VAT**. That is €51.64, or about $55, without VAT, so twice the goal. The light and gauge add about €4.20 of it. The largest new cost is the joystick sensor, at €3.83. The total counts the slotted drive that is [being tested on the bench rig](../hardware/home-build.md), not the metal crank still drawn in the handle. The ball bearings added €5.60. Four stainless ones from the same shop as the O-rings would cost €26.08, so €14.56 more than steel ones from there. You print the crank and rocker yourself. The dropped version without a display came to €48.76. Our own dock would add about €5, if its chip can be bought at the price of the unconfirmed one.
 
-[Ways to lower the cost](#ways-to-lower-the-cost) could bring it to about €53, or $46 without VAT.
+[Ways to lower the cost](#ways-to-lower-the-cost) could bring it to about €54, or $47 without VAT.
 
-**A first build costs far more than the share.** You pay about €243 because silicone, filament, boards and small electronic parts come in packs. Shipping from six or more shops comes on top.
+**A first build costs far more than the share.** You pay about €282 because resin, silicone, filament, boards and small electronic parts come in packs. Shipping from six or more shops comes on top.
 
 ## Ways to lower the cost
 
@@ -62,8 +62,8 @@ Value of the parts in one brush, with VAT, before shipping, import charges and a
 
 | Version | 1 brush | Without VAT |
 |---|---:|---:|
-| First prototype, as listed | €61.16 | $54.06 |
-| With the cheaper cell, O-rings and coil in the [cost recommendation](10-first-order.md#our-cost-recommendation) | about €53 | about $46 |
+| First prototype, as listed | €62.48 | $55.22 |
+| With the cheaper cell, O-rings and coil in the [cost recommendation](10-first-order.md#our-cost-recommendation) | about €54 | about $47 |
 
 Making ten saves little on parts, because we found few volume discounts at this size. It mainly spreads the packs, parcels and assembly fees:
 
@@ -73,7 +73,7 @@ Making ten saves little on parts, because we found few volume discounts at this 
 | Shipping, our estimate of €40 in total | €40 | €4 |
 | Factory assembly of the handle board, current parts | about €101 | about €10 |
 
-Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price): $8.18 setup, $1.53 stencil and $3.07 per special part type. **About 26 part types count as special:** 24 on the finished board, plus the LED and the gauge amplifier. We checked them on 2026-12-25. Our earlier figure of €46 assumed ten. Hand assembly avoids it, but the board has chips with hidden pads, so it needs a hot plate or hot air. **A realistic figure for ten brushes with those three changes and one assembled board each is about €67 with VAT, plus import charges.** Factory assembly also avoids most left-over electronic parts. **The plan is to buy boards assembled** once five hand-built ones have passed their tests, because the hidden pads are hard to solder at home. For a single brush that adds about €101. The display is soldered on by hand afterwards.
+Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price): $8.18 setup, $1.53 stencil and $3.07 per special part type. **About 26 part types count as special:** 24 on the finished board, plus the LED and the gauge amplifier. We checked them on 2026-12-25. Our earlier figure of €46 assumed ten. Hand assembly avoids it, but the board has chips with hidden pads, so it needs a hot plate or hot air. **A realistic figure for ten brushes with those three changes and one assembled board each is about €68 with VAT, plus import charges.** Factory assembly also avoids most left-over electronic parts. **The plan is to buy boards assembled** once five hand-built ones have passed their tests, because the hidden pads are hard to solder at home. For a single brush that adds about €101. The display is soldered on by hand afterwards.
 
 ### Step 1: small changes
 
@@ -183,16 +183,37 @@ The parts that matter most:
 
 Backups for the new parts are in [parts for the display version](11-display-version-parts.md).
 
+## Resin for the housing
+
+Checked 2026-12-25. Prices include 21% VAT, without delivery. We assume a Formlabs Form Studio 1, whose [build volume](https://formlabs.com/products/form-studio-1-complete-package/) of 200 x 125 x 235 mm fits the handle upright. **No housing has been printed or tested.**
+
+| | Alpha Clear | Tough 1500 V2, Form Studio 1 version |
+|---|---|---|
+| [Price, 1 L](https://formlabs.com/eu/products/materials/form-studio-1/) | €43.56 | €95.59, and it needs the [Resin Tank Pro](https://formlabs.com/eu/products/form-studio-resin-tank-pro/), €95.59 |
+| Look | Clear, 83% of light through 2 mm | Grey, so it needs a separate clear window |
+| Impact strength, unnotched Izod | 119 J/m | 910 J/m |
+| Impact strength, notched Izod | 39 J/m | 42 J/m |
+| Stretch before it breaks | 32% | 155% |
+| Softens at, 0.45 MPa | 57 °C | 66 °C |
+| Water taken up in 24 h | Not stated | 0.21%, for a 1 cm cube |
+| Maker on skin contact | Long-term, once washed and cured | Passed ISO 10993-5 and 10993-10 |
+| Data sheet | [Formlabs](https://formlabs.com/materials/tds/alpha-clear-resin/) | [Formlabs](https://formlabs-media.formlabs.com/datasheets/25011041-TDS-ENUS-0.pdf), tested on a Form 4 |
+
+- **Our suggestion:** a one-piece body in Alpha Clear, polished only over the screen and light. It has no window joint that can leak. If it fails the drop test, change to the tough resin with a clear window.
+- **Round every inside corner.** A notch takes away most of the tough resin's advantage.
+- **Neither resin is rated by its maker for contact with the mouth,** as far as we found. See the [safety plan](04-safety-and-waterproofing.md#mouth-skin-and-moving-parts).
+- **The window.** [Formlabs](https://formlabs.com/blog/3d-printing-transparent-parts-techniques-for-finishing-clear-resin/) wet-sands from 400 grit up to 3000 for gloss, or 12000 for a mirror. Flat windows can also get a thin, cured coat of the same resin. Full clarity by hand is very hard. A clear coat slows yellowing.
+- **No resin printer?** [Imprimakers](https://imprimakers.com/en/3d-printing-prices/) in Valencia lists about €12 for a 25 cm³ part in white resin, so we guess €20 to €25 for a body, plus delivery. It lists no clear resin.
+
 ## Buying from Spain
 
 - **Parcels from outside the EU cost extra.** [Correos says](https://www.correos.es/es/en/customer-service/customs-information/arancel-para-envios-de-bajo-valor-en-la-ue) each type of item in a parcel up to €150 now pays €3 duty, plus €2 since 1 November 2026. So the €6 motor may cost about €11. This affects the motor, chips and boards most, so put them in few, larger orders.
 - **Lithium cells** ship by ground from EU shops. Akkuteile lists mainland Spain, but not the Canary Islands, Ceuta or Melilla.
-- **Tube:** acrylic is easy to buy and fine for leak tests, but it cracks more easily than polycarbonate. [Demetacrilato](https://www.demetacrilato.com/tubos-de-policarbonato/) lists polycarbonate in 25 x 21 mm, in lengths of 2 m or more, without a price.
 - **Cell:** the Akkuteile cell guarantees only 480 mAh, so expect about a fifth less run time than the brief's 600 mAh figure.
 
 ## Order in this sequence
 
-1. **Now, about €32 plus delivery:** the [first order](10-first-order.md#first-order-by-shop), grouped by shop. It covers the seal test and the bench rig: tube, O-rings, ball bearings, rod, dowel pin and one motor. With the [first print](../hardware/first-print.md), these also allow the head-size test.
+1. **Now, about €24 plus delivery:** the bench rig parts in the [first order](10-first-order.md#first-order-by-shop): ball bearings, rod, dowel pin and one motor. With the drive parts of the [first print](../hardware/first-print.md), these also allow the head-size test. The leak test waits for the new housing.
 2. **For the bench rig,** from a local shop: steel pins, grease and a cable tie. You also need a bench supply with an adjustable current limit. Printed links are fine here.
 3. **After the shaft and neck are measured, and the rig has run:** silicone, and metal for the link and rocker.
 4. **After the leak test:** handle board, its parts, the display, receiver coil and charger, once the [board is ready](#before-ordering-the-board). Test charging before anything else. Do not order the dock board.

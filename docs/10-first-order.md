@@ -2,11 +2,11 @@
 
 What to buy first, where, and which parts are hard to find. Checked 2026-12-25 for mainland Spain. **Nothing has been bought.** Prices include 21% VAT unless noted. The full list is in the [bill of materials](05-bill-of-materials.md). There is one version of the brush now, the one with the display and joystick.
 
-**The case is being redrawn.** On 2026-12-25 Arnau picked a thicker, 161 mm handle with a [pressure light and strain gauge](11-display-version-parts.md#pressure-light-and-strain-gauge). **Wait with the tube and the 18 x 1.5 mm O-rings:** their sizes will change. The motor, bearings, rod and pin for the bench rig stay the same, about €24 plus delivery. So do the head gauges and the drive parts on the print plate. Do not print the seal plugs or the neck yet.
+**The case is being redrawn, with a housing printed in resin.** On 2026-12-25 Arnau dropped the bought tube. **Do not buy a tube, and wait with the 18 x 1.5 mm O-rings:** their size will change. The motor, bearings, rod and pin for the bench rig stay the same, about €24 plus delivery. So do the head gauges and the drive parts on the print plate. Do not print the seal plugs or the neck yet.
 
 ## Short answer
 
-- **First order for the older handle: about €32 of parts, plus delivery from up to five shops.** Epoxy and a few small items are not priced. It covers the seal test and the Oral-B drive on the bench. The [screen and joystick parts](#5-screen-and-joystick-to-try-on-a-desk) are optional now, about €11 more plus delivery.
+- **First order: about €24 of parts for the bench rig, plus delivery from up to four shops.** Epoxy and a few small items are not priced. It covers the Oral-B drive on the bench. The leak test waits for the new housing. The [screen and joystick parts](#5-screen-and-joystick-to-try-on-a-desk) are optional now, about €11 more plus delivery.
 - **The bench rig parts are ready to order,** with a plain motor instead of one with a crank. Choose an FF-180SH-**2290**.
 - **Everything can be done at home:** 3D printing, a saw, a file, a hand drill and epoxy. No part needs a machine shop.
 - **From the [first print plate](../hardware/first-print.md), print only the head gauges and drive parts now.** The whole plate takes about 2 h 35 and 56 g. The drive changed on 25 December: the current plate has a **crank gauge and shaft collars**. If yours has not, download it again.
@@ -34,13 +34,13 @@ All were in stock on 2026-12-25.
 - **Already bought bronze bushes?** Two of 3 x 6 x 5 mm still fit, one for each pair of bearings. They add friction, so the motor works harder.
 - **The small bearing** also costs [€1.99 at NoSoloRodamientos](https://nosolorodamientos.com/1-hilera-de-bolas/570-rodamiento-dep-mr52-zz-2x5x25-.html). Its stock there was not checked.
 
-### 2. Evolution Shop, Catalonia
+### 2. Resin for the housing, not yet
 
 | Part | Qty | Total |
 |---|---:|---:|
-| [Clear acrylic tube, 25 x 21 mm](https://evolutionshop.cat/es/72-tubo-metacrilato-25x21-mm.html), 20 cm | 2 | €4.36 |
+| [Alpha Clear Resin, 1 L](https://formlabs.com/eu/products/materials/form-studio-1/), for the Form Studio 1 | 1 | €43.56 |
 
-In stock. **You need both.** The handle with the display needs 160.8 mm in the drawing, and the leak test takes 40 mm, so one tube is too short. Use one for the leak test and keep the other whole until the printed parts have been tried. Tubes never ship free, and the cost only shows in the basket. **Near Barcelona?** [Servei Estació](https://serveiestacio.com/es/tubo-de-metacrilato-transparente.html) lists 1 m of the same size for €6.07. It also sells silicone tube. Its online delivery starts at €6.90.
+Wait until the new body is drawn. This replaces the clear tube we listed before. [How the resins compare](05-bill-of-materials.md#resin-for-the-housing).
 
 ### 3. A hardware or metal shop
 
@@ -84,7 +84,7 @@ If that listing is gone: [the same 2290 at €4.79](https://es.aliexpress.com/it
 
 ### 5. Screen and joystick, to try on a desk
 
-Optional. None of this is needed for the seal test or the bench rig, and it is not in the €32.
+Optional. None of this is needed for the seal test or the bench rig, and it is not in the €24.
 
 | Part | Qty | Total | For |
 |---|---:|---:|---|
@@ -129,7 +129,7 @@ Nobody has tried this on our board, because it does not exist yet.
 |---|---:|---|
 | Buy the cell from [Enerprof](https://enerprof.de/en/products/enerpower-14500-aa-3-2v-600-mah-2c-iec-button-top-nuppel), €1.99 instead of €3.60 | €1.61 | Low, if its datasheet and size match. Delivery to Spain is not checked |
 
-The first build then costs **about €242** before delivery, or **about €185** if the silicone tube replaces the casting kit. A brush holds about €60 of parts.
+The first build then costs **about €281** before delivery, or **about €224** if the silicone tube replaces the casting kit. That includes a full litre of resin. A brush holds about €62 of parts.
 
 **Do these when making about ten:**
 
@@ -138,7 +138,7 @@ The first build then costs **about €242** before delivery, or **about €185**
 | O-rings from [SEIN](https://www.sein.es/neum%C3%A1tica-hidr%C3%A1ulica-y-conducci%C3%B3n-de-fluidos/estanqueidad/juntas-t%C3%B3ricas/junta-t%C3%B3rica-18x1-5-28or15001800), €0.19 before VAT | €3.20 | Low. Same size and hardness. Delivery not checked |
 | TDK receiver coil instead of Würth | €3.85 | Medium. It is thicker and needs different tuning parts. First prove charging with the Würth coil |
 
-**With these three, a brush comes to about €53 with VAT, or $46 without.** That still misses the $25 goal. Leaving the €4.99 charger out of the price, for people who already own a suitable Qi pad, would bring it to about $42. We have not proved that any bought pad works with our small coil.
+**With these three, a brush comes to about €54 with VAT, or $47 without.** That still misses the $25 goal. Leaving the €4.99 charger out of the price, for people who already own a suitable Qi pad, would bring it to about $43. We have not proved that any bought pad works with our small coil.
 
 **Planned, not proven: a boot cut from [silicone tube](https://serveiestacio.com/es/tubo-de-silicona-alimentaria.html).** It saves €57 on the first build and €0.53 per brush, and nobody has to cast silicone at home. The case work now calculates that it twists about as easily as the cast boot. Earlier we said 5 to 7 times stiffer. It needs a new neck and a test in water.
 
@@ -155,7 +155,7 @@ The first build then costs **about €242** before delivery, or **about €185**
 | Part | Rating | What we found | Suggested change |
 |---|---|---|---|
 | O-rings 18 x 1.5, 3 x 1, 3 x 1.5 and 10 x 1.5 mm | Easy | Metric sizes. The 18 x 1.5 is at several Spanish shops. The small ones were only checked at one | None |
-| Acrylic tube 25 x 21 mm | Easy | Three or more Spanish shops | None. Polycarbonate in this size was only found in 2 m lengths |
+| Housing resin | Easy with a Form Studio 1 | Formlabs' own shop and Spanish resellers | [Another resin](05-bill-of-materials.md#resin-for-the-housing), or a print service |
 | Stainless rod 3 mm | Easy | Common, but delivery can cost far more than the rod | Buy it locally |
 | Steel dowel pin 2 x 8 mm | Medium | A standard size, but we found no shop with a confirmed price and small order | Ask a local screw or bearing shop |
 | Ball bearing MR52ZZ, 2 x 5 x 2.5 mm | Easy | In stock at 123Rodamiento, and listed at NoSoloRodamientos | None |
