@@ -11,6 +11,7 @@
 #define CFG_QUADRANT_MS        30000u
 #define CFG_PAUSE_MS             400u  /* motor stops briefly at each quadrant */
 #define CFG_RAMP_MS              600u  /* 0 to full drive */
+#define CFG_START_MS             800u  /* i_start_ma applies this long after each start or pause */
 #define CFG_IDLE_SLEEP_MS       2000u
 #define CFG_READY_TIMEOUT_MS     300u  /* sensors must answer by then */
 

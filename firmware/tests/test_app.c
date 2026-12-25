@@ -213,6 +213,46 @@ static void stops_when_driver_limits(void)
             }
 }
 
+/* Hold the motor at this current, whatever the duty. */
+static void at_ma(double ma, uint32_t ms)
+{
+    while (ms--) {
+        if (s.out.drive.duty_pm) s.motor_ma = ma * 1000.0 / s.out.drive.duty_pm;
+        sim_step(&s);
+    }
+}
+
+/* The slotted rocker's burst is allowed for a short time after a start or a pause. */
+static void start_burst_allowed(void)
+{
+    sim_init(&s, WAKE_BUTTON);
+    sim_press(&s);
+    at_ma(400, 300); at_ma(1350, 80); at_ma(500, 1000);
+    CHECK_EQ(s.app.state, ST_RUN);
+
+    while (s.app.t < CFG_QUADRANT_MS + CFG_PAUSE_MS) at_ma(400, 1);
+    at_ma(400, 450); at_ma(1350, 80); at_ma(500, 1000);
+    CHECK_EQ(s.app.state, ST_RUN);
+    at_ma(1350, 20); /* the same burst later is a jam */
+    CHECK_EQ(s.app.fault, FAULT_OVERCURRENT);
+
+    sim_init(&s, WAKE_BUTTON); /* above the start limit */
+    sim_press(&s);
+    at_ma(400, 300); at_ma(1650, 20);
+    CHECK_EQ(s.app.fault, FAULT_OVERCURRENT);
+
+    sim_init(&s, WAKE_BUTTON); /* a jam below the start limit */
+    sim_press(&s);
+    at_ma(1350, 420);
+    CHECK_EQ(s.app.fault, FAULT_OVERCURRENT);
+
+    sim_init(&s, WAKE_BUTTON); /* other cartridges get no allowance */
+    s.in.id_code = ID_SONIC;
+    sim_press(&s);
+    at_ma(400, 300); at_ma(1350, 20);
+    CHECK_EQ(s.app.fault, FAULT_OVERCURRENT);
+}
+
 static void stops_on_faults(void)
 {
 #define BEGIN() do { sim_init(&s, WAKE_BUTTON); CHECK(sim_start(&s)); } while (0)
@@ -398,6 +438,7 @@ void test_app(void)
     RUN(stuck_button_runs_once);
     RUN(refuses_to_start);
     RUN(stops_when_driver_limits);
+    RUN(start_burst_allowed);
     RUN(stops_on_faults);
     RUN(current_offset_learned);
     RUN(brief_spikes_tolerated);

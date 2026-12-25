@@ -58,7 +58,7 @@ static void start(app_t *a, const in_t *in)
     a->cart = cartridge_from_id(in->id_code);
     a->low_batt = a->batt_mv < CFG_BATT_LOW_MV;
     a->pressing = false;
-    a->ramp = 0;
+    a->ramp = a->start_t = 0;
     a->hard_n = a->stall_t = a->open_t = a->low_t = a->crit_t = a->env_t = 0;
     a->i_avg = 0;
     tune_start(&a->tune, a->cart->sweep_lo_hz, a->cart->sweep_hi_hz, a->cart->freq_hz);
@@ -79,7 +79,8 @@ static fault_t run_check(app_t *a, const in_t *in)
     if (in->guard_trip) return FAULT_INTERNAL;
     if (a->sense_lost >= CFG_SENSE_LOST_MS || a->batt_mv == 0) return FAULT_SENSOR;
 
-    if (in->i_fresh && held(&a->hard_n, a->i_ma > c->i_hard_ma, CFG_HARD_OC_SAMPLES))
+    uint16_t hard = a->start_t < CFG_START_MS ? c->i_start_ma : c->i_hard_ma;
+    if (in->i_fresh && held(&a->hard_n, a->i_ma > hard, CFG_HARD_OC_SAMPLES))
         return FAULT_OVERCURRENT;
     uint32_t avg = a->i_avg / 16u;
     if (held(&a->stall_t, avg > c->i_stall_ma, c->stall_ms)) return FAULT_OVERCURRENT;
@@ -105,9 +106,10 @@ static fault_t run_check(app_t *a, const in_t *in)
 static void drive(app_t *a, const in_t *in, drive_t *d)
 {
     if (a->t >= CFG_QUADRANT_MS && a->t % CFG_QUADRANT_MS < CFG_PAUSE_MS) {
-        a->ramp = 0;
+        a->ramp = a->start_t = 0;
         return;
     }
+    if (a->start_t < CFG_START_MS) a->start_t++;
     if (a->ramp < CFG_RAMP_MS) a->ramp++;
     else if (a->cart->mode == DRIVE_AC) tune_step(&a->tune, in->i_fresh, a->i_ma);
 

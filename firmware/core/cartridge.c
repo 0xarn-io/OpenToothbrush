@@ -22,15 +22,18 @@ static const cartridge_t table[] = {
          r_comp must stay below the real resistance, or the motor speeds up under
          load. The lowest we expect is 1.65: a cold motor at the low end of its
          tolerance. In simulation these values give 71 Hz with no brush, 67 in
-         normal use and 53 pressed hard, with a full cell. */
+         normal use and 53 pressed hard, with a full cell.
+         The slotted rocker's quick stroke takes up to 1.3 A for about 60 ms while
+         starting under heavy pressure, hence i_start_ma. The stall limit still
+         applies then, so a jam at the start is stopped as well. */
       .id_code = 2048, .mode = DRIVE_DC, .motor_mv = 2060,
       .r_comp_mohm = 1600, .boost_max_mv = 1100,
-      .i_hard_ma = 1200, .i_stall_ma = 900, .stall_ms = 300, .i_min_ma = 40,
+      .i_hard_ma = 1200, .i_start_ma = 1500, .i_stall_ma = 900, .stall_ms = 300, .i_min_ma = 40,
       .i_press_ma = 0 },
     { /* B: sonic motor, reversed at the head's frequency. */
       .id_code = 1016, .mode = DRIVE_AC, .motor_mv = 2900, .freq_hz = 260,
       .sweep_lo_hz = 0, .sweep_hi_hz = 0, /* 220 to 360 once proven on a bench */
-      .i_hard_ma = 1200, .i_stall_ma = 800, .stall_ms = 300, .i_min_ma = 40,
+      .i_hard_ma = 1200, .i_start_ma = 1200, .i_stall_ma = 800, .stall_ms = 300, .i_min_ma = 40,
       .i_press_ma = 0 },
 };
 #define ID_TOLERANCE 200u /* 1 % resistors move the code by about 20. Don't widen:
