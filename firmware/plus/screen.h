@@ -6,6 +6,7 @@
 #ifndef SCREEN_DRAW_H
 #define SCREEN_DRAW_H
 #include "types.h"
+#include <stddef.h>
 
 #define SCREEN_W 32
 #define SCREEN_H 128
