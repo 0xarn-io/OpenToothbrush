@@ -12,7 +12,7 @@ The light blue strip is the lit area. The tube is clear, but drawn solid here.
 
 | | Simple handle | Plus version |
 |---|---|---|
-| Length | 163.3 mm closed | About 10 mm longer, see [Board](#board) |
+| Length | 163.3 mm closed | About 16 mm longer, see [Board](#board) |
 | Holes in the sealed tube | None | **None** |
 | Changed parts | | Grip, tube, chassis and handle board |
 | New parts | | Joystick, joystick seat, display frame, magnet, display |
@@ -20,13 +20,17 @@ The light blue strip is the lit area. The tube is clear, but drawn solid here.
 
 ## Display
 
-A 0.69 inch OLED, 96 x 16 dots, 26.3 x 8 mm ([datasheet](https://cdn.shopify.com/s/files/1/0264/7629/files/DM-OLED069-642.pdf)).
-It lies along the handle above the board, and shows through the clear tube and a window in the
-grip. That is room for one line of large text: battery, mode, seconds left, "too hard".
+**First choice for the board:** ER-OLED0.87-1W, 0.87 inch, 128 x 32 dots, 29.0 x 8.7 mm, SSD1316
+([datasheet](https://www.buydisplay.com/download/manual/ER-OLED0.87-1_Datasheet.pdf)).
+**The case is still drawn for the smaller second choice,** DM-OLED069-642, 0.69 inch, 96 x 16 dots,
+26.3 x 8 mm, SSD1306 ([datasheet](https://cdn.shopify.com/s/files/1/0264/7629/files/DM-OLED069-642.pdf)).
+The larger one has not been checked in the case yet. The display lies along the handle above the
+board, and shows through the clear tube and a window in the grip. That is room for battery,
+mode, seconds left and "too hard".
 
-- Its tail has 14 pads, 0.62 mm apart, soldered to the board. No connector is needed.
-- It needs 3.3 to 4.2 V, and runs from the board's 3.3 V supply. That is the lowest voltage its
-  datasheet allows, so it may be a little dimmer. It saves a second converter. **To test.**
+- Both have the same tail: 14 pads, 0.62 mm apart, in the same order, soldered to the board. No connector.
+- Both run from the board's 3.3 V supply. The smaller panel allows 3.3 V at least, and the larger one
+  asks for 3.5 V for full brightness, so it may be dimmer. **To test** before buying many.
 - It sits closer to the head than the joystick, so the thumb does not cover it.
 - **Open:** whether the tail bends in the 3 mm available, how readable it is through the curved
   tube, and how long it lasts in a warm, damp bathroom.
@@ -85,12 +89,12 @@ One chip runs everything: an **ESP8684H4X** (ESP32-C2) with Bluetooth and Wi-Fi.
 
 | Item | Choice |
 |---|---|
-| Size | 15 x **about 66** mm, an estimate until the layout is done. The handle grows by about 10 mm |
-| Controller | ESP8684H4X (LCSC C48929155, 215 in stock, $1.40), 4 x 4 mm, 4 MB flash inside, 40 MHz crystal |
+| Size | 15 x **about 72** mm on **2 layers**, an estimate until the layout is done. The handle grows by about 16 mm |
+| Controller | ESP8684H4X (LCSC C48929155, 215 in stock, $1.40), 4 x 4 mm, 4 MB flash inside, 40 MHz crystal (C7302016, 18,421 in stock) |
 | 3.3 V supply, always on | TPS63900 (C1518762, $0.99). It raises or lowers the cell's voltage and draws [75 nA](https://www.ti.com/lit/ds/symlink/tps63900.pdf) by itself |
 | Antenna | Chip antenna AN3216-245 (C2916136, 538 in stock) at the rear end of the board. Three spots for tuning parts |
 | Joystick sensor | TMAG5273A1QDBVR (C3716049) |
-| Cartridge plug | 7 pins, 1 mm apart: motor +, motor -, ID, ground, 3.3 V, data, clock. The last three are for a strain gauge amplifier |
+| Cartridge plug | 7 pins, 1 mm apart: motor +, motor -, ID, ground, 3.3 V, data, clock. The last three are for a strain gauge amplifier. R45 and R46 join its two signal wires and stay unfitted until there is a gauge, so a wet plug cannot block the joystick or display |
 
 | Pin | Signal | Pin | Signal |
 |---|---|---|---|
@@ -125,8 +129,8 @@ limit for temperature, so the stop must be checked against a thermometer.
 switched sensor supply, second cell thermistor and the Hall switch.
 
 **Standby, estimated:** about 0.2 mA, nearly all of it the ESP in light sleep (140 uA typical). The
-sensor needs about 13 uA and the voltage divider under 2 uA. The display datasheet gives no
-sleep current. Firmware must turn the panel off before sleeping. To be measured.
+sensor needs about 13 uA and the voltage divider under 2 uA. The larger
+display needs 3 uA typical and 15 uA at most asleep. Firmware must turn the panel off before sleeping. To be measured.
 
 **The motor pins of the plug are rated [1 A](https://www.jst-mfg.com/product/pdf/eng/eSH.pdf)**, the
 same as on the simple board. Starts and jams pass it for under a second. More than 0.9 A
