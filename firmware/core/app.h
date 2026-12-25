@@ -1,0 +1,38 @@
+/* The whole toothbrush as one function of time and inputs. No hardware access. */
+#ifndef APP_H
+#define APP_H
+#include "cartridge.h"
+#include "debounce.h"
+#include "tune.h"
+#include "types.h"
+
+typedef enum { ST_BOOT, ST_IDLE, ST_RUN, ST_CHARGE, ST_FAULT, ST_SLEEP } state_t;
+
+typedef struct {
+    state_t state;
+    wake_t wake;
+    fault_t fault;
+    uint32_t t;            /* ms in this state */
+    debounce_t button, dock;
+
+    uint32_t vref_avg, i_avg; /* filtered, x16 */
+    uint16_t batt_mv, i_ma;
+    int16_t temp_c;
+    uint16_t sense_lost;
+
+    const cartridge_t *cart;
+    tune_t tune;
+    uint32_t zero_sum;
+    uint16_t i_zero, zero_n;
+    uint16_t ramp;         /* 0..CFG_RAMP_MS */
+    uint16_t hard_n, stall_t, open_t, low_t, crit_t, env_t;
+    bool start_req, low_batt, pressing;
+
+    uint32_t charge_ms;
+    uint32_t rest_ms;      /* docked and not charging */
+    bool charge_hold;      /* too hot or cold */
+} app_t;
+
+void app_init(app_t *a, wake_t wake);
+void app_step(app_t *a, const in_t *in, out_t *out); /* every 1 ms */
+#endif
