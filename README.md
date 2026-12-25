@@ -56,7 +56,7 @@ One brush holds about €57 of parts, or $50 without VAT. The goal is $25, so [w
 | Buildable at home | [Nearly.](hardware/home-build.md) The new drive is, on paper. A few other parts still need changing |
 | Easy to print | The files slice, and only the dock needs support. Not printed |
 | Waterproof | Designed for 30 minutes at 1 m. Not tested |
-| Safe | [Hazards and tests are written down](docs/04-safety-and-waterproofing.md). None has been run, and the circuit [still needs a second temperature sensor on the cell](docs/04-safety-and-waterproofing.md#one-cell-thermistor-is-not-enough) |
+| Safe | [Hazards and tests are written down](docs/04-safety-and-waterproofing.md). None has been run |
 | Firmware | It compiles, and tests of its main logic pass on a PC. It has never run on a real chip |
 
 The [status page](docs/status.md) has the open decisions and the biggest risks.

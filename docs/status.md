@@ -56,7 +56,7 @@ Do not put a prototype in your mouth before all five test stages pass, and never
 
 ## What could still stop this
 
-- **The new circuit has only one temperature sensor on the cell.** If it fails, nothing else checks the cell while it charges. [A second one is suggested](04-safety-and-waterproofing.md#one-cell-thermistor-is-not-enough) before the board is laid out.
+- The charger is meant to stop by itself before the cell passes its 45 °C charging limit. That is only calculated, and it depends on one temperature sensor on the cell. A bench test has to prove it, also with that sensor shorted. See the [safety plan](04-safety-and-waterproofing.md).
 - The screen has very little room over the motor: 0.2 mm in the worst case, on paper. It has to be the 0.87 inch one, because the 0.91 inch one is too wide.
 - The real Oral-B neck may need the front of the case redrawn.
 - The new home-made drive may knock, wear or slip at its glued joints. Only the bench rig can show that. In simulation, hard pressing slows the brush from 70 Hz to about 68 Hz with a normal cell, and to about 58 Hz with a nearly empty one.
