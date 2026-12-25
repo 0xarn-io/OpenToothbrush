@@ -23,7 +23,7 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 | 7 | Ball bearing **MR63ZZ**, 3 x 6 x 2.5 mm | 4 | 7.80 | 11.52 | Share: [Tormodel, Spain](https://www.tormodel.com/rodamientos/2945-rodamiento-3x6x25-mr63zz.html), €1.95. You pay: [123Rodamiento](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/mr63-zz), €2.88, in the same parcel as the O-rings. Stainless [SMR63ZZ](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/smr63-zz-inox), €6.52, is better for a brush in use | Listed |
 | 8 | For the crank: one MR52ZZ ball bearing, 2 x 5 x 2.5 mm, and one steel dowel pin, 2 x 8 mm | 1 set | 2.34 | 5.93 | Bearing: [NoSoloRodamientos](https://nosolorodamientos.com/1-hilera-de-bolas/570-rodamiento-dep-mr52-zz-2x5x25-.html), €1.99, or [123Rodamiento](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/mr52-zz), €3.93. Pin: [about €0.35](10-first-order.md#3-a-hardware-or-metal-shop), smallest order not checked | Bearing listed, pin estimate |
 | 9 | Charging: [IKEA LIVBOJ charger](https://www.ikea.com/es/es/p/livboj-cargador-inalambrico-blanco-50457488/) 4.99, [15 mm receiver coil](https://www.digikey.fi/en/products/detail/wurth-electronics-inc/760308101219/732-9675-ND/5870482) 7.99. **Not yet tried together**, see the [review](08-design-review-3.md#charger-for-the-first-prototype) | 1 set | 12.98 | 12.98 | IKEA Spain and DigiKey | Listed; receiver coil from search |
-| 10 | Handle board parts, with one thermistor: see [below](#board-parts) | 1 set | 10.19 | 31.83 | LCSC. Small parts come in packs of 20 to 100 | Listed |
+| 10 | Handle board parts, with one 10k B3950 1% thermistor: see [below](#board-parts) | 1 set | 10.20 | 31.19 | LCSC. Small parts come in packs of 20 to 100 | Listed |
 | 11 | Cable plugs and wire for the cartridge, coil and cell | 1 set | 0.50 | 5.00 | LCSC | Estimate |
 | 12 | Bare handle board, 2 layers. **Not ready to order:** the layout is not finished | 1 | 1.00 | 5.00 | JLCPCB, five boards | Estimate |
 | 13 | Platinum silicone, food grade, 20 Shore A, 2 kg kit | 10 g | 0.60 | 58.08 | [Feroca, Spain](https://feroca.com/es/92-siliconas-de-platino-adicion), Easyl 925-FDA | Listed |
@@ -36,11 +36,11 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 | 20 | Display: bare 0.87 inch OLED panel, white on black, [ER-OLED0.87-1W](https://www.buydisplay.com/white-0-87-inch-oled-display-panel-128x32-iic-i2c-ssd1316). [Details](11-display-version-parts.md#display) | 1 | 2.07 | 2.07 | BuyDisplay, $1.83 without VAT | Listed |
 | 21 | Joystick magnet, 6 x 2 mm, N45 | 1 | 0.32 | 3.20 | [Supermagnete](https://www.supermagnete.es/imanes-disco-neodimio/disco-magnetico-6mm-2mm_S-06-02-N), pack of 10 | Listed |
 | 22 | TPU filament for the joystick, about 1 g | 1 g | 0.05 | 12.00 | Any. A small spool or a sample is enough | Estimate |
-| | **Total** | | **56.62** | **216.41** | | |
+| | **Total** | | **56.63** | **215.77** | | |
 
 ## What this means for the $25 goal
 
-**We miss it.** One brush costs **€56.62 with VAT**. That is €46.79, or about $50, without VAT, so twice the goal. The largest new cost is the joystick sensor, at €3.83. The total counts the slotted drive that is [being tested on the bench rig](../hardware/home-build.md), not the older linkage with metal parts still drawn in the handle. The ball bearings added €5.60. Four stainless ones from the same shop as the O-rings would cost €26.08, so €14.56 more than steel ones from there. You print the crank and rocker yourself. The dropped version without a display came to €48.76. Our own dock would add about €5, if its chip can be bought at the price of the unconfirmed one.
+**We miss it.** One brush costs **€56.63 with VAT**. That is €46.80, or about $50, without VAT, so twice the goal. The largest new cost is the joystick sensor, at €3.83. The total counts the slotted drive that is [being tested on the bench rig](../hardware/home-build.md), not the older linkage with metal parts still drawn in the handle. The ball bearings added €5.60. Four stainless ones from the same shop as the O-rings would cost €26.08, so €14.56 more than steel ones from there. You print the crank and rocker yourself. The dropped version without a display came to €48.76. Our own dock would add about €5, if its chip can be bought at the price of the unconfirmed one.
 
 [Ways to lower the cost](#ways-to-lower-the-cost) could bring it to about €48, or $42 without VAT.
 
@@ -56,7 +56,7 @@ Value of the parts in one brush, with VAT, before shipping, import charges and a
 
 | Version | 1 brush | Without VAT |
 |---|---:|---:|
-| First prototype, as listed | €56.62 | $50.05 |
+| First prototype, as listed | €56.63 | $50.05 |
 | With the cheaper cell, O-rings and coil in the [cost recommendation](10-first-order.md#our-cost-recommendation) | about €48 | about $42 |
 
 Making ten saves little on parts, because we found few volume discounts at this size. It mainly spreads the packs, parcels and assembly fees:
@@ -65,9 +65,9 @@ Making ten saves little on parts, because we found few volume discounts at this 
 |---|---:|---:|
 | Left-over packs, as listed | about €160 | small |
 | Shipping, our estimate of €40 in total | €40 | €4 |
-| Factory assembly of the handle board, as drawn | about €108 | about €11 |
+| Factory assembly of the handle board, current parts | about €91 | about €9 |
 
-Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price): $8.18 setup, $1.53 stencil and $3.07 per special part type. **As drawn, 28 part types count as special.** We checked each one on 2026-12-25. Our earlier figure of €46 assumed ten. Swapping ordinary resistors and capacitors for JLCPCB's basic ones should lower the fee. Hand assembly avoids it, but the board has chips with hidden pads, so it needs a hot plate or hot air. **A realistic figure for ten brushes with those three changes and one assembled board each is about €63 with VAT, plus import charges.** Factory assembly also avoids most left-over electronic parts. **The plan is to buy boards assembled** once five hand-built ones have passed their tests, because the hidden pads are hard to solder at home. For a single brush that adds about €108 as drawn. The display is soldered on by hand afterwards.
+Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price): $8.18 setup, $1.53 stencil and $3.07 per special part type. **23 of the current part types count as special.** We checked them on 2026-12-25. Our earlier figure of €46 assumed ten. Hand assembly avoids it, but the board has chips with hidden pads, so it needs a hot plate or hot air. **A realistic figure for ten brushes with those three changes and one assembled board each is about €61 with VAT, plus import charges.** Factory assembly also avoids most left-over electronic parts. **The plan is to buy boards assembled** once five hand-built ones have passed their tests, because the hidden pads are hard to solder at home. For a single brush that adds about €91. The display is soldered on by hand afterwards.
 
 ### Step 1: small changes
 
@@ -127,18 +127,18 @@ For prototypes we suggest the sheet. For anything used in water every day, use a
 - Charging contacts through the wall: cheapest, but they add leak paths and corrode.
 - Bare Qi modules, [from €2.79](https://es.aliexpress.com/w/wholesale-modulo-transmisor-qi-5w-pcba-bobina-5v.html): €2.20 cheaper than the certified charger, but with no proof that they detect metal objects.
 - Simple coil sets without Qi, €4 to €8: we found no sign that they detect metal objects.
-- One O-ring per end, no vent, no fuse, one thermistor, or a flat-top or unbranded cell.
+- One O-ring per end, no vent, no fuse, no thermistor on the cell, or a flat-top or unbranded cell.
 
 ## Board parts
 
-Taken from the [display version's circuit](../hardware/plus.md#board) as drawn on 2026-12-25. The layout is not finished, so the list can still change. **There is no order file for this board yet.** Prices are for the smallest pack at LCSC on 2026-12-25, in dollars without VAT. One coil, C74301, was listed only at JLCPCB.
+Taken from the [display version's circuit](../hardware/plus.md#board) as drawn on 2026-12-25, with the resistor, capacitor and transistor changes chosen that day. The layout is not finished, so the list can still change. **There is no order file for this board yet.** Prices are for the smallest pack at LCSC on 2026-12-25, in dollars without VAT. One coil, C74301, was listed only at JLCPCB.
 
 | Group | Per brush | If bought in the listed packs |
 |---|---:|---:|
-| Handle board, 48 part types | $8.95 | $27.61 |
-| One thermistor for the cell | $0.05 | $0.52 |
+| Handle board, 47 part types | $8.96 | $27.05 |
+| One thermistor for the cell, [C13879](https://www.lcsc.com/product-detail/C13879.html) | $0.05 | $0.52 |
 
-**Open safety question:** the circuit has only one thermistor on the cell. We recommend a [second temperature reading](04-safety-and-waterproofing.md#one-cell-thermistor-is-not-enough) before the board is laid out. It is not in the price.
+**Do not swap the thermistor for another type.** The [charging limits](04-safety-and-waterproofing.md#one-thermistor-on-the-cell) depend on it.
 
 Our own dock is [not ready to order](08-design-review-3.md). Its parts are in the older [bom.csv](../hardware/electronics/bom.csv).
 

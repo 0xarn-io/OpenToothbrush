@@ -127,7 +127,7 @@ Nobody has tried this on our board, because it does not exist yet.
 |---|---:|---|
 | Buy the cell from [Enerprof](https://enerprof.de/en/products/enerpower-14500-aa-3-2v-600-mah-2c-iec-button-top-nuppel), €1.99 instead of €3.60 | €1.61 | Low, if its datasheet and size match. Delivery to Spain is not checked |
 
-The first build then costs **about €215** before delivery, or **about €157** if the silicone tube replaces the casting kit. A brush holds about €55 of parts.
+The first build then costs **about €214** before delivery, or **about €157** if the silicone tube replaces the casting kit. A brush holds about €55 of parts.
 
 **Do these when making about ten:**
 
@@ -140,9 +140,9 @@ The first build then costs **about €215** before delivery, or **about €157**
 
 **Planned, not proven: a boot cut from [silicone tube](https://serveiestacio.com/es/tubo-de-silicona-alimentaria.html).** It saves €57 on the first build and €0.53 per brush, and nobody has to cast silicone at home. The case work now calculates that it twists about as easily as the cast boot. Earlier we said 5 to 7 times stiffer. It needs a new neck and a test in water.
 
-**Extra cost to expect: assembled handle boards.** Soldering chips with hidden pads is hard at home, so the plan is to buy boards assembled once five hand-built ones have passed. As drawn, that is [about €108 more for a single brush](05-bill-of-materials.md#cost-per-brush), or €11 each for ten.
+**Extra cost to expect: assembled handle boards.** Soldering chips with hidden pads is hard at home, so the plan is to buy boards assembled once five hand-built ones have passed. That is [about €91 more for a single brush](05-bill-of-materials.md#cost-per-brush), or €9 each for ten.
 
-**Do not save on** the number of O-rings, the fuse, the vent, the thermistors or a branded cell. Those protect the user.
+**Do not save on** the number of O-rings, the fuse, the vent, the thermistor or a branded cell. Those protect the user.
 
 ## Is each part easy to source?
 
