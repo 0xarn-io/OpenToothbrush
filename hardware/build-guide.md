@@ -58,7 +58,7 @@ seals and runs the Oral-B drive on the bench, with no electronics.
 | Measure | Set in `params.json` |
 |---|---|
 | Tube bore, two directions at both ends | `tube_id`, and `groove_d` to 2.4 mm less |
-| Crank throw: centre of the motor shaft to centre of the pin | `crank_r`, then `rocker_r` to 2.5 times it |
+| Crank throw: centre of the motor shaft to centre of the pin | `crank_r`, then `rocker_r` to 2.5 times it, but never under 3 mm |
 | Crank disc diameter and thickness | `crank_od`, `crank_t` |
 | Motor body width, thickness, length | `motor_a_w`, `motor_a_t`, `motor_a_len` |
 | Bush outside diameter and length | `bush_od`, `bush_l` |
@@ -74,7 +74,8 @@ node build.mjs && node check.mjs
 ## 4. Print
 
 Print the parts in the [print table](mechanical/README.md#printing), in PETG or ASA.
-Only cartridge A and the dock need support. For the first prototype, print the charger
+**Only the dock needs support.** Print the chassis lying on
+its flat board side. For the first prototype, print the charger
 ring instead of the dock.
 
 Smooth or coat the O-ring grooves, the whole tail plug, and the neck. The plug's
@@ -112,7 +113,7 @@ because some plastics stop it curing. Make several and look for bubbles.
    front of the front bush.
 2. Use a **metal link and rocker** for a brush you will use. Printed ones wear
    ([why](mechanical/drive-check.md)). Press the 2 mm pin into the rocker and put the link on it.
-3. Lay the motor with its crank in from the open side, pushed fully back. Hold rocker and
+3. Lay the motor with its crank in from the side or the rear, pushed fully back. Hold rocker and
    link in the gap. Clip on the E-clip and push the shaft in from the front, through the
    rocker, until the clip meets the face. Drive in the 1 mm cross-pin.
    Grease the pins, lead the crank pin into the link while sliding the motor forward, and
@@ -149,10 +150,9 @@ electronics, and run
 
 ![The real handle board on the carrier, tube and grip removed](img/handle-board-in-case.png)
 
-1. Follow [first power-up](electronics/README.md#first-power-up): a current-limited
-   supply, **no cell**.
-2. Load the firmware through test pads TP1 to TP4. It is in
-   [PR 3](https://github.com/0xarn-io/OpenToothbrush/pull/3).
+1. [Order](electronics/handle/ORDER.md) and solder the board.
+2. Follow the [first power-up procedure](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-5iunv0/firmware/bring-up.md)
+   from start to end, including loading the firmware. A current-limited supply, **no cell**.
 3. Use a bought charger (below). **Later**, once the dock's chip has a source, build the dock:
    - Trim the USB socket tabs flush with the back of the board. The pocket has no
      room for them.
@@ -168,8 +168,7 @@ electronics, and run
 
 ![The real dock board in its pocket, seen from below](img/dock-board-in-case.png)
 
-The thermal switch is red. The USB socket is missing because its 3D model is not
-available.
+The thermal switch is red. The USB socket is a simplified model.
 
 ### A bought charger for the first prototype
 

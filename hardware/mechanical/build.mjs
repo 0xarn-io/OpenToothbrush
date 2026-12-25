@@ -80,6 +80,28 @@ class Design {
     if (op === "new") return this.add("body.rename", { body: tool, name: body });
     return this.add("solid.combine", { target: body, tools: [tool], operation: op, name: `${body} ring ${this.n}` });
   }
+  // Prism with the given outline. Plane XY: points are x, y and it runs from z0 to z1.
+  // Plane XZ: points are x, z and it runs from y = z0 to y = z1.
+  prism(body, op, plane, points, z0, z1) {
+    const name = `${body} outline ${++this.n}`;
+    this.add("sketch.create", { plane, offset: z0, name });
+    this.add("sketch.line", { points: plane === "XZ" ? points.map(([x, z]) => [x, `-(${z})`]) : points, closed: true });
+    this.add("sketch.finish", {});
+    return this.add("solid.extrude", { sketch: name, distance: `(${z1})-(${z0})`, ...this.how(body, op) });
+  }
+  // O-ring groove. The side that would print as a ledge in mid-air gets a 45 degree chamfer;
+  // the other side stays square, because pushing the part into the tube presses the ring on it.
+  // Side: -1 for parts printed upside down, 1 for the others.
+  groove(body, z, side, x = 0) {
+    const t = `${body} groove ${++this.n}`, e = `(${z})+(${side})*groove_w/2`, c = `${t} cone`;
+    const lo = side < 0 ? `${e}-groove_ch` : e, hi = side < 0 ? e : `${e}+groove_ch`;
+    this.cyl(t, "new", "plug_d+2 mm", `(${z})-groove_w/2`, `(${z})+groove_w/2`, x).cyl(t, "cut", "groove_d", `(${z})-5 mm`, `(${z})+5 mm`, x)
+      .add("solid.combine", { target: body, tools: [t], operation: "cut", name: t });
+    const wide = "plug_d", slim = "plug_d-2*groove_ch";
+    this.cyl(c, "new", "plug_d+2 mm", lo, hi, x)
+      .add("solid.cone", { diameter: side < 0 ? wide : slim, top_diameter: side < 0 ? slim : wide, base: [x, 0, lo], height: "groove_ch", axis: "Z", ...this.how(c, "cut") });
+    return this.add("solid.combine", { target: body, tools: [c], operation: "cut", name: c });
+  }
   run(file, extra = []) {
     const script = join(out, "scripts", `${file}.json`);
     mkdirSync(dirname(script), { recursive: true });
@@ -107,7 +129,7 @@ function cartridgeB(d) {
     .cyl(F, "cut", "shaft_seal_bore", "z_seal-1 mm", "z_seal+shaft_seal_w")
     .cyl(F, "cut", "rod_d+1 mm", "z_seal", "z_nose+1 mm");
   for (const [x, y] of frontScrews) d.cyl(F, "cut", "2.3 mm", "collar_h-1 mm", "z_boss+1 mm", x, y).cyl(F, "cut", "4.2 mm", "collar_h+1.6 mm", "z_boss", x, y);
-  for (const z of ["z_ring1", "z_ring2"]) d.ring(C, "cut", "plug_d+2 mm", "groove_d", `${z}-groove_w/2`, `${z}+groove_w/2`);
+  for (const z of ["z_ring1", "z_ring2"]) d.groove(C, z, -1);
   for (const s of [1, -1]) d.rod(C, "cut", "screw_pilot", [`${s}*(plug_d/2+1 mm)`, 0, "z_screw_f"], [-s, 0, 0], "screw_grip+1 mm");
   for (const s of [1, -1]) d.rod(C, "cut", "pin_d+0.15 mm", ["-tube_od/2", `${s}*pin_y`, "z_pin"], [1, 0, 0], "tube_od");
 
@@ -139,17 +161,23 @@ function cartridgeB(d) {
 // the tube then closes them in.
 function cartridgeA(d) {
   const C = "Cartridge A", y = "ob_y";
+  const wx = "(motor_a_t/2+0.1 mm)", wn = "5.6 mm", wh = "(crank_od/2+0.5 mm)", ze = "z_sleeve+cap_len";
+  const mirrored = (half) => [...half, ...[...half].reverse().map(([x, z]) => [`-${x}`, z])];
   d.cyl(C, "new", "plug_d", "z_sleeve", "0 mm")
     .cyl(C, "join", "tube_od", "0 mm", "ob_face")
-    .box(C, "cut", "-motor_a_t/2-0.1 mm", "motor_a_t/2+0.1 mm", "-tube_od", "tube_od", "z_sleeve+cap_len", "z_plug_a")
-    .box(C, "join", "-motor_a_t/2-0.2 mm", "motor_a_t/2+0.2 mm", "-6.4 mm", "6.4 mm", "z_motor_a", "z_motor_a+2 mm")
+    // Window for motor and linkage, open at both sides and at the rear. The two arms thicken at
+    // 45 degrees towards their ends, where the chassis collar and its pins sit: no support needed.
+    .prism(C, "cut", "XZ", mirrored([[wx, "z_plug_a"], [wx, ze], [wn, `${ze}-(${wx}-${wn})`], [wn, "z_sleeve-1 mm"]]), "-tube_od", "tube_od")
+    // Plate the motor face rests on, on 45 degree brackets so that it prints without support.
+    .box(C, "join", "-motor_a_t/2-0.2 mm", "motor_a_t/2+0.2 mm", "-6.4 mm", "6.4 mm", "z_motor_a", `z_motor_a+2 mm+(${wx}-${wh})`)
+    .prism(C, "cut", "XZ", mirrored([[wx, `z_motor_a+2 mm+(${wx}-${wh})`], [wh, "z_motor_a+2 mm"]]), "-6.5 mm", "6.5 mm")
     .cyl(C, "cut", "crank_od+1 mm", "z_motor_a-1 mm", "z_motor_a+3 mm")
     .box(C, "cut", "-crank_od/2-0.5 mm", "crank_od/2+0.5 mm", "0 mm", "tube_od", "z_motor_a-1 mm", "z_motor_a+3 mm")
     .cyl(C, "cut", "motor_d+motor_gap", "z_sleeve-1 mm", "z_sleeve+cap_len+1 mm")
     .cyl(C, "cut", "rod_a_d+0.4 mm", "z_plug_a-1 mm", "ob_face+1 mm", 0, y)
     .cyl(C, "cut", "seal_a_bore", "ob_face-3 mm", "ob_face-1.5 mm", 0, y)
     .cyl(C, "cut", "bush_od+0.05 mm", "z_plug_a-1 mm", "ob_face-3 mm", 0, y);
-  for (const z of ["z_ring1", "z_ring2"]) d.ring(C, "cut", "plug_d+2 mm", "groove_d", `${z}-groove_w/2`, `${z}+groove_w/2`);
+  for (const z of ["z_ring1", "z_ring2"]) d.groove(C, z, -1);
   for (const s of [1, -1]) d.rod(C, "cut", "screw_pilot", [`${s}*(plug_d/2+1 mm)`, 0, "z_screw_f"], [-s, 0, 0], "screw_grip+1 mm");
   for (const s of [1, -1]) d.rod(C, "cut", "pin_d+0.15 mm", ["-tube_od/2", `${s}*pin_y`, "z_pin"], [1, 0, 0], "tube_od");
   for (const [x, yy] of neckScrews) d.cyl(C, "cut", "screw_pilot", "ob_face-7 mm", "ob_face+1 mm", x, yy);
@@ -248,6 +276,17 @@ export function mouldA() {
   return d;
 }
 
+// The three metal parts of the drive, for a machine shop or a lathe and a file. The crank fits a
+// plain FF-180 motor with a 2 mm shaft, so nobody depends on the one motor sold with a crank.
+export function metalParts() {
+  const d = driveA(new Design()), K = "Crank";
+  d.add("solid.remove", { bodies: ["Rocker pin", "Motor shim", "Motor A (bought)", "Crank (bought)", "Shaft A", "Bush front", "Bush rear"] });
+  d.cyl(K, "new", "crank_od", "z_crank-crank_hub", "z_crank+crank_t")
+    .cyl(K, "cut", "2 mm", "z_crank-crank_hub-1 mm", "z_crank+crank_t-0.6 mm")
+    .cyl(K, "join", "link_pin_d", "z_crank+crank_t-0.5 mm", "z_link+link_t", "cp_x", "cp_y");
+  return d;
+}
+
 // Cartridge A's drive in the open: same motor, linkage and shaft positions, no seals.
 // It lies on its base, open side up. Neck A can be screwed to its front.
 export function benchRig() {
@@ -281,11 +320,7 @@ export function fitTests() {
   ["Seal plug 1", "Seal plug 2"].forEach((P, k) => {
     d.add("solid.cylinder", { diameter: "plug_d", base: [`${30 * k} mm`, 0, "3 mm"], height: "10.5 mm", axis: "Z", ...d.how(P, "new") })
       .cyl(P, "join", "tube_od+4 mm", "0 mm", "3 mm", `${30 * k} mm`, 0);
-    for (const z of ["6 mm", "9.5 mm"]) {
-      const t = `groove ${k} ${z}`;
-      d.cyl(t, "new", "plug_d+2 mm", `${z}-groove_w/2`, `${z}+groove_w/2`, `${30 * k} mm`, 0).cyl(t, "cut", "groove_d", "0 mm", "20 mm", `${30 * k} mm`, 0)
-        .add("solid.combine", { target: P, tools: [t], operation: "cut", name: t });
-    }
+    for (const z of ["6 mm", "9.5 mm"]) d.groove(P, z, 1, `${30 * k} mm`);
   });
   // Holes, face down: one to three dots, smallest to largest.
   const F = "Fit block";
@@ -321,7 +356,7 @@ function common(d) {
   // Chassis: carries the cell and board, plugs into the cartridge behind the motor.
   const H = "Chassis";
   d.cyl(H, "new", "chassis_d", "z_rear", "z_sleeve-0.2 mm")
-    .cyl(H, "join", "motor_d+motor_gap-0.2 mm", "z_sleeve-1 mm", "z_sleeve+cap_len-0.3 mm")
+    .cyl(H, "join", "motor_d+motor_gap-0.2 mm", "z_sleeve-1 mm", "z_sleeve+cap_len-0.1 mm")
     .cyl(H, "cut", "cell_d+0.3 mm", "z_bay_r", "z_bay_f", 0, "cell_y")
     .box(H, "cut", "-tube_od/2", "tube_od/2", "-tube_od/2", "-5.5 mm", "z_bay_r", "z_bay_f")
     .box(H, "cut", "-cell_d/2-0.15 mm", "cell_d/2+0.15 mm", "-6 mm", "cell_y", "z_bay_r", "z_bay_f")
@@ -330,7 +365,9 @@ function common(d) {
     .box(H, "cut", "-4 mm", "4 mm", "-3 mm", "tube_od", "z_sleeve-2 mm", "z_sleeve")
     .box(H, "cut", "-4 mm", "4 mm", "-3 mm", "4.2 mm", "z_sleeve-1 mm", "z_sleeve+cap_len")
     .box(H, "cut", "-4 mm", "4 mm", "pcb_y-pcb_t-0.1 mm", "tube_od", "z_pcb", "z_sleeve-1 mm")
-    .box(H, "cut", "-3.5 mm", "3.5 mm", "2 mm", "pcb_y", "z_bay_r", "z_bay_f");
+    // It prints lying on its board side, so the wall between cell and board slopes at 45 degrees.
+    .prism(H, "cut", "XY", [["-6.5 mm", "pcb_y"], ["-6.5 mm", "pcb_y-pcb_t-0.1 mm"], ["-4 mm", "pcb_y-pcb_t-2.6 mm"], ["4 mm", "pcb_y-pcb_t-2.6 mm"], ["6.5 mm", "pcb_y-pcb_t-0.1 mm"], ["6.5 mm", "pcb_y"]], "z_bay_r", "z_bay_f")
+    .box(H, "cut", "-tube_od/2", "tube_od/2", "pcb_y+chassis_lip", "tube_od", "z_rear-1 mm", "z_sleeve+cap_len+1 mm");
   // Plus sign at the button end of the cell bay.
   d.box(H, "cut", "-1.5 mm", "1.5 mm", "-chassis_d/2-1 mm", "-chassis_d/2+0.6 mm", "z_bay_f+1.6 mm", "z_bay_f+2.4 mm")
     .box(H, "cut", "-0.4 mm", "0.4 mm", "-chassis_d/2-1 mm", "-chassis_d/2+0.6 mm", "z_bay_f+0.5 mm", "z_bay_f+3.5 mm");
@@ -344,7 +381,7 @@ function common(d) {
   d.cyl(T, "new", "plug_d", "-tube_len", "-tube_len+tail_len")
     .cyl(T, "join", "tube_od", "-tube_len-tail_cap", "-tube_len")
     .cyl(T, "cut", "coil_rx_d+0.2 mm", "-tube_len-tail_cap+floor_t", "-tube_len+tail_len+1 mm");
-  for (const z of ["z_ring3", "z_ring4"]) d.ring(T, "cut", "plug_d+2 mm", "groove_d", `${z}-groove_w/2`, `${z}+groove_w/2`);
+  for (const z of ["z_ring3", "z_ring4"]) d.groove(T, z, 1);
   for (const [cx, cy] of [["1", "0"], ["cos(120 deg)", "sin(120 deg)"], ["cos(240 deg)", "sin(240 deg)"]])
     d.rod(T, "cut", "2.2 mm", [`(plug_d/2+1 mm)*${cx}`, `(plug_d/2+1 mm)*${cy}`, "z_screw_r"], [`-${cx}`, `-${cy}`, "0"], "dimple+1 mm");
 
@@ -505,9 +542,9 @@ function writePlate() {
 
 // Print orientation per part: the world direction that points up on the printer.
 const up = [0, 0, 1], down = [0, 0, -1];
-const shared = { Chassis: up, "Tail plug": up, Grip: up };
+const shared = { Chassis: [0, -1, 0], "Tail plug": up, Grip: up };
 export const designs = {
-  "handle-a": handleA, "handle-b": handleB, dock, "charger-ring": chargerRing, "bench-rig": benchRig, "fit-tests": fitTests,
+  "handle-a": handleA, "handle-b": handleB, dock, "charger-ring": chargerRing, "bench-rig": benchRig, "metal-parts": metalParts, "fit-tests": fitTests,
   "mould-a": mouldA, "mould-b": mouldB, "gauge-a": gaugeA, "gauge-b": gaugeB,
 };
 export const prints = {
@@ -516,6 +553,7 @@ export const prints = {
   dock: { Dock: up, "Dock lid": up },
   "charger-ring": { "Charger ring": up },
   "bench-rig": { "Bench rig": [0, 1, 0] },
+  "metal-parts": {},
   "fit-tests": { "Seal plug 1": up, "Seal plug 2": up, "Fit block": up },
   "mould-a": { "Mould A core": up, "Mould A cup": down },
   "mould-b": { "Mould B core": up, "Mould B cup": down },
@@ -536,9 +574,12 @@ if (isMain) {
     if (file.startsWith("gauge")) steps.push({ command: "file.export", params: { path: join(out, "stl", `${file}.stl`), ...mesh } });
     else for (const [body, dir] of Object.entries(prints[file])) {
       if (dir[2] < 0) steps.push({ command: "solid.move", params: { bodies: [body], axis: [1, 0, 0], angle: 180, name: `Turn ${body}` } });
+      if (dir[1] < 0) steps.push({ command: "solid.move", params: { bodies: [body], axis: [1, 0, 0], angle: -90, name: `Turn ${body}` } });
       if (dir[1] > 0) steps.push({ command: "solid.move", params: { bodies: [body], axis: [1, 0, 0], angle: 90, name: `Turn ${body}` } });
       steps.push({ command: "file.export", params: { path: join(out, "stl", `${slug(body)}.stl`), bodies: [body], ...mesh } });
     }
+    if (file === "metal-parts") for (const body of ["Crank", "Link", "Rocker"]) steps.push({ command: "file.export", params: { path: join(out, "step", `${slug(body)}.step`), bodies: [body] } });
+    if (!steps.length) return;
     await solidcraft(["run", "-", "--in", design, "--quiet"], JSON.stringify({ commands: steps }));
     console.log("built", file);
   }));

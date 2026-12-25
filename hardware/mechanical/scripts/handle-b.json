@@ -147,9 +147,25 @@
   {
    "command": "parameters.add",
    "params": {
+    "name": "groove_ch",
+    "expression": "0.6 mm",
+    "comment": "45 degree chamfer on the groove side that prints as a ledge"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
     "name": "chassis_d",
     "expression": "20.5 mm",
     "comment": "Chassis, 0.25 mm clear of the bore all round"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "chassis_lip",
+    "expression": "1.2 mm",
+    "comment": "Rails over the board edges; the chassis prints lying on them"
    }
   },
   {
@@ -340,16 +356,16 @@
    "command": "parameters.add",
    "params": {
     "name": "bush_od",
-    "expression": "4.5 mm",
-    "comment": "Plain bush, 3 x 4.5 x 3 mm"
+    "expression": "6 mm",
+    "comment": "Sintered bronze bush, 3 x 6 x 5 mm, a common size"
    }
   },
   {
    "command": "parameters.add",
    "params": {
     "name": "bush_l",
-    "expression": "3 mm",
-    "comment": "Plain bush length"
+    "expression": "5 mm",
+    "comment": "Bush length"
    }
   },
   {
@@ -469,7 +485,7 @@
    "params": {
     "name": "rocker_r",
     "expression": "3 mm",
-    "comment": "Rocker arm; shorter swings further"
+    "comment": "Rocker arm; shorter swings further. Not under 3 mm, or its two holes meet"
    }
   },
   {
@@ -502,6 +518,14 @@
     "name": "crank_t",
     "expression": "2.5 mm",
     "comment": "UNCONFIRMED: crank disc thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_hub",
+    "expression": "1 mm",
+    "comment": "Extra length of a self-made crank towards the motor, for a longer grip on its shaft"
    }
   },
   {
@@ -756,7 +780,7 @@
    "command": "parameters.add",
    "params": {
     "name": "pin_y",
-    "expression": "5.8 mm",
+    "expression": "5.2 mm",
     "comment": "Pin offset from the axis"
    }
   },
@@ -892,7 +916,7 @@
    "command": "parameters.add",
    "params": {
     "name": "tail_cap",
-    "expression": "10 mm",
+    "expression": "12 mm",
     "comment": "Tail cap height; leaves room for the vent above the coil"
    }
   },
@@ -900,8 +924,8 @@
    "command": "parameters.add",
    "params": {
     "name": "vent_patch_d",
-    "expression": "8.2 mm",
-    "comment": "Recess for an adhesive waterproof membrane vent, 8 mm outside diameter"
+    "expression": "10.2 mm",
+    "comment": "Recess for an adhesive waterproof membrane vent, 10 mm outside diameter"
    }
   },
   {
@@ -1618,13 +1642,13 @@
     "base": [
      0,
      0,
-     "z_ring1-groove_w/2"
+     "(z_ring1)-groove_w/2"
     ],
-    "height": "(z_ring1+groove_w/2)-(z_ring1-groove_w/2)",
+    "height": "((z_ring1)+groove_w/2)-((z_ring1)-groove_w/2)",
     "axis": "Z",
     "operation": "new",
-    "body_name": "tool25",
-    "name": "tool25 new 26"
+    "body_name": "Cartridge B groove 25",
+    "name": "Cartridge B groove 25 new 26"
    }
   },
   {
@@ -1634,15 +1658,15 @@
     "base": [
      0,
      0,
-     "(z_ring1-groove_w/2)-1 mm"
+     "(z_ring1)-5 mm"
     ],
-    "height": "((z_ring1+groove_w/2)+1 mm)-((z_ring1-groove_w/2)-1 mm)",
+    "height": "((z_ring1)+5 mm)-((z_ring1)-5 mm)",
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "tool25"
+     "Cartridge B groove 25"
     ],
-    "name": "tool25 cut 27"
+    "name": "Cartridge B groove 25 cut 27"
    }
   },
   {
@@ -1650,10 +1674,10 @@
    "params": {
     "target": "Cartridge B",
     "tools": [
-     "tool25"
+     "Cartridge B groove 25"
     ],
     "operation": "cut",
-    "name": "Cartridge B ring 27"
+    "name": "Cartridge B groove 25"
    }
   },
   {
@@ -1663,13 +1687,59 @@
     "base": [
      0,
      0,
-     "z_ring2-groove_w/2"
+     "(z_ring1)+(-1)*groove_w/2-groove_ch"
     ],
-    "height": "(z_ring2+groove_w/2)-(z_ring2-groove_w/2)",
+    "height": "((z_ring1)+(-1)*groove_w/2)-((z_ring1)+(-1)*groove_w/2-groove_ch)",
     "axis": "Z",
     "operation": "new",
-    "body_name": "tool28",
-    "name": "tool28 new 29"
+    "body_name": "Cartridge B groove 25 cone",
+    "name": "Cartridge B groove 25 cone new 28"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "plug_d",
+    "top_diameter": "plug_d-2*groove_ch",
+    "base": [
+     0,
+     0,
+     "(z_ring1)+(-1)*groove_w/2-groove_ch"
+    ],
+    "height": "groove_ch",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Cartridge B groove 25 cone"
+    ],
+    "name": "Cartridge B groove 25 cone cut 29"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Cartridge B",
+    "tools": [
+     "Cartridge B groove 25 cone"
+    ],
+    "operation": "cut",
+    "name": "Cartridge B groove 25 cone"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "plug_d+2 mm",
+    "base": [
+     0,
+     0,
+     "(z_ring2)-groove_w/2"
+    ],
+    "height": "((z_ring2)+groove_w/2)-((z_ring2)-groove_w/2)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Cartridge B groove 30",
+    "name": "Cartridge B groove 30 new 31"
    }
   },
   {
@@ -1679,15 +1749,15 @@
     "base": [
      0,
      0,
-     "(z_ring2-groove_w/2)-1 mm"
+     "(z_ring2)-5 mm"
     ],
-    "height": "((z_ring2+groove_w/2)+1 mm)-((z_ring2-groove_w/2)-1 mm)",
+    "height": "((z_ring2)+5 mm)-((z_ring2)-5 mm)",
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "tool28"
+     "Cartridge B groove 30"
     ],
-    "name": "tool28 cut 30"
+    "name": "Cartridge B groove 30 cut 32"
    }
   },
   {
@@ -1695,10 +1765,56 @@
    "params": {
     "target": "Cartridge B",
     "tools": [
-     "tool28"
+     "Cartridge B groove 30"
     ],
     "operation": "cut",
-    "name": "Cartridge B ring 30"
+    "name": "Cartridge B groove 30"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "plug_d+2 mm",
+    "base": [
+     0,
+     0,
+     "(z_ring2)+(-1)*groove_w/2-groove_ch"
+    ],
+    "height": "((z_ring2)+(-1)*groove_w/2)-((z_ring2)+(-1)*groove_w/2-groove_ch)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Cartridge B groove 30 cone",
+    "name": "Cartridge B groove 30 cone new 33"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "plug_d",
+    "top_diameter": "plug_d-2*groove_ch",
+    "base": [
+     0,
+     0,
+     "(z_ring2)+(-1)*groove_w/2-groove_ch"
+    ],
+    "height": "groove_ch",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Cartridge B groove 30 cone"
+    ],
+    "name": "Cartridge B groove 30 cone cut 34"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Cartridge B",
+    "tools": [
+     "Cartridge B groove 30 cone"
+    ],
+    "operation": "cut",
+    "name": "Cartridge B groove 30 cone"
    }
   },
   {
@@ -1720,7 +1836,7 @@
     "targets": [
      "Cartridge B"
     ],
-    "name": "Cartridge B cut 31"
+    "name": "Cartridge B cut 35"
    }
   },
   {
@@ -1742,7 +1858,7 @@
     "targets": [
      "Cartridge B"
     ],
-    "name": "Cartridge B cut 32"
+    "name": "Cartridge B cut 36"
    }
   },
   {
@@ -1764,7 +1880,7 @@
     "targets": [
      "Cartridge B"
     ],
-    "name": "Cartridge B cut 33"
+    "name": "Cartridge B cut 37"
    }
   },
   {
@@ -1786,7 +1902,7 @@
     "targets": [
      "Cartridge B"
     ],
-    "name": "Cartridge B cut 34"
+    "name": "Cartridge B cut 38"
    }
   },
   {
@@ -1801,8 +1917,8 @@
     "height": "(z_seal)-(z_seal-retainer_t)",
     "axis": "Z",
     "operation": "new",
-    "body_name": "tool35",
-    "name": "tool35 new 36"
+    "body_name": "tool39",
+    "name": "tool39 new 40"
    }
   },
   {
@@ -1818,15 +1934,15 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "tool35"
+     "tool39"
     ],
-    "name": "tool35 cut 37"
+    "name": "tool39 cut 41"
    }
   },
   {
    "command": "body.rename",
    "params": {
-    "body": "tool35",
+    "body": "tool39",
     "name": "Seal retainer"
    }
   },
@@ -1842,8 +1958,8 @@
     "height": "(z_motor-motor_len-0.3 mm)-(z_sleeve+cap_len)",
     "axis": "Z",
     "operation": "new",
-    "body_name": "tool38",
-    "name": "tool38 new 39"
+    "body_name": "tool42",
+    "name": "tool42 new 43"
    }
   },
   {
@@ -1859,15 +1975,15 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "tool38"
+     "tool42"
     ],
-    "name": "tool38 cut 40"
+    "name": "tool42 cut 44"
    }
   },
   {
    "command": "body.rename",
    "params": {
-    "body": "tool38",
+    "body": "tool42",
     "name": "Motor spacer"
    }
   },
@@ -1884,7 +2000,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Boot B (silicone)",
-    "name": "Boot B (silicone) new 41"
+    "name": "Boot B (silicone) new 45"
    }
   },
   {
@@ -1903,7 +2019,7 @@
     "targets": [
      "Boot B (silicone)"
     ],
-    "name": "Boot B (silicone) join 42"
+    "name": "Boot B (silicone) join 46"
    }
   },
   {
@@ -1921,7 +2037,7 @@
     "targets": [
      "Boot B (silicone)"
     ],
-    "name": "Boot B (silicone) join 43"
+    "name": "Boot B (silicone) join 47"
    }
   },
   {
@@ -1939,7 +2055,7 @@
     "targets": [
      "Boot B (silicone)"
     ],
-    "name": "Boot B (silicone) cut 44"
+    "name": "Boot B (silicone) cut 48"
    }
   },
   {
@@ -1958,7 +2074,7 @@
     "targets": [
      "Boot B (silicone)"
     ],
-    "name": "Boot B (silicone) cut 45"
+    "name": "Boot B (silicone) cut 49"
    }
   },
   {
@@ -1976,7 +2092,7 @@
     "targets": [
      "Boot B (silicone)"
     ],
-    "name": "Boot B (silicone) cut 46"
+    "name": "Boot B (silicone) cut 50"
    }
   },
   {
@@ -1991,8 +2107,8 @@
     "height": "(z_boss+2.3 mm)-(z_boss+1.3 mm)",
     "axis": "Z",
     "operation": "new",
-    "body_name": "tool47",
-    "name": "tool47 new 48"
+    "body_name": "tool51",
+    "name": "tool51 new 52"
    }
   },
   {
@@ -2008,9 +2124,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "tool47"
+     "tool51"
     ],
-    "name": "tool47 cut 49"
+    "name": "tool51 cut 53"
    }
   },
   {
@@ -2018,10 +2134,10 @@
    "params": {
     "target": "Boot B (silicone)",
     "tools": [
-     "tool47"
+     "tool51"
     ],
     "operation": "join",
-    "name": "Boot B (silicone) ring 49"
+    "name": "Boot B (silicone) ring 53"
    }
   },
   {
@@ -2037,7 +2153,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Motor B (bought)",
-    "name": "Motor B (bought) new 50"
+    "name": "Motor B (bought) new 54"
    }
   },
   {
@@ -2055,7 +2171,7 @@
     "targets": [
      "Motor B (bought)"
     ],
-    "name": "Motor B (bought) join 51"
+    "name": "Motor B (bought) join 55"
    }
   },
   {
@@ -2071,7 +2187,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Shaft end",
-    "name": "Shaft end new 52"
+    "name": "Shaft end new 56"
    }
   },
   {
@@ -2089,7 +2205,7 @@
     "targets": [
      "Shaft end"
     ],
-    "name": "Shaft end cut 53"
+    "name": "Shaft end cut 57"
    }
   },
   {
@@ -2107,7 +2223,7 @@
     "targets": [
      "Shaft end"
     ],
-    "name": "Shaft end cut 54"
+    "name": "Shaft end cut 58"
    }
   },
   {
@@ -2125,7 +2241,7 @@
     "targets": [
      "Shaft end"
     ],
-    "name": "Shaft end cut 55"
+    "name": "Shaft end cut 59"
    }
   },
   {
@@ -2141,7 +2257,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Metal collar",
-    "name": "Metal collar new 56"
+    "name": "Metal collar new 60"
    }
   },
   {
@@ -2159,7 +2275,7 @@
     "targets": [
      "Metal collar"
     ],
-    "name": "Metal collar cut 57"
+    "name": "Metal collar cut 61"
    }
   },
   {
@@ -2177,7 +2293,7 @@
     "targets": [
      "Metal collar"
     ],
-    "name": "Metal collar cut 58"
+    "name": "Metal collar cut 62"
    }
   },
   {
@@ -2193,7 +2309,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Chassis",
-    "name": "Chassis new 59"
+    "name": "Chassis new 63"
    }
   },
   {
@@ -2205,13 +2321,13 @@
      0,
      "z_sleeve-1 mm"
     ],
-    "height": "(z_sleeve+cap_len-0.3 mm)-(z_sleeve-1 mm)",
+    "height": "(z_sleeve+cap_len-0.1 mm)-(z_sleeve-1 mm)",
     "axis": "Z",
     "operation": "join",
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis join 60"
+    "name": "Chassis join 64"
    }
   },
   {
@@ -2229,7 +2345,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 61"
+    "name": "Chassis cut 65"
    }
   },
   {
@@ -2247,7 +2363,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 62"
+    "name": "Chassis cut 66"
    }
   },
   {
@@ -2265,7 +2381,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 63"
+    "name": "Chassis cut 67"
    }
   },
   {
@@ -2283,7 +2399,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 64"
+    "name": "Chassis cut 68"
    }
   },
   {
@@ -2301,7 +2417,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 65"
+    "name": "Chassis cut 69"
    }
   },
   {
@@ -2319,7 +2435,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 66"
+    "name": "Chassis cut 70"
    }
   },
   {
@@ -2337,7 +2453,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 67"
+    "name": "Chassis cut 71"
    }
   },
   {
@@ -2355,25 +2471,81 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 68"
+    "name": "Chassis cut 72"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "z_bay_r",
+    "name": "Chassis outline 73"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-6.5 mm",
+      "pcb_y"
+     ],
+     [
+      "-6.5 mm",
+      "pcb_y-pcb_t-0.1 mm"
+     ],
+     [
+      "-4 mm",
+      "pcb_y-pcb_t-2.6 mm"
+     ],
+     [
+      "4 mm",
+      "pcb_y-pcb_t-2.6 mm"
+     ],
+     [
+      "6.5 mm",
+      "pcb_y-pcb_t-0.1 mm"
+     ],
+     [
+      "6.5 mm",
+      "pcb_y"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Chassis outline 73",
+    "distance": "(z_bay_f)-(z_bay_r)",
+    "operation": "cut",
+    "targets": [
+     "Chassis"
+    ],
+    "name": "Chassis cut 74"
    }
   },
   {
    "command": "solid.box",
    "params": {
     "corner": [
-     "-3.5 mm",
-     "2 mm",
-     "z_bay_r"
+     "-tube_od/2",
+     "pcb_y+chassis_lip",
+     "z_rear-1 mm"
     ],
-    "length": "(3.5 mm)-(-3.5 mm)",
-    "width": "(pcb_y)-(2 mm)",
-    "height": "(z_bay_f)-(z_bay_r)",
+    "length": "(tube_od/2)-(-tube_od/2)",
+    "width": "(tube_od)-(pcb_y+chassis_lip)",
+    "height": "(z_sleeve+cap_len+1 mm)-(z_rear-1 mm)",
     "operation": "cut",
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 69"
+    "name": "Chassis cut 75"
    }
   },
   {
@@ -2391,7 +2563,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 70"
+    "name": "Chassis cut 76"
    }
   },
   {
@@ -2409,7 +2581,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 71"
+    "name": "Chassis cut 77"
    }
   },
   {
@@ -2427,7 +2599,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis join 72"
+    "name": "Chassis join 78"
    }
   },
   {
@@ -2445,7 +2617,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 73"
+    "name": "Chassis cut 79"
    }
   },
   {
@@ -2467,7 +2639,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 74"
+    "name": "Chassis cut 80"
    }
   },
   {
@@ -2489,7 +2661,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 75"
+    "name": "Chassis cut 81"
    }
   },
   {
@@ -2505,7 +2677,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Tail plug",
-    "name": "Tail plug new 76"
+    "name": "Tail plug new 82"
    }
   },
   {
@@ -2523,7 +2695,7 @@
     "targets": [
      "Tail plug"
     ],
-    "name": "Tail plug join 77"
+    "name": "Tail plug join 83"
    }
   },
   {
@@ -2541,7 +2713,7 @@
     "targets": [
      "Tail plug"
     ],
-    "name": "Tail plug cut 78"
+    "name": "Tail plug cut 84"
    }
   },
   {
@@ -2551,13 +2723,13 @@
     "base": [
      0,
      0,
-     "z_ring3-groove_w/2"
+     "(z_ring3)-groove_w/2"
     ],
-    "height": "(z_ring3+groove_w/2)-(z_ring3-groove_w/2)",
+    "height": "((z_ring3)+groove_w/2)-((z_ring3)-groove_w/2)",
     "axis": "Z",
     "operation": "new",
-    "body_name": "tool79",
-    "name": "tool79 new 80"
+    "body_name": "Tail plug groove 85",
+    "name": "Tail plug groove 85 new 86"
    }
   },
   {
@@ -2567,15 +2739,15 @@
     "base": [
      0,
      0,
-     "(z_ring3-groove_w/2)-1 mm"
+     "(z_ring3)-5 mm"
     ],
-    "height": "((z_ring3+groove_w/2)+1 mm)-((z_ring3-groove_w/2)-1 mm)",
+    "height": "((z_ring3)+5 mm)-((z_ring3)-5 mm)",
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "tool79"
+     "Tail plug groove 85"
     ],
-    "name": "tool79 cut 81"
+    "name": "Tail plug groove 85 cut 87"
    }
   },
   {
@@ -2583,10 +2755,10 @@
    "params": {
     "target": "Tail plug",
     "tools": [
-     "tool79"
+     "Tail plug groove 85"
     ],
     "operation": "cut",
-    "name": "Tail plug ring 81"
+    "name": "Tail plug groove 85"
    }
   },
   {
@@ -2596,13 +2768,59 @@
     "base": [
      0,
      0,
-     "z_ring4-groove_w/2"
+     "(z_ring3)+(1)*groove_w/2"
     ],
-    "height": "(z_ring4+groove_w/2)-(z_ring4-groove_w/2)",
+    "height": "((z_ring3)+(1)*groove_w/2+groove_ch)-((z_ring3)+(1)*groove_w/2)",
     "axis": "Z",
     "operation": "new",
-    "body_name": "tool82",
-    "name": "tool82 new 83"
+    "body_name": "Tail plug groove 85 cone",
+    "name": "Tail plug groove 85 cone new 88"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "plug_d-2*groove_ch",
+    "top_diameter": "plug_d",
+    "base": [
+     0,
+     0,
+     "(z_ring3)+(1)*groove_w/2"
+    ],
+    "height": "groove_ch",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Tail plug groove 85 cone"
+    ],
+    "name": "Tail plug groove 85 cone cut 89"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Tail plug",
+    "tools": [
+     "Tail plug groove 85 cone"
+    ],
+    "operation": "cut",
+    "name": "Tail plug groove 85 cone"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "plug_d+2 mm",
+    "base": [
+     0,
+     0,
+     "(z_ring4)-groove_w/2"
+    ],
+    "height": "((z_ring4)+groove_w/2)-((z_ring4)-groove_w/2)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Tail plug groove 90",
+    "name": "Tail plug groove 90 new 91"
    }
   },
   {
@@ -2612,15 +2830,15 @@
     "base": [
      0,
      0,
-     "(z_ring4-groove_w/2)-1 mm"
+     "(z_ring4)-5 mm"
     ],
-    "height": "((z_ring4+groove_w/2)+1 mm)-((z_ring4-groove_w/2)-1 mm)",
+    "height": "((z_ring4)+5 mm)-((z_ring4)-5 mm)",
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "tool82"
+     "Tail plug groove 90"
     ],
-    "name": "tool82 cut 84"
+    "name": "Tail plug groove 90 cut 92"
    }
   },
   {
@@ -2628,10 +2846,56 @@
    "params": {
     "target": "Tail plug",
     "tools": [
-     "tool82"
+     "Tail plug groove 90"
     ],
     "operation": "cut",
-    "name": "Tail plug ring 84"
+    "name": "Tail plug groove 90"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "plug_d+2 mm",
+    "base": [
+     0,
+     0,
+     "(z_ring4)+(1)*groove_w/2"
+    ],
+    "height": "((z_ring4)+(1)*groove_w/2+groove_ch)-((z_ring4)+(1)*groove_w/2)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Tail plug groove 90 cone",
+    "name": "Tail plug groove 90 cone new 93"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "plug_d-2*groove_ch",
+    "top_diameter": "plug_d",
+    "base": [
+     0,
+     0,
+     "(z_ring4)+(1)*groove_w/2"
+    ],
+    "height": "groove_ch",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Tail plug groove 90 cone"
+    ],
+    "name": "Tail plug groove 90 cone cut 94"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Tail plug",
+    "tools": [
+     "Tail plug groove 90 cone"
+    ],
+    "operation": "cut",
+    "name": "Tail plug groove 90 cone"
    }
   },
   {
@@ -2653,7 +2917,7 @@
     "targets": [
      "Tail plug"
     ],
-    "name": "Tail plug cut 85"
+    "name": "Tail plug cut 95"
    }
   },
   {
@@ -2675,7 +2939,7 @@
     "targets": [
      "Tail plug"
     ],
-    "name": "Tail plug cut 86"
+    "name": "Tail plug cut 96"
    }
   },
   {
@@ -2697,7 +2961,7 @@
     "targets": [
      "Tail plug"
     ],
-    "name": "Tail plug cut 87"
+    "name": "Tail plug cut 97"
    }
   },
   {
@@ -2719,7 +2983,7 @@
     "targets": [
      "Tail plug"
     ],
-    "name": "Tail plug cut 88"
+    "name": "Tail plug cut 98"
    }
   },
   {
@@ -2741,7 +3005,7 @@
     "targets": [
      "Tail plug"
     ],
-    "name": "Tail plug cut 89"
+    "name": "Tail plug cut 99"
    }
   },
   {
@@ -2756,8 +3020,8 @@
     "height": "(0 mm)-(-tube_len)",
     "axis": "Z",
     "operation": "new",
-    "body_name": "tool90",
-    "name": "tool90 new 91"
+    "body_name": "tool100",
+    "name": "tool100 new 101"
    }
   },
   {
@@ -2773,15 +3037,15 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "tool90"
+     "tool100"
     ],
-    "name": "tool90 cut 92"
+    "name": "tool100 cut 102"
    }
   },
   {
    "command": "body.rename",
    "params": {
-    "body": "tool90",
+    "body": "tool100",
     "name": "Tube (bought)"
    }
   },
@@ -2804,7 +3068,7 @@
     "targets": [
      "Tube (bought)"
     ],
-    "name": "Tube (bought) cut 93"
+    "name": "Tube (bought) cut 103"
    }
   },
   {
@@ -2826,7 +3090,7 @@
     "targets": [
      "Tube (bought)"
     ],
-    "name": "Tube (bought) cut 94"
+    "name": "Tube (bought) cut 104"
    }
   },
   {
@@ -2848,7 +3112,7 @@
     "targets": [
      "Tube (bought)"
     ],
-    "name": "Tube (bought) cut 95"
+    "name": "Tube (bought) cut 105"
    }
   },
   {
@@ -2870,7 +3134,7 @@
     "targets": [
      "Tube (bought)"
     ],
-    "name": "Tube (bought) cut 96"
+    "name": "Tube (bought) cut 106"
    }
   },
   {
@@ -2886,7 +3150,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Grip",
-    "name": "Grip new 97"
+    "name": "Grip new 107"
    }
   },
   {
@@ -2904,7 +3168,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip join 98"
+    "name": "Grip join 108"
    }
   },
   {
@@ -2922,7 +3186,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 99"
+    "name": "Grip cut 109"
    }
   },
   {
@@ -2940,7 +3204,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 100"
+    "name": "Grip cut 110"
    }
   },
   {
@@ -2958,7 +3222,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 101"
+    "name": "Grip cut 111"
    }
   },
   {
@@ -2976,7 +3240,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 102"
+    "name": "Grip cut 112"
    }
   },
   {
@@ -2994,7 +3258,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 103"
+    "name": "Grip cut 113"
    }
   },
   {
@@ -3012,7 +3276,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 104"
+    "name": "Grip cut 114"
    }
   },
   {
@@ -3034,7 +3298,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip join 105"
+    "name": "Grip join 115"
    }
   },
   {
@@ -3056,7 +3320,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 106"
+    "name": "Grip cut 116"
    }
   },
   {
@@ -3078,7 +3342,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 107"
+    "name": "Grip cut 117"
    }
   },
   {
@@ -3100,7 +3364,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 108"
+    "name": "Grip cut 118"
    }
   },
   {
@@ -3122,7 +3386,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 109"
+    "name": "Grip cut 119"
    }
   },
   {
@@ -3144,7 +3408,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 110"
+    "name": "Grip cut 120"
    }
   },
   {
@@ -3160,7 +3424,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Cell 14500 (bought)",
-    "name": "Cell 14500 (bought) new 111"
+    "name": "Cell 14500 (bought) new 121"
    }
   },
   {
@@ -3178,7 +3442,7 @@
     "targets": [
      "Cell 14500 (bought)"
     ],
-    "name": "Cell 14500 (bought) join 112"
+    "name": "Cell 14500 (bought) join 122"
    }
   },
   {
@@ -3194,7 +3458,7 @@
     "height": "(z_pcb)-(z_pcb-pcb_len)",
     "operation": "new",
     "body_name": "Handle board",
-    "name": "Handle board new 113"
+    "name": "Handle board new 123"
    }
   },
   {
@@ -3210,7 +3474,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Receiver coil (bought)",
-    "name": "Receiver coil (bought) new 114"
+    "name": "Receiver coil (bought) new 124"
    }
   }
  ]

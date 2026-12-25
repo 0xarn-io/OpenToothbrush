@@ -30,6 +30,7 @@ space every cartridge must fit is in [interface.md](../interface.md#cartridge-sp
 |---|---|
 | `params.json` | Every size, with a note on where it comes from. Edit this |
 | `build.mjs` | Builds everything with SolidCraft |
+| `dfm.mjs` | Checks each printed part for overhangs, bridges and thin walls |
 | `check.mjs` | Checks fits, sizes, overhangs, and cartridge A through a full motor turn |
 | `drive-check.mjs` | Calculates the crank drive's forces, current and wear. Results in [drive-check.md](drive-check.md) |
 | `pictures.mjs` | Draws the pictures in `hardware/img` and the sections above |
@@ -39,7 +40,7 @@ space every cartridge must fit is in [interface.md](../interface.md#cartridge-sp
 | `scripts/*.json` | Generated SolidCraft commands. Do not edit |
 
 ```bash
-node build.mjs && node check.mjs
+node build.mjs && node check.mjs && node dfm.mjs
 node build.mjs --out /some/folder --param "tube_id=22 mm" --param "groove_d=19.6 mm"
 ```
 
@@ -57,17 +58,17 @@ for a Bambu X1 Carbon, strength profile, generic PETG:
 
 | Part | Time | Filament |
 |---|---:|---:|
-| **[First print](../first-print.md)**: gauges, fit tests and bench rig on one plate | 2 h 15 | 49.7 g |
-| Cartridge A, with support | 1 h 14 | 14.1 g |
+| **[First print](../first-print.md)**: gauges, fit tests and bench rig on one plate | 2 h 15 | 49.6 g |
+| Cartridge A | 56 min | 9.2 g |
 | Motor shim | 3 min | 0.7 g |
 | Neck A | 8 min | 2.1 g |
 | Rocker and link | 3 min | 0.9 g |
 | Cartridge B, motor bay | 1 h 13 | 13.0 g |
 | Front B | 10 min | 2.3 g |
 | Seal retainer and motor spacer | 8 min | 1.5 g |
-| Chassis | 1 h 05 | 8.4 g |
-| Tail plug | 25 min | 5.7 g |
-| Grip | 1 h 42 | 21.5 g |
+| Chassis, lying on its flat side | 22 min | 8.4 g |
+| Tail plug | 27 min | 6.3 g |
+| Grip | 1 h 44 | 22.0 g |
 | Dock, with support | 1 h 14 | 30.5 g |
 | Charger ring, for a bought charger | 1 h 10 | 29.5 g |
 | Dock lid | 10 min | 6.2 g |
@@ -76,8 +77,11 @@ for a Bambu X1 Carbon, strength profile, generic PETG:
 | Gauge pins A, once | 10 min | 3.3 g |
 | Gauge pins B, once | 21 min | 6.0 g |
 
-- Cartridge A needs support under its rear ring, inside the motor window. No
-  sealing face on either cartridge needs support.
+- **Only the dock needs support.** The files are already turned the right way.
+- Use a 5 mm brim on the chassis, the grip and both cartridges. They are tall or stand on
+  little area.
+- Put the layer seam in one line at the back, not at random. Then there is one line per
+  O-ring groove to sand and coat. An untreated seam is a leak path under the ring.
 - Print the rocker and link solid, and only for testing. A brush you use needs
   [metal ones](drive-check.md).
 - Coat or smooth the O-ring grooves and the whole outside of the tail plug. Its
@@ -85,20 +89,64 @@ for a Bambu X1 Carbon, strength profile, generic PETG:
 - Round the tube ends and deburr its screw holes, because the O-rings slide past
   them.
 
+## Made easy to print
+
+A check of every part on 2026-12-25 found four things that would have printed badly. All are
+changed in the design:
+
+| Problem | Change |
+|---|---|
+| The chassis, printed standing, had a ring starting in mid-air and a 5 mm ledge | It now lies on a flat side, with 45 degree slopes inside. No support, a third of the time, and stronger lengthwise |
+| Cartridge A needed support inside the motor window | Its rear ring is now two arms, and the motor plate has 45 degree brackets. No support, 35 % less plastic |
+| Every O-ring groove had a 1 mm ledge that would sag | One side of each groove has a 0.6 mm chamfer. The ring still seals on the same groove floor and tube |
+| The joint pins would have broken through the chassis' flat side | Moved from 5.8 to 5.2 mm off centre |
+
+What remains, and why it is acceptable:
+
+- Straight bridges up to 15 mm, in the chassis' end walls.
+- **Neck A** has a 2 mm ledge where it presses the boot. Clean it flat. This part will be
+  redrawn once a real neck has been measured.
+- **Front B** has a 2 mm ledge under the boot's edge. The boot seals in the groove, not there.
+- **Cartridge A** has 0.77 mm of plastic between the rear bush and the inner O-ring groove. Push
+  the bush in by hand, never with force, and coat this groove.
+- **Grip:** the button's round boss sags slightly underneath. This is only visible, not a fault.
+
+## Made easy to source
+
+| Part | Now |
+|---|---|
+| Shaft bushes | **3 x 6 x 5 mm sintered bronze**, stocked by several bearing shops. Before: a 4.5 mm igus size sold in packs |
+| Vent patch | **10 mm** instead of 8 mm. The tail is 2 mm longer for it. One [100-piece pack](https://www.aliexpress.us/item/3256808954606325.html) of this size was listed as IP67; ePTFE sheet cut to size also fits |
+| Motor with crank | Any FF-180 motor with a 2 mm shaft now works, with a crank made from `step/crank.step` |
+| Tube, O-rings, rod, E-clip, screws, magnet, cell | Already common sizes |
+
+**Still hard:** the metal crank, link and rocker must be made. `step/crank.step`, `link.step`
+and `rocker.step` are ready for a machine shop. JLC's metal 3D printing [starts at 5 mm in every
+direction](https://jlc3dp.com/help/article/3D-Printing-Design-Guideline) and is accurate to 0.3 mm, so
+it does not suit them. The 2 mm bore of the crank must be a press fit; cut the motor shaft to
+4.4 mm, and check that the motor's front bearing leaves 1.6 mm of room. The motor winding must
+still give about 6,300 rpm at 3 V.
+
+**Not changed yet:** the boot still needs casting silicone, sold as a large kit. A boot cut from
+3 x 5 mm silicone tube needs a new seal at the shaft's E-clip and may be much stiffer, so it waits for
+the bench rig.
+
 ## Checked in CAD
 
 - No unintended overlap in either handle, the dock, moulds or gauges. The real
-  boards, with their parts, do not touch the case or the cell. The USB socket has no
-  3D model, so it was checked by its listed height.
+  boards, with their parts, do not touch the case or the cell. The USB socket is a plain
+  block of the listed size.
 - Cartridge A's linkage is clear at 24 crank positions, every 15 degrees. Its
   swing is 48.7 degrees in CAD and 48.8 by separate calculation.
-- The same checks pass with a 22 mm bore tube, a 3.2 mm shaft with a 45 mm motor,
-  a 1.0 mm crank, and a 3.0 mm Oral-B tip.
+- The same checks pass with a 22 mm bore tube, a 3.0 mm Oral-B tip with a 33 mm motor, and
+  cranks of 1.0, 1.1 and 1.4 mm with rocker arms of 3.0, 2.75 and 3.4 mm.
+- **Keep the rocker arm at 3 mm or more.** At 2.5 mm its two holes touch. With a 1.0 mm crank and a
+  3 mm arm the swing drops to about 39 degrees.
 - Every printed part is a closed mesh and slices.
 - O-rings: 1.5 mm section in a 1.2 mm gap, 20% squeeze.
 - With the shim out, cartridge A's motor slides back far enough to free the link, by
   0.5 mm. Before this change it could not be assembled with a crank whose pin is fixed.
-- Tube with both ends is 157.5 mm. The brief estimated 130 mm. Cartridge A's neck
+- Tube with both ends is 159.5 mm. The brief estimated 130 mm. Cartridge A's neck
   adds 13 mm. The tube is 145.5 mm for both cartridges.
 
 ## Assumed or unresolved
@@ -119,7 +167,7 @@ for a Bambu X1 Carbon, strength profile, generic PETG:
 | Coils: 16 mm receiver, 30 mm transmitter | Limits set by the space. The boards name coils that fit |
 | Dock thermal switch | Its metal case sits at the coil's edge. It may warm up or upset metal detection. Bench test |
 | Button magnet: 4 x 2 mm | The field at the sensor is calculated, not measured |
-| **Cell gas release** | An 8 mm adhesive membrane vent sits over a 3 mm hole. No good small-quantity source for the patch was found; for prototypes cut one from ePTFE sheet, which has no rating. Gas reaches it along the board slot and the open cell bay. This equalises pressure. **Whether it can relieve a failing cell fast enough is not calculated or tested**, so never charge unattended |
+| **Cell gas release** | A 10 mm adhesive membrane vent sits over a 3 mm hole. For prototypes one can be cut from ePTFE sheet, which has no rating. Gas reaches it along the board slot and the open cell bay. This equalises pressure. **Whether it can relieve a failing cell fast enough is not calculated or tested**, so never charge unattended |
 | **Motor sparks near the cell** | Cartridge A's brushed motor shares the sealed space with the cell, whose gas is flammable if it fails. There is no barrier. Do not run a handle that is hot, smells or was dropped |
 | Drop and sealing | Not analysed |
 

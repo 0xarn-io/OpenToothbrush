@@ -13,7 +13,7 @@ const run = async (file, commands) => {
 };
 let failed = 0;
 const check = (ok, what) => { if (!ok) failed++; console.log(`${ok ? "pass" : "FAIL"}  ${what}`); };
-const bodiesWanted = { "handle-a": 19, "handle-b": 15, dock: 5, "charger-ring": 1, "bench-rig": 11, "fit-tests": 3, "mould-a": 2, "mould-b": 2, "gauge-a": 5, "gauge-b": 9 };
+const bodiesWanted = { "handle-a": 19, "handle-b": 15, dock: 5, "charger-ring": 1, "bench-rig": 11, "metal-parts": 3, "fit-tests": 3, "mould-a": 2, "mould-b": 2, "gauge-a": 5, "gauge-b": 9 };
 // Silicone is modelled unstretched, so it overlaps what it grips.
 const meant = new Set(["Boot B (silicone)|Front B", "Boot B (silicone)|Shaft end", "Boot A (silicone)|Neck A", "Boot A (silicone)|Shaft A"]);
 const box = {}, tubes = {};
@@ -99,6 +99,13 @@ if (!process.argv.includes("--no-sizes")) {
   const want = (Math.max(...own) - Math.min(...own)) * 180 / Math.PI;
   check(near(span, want, 1), `${what} swing ${span.toFixed(1)} degrees in CAD, ${want.toFixed(1)} calculated`);
 }
+}
+// A self-made crank must clear the case, motor and link just like the bought one.
+{
+  const [, , , i] = await run("handle-a", [{ command: "solid.remove", params: { bodies: ["Crank (bought)"] } }, { command: "file.insert_step", params: { path: join(dir, "step", "crank.step") } },
+    { command: "inspect.measure", params: {} }, { command: "inspect.interference", params: { bodies: ["Crank"], against: "*" } }]);
+  const hits = i.interferences.map((x) => [x.a, x.b].sort().join("|")).filter((p) => p !== "Crank|Motor A (bought)");
+  check(!hits.length && !(i.unchecked ?? []).length, `self-made crank clears everything but the motor shaft it is pressed on ${hits}`);
 }
 console.log(failed ? `${failed} FAILED` : "all passed");
 process.exitCode = failed ? 1 : 0;

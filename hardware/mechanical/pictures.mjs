@@ -67,15 +67,15 @@ const shots = {
   "cartridge-b": () => alone("b", colorsB),
   "section-a": () => section("a", colors, 48),
   "section-b": () => section("b", colorsB, 60),
-  "on-dock": () => standing("on-dock", 168.9, [step("step/dock.step")], { Dock: "color=#39434b" }, 122),
-  "on-charger": () => standing("on-charger", 165.5, [step("step/charger-ring.step"),
+  "on-dock": () => standing("on-dock", 170.9, [step("step/dock.step")], { Dock: "color=#39434b" }, 122),
+  "on-charger": () => standing("on-charger", 167.5, [step("step/charger-ring.step"),
     cmd("solid.cylinder", { diameter: 91, base: [0, 0, 0], axis: "Z", height: 10, operation: "new", body_name: "Charger" })],
   { "Charger ring": "color=#e8833a", Charger: "color=#f4f6f8" }, 122),
   // Lying on its side, head to the left. Each part: [distance from the left, row height].
   exploded: () => {
     const front = { // position of each part's head end in the assembly
       "Neck A": 15, "Boot A (silicone)": 14.5, "Cartridge A": 2, "Motor A (bought)": -23.9, Chassis: -61.8, "Tail plug": -132,
-      "Receiver coil (bought)": -152.3, "Shaft A": 54, "Bush front": -1, "Bush rear": -12.5, Rocker: -15.8, Link: -19.6, "Rocker pin": -15.8,
+      "Receiver coil (bought)": -154.3, "Shaft A": 54, "Bush front": -1, "Bush rear": -12.5, Rocker: -15.8, Link: -19.6, "Rocker pin": -15.8,
       "Crank (bought)": -19.6, "Motor shim": -58.7, "Handle board": -73.5, "Cell 14500 (bought)": -72.5, Grip: 0, "Tube (bought)": 0,
     };
     const to = {

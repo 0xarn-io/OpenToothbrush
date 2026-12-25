@@ -25,6 +25,8 @@ Prices and stock: [bom.csv](bom.csv), read from LCSC on 2026-12-25. Many parts h
 minimum order quantity, so a first order costs more. For assembly use `fab/bom.csv` and
 `fab/cpl.csv` in each board folder; check every rotation in the assembler's preview.
 
+**[How to order the handle board](handle/ORDER.md)**: files, settings and an assembly plan.
+
 ## How it works
 
 Dock: USB-C 5 V, 1.1 A hold resettable fuse, **thermal switch on two wires (J6, J7)**,
@@ -97,8 +99,7 @@ The thermistor is a separate pair of pads from the controller's.
 **Motor limit.** The HR8833 cuts current at 200 mV (160 to 240) / 0.08 ohm = 2.5 A
 (2.0 to 3.0 A). That is above cartridge A's estimated stall current of about 1.9 A, on
 purpose: while the driver limits, it adds pauses the firmware cannot see, and the current
-reads too low to trip the stall stop. R4 is 80 milliohm, 1 W, because no 82 milliohm 1 %
-part was in stock. Firmware stops at once at 1.2 A, and after 0.3 s above 0.9 A
+reads too low to trip the stall stop. R4 is 80 milliohm, 1 W. Do not fit another value. Firmware stops at once at 1.2 A, and after 0.3 s above 0.9 A
 (cartridge A) or 0.8 A (cartridge B). Supported motor: 2.4 to 3.7 V, **no more than about
 0.6 A under brushing load**, stall current below about 2 A. The connector contacts are
 rated 1 A. The real running currents of both motors are **unmeasured**, and we found no
@@ -266,7 +267,7 @@ None was tested, and their coils differ from the 30 mm coil in the dock drawing.
 | KSD9700-60 DC rating | **Not stated** by its maker |
 | Running current of both motors under load | **Unmeasured**, no source found |
 | FF-180SH-2282 stall current | **Not confirmed**, no manufacturer datasheet found |
-| Factory accepts 0.4/0.2 mm vias on 4 layers without a surcharge | **Not confirmed** |
+| 0.4/0.2 mm vias on 4 layers | JLCPCB makes them, but [they cost more](https://jlcpcb.com/capabilities/pcb-capabilities) than 0.45 mm ones. Amount not stated |
 
 ## Firmware requirements
 
@@ -292,9 +293,24 @@ None was tested, and their coils differ from the 30 mm coil in the dock drawing.
 
 Heights that matter: cartridge and coil connectors 2.95 mm, push switch (if fitted) 2.0,
 charger 1.75, SOT-23 1.4, 0805 capacitors 1.25, 0603 capacitors 1.1 at most, F1 and HR8833 1.2, receiver and controller 0.8.
-All are inside the height profile. In the STEP of the handle the front-left board corner is the origin; the board spans X 0 to 15 and Y 0 to -50 mm. Dock: USB-C 3.2 mm; **it has no 3D model in the STEP**.
+All are inside the height profile. In the STEP of the handle the front-left board corner is the origin; the board spans X 0 to 15 and Y 0 to -50 mm. Dock: USB-C 3.2 mm. Its 3D model is a plain block we drew from the footprint and that height, not the maker's.
+
+## Second sources
+
+If a part is out of stock. Compared on paper from the datasheets, not tried. Stock read on 2026-12-25.
+
+| Part | Replacement | Notes |
+|---|---|---|
+| R4, 80 milliohm 1 % 1 W | UNI-ROYAL TL061WF800MT5E (C48579210), NCT LRAN12CFTR080 (C50314688), Yageo PE1206FRF470R08L | Same value, so the firmware does not change. The Yageo one had only 143 in stock |
+| U2, HR8833 | **TI DRV8833PWPR** (C50506), sold by many shops | Same pins and the same 200 mV current limit. About $1.59 instead of $0.36 |
+| U5, CN3058E | CN3158 (C559032) | Same pins and thermistor limits. Charges 2.5 % slower with the same R2 value. Same maker, and also mainly sold in China |
+| U1, HY2112-BB | HY2112-CB (C168764), about 14,000 in stock | Only as described under cell overcurrent. **No second maker found.** Buy spares |
+| U6, IP6831 | **None with the same pins.** | Only LCSC and JLCPCB. Buy spares. A later board could use TI's BQ51013B, which needs a new layout |
+| U1 of the dock, IP6808 | None | The reason not to order the dock board |
 
 ## First power-up
+
+**Follow the full [bench procedure](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-5iunv0/firmware/bring-up.md).** In short:
 
 Do not connect a cell first. Use a current-limited 3.3 V supply on CELL+ and CELL- at
 50 mA. Check TP5 (supply), then program through TP1, TP2, TP3 and TP4. Test the charger with a 5 V

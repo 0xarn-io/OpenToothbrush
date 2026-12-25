@@ -30,7 +30,7 @@ Sonicare-type pins, read the holes as the [mechanical notes](mechanical/README.m
 2. Tape the plugs in place and leave it under water for 30 minutes. The paper must stay dry.
    If it is wet, or the plugs go in loosely, measure the tube bore and change `groove_d`.
 3. **Fit block**, dots up. One dot is the smallest hole, three the largest.
-   - Upper row: the 4.5 mm bush should press in by hand and stay. The design uses one dot.
+   - Upper row: the 6 mm bush should press in by hand and stay. The design uses one dot.
    - Lower row: an M2 screw should cut its own thread without splitting. The design uses two dots.
    - Hole without dots: the real shaft seat. Put a greased 3 x 1 mm O-ring in from the dotted
      side, then a bush, then the 3 mm shaft. The shaft must turn with little drag.
@@ -39,7 +39,7 @@ Sonicare-type pins, read the holes as the [mechanical notes](mechanical/README.m
 
 ![The bench rig with motor, crank, link and rocker](img/bench-rig.png)
 
-Also needed: the motor with its crank, two 3 x 4.5 x 3 mm bushes, 3 mm steel rod, one 2 mm
+Also needed: the motor with its crank, two 3 x 6 x 5 mm bronze bushes, 3 mm steel rod, one 2 mm
 and one 1 mm steel pin, a 2.3 mm E-clip, a cable tie, grease, and a **bench supply with an
 adjustable current limit**. Do not run it from a lithium cell.
 

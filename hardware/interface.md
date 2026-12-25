@@ -65,7 +65,7 @@ board and cell never change. `mechanical/check.mjs` checks the length and width.
 | O-rings | Two 18 x 1.5 mm, in 18.6 mm grooves 2 mm wide, centred at Z = -9.5 and -13 |
 | Front screws | Two M2 along X, one on each side, at Z = -3.5. 1.6 mm pilot holes, 4 mm deep |
 | Rear joint | Socket 16.2 mm diameter and 6 mm deep, open to the rear. Takes the chassis spigot |
-| Joint pins | Two of 1.75 mm filament along X, at Y = +5.8 and -5.8, Z = -64.5 |
+| Joint pins | Two of 1.75 mm filament along X, at Y = +5.2 and -5.2, Z = -64.5 |
 | Wires | Leave through the socket to the 4-pin plug. No fifth wire, so no position sensor |
 | Ahead of Z = 0 | Free. **Neck, shaft, boot and front opening always belong to the cartridge**, never to the handle |
 

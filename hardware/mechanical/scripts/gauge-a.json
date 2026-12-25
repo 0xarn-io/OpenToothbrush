@@ -147,9 +147,25 @@
   {
    "command": "parameters.add",
    "params": {
+    "name": "groove_ch",
+    "expression": "0.6 mm",
+    "comment": "45 degree chamfer on the groove side that prints as a ledge"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
     "name": "chassis_d",
     "expression": "20.5 mm",
     "comment": "Chassis, 0.25 mm clear of the bore all round"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "chassis_lip",
+    "expression": "1.2 mm",
+    "comment": "Rails over the board edges; the chassis prints lying on them"
    }
   },
   {
@@ -340,16 +356,16 @@
    "command": "parameters.add",
    "params": {
     "name": "bush_od",
-    "expression": "4.5 mm",
-    "comment": "Plain bush, 3 x 4.5 x 3 mm"
+    "expression": "6 mm",
+    "comment": "Sintered bronze bush, 3 x 6 x 5 mm, a common size"
    }
   },
   {
    "command": "parameters.add",
    "params": {
     "name": "bush_l",
-    "expression": "3 mm",
-    "comment": "Plain bush length"
+    "expression": "5 mm",
+    "comment": "Bush length"
    }
   },
   {
@@ -469,7 +485,7 @@
    "params": {
     "name": "rocker_r",
     "expression": "3 mm",
-    "comment": "Rocker arm; shorter swings further"
+    "comment": "Rocker arm; shorter swings further. Not under 3 mm, or its two holes meet"
    }
   },
   {
@@ -502,6 +518,14 @@
     "name": "crank_t",
     "expression": "2.5 mm",
     "comment": "UNCONFIRMED: crank disc thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_hub",
+    "expression": "1 mm",
+    "comment": "Extra length of a self-made crank towards the motor, for a longer grip on its shaft"
    }
   },
   {
@@ -756,7 +780,7 @@
    "command": "parameters.add",
    "params": {
     "name": "pin_y",
-    "expression": "5.8 mm",
+    "expression": "5.2 mm",
     "comment": "Pin offset from the axis"
    }
   },
@@ -892,7 +916,7 @@
    "command": "parameters.add",
    "params": {
     "name": "tail_cap",
-    "expression": "10 mm",
+    "expression": "12 mm",
     "comment": "Tail cap height; leaves room for the vent above the coil"
    }
   },
@@ -900,8 +924,8 @@
    "command": "parameters.add",
    "params": {
     "name": "vent_patch_d",
-    "expression": "8.2 mm",
-    "comment": "Recess for an adhesive waterproof membrane vent, 8 mm outside diameter"
+    "expression": "10.2 mm",
+    "comment": "Recess for an adhesive waterproof membrane vent, 10 mm outside diameter"
    }
   },
   {

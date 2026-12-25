@@ -147,9 +147,25 @@
   {
    "command": "parameters.add",
    "params": {
+    "name": "groove_ch",
+    "expression": "0.6 mm",
+    "comment": "45 degree chamfer on the groove side that prints as a ledge"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
     "name": "chassis_d",
     "expression": "20.5 mm",
     "comment": "Chassis, 0.25 mm clear of the bore all round"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "chassis_lip",
+    "expression": "1.2 mm",
+    "comment": "Rails over the board edges; the chassis prints lying on them"
    }
   },
   {
@@ -340,16 +356,16 @@
    "command": "parameters.add",
    "params": {
     "name": "bush_od",
-    "expression": "4.5 mm",
-    "comment": "Plain bush, 3 x 4.5 x 3 mm"
+    "expression": "6 mm",
+    "comment": "Sintered bronze bush, 3 x 6 x 5 mm, a common size"
    }
   },
   {
    "command": "parameters.add",
    "params": {
     "name": "bush_l",
-    "expression": "3 mm",
-    "comment": "Plain bush length"
+    "expression": "5 mm",
+    "comment": "Bush length"
    }
   },
   {
@@ -469,7 +485,7 @@
    "params": {
     "name": "rocker_r",
     "expression": "3 mm",
-    "comment": "Rocker arm; shorter swings further"
+    "comment": "Rocker arm; shorter swings further. Not under 3 mm, or its two holes meet"
    }
   },
   {
@@ -502,6 +518,14 @@
     "name": "crank_t",
     "expression": "2.5 mm",
     "comment": "UNCONFIRMED: crank disc thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_hub",
+    "expression": "1 mm",
+    "comment": "Extra length of a self-made crank towards the motor, for a longer grip on its shaft"
    }
   },
   {
@@ -756,7 +780,7 @@
    "command": "parameters.add",
    "params": {
     "name": "pin_y",
-    "expression": "5.8 mm",
+    "expression": "5.2 mm",
     "comment": "Pin offset from the axis"
    }
   },
@@ -892,7 +916,7 @@
    "command": "parameters.add",
    "params": {
     "name": "tail_cap",
-    "expression": "10 mm",
+    "expression": "12 mm",
     "comment": "Tail cap height; leaves room for the vent above the coil"
    }
   },
@@ -900,8 +924,8 @@
    "command": "parameters.add",
    "params": {
     "name": "vent_patch_d",
-    "expression": "8.2 mm",
-    "comment": "Recess for an adhesive waterproof membrane vent, 8 mm outside diameter"
+    "expression": "10.2 mm",
+    "comment": "Recess for an adhesive waterproof membrane vent, 10 mm outside diameter"
    }
   },
   {
@@ -1241,13 +1265,13 @@
     "base": [
      "0 mm",
      0,
-     "6 mm-groove_w/2"
+     "(6 mm)-groove_w/2"
     ],
-    "height": "(6 mm+groove_w/2)-(6 mm-groove_w/2)",
+    "height": "((6 mm)+groove_w/2)-((6 mm)-groove_w/2)",
     "axis": "Z",
     "operation": "new",
-    "body_name": "groove 0 6 mm",
-    "name": "groove 0 6 mm new 3"
+    "body_name": "Seal plug 1 groove 3",
+    "name": "Seal plug 1 groove 3 new 4"
    }
   },
   {
@@ -1257,15 +1281,15 @@
     "base": [
      "0 mm",
      0,
-     "0 mm"
+     "(6 mm)-5 mm"
     ],
-    "height": "(20 mm)-(0 mm)",
+    "height": "((6 mm)+5 mm)-((6 mm)-5 mm)",
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "groove 0 6 mm"
+     "Seal plug 1 groove 3"
     ],
-    "name": "groove 0 6 mm cut 4"
+    "name": "Seal plug 1 groove 3 cut 5"
    }
   },
   {
@@ -1273,10 +1297,10 @@
    "params": {
     "target": "Seal plug 1",
     "tools": [
-     "groove 0 6 mm"
+     "Seal plug 1 groove 3"
     ],
     "operation": "cut",
-    "name": "groove 0 6 mm"
+    "name": "Seal plug 1 groove 3"
    }
   },
   {
@@ -1286,13 +1310,59 @@
     "base": [
      "0 mm",
      0,
-     "9.5 mm-groove_w/2"
+     "(6 mm)+(1)*groove_w/2"
     ],
-    "height": "(9.5 mm+groove_w/2)-(9.5 mm-groove_w/2)",
+    "height": "((6 mm)+(1)*groove_w/2+groove_ch)-((6 mm)+(1)*groove_w/2)",
     "axis": "Z",
     "operation": "new",
-    "body_name": "groove 0 9.5 mm",
-    "name": "groove 0 9.5 mm new 5"
+    "body_name": "Seal plug 1 groove 3 cone",
+    "name": "Seal plug 1 groove 3 cone new 6"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "plug_d-2*groove_ch",
+    "top_diameter": "plug_d",
+    "base": [
+     "0 mm",
+     0,
+     "(6 mm)+(1)*groove_w/2"
+    ],
+    "height": "groove_ch",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Seal plug 1 groove 3 cone"
+    ],
+    "name": "Seal plug 1 groove 3 cone cut 7"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Seal plug 1",
+    "tools": [
+     "Seal plug 1 groove 3 cone"
+    ],
+    "operation": "cut",
+    "name": "Seal plug 1 groove 3 cone"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "plug_d+2 mm",
+    "base": [
+     "0 mm",
+     0,
+     "(9.5 mm)-groove_w/2"
+    ],
+    "height": "((9.5 mm)+groove_w/2)-((9.5 mm)-groove_w/2)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Seal plug 1 groove 8",
+    "name": "Seal plug 1 groove 8 new 9"
    }
   },
   {
@@ -1302,15 +1372,15 @@
     "base": [
      "0 mm",
      0,
-     "0 mm"
+     "(9.5 mm)-5 mm"
     ],
-    "height": "(20 mm)-(0 mm)",
+    "height": "((9.5 mm)+5 mm)-((9.5 mm)-5 mm)",
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "groove 0 9.5 mm"
+     "Seal plug 1 groove 8"
     ],
-    "name": "groove 0 9.5 mm cut 6"
+    "name": "Seal plug 1 groove 8 cut 10"
    }
   },
   {
@@ -1318,10 +1388,56 @@
    "params": {
     "target": "Seal plug 1",
     "tools": [
-     "groove 0 9.5 mm"
+     "Seal plug 1 groove 8"
     ],
     "operation": "cut",
-    "name": "groove 0 9.5 mm"
+    "name": "Seal plug 1 groove 8"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "plug_d+2 mm",
+    "base": [
+     "0 mm",
+     0,
+     "(9.5 mm)+(1)*groove_w/2"
+    ],
+    "height": "((9.5 mm)+(1)*groove_w/2+groove_ch)-((9.5 mm)+(1)*groove_w/2)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Seal plug 1 groove 8 cone",
+    "name": "Seal plug 1 groove 8 cone new 11"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "plug_d-2*groove_ch",
+    "top_diameter": "plug_d",
+    "base": [
+     "0 mm",
+     0,
+     "(9.5 mm)+(1)*groove_w/2"
+    ],
+    "height": "groove_ch",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Seal plug 1 groove 8 cone"
+    ],
+    "name": "Seal plug 1 groove 8 cone cut 12"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Seal plug 1",
+    "tools": [
+     "Seal plug 1 groove 8 cone"
+    ],
+    "operation": "cut",
+    "name": "Seal plug 1 groove 8 cone"
    }
   },
   {
@@ -1337,7 +1453,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Seal plug 2",
-    "name": "Seal plug 2 new 7"
+    "name": "Seal plug 2 new 13"
    }
   },
   {
@@ -1355,7 +1471,7 @@
     "targets": [
      "Seal plug 2"
     ],
-    "name": "Seal plug 2 join 8"
+    "name": "Seal plug 2 join 14"
    }
   },
   {
@@ -1365,13 +1481,13 @@
     "base": [
      "30 mm",
      0,
-     "6 mm-groove_w/2"
+     "(6 mm)-groove_w/2"
     ],
-    "height": "(6 mm+groove_w/2)-(6 mm-groove_w/2)",
+    "height": "((6 mm)+groove_w/2)-((6 mm)-groove_w/2)",
     "axis": "Z",
     "operation": "new",
-    "body_name": "groove 1 6 mm",
-    "name": "groove 1 6 mm new 9"
+    "body_name": "Seal plug 2 groove 15",
+    "name": "Seal plug 2 groove 15 new 16"
    }
   },
   {
@@ -1381,15 +1497,15 @@
     "base": [
      "30 mm",
      0,
-     "0 mm"
+     "(6 mm)-5 mm"
     ],
-    "height": "(20 mm)-(0 mm)",
+    "height": "((6 mm)+5 mm)-((6 mm)-5 mm)",
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "groove 1 6 mm"
+     "Seal plug 2 groove 15"
     ],
-    "name": "groove 1 6 mm cut 10"
+    "name": "Seal plug 2 groove 15 cut 17"
    }
   },
   {
@@ -1397,10 +1513,10 @@
    "params": {
     "target": "Seal plug 2",
     "tools": [
-     "groove 1 6 mm"
+     "Seal plug 2 groove 15"
     ],
     "operation": "cut",
-    "name": "groove 1 6 mm"
+    "name": "Seal plug 2 groove 15"
    }
   },
   {
@@ -1410,13 +1526,59 @@
     "base": [
      "30 mm",
      0,
-     "9.5 mm-groove_w/2"
+     "(6 mm)+(1)*groove_w/2"
     ],
-    "height": "(9.5 mm+groove_w/2)-(9.5 mm-groove_w/2)",
+    "height": "((6 mm)+(1)*groove_w/2+groove_ch)-((6 mm)+(1)*groove_w/2)",
     "axis": "Z",
     "operation": "new",
-    "body_name": "groove 1 9.5 mm",
-    "name": "groove 1 9.5 mm new 11"
+    "body_name": "Seal plug 2 groove 15 cone",
+    "name": "Seal plug 2 groove 15 cone new 18"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "plug_d-2*groove_ch",
+    "top_diameter": "plug_d",
+    "base": [
+     "30 mm",
+     0,
+     "(6 mm)+(1)*groove_w/2"
+    ],
+    "height": "groove_ch",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Seal plug 2 groove 15 cone"
+    ],
+    "name": "Seal plug 2 groove 15 cone cut 19"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Seal plug 2",
+    "tools": [
+     "Seal plug 2 groove 15 cone"
+    ],
+    "operation": "cut",
+    "name": "Seal plug 2 groove 15 cone"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "plug_d+2 mm",
+    "base": [
+     "30 mm",
+     0,
+     "(9.5 mm)-groove_w/2"
+    ],
+    "height": "((9.5 mm)+groove_w/2)-((9.5 mm)-groove_w/2)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Seal plug 2 groove 20",
+    "name": "Seal plug 2 groove 20 new 21"
    }
   },
   {
@@ -1426,15 +1588,15 @@
     "base": [
      "30 mm",
      0,
-     "0 mm"
+     "(9.5 mm)-5 mm"
     ],
-    "height": "(20 mm)-(0 mm)",
+    "height": "((9.5 mm)+5 mm)-((9.5 mm)-5 mm)",
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "groove 1 9.5 mm"
+     "Seal plug 2 groove 20"
     ],
-    "name": "groove 1 9.5 mm cut 12"
+    "name": "Seal plug 2 groove 20 cut 22"
    }
   },
   {
@@ -1442,10 +1604,56 @@
    "params": {
     "target": "Seal plug 2",
     "tools": [
-     "groove 1 9.5 mm"
+     "Seal plug 2 groove 20"
     ],
     "operation": "cut",
-    "name": "groove 1 9.5 mm"
+    "name": "Seal plug 2 groove 20"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "plug_d+2 mm",
+    "base": [
+     "30 mm",
+     0,
+     "(9.5 mm)+(1)*groove_w/2"
+    ],
+    "height": "((9.5 mm)+(1)*groove_w/2+groove_ch)-((9.5 mm)+(1)*groove_w/2)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Seal plug 2 groove 20 cone",
+    "name": "Seal plug 2 groove 20 cone new 23"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "plug_d-2*groove_ch",
+    "top_diameter": "plug_d",
+    "base": [
+     "30 mm",
+     0,
+     "(9.5 mm)+(1)*groove_w/2"
+    ],
+    "height": "groove_ch",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Seal plug 2 groove 20 cone"
+    ],
+    "name": "Seal plug 2 groove 20 cone cut 24"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Seal plug 2",
+    "tools": [
+     "Seal plug 2 groove 20 cone"
+    ],
+    "operation": "cut",
+    "name": "Seal plug 2 groove 20 cone"
    }
   },
   {
@@ -1461,7 +1669,7 @@
     "height": "(8 mm)-(0 mm)",
     "operation": "new",
     "body_name": "Fit block",
-    "name": "Fit block new 13"
+    "name": "Fit block new 25"
    }
   },
   {
@@ -1479,7 +1687,7 @@
     "targets": [
      "Fit block"
     ],
-    "name": "Fit block cut 14"
+    "name": "Fit block cut 26"
    }
   },
   {
@@ -1497,7 +1705,7 @@
     "targets": [
      "Fit block"
     ],
-    "name": "Fit block cut 15"
+    "name": "Fit block cut 27"
    }
   },
   {
@@ -1515,7 +1723,7 @@
     "targets": [
      "Fit block"
     ],
-    "name": "Fit block cut 16"
+    "name": "Fit block cut 28"
    }
   },
   {
@@ -1533,7 +1741,7 @@
     "targets": [
      "Fit block"
     ],
-    "name": "Fit block cut 17"
+    "name": "Fit block cut 29"
    }
   },
   {
@@ -1551,7 +1759,7 @@
     "targets": [
      "Fit block"
     ],
-    "name": "Fit block cut 18"
+    "name": "Fit block cut 30"
    }
   },
   {
@@ -1569,7 +1777,7 @@
     "targets": [
      "Fit block"
     ],
-    "name": "Fit block cut 19"
+    "name": "Fit block cut 31"
    }
   },
   {
@@ -1587,7 +1795,7 @@
     "targets": [
      "Fit block"
     ],
-    "name": "Fit block cut 20"
+    "name": "Fit block cut 32"
    }
   },
   {
@@ -1605,7 +1813,7 @@
     "targets": [
      "Fit block"
     ],
-    "name": "Fit block cut 21"
+    "name": "Fit block cut 33"
    }
   },
   {
@@ -1623,7 +1831,7 @@
     "targets": [
      "Fit block"
     ],
-    "name": "Fit block cut 22"
+    "name": "Fit block cut 34"
    }
   },
   {
@@ -1641,7 +1849,7 @@
     "targets": [
      "Fit block"
     ],
-    "name": "Fit block cut 23"
+    "name": "Fit block cut 35"
    }
   },
   {
@@ -1659,7 +1867,7 @@
     "targets": [
      "Fit block"
     ],
-    "name": "Fit block cut 24"
+    "name": "Fit block cut 36"
    }
   },
   {
@@ -1677,7 +1885,7 @@
     "targets": [
      "Fit block"
     ],
-    "name": "Fit block cut 25"
+    "name": "Fit block cut 37"
    }
   },
   {
@@ -1695,7 +1903,7 @@
     "targets": [
      "Fit block"
     ],
-    "name": "Fit block cut 26"
+    "name": "Fit block cut 38"
    }
   },
   {
@@ -1713,7 +1921,7 @@
     "targets": [
      "Fit block"
     ],
-    "name": "Fit block cut 27"
+    "name": "Fit block cut 39"
    }
   },
   {
@@ -1731,7 +1939,7 @@
     "targets": [
      "Fit block"
     ],
-    "name": "Fit block cut 28"
+    "name": "Fit block cut 40"
    }
   }
  ]
