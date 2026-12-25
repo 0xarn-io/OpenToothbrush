@@ -40,6 +40,7 @@ Then read the documents in this order:
 3. [Safety and waterproofing plan](docs/04-safety-and-waterproofing.md): rules, hazards and tests
 4. [Bill of materials](docs/05-bill-of-materials.md): every part, price and shop
    - [First order and sourcing check](docs/10-first-order.md): what to buy first, and which parts are hard to find
+   - [Parts for the display version](docs/11-display-version-parts.md): display, joystick and main chips
 5. Design reviews: [round 1](docs/06-design-review.md), [round 2, circuit boards](docs/07-design-review-2.md) and [round 3, the fixes](docs/08-design-review-3.md): what is solved and what is not
 6. [Research summary](docs/01-research-summary.md): earlier projects and the evidence
 
