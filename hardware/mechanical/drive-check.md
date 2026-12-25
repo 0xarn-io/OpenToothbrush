@@ -12,7 +12,7 @@ are fine for the bench rig and the first few hours of testing.
 - **Rocker: metal.** 1.4 mm of plastic separates its two holes. In normal use the load
   is small, but a sudden jam could press the cross-pin through it.
 - **Motor: fine for normal brushing, but it slows down under hard pressing.** The
-  [simulation](https://github.com/0xarn-io/OpenToothbrush/tree/claude/project-thread-mysyok/simulation/drive) adds the friction of the shaft seal and
+  [simulation](../../simulation/drive) adds the friction of the shaft seal and
   bearings, which this page leaves out. It gives 0.34 A in normal use and 0.65 A at 70 Hz when
   pressing hard. With a normal cell hard pressing slows the brush to about 67 Hz, if the firmware gives
   the motor the whole cell voltage.
@@ -27,7 +27,7 @@ the motor's front bearing carries about 1.4 times the pin's force. A shorter met
 
 ## Why these sizes
 
-The [simulation compared several drives](https://github.com/0xarn-io/OpenToothbrush/tree/claude/project-thread-mysyok/simulation/drive#a-better-drive).
+The [simulation compared several drives](../../simulation/drive#how-this-drive-was-chosen).
 We took its recommendation: a crank throw of 1.6 mm instead of 1.2, a 3.93 mm rocker, a 4.8 mm link,
 and ball bearings instead of bronze bushes on the brush shaft. The swing stays 48.8 degrees. Hard
 pressing then needs 0.65 A instead of 0.83 A.
@@ -70,7 +70,7 @@ Wear of the crank hole in the normal case, to 0.2 mm of play:
 |---|---|
 | 6,223 rpm and 0.08 A without load at 3 V | Seller of the plain FF-180SH-2290. Not measured |
 | Winding 1.5 to 1.7 ohm | From the same seller's 1.8 A when held still |
-| Brushing force 1 to 2.5 N | Oral-B warns at 2.4 N ([head interface](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/03-head-interface.md)) |
+| Brushing force 1 to 2.5 N | Oral-B warns at 2.4 N ([head interface](../../docs/03-head-interface.md)) |
 | Friction, brush size, moving mass, boot stiffness | **Assumed** |
 | Head turns as far as the shaft does | **Assumed**; the real gearing inside a head is unknown |
 | Wear rates | **Assumed.** We found no figure we could confirm for a printed hole on a steel pin |

@@ -96,7 +96,7 @@ A 1% resistor in the cartridge, between ID and GND. The board pulls ID up with 1
 
 The firmware accepts a code within 200 of the expected one, and must refuse reserved and
 spare values until that cartridge exists. The reasons for C, D and E are in
-[head compatibility](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/09-head-compatibility.md). None of them is designed.
+[head compatibility](../docs/09-head-compatibility.md). None of them is designed.
 
 The connector must be keyed so it cannot be fitted backwards.
 
