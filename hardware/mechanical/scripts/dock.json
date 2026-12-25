@@ -243,6 +243,382 @@
   {
    "command": "parameters.add",
    "params": {
+    "name": "ob_shaft_d",
+    "expression": "2.8 mm",
+    "comment": "DRAFT, low confidence: Oral-B classic shaft diameter (docs/03-head-interface.md)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_shaft_len",
+    "expression": "39 mm",
+    "comment": "DRAFT, low confidence: shaft length beyond the neck"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_flat_len",
+    "expression": "12 mm",
+    "comment": "DRAFT, low confidence: length of the flat at the tip"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_flat_t",
+    "expression": "1.25 mm",
+    "comment": "DRAFT, low confidence: thickness left at the flat"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_neck_d",
+    "expression": "9 mm",
+    "comment": "DRAFT, low confidence: neck outside diameter. Its key is unknown and not modelled"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_y",
+    "expression": "-5.5 mm",
+    "comment": "Cartridge A output shaft, offset from the motor axis"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_face",
+    "expression": "2 mm",
+    "comment": "Cartridge A front face, which the boot gasket seals on"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "neck_base",
+    "expression": "3 mm",
+    "comment": "Neck base plate"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "neck_wall",
+    "expression": "1.3 mm",
+    "comment": "Neck wall"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rod_a_d",
+    "expression": "3 mm",
+    "comment": "Cartridge A stainless shaft; its tip is filed down to fit the head"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bush_od",
+    "expression": "5 mm",
+    "comment": "Plain bush, 3 x 5 x 4 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bush_l",
+    "expression": "4 mm",
+    "comment": "Plain bush length"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "seal_a_bore",
+    "expression": "4.7 mm",
+    "comment": "Cartridge A inner shaft seal seat, 3 x 1 mm O-ring, greased"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_a_flange",
+    "expression": "10 mm",
+    "comment": "Boot A gasket flange"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_a_t",
+    "expression": "2 mm",
+    "comment": "Boot A gasket thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_a_nip",
+    "expression": "0.4 mm",
+    "comment": "Boot A gasket squeeze under the neck"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_a_wall",
+    "expression": "0.8 mm",
+    "comment": "Boot A sleeve wall"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_a_free",
+    "expression": "8 mm",
+    "comment": "Boot A length that twists"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_a_cuff",
+    "expression": "2.5 mm",
+    "comment": "Boot A length gripping the shaft"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_cuff",
+    "expression": "ob_face+boot_a_t+boot_a_free",
+    "comment": "Start of the boot A cuff"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_neck",
+    "expression": "z_cuff+boot_a_cuff+0.5 mm",
+    "comment": "Top of the neck"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_a_w",
+    "expression": "20.2 mm",
+    "comment": "FF-180SH motor, wide side"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_a_t",
+    "expression": "15.3 mm",
+    "comment": "FF-180SH motor, across its flats"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_a_len",
+    "expression": "31.6 mm",
+    "comment": "FF-180SH motor body length"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_r",
+    "expression": "1.2 mm",
+    "comment": "UNCONFIRMED: throw of the bought crank. Measure it, then set rocker_r"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rocker_r",
+    "expression": "3 mm",
+    "comment": "Rocker arm; shorter swings further"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "link_l",
+    "expression": "5.5 mm",
+    "comment": "Link, pin to pin"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_a",
+    "expression": "0 deg",
+    "comment": "Crank angle the linkage is drawn at"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_od",
+    "expression": "6.4 mm",
+    "comment": "UNCONFIRMED: crank disc diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_t",
+    "expression": "2.5 mm",
+    "comment": "UNCONFIRMED: crank disc thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cross_pin_d",
+    "expression": "1 mm",
+    "comment": "Steel cross-pin locking the rocker to the shaft"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "link_pin_d",
+    "expression": "2 mm",
+    "comment": "Steel linkage pins"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "link_t",
+    "expression": "2 mm",
+    "comment": "Link thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rocker_t",
+    "expression": "3.5 mm",
+    "comment": "Rocker thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rocker_hub",
+    "expression": "6.4 mm",
+    "comment": "Rocker hub diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_plug_a",
+    "expression": "-15.5 mm",
+    "comment": "Rear of cartridge A's solid plug"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_rocker",
+    "expression": "z_plug_a-0.3 mm-rocker_t",
+    "comment": "Rocker"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_link",
+    "expression": "z_rocker-0.3 mm-link_t",
+    "comment": "Link"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_crank",
+    "expression": "z_link-0.3 mm-crank_t",
+    "comment": "Crank disc"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_motor_a",
+    "expression": "z_crank-2.6 mm",
+    "comment": "Motor A front face"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cp_x",
+    "expression": "crank_r*cos(crank_a)",
+    "comment": "Crank pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cp_y",
+    "expression": "crank_r*sin(crank_a)",
+    "comment": "Crank pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lk_d",
+    "expression": "sqrt(cp_x*cp_x+(cp_y-ob_y)*(cp_y-ob_y))",
+    "comment": "Output shaft to crank pin"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lk_a",
+    "expression": "(rocker_r*rocker_r-link_l*link_l+lk_d*lk_d)/(2*lk_d)",
+    "comment": "Linkage geometry"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lk_h",
+    "expression": "sqrt(rocker_r*rocker_r-lk_a*lk_a)",
+    "comment": "Linkage geometry"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rk_x",
+    "expression": "(cp_x*lk_a+(cp_y-ob_y)*lk_h)/lk_d",
+    "comment": "Rocker pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rk_y",
+    "expression": "ob_y+((cp_y-ob_y)*lk_a-cp_x*lk_h)/lk_d",
+    "comment": "Rocker pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
     "name": "z_motor",
     "expression": "-nose_in",
     "comment": "Motor front face"
@@ -252,8 +628,8 @@
    "command": "parameters.add",
    "params": {
     "name": "z_sleeve",
-    "expression": "z_motor-motor_len-cap_len",
-    "comment": "Rear end of the cartridge sleeve"
+    "expression": "z_motor_a-motor_a_len-0.4 mm-cap_len",
+    "comment": "Rear end of either cartridge; cartridge A is the longer one"
    }
   },
   {
@@ -508,7 +884,7 @@
    "command": "parameters.add",
    "params": {
     "name": "vent_hole_d",
-    "expression": "2.5 mm",
+    "expression": "3 mm",
     "comment": "Hole behind the vent membrane"
    }
   },
@@ -620,7 +996,7 @@
    "command": "parameters.add",
    "params": {
     "name": "btn_y",
-    "expression": "14.4 mm",
+    "expression": "14 mm",
     "comment": "Underside of the button spring; tube surface is at 12.5"
    }
   },
@@ -636,15 +1012,23 @@
    "command": "parameters.add",
    "params": {
     "name": "magnet_d",
-    "expression": "3 mm",
+    "expression": "4 mm",
     "comment": "Button magnet diameter"
    }
   },
   {
    "command": "parameters.add",
    "params": {
+    "name": "magnet_pot",
+    "expression": "0.6 mm",
+    "comment": "Epoxy over the button magnet"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
     "name": "magnet_t",
-    "expression": "1 mm",
+    "expression": "2 mm",
     "comment": "Button magnet thickness"
    }
   },

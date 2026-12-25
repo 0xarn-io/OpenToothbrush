@@ -13,7 +13,7 @@ towards negative Z. +Y is the button side.
 | Item | Value |
 |---|---|
 | Outline | 15.0 x 50.0 mm rectangle, 1.0 mm thick (the brief said 16 mm; that left too little rail wall) |
-| Position in the handle | Front edge at Z = -64, rear edge at Z = -114 with cartridge A; component face at Y = +5.6, facing +Y |
+| Position in the handle | Front edge at Z = -71, rear edge at Z = -121, with either cartridge; component face at Y = +5.6, facing +Y |
 | Components | One side only. **No through-hole parts or pins on the back**: the cell is 0.3 mm behind it |
 | Mounting | Slides from the rear into two slots along the long edges, up to a front stop. No screws or holes |
 | Slot keep-out | Outer 1.0 mm of both long edges, component side: no parts, pads or tracks |
@@ -31,7 +31,7 @@ Fixed positions, measured from the front edge along the board:
 |---|---|
 | Cartridge connector, 4-pin: M+, M-, ID, GND | At the front edge, cable leaving forwards |
 | Hall sensor | 10 mm, on the centre line |
-| Button magnet | On the grip above the Hall sensor. Its face is 8.8 mm from the board face at rest and 7.3 mm when pressed, before subtracting the sensor height |
+| Button magnet | 4 x 2 mm disc on the grip above the Hall sensor. Its face is 9.0 mm from the board face at rest and 7.5 mm when pressed, behind 0.6 mm of epoxy, before subtracting the sensor height |
 | Status LED | 40 mm, near the centre line (visible behind the grip) |
 | Receiver coil connector, 2-pin | At the rear edge, cable leaving backwards |
 | BAT+ wire pad | Front end |

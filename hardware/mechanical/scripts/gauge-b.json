@@ -243,6 +243,382 @@
   {
    "command": "parameters.add",
    "params": {
+    "name": "ob_shaft_d",
+    "expression": "2.8 mm",
+    "comment": "DRAFT, low confidence: Oral-B classic shaft diameter (docs/03-head-interface.md)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_shaft_len",
+    "expression": "39 mm",
+    "comment": "DRAFT, low confidence: shaft length beyond the neck"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_flat_len",
+    "expression": "12 mm",
+    "comment": "DRAFT, low confidence: length of the flat at the tip"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_flat_t",
+    "expression": "1.25 mm",
+    "comment": "DRAFT, low confidence: thickness left at the flat"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_neck_d",
+    "expression": "9 mm",
+    "comment": "DRAFT, low confidence: neck outside diameter. Its key is unknown and not modelled"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_y",
+    "expression": "-5.5 mm",
+    "comment": "Cartridge A output shaft, offset from the motor axis"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_face",
+    "expression": "2 mm",
+    "comment": "Cartridge A front face, which the boot gasket seals on"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "neck_base",
+    "expression": "3 mm",
+    "comment": "Neck base plate"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "neck_wall",
+    "expression": "1.3 mm",
+    "comment": "Neck wall"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rod_a_d",
+    "expression": "3 mm",
+    "comment": "Cartridge A stainless shaft; its tip is filed down to fit the head"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bush_od",
+    "expression": "5 mm",
+    "comment": "Plain bush, 3 x 5 x 4 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bush_l",
+    "expression": "4 mm",
+    "comment": "Plain bush length"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "seal_a_bore",
+    "expression": "4.7 mm",
+    "comment": "Cartridge A inner shaft seal seat, 3 x 1 mm O-ring, greased"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_a_flange",
+    "expression": "10 mm",
+    "comment": "Boot A gasket flange"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_a_t",
+    "expression": "2 mm",
+    "comment": "Boot A gasket thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_a_nip",
+    "expression": "0.4 mm",
+    "comment": "Boot A gasket squeeze under the neck"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_a_wall",
+    "expression": "0.8 mm",
+    "comment": "Boot A sleeve wall"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_a_free",
+    "expression": "8 mm",
+    "comment": "Boot A length that twists"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_a_cuff",
+    "expression": "2.5 mm",
+    "comment": "Boot A length gripping the shaft"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_cuff",
+    "expression": "ob_face+boot_a_t+boot_a_free",
+    "comment": "Start of the boot A cuff"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_neck",
+    "expression": "z_cuff+boot_a_cuff+0.5 mm",
+    "comment": "Top of the neck"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_a_w",
+    "expression": "20.2 mm",
+    "comment": "FF-180SH motor, wide side"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_a_t",
+    "expression": "15.3 mm",
+    "comment": "FF-180SH motor, across its flats"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_a_len",
+    "expression": "31.6 mm",
+    "comment": "FF-180SH motor body length"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_r",
+    "expression": "1.2 mm",
+    "comment": "UNCONFIRMED: throw of the bought crank. Measure it, then set rocker_r"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rocker_r",
+    "expression": "3 mm",
+    "comment": "Rocker arm; shorter swings further"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "link_l",
+    "expression": "5.5 mm",
+    "comment": "Link, pin to pin"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_a",
+    "expression": "0 deg",
+    "comment": "Crank angle the linkage is drawn at"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_od",
+    "expression": "6.4 mm",
+    "comment": "UNCONFIRMED: crank disc diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_t",
+    "expression": "2.5 mm",
+    "comment": "UNCONFIRMED: crank disc thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cross_pin_d",
+    "expression": "1 mm",
+    "comment": "Steel cross-pin locking the rocker to the shaft"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "link_pin_d",
+    "expression": "2 mm",
+    "comment": "Steel linkage pins"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "link_t",
+    "expression": "2 mm",
+    "comment": "Link thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rocker_t",
+    "expression": "3.5 mm",
+    "comment": "Rocker thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rocker_hub",
+    "expression": "6.4 mm",
+    "comment": "Rocker hub diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_plug_a",
+    "expression": "-15.5 mm",
+    "comment": "Rear of cartridge A's solid plug"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_rocker",
+    "expression": "z_plug_a-0.3 mm-rocker_t",
+    "comment": "Rocker"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_link",
+    "expression": "z_rocker-0.3 mm-link_t",
+    "comment": "Link"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_crank",
+    "expression": "z_link-0.3 mm-crank_t",
+    "comment": "Crank disc"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_motor_a",
+    "expression": "z_crank-2.6 mm",
+    "comment": "Motor A front face"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cp_x",
+    "expression": "crank_r*cos(crank_a)",
+    "comment": "Crank pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cp_y",
+    "expression": "crank_r*sin(crank_a)",
+    "comment": "Crank pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lk_d",
+    "expression": "sqrt(cp_x*cp_x+(cp_y-ob_y)*(cp_y-ob_y))",
+    "comment": "Output shaft to crank pin"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lk_a",
+    "expression": "(rocker_r*rocker_r-link_l*link_l+lk_d*lk_d)/(2*lk_d)",
+    "comment": "Linkage geometry"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lk_h",
+    "expression": "sqrt(rocker_r*rocker_r-lk_a*lk_a)",
+    "comment": "Linkage geometry"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rk_x",
+    "expression": "(cp_x*lk_a+(cp_y-ob_y)*lk_h)/lk_d",
+    "comment": "Rocker pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rk_y",
+    "expression": "ob_y+((cp_y-ob_y)*lk_a-cp_x*lk_h)/lk_d",
+    "comment": "Rocker pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
     "name": "z_motor",
     "expression": "-nose_in",
     "comment": "Motor front face"
@@ -252,8 +628,8 @@
    "command": "parameters.add",
    "params": {
     "name": "z_sleeve",
-    "expression": "z_motor-motor_len-cap_len",
-    "comment": "Rear end of the cartridge sleeve"
+    "expression": "z_motor_a-motor_a_len-0.4 mm-cap_len",
+    "comment": "Rear end of either cartridge; cartridge A is the longer one"
    }
   },
   {
@@ -508,7 +884,7 @@
    "command": "parameters.add",
    "params": {
     "name": "vent_hole_d",
-    "expression": "2.5 mm",
+    "expression": "3 mm",
     "comment": "Hole behind the vent membrane"
    }
   },
@@ -620,7 +996,7 @@
    "command": "parameters.add",
    "params": {
     "name": "btn_y",
-    "expression": "14.4 mm",
+    "expression": "14 mm",
     "comment": "Underside of the button spring; tube surface is at 12.5"
    }
   },
@@ -636,15 +1012,23 @@
    "command": "parameters.add",
    "params": {
     "name": "magnet_d",
-    "expression": "3 mm",
+    "expression": "4 mm",
     "comment": "Button magnet diameter"
    }
   },
   {
    "command": "parameters.add",
    "params": {
+    "name": "magnet_pot",
+    "expression": "0.6 mm",
+    "comment": "Epoxy over the button magnet"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
     "name": "magnet_t",
-    "expression": "1 mm",
+    "expression": "2 mm",
     "comment": "Button magnet thickness"
    }
   },
@@ -752,8 +1136,8 @@
     ],
     "height": "rod_head_len",
     "operation": "new",
-    "body_name": "Gauge 2.9 x 2.1",
-    "name": "Gauge 2.9 x 2.1 new 1"
+    "body_name": "Gauge B 2.9 x 2.1",
+    "name": "Gauge B 2.9 x 2.1 new 1"
    }
   },
   {
@@ -769,9 +1153,9 @@
     "height": "(0 mm)-(-5 mm)",
     "operation": "cut",
     "targets": [
-     "Gauge 2.9 x 2.1"
+     "Gauge B 2.9 x 2.1"
     ],
-    "name": "Gauge 2.9 x 2.1 cut 2"
+    "name": "Gauge B 2.9 x 2.1 cut 2"
    }
   },
   {
@@ -787,9 +1171,9 @@
     "height": "(9 mm)-(rod_af+-1*0.1 mm)",
     "operation": "cut",
     "targets": [
-     "Gauge 2.9 x 2.1"
+     "Gauge B 2.9 x 2.1"
     ],
-    "name": "Gauge 2.9 x 2.1 cut 3"
+    "name": "Gauge B 2.9 x 2.1 cut 3"
    }
   },
   {
@@ -805,9 +1189,9 @@
     "height": "(9 mm)-(rod_af+-1*0.1 mm-(rod_af-rod_tip_t))",
     "operation": "cut",
     "targets": [
-     "Gauge 2.9 x 2.1"
+     "Gauge B 2.9 x 2.1"
     ],
-    "name": "Gauge 2.9 x 2.1 cut 4"
+    "name": "Gauge B 2.9 x 2.1 cut 4"
    }
   },
   {
@@ -823,9 +1207,9 @@
     "height": "(2.5 mm)-(0 mm)",
     "operation": "join",
     "targets": [
-     "Gauge 2.9 x 2.1"
+     "Gauge B 2.9 x 2.1"
     ],
-    "name": "Gauge 2.9 x 2.1 join 5"
+    "name": "Gauge B 2.9 x 2.1 join 5"
    }
   },
   {
@@ -841,9 +1225,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 2.9 x 2.1"
+     "Gauge B 2.9 x 2.1"
     ],
-    "name": "Gauge 2.9 x 2.1 cut 6"
+    "name": "Gauge B 2.9 x 2.1 cut 6"
    }
   },
   {
@@ -859,9 +1243,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 2.9 x 2.1"
+     "Gauge B 2.9 x 2.1"
     ],
-    "name": "Gauge 2.9 x 2.1 cut 7"
+    "name": "Gauge B 2.9 x 2.1 cut 7"
    }
   },
   {
@@ -880,8 +1264,8 @@
     ],
     "height": "rod_head_len",
     "operation": "new",
-    "body_name": "Gauge 2.9 x 2.2",
-    "name": "Gauge 2.9 x 2.2 new 8"
+    "body_name": "Gauge B 2.9 x 2.2",
+    "name": "Gauge B 2.9 x 2.2 new 8"
    }
   },
   {
@@ -897,9 +1281,9 @@
     "height": "(0 mm)-(-5 mm)",
     "operation": "cut",
     "targets": [
-     "Gauge 2.9 x 2.2"
+     "Gauge B 2.9 x 2.2"
     ],
-    "name": "Gauge 2.9 x 2.2 cut 9"
+    "name": "Gauge B 2.9 x 2.2 cut 9"
    }
   },
   {
@@ -915,9 +1299,9 @@
     "height": "(9 mm)-(rod_af+0*0.1 mm)",
     "operation": "cut",
     "targets": [
-     "Gauge 2.9 x 2.2"
+     "Gauge B 2.9 x 2.2"
     ],
-    "name": "Gauge 2.9 x 2.2 cut 10"
+    "name": "Gauge B 2.9 x 2.2 cut 10"
    }
   },
   {
@@ -933,9 +1317,9 @@
     "height": "(9 mm)-(rod_af+0*0.1 mm-(rod_af-rod_tip_t))",
     "operation": "cut",
     "targets": [
-     "Gauge 2.9 x 2.2"
+     "Gauge B 2.9 x 2.2"
     ],
-    "name": "Gauge 2.9 x 2.2 cut 11"
+    "name": "Gauge B 2.9 x 2.2 cut 11"
    }
   },
   {
@@ -951,9 +1335,9 @@
     "height": "(2.5 mm)-(0 mm)",
     "operation": "join",
     "targets": [
-     "Gauge 2.9 x 2.2"
+     "Gauge B 2.9 x 2.2"
     ],
-    "name": "Gauge 2.9 x 2.2 join 12"
+    "name": "Gauge B 2.9 x 2.2 join 12"
    }
   },
   {
@@ -969,9 +1353,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 2.9 x 2.2"
+     "Gauge B 2.9 x 2.2"
     ],
-    "name": "Gauge 2.9 x 2.2 cut 13"
+    "name": "Gauge B 2.9 x 2.2 cut 13"
    }
   },
   {
@@ -987,9 +1371,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 2.9 x 2.2"
+     "Gauge B 2.9 x 2.2"
     ],
-    "name": "Gauge 2.9 x 2.2 cut 14"
+    "name": "Gauge B 2.9 x 2.2 cut 14"
    }
   },
   {
@@ -1005,9 +1389,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 2.9 x 2.2"
+     "Gauge B 2.9 x 2.2"
     ],
-    "name": "Gauge 2.9 x 2.2 cut 15"
+    "name": "Gauge B 2.9 x 2.2 cut 15"
    }
   },
   {
@@ -1026,8 +1410,8 @@
     ],
     "height": "rod_head_len",
     "operation": "new",
-    "body_name": "Gauge 2.9 x 2.3",
-    "name": "Gauge 2.9 x 2.3 new 16"
+    "body_name": "Gauge B 2.9 x 2.3",
+    "name": "Gauge B 2.9 x 2.3 new 16"
    }
   },
   {
@@ -1043,9 +1427,9 @@
     "height": "(0 mm)-(-5 mm)",
     "operation": "cut",
     "targets": [
-     "Gauge 2.9 x 2.3"
+     "Gauge B 2.9 x 2.3"
     ],
-    "name": "Gauge 2.9 x 2.3 cut 17"
+    "name": "Gauge B 2.9 x 2.3 cut 17"
    }
   },
   {
@@ -1061,9 +1445,9 @@
     "height": "(9 mm)-(rod_af+1*0.1 mm)",
     "operation": "cut",
     "targets": [
-     "Gauge 2.9 x 2.3"
+     "Gauge B 2.9 x 2.3"
     ],
-    "name": "Gauge 2.9 x 2.3 cut 18"
+    "name": "Gauge B 2.9 x 2.3 cut 18"
    }
   },
   {
@@ -1079,9 +1463,9 @@
     "height": "(9 mm)-(rod_af+1*0.1 mm-(rod_af-rod_tip_t))",
     "operation": "cut",
     "targets": [
-     "Gauge 2.9 x 2.3"
+     "Gauge B 2.9 x 2.3"
     ],
-    "name": "Gauge 2.9 x 2.3 cut 19"
+    "name": "Gauge B 2.9 x 2.3 cut 19"
    }
   },
   {
@@ -1097,9 +1481,9 @@
     "height": "(2.5 mm)-(0 mm)",
     "operation": "join",
     "targets": [
-     "Gauge 2.9 x 2.3"
+     "Gauge B 2.9 x 2.3"
     ],
-    "name": "Gauge 2.9 x 2.3 join 20"
+    "name": "Gauge B 2.9 x 2.3 join 20"
    }
   },
   {
@@ -1115,9 +1499,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 2.9 x 2.3"
+     "Gauge B 2.9 x 2.3"
     ],
-    "name": "Gauge 2.9 x 2.3 cut 21"
+    "name": "Gauge B 2.9 x 2.3 cut 21"
    }
   },
   {
@@ -1133,9 +1517,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 2.9 x 2.3"
+     "Gauge B 2.9 x 2.3"
     ],
-    "name": "Gauge 2.9 x 2.3 cut 22"
+    "name": "Gauge B 2.9 x 2.3 cut 22"
    }
   },
   {
@@ -1151,9 +1535,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 2.9 x 2.3"
+     "Gauge B 2.9 x 2.3"
     ],
-    "name": "Gauge 2.9 x 2.3 cut 23"
+    "name": "Gauge B 2.9 x 2.3 cut 23"
    }
   },
   {
@@ -1169,9 +1553,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 2.9 x 2.3"
+     "Gauge B 2.9 x 2.3"
     ],
-    "name": "Gauge 2.9 x 2.3 cut 24"
+    "name": "Gauge B 2.9 x 2.3 cut 24"
    }
   },
   {
@@ -1190,8 +1574,8 @@
     ],
     "height": "rod_head_len",
     "operation": "new",
-    "body_name": "Gauge 3.0 x 2.1",
-    "name": "Gauge 3.0 x 2.1 new 25"
+    "body_name": "Gauge B 3.0 x 2.1",
+    "name": "Gauge B 3.0 x 2.1 new 25"
    }
   },
   {
@@ -1207,9 +1591,9 @@
     "height": "(0 mm)-(-5 mm)",
     "operation": "cut",
     "targets": [
-     "Gauge 3.0 x 2.1"
+     "Gauge B 3.0 x 2.1"
     ],
-    "name": "Gauge 3.0 x 2.1 cut 26"
+    "name": "Gauge B 3.0 x 2.1 cut 26"
    }
   },
   {
@@ -1225,9 +1609,9 @@
     "height": "(9 mm)-(rod_af+-1*0.1 mm)",
     "operation": "cut",
     "targets": [
-     "Gauge 3.0 x 2.1"
+     "Gauge B 3.0 x 2.1"
     ],
-    "name": "Gauge 3.0 x 2.1 cut 27"
+    "name": "Gauge B 3.0 x 2.1 cut 27"
    }
   },
   {
@@ -1243,9 +1627,9 @@
     "height": "(9 mm)-(rod_af+-1*0.1 mm-(rod_af-rod_tip_t))",
     "operation": "cut",
     "targets": [
-     "Gauge 3.0 x 2.1"
+     "Gauge B 3.0 x 2.1"
     ],
-    "name": "Gauge 3.0 x 2.1 cut 28"
+    "name": "Gauge B 3.0 x 2.1 cut 28"
    }
   },
   {
@@ -1261,9 +1645,9 @@
     "height": "(2.5 mm)-(0 mm)",
     "operation": "join",
     "targets": [
-     "Gauge 3.0 x 2.1"
+     "Gauge B 3.0 x 2.1"
     ],
-    "name": "Gauge 3.0 x 2.1 join 29"
+    "name": "Gauge B 3.0 x 2.1 join 29"
    }
   },
   {
@@ -1279,9 +1663,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.0 x 2.1"
+     "Gauge B 3.0 x 2.1"
     ],
-    "name": "Gauge 3.0 x 2.1 cut 30"
+    "name": "Gauge B 3.0 x 2.1 cut 30"
    }
   },
   {
@@ -1297,9 +1681,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.0 x 2.1"
+     "Gauge B 3.0 x 2.1"
     ],
-    "name": "Gauge 3.0 x 2.1 cut 31"
+    "name": "Gauge B 3.0 x 2.1 cut 31"
    }
   },
   {
@@ -1315,9 +1699,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.0 x 2.1"
+     "Gauge B 3.0 x 2.1"
     ],
-    "name": "Gauge 3.0 x 2.1 cut 32"
+    "name": "Gauge B 3.0 x 2.1 cut 32"
    }
   },
   {
@@ -1336,8 +1720,8 @@
     ],
     "height": "rod_head_len",
     "operation": "new",
-    "body_name": "Gauge 3.0 x 2.2",
-    "name": "Gauge 3.0 x 2.2 new 33"
+    "body_name": "Gauge B 3.0 x 2.2",
+    "name": "Gauge B 3.0 x 2.2 new 33"
    }
   },
   {
@@ -1353,9 +1737,9 @@
     "height": "(0 mm)-(-5 mm)",
     "operation": "cut",
     "targets": [
-     "Gauge 3.0 x 2.2"
+     "Gauge B 3.0 x 2.2"
     ],
-    "name": "Gauge 3.0 x 2.2 cut 34"
+    "name": "Gauge B 3.0 x 2.2 cut 34"
    }
   },
   {
@@ -1371,9 +1755,9 @@
     "height": "(9 mm)-(rod_af+0*0.1 mm)",
     "operation": "cut",
     "targets": [
-     "Gauge 3.0 x 2.2"
+     "Gauge B 3.0 x 2.2"
     ],
-    "name": "Gauge 3.0 x 2.2 cut 35"
+    "name": "Gauge B 3.0 x 2.2 cut 35"
    }
   },
   {
@@ -1389,9 +1773,9 @@
     "height": "(9 mm)-(rod_af+0*0.1 mm-(rod_af-rod_tip_t))",
     "operation": "cut",
     "targets": [
-     "Gauge 3.0 x 2.2"
+     "Gauge B 3.0 x 2.2"
     ],
-    "name": "Gauge 3.0 x 2.2 cut 36"
+    "name": "Gauge B 3.0 x 2.2 cut 36"
    }
   },
   {
@@ -1407,9 +1791,9 @@
     "height": "(2.5 mm)-(0 mm)",
     "operation": "join",
     "targets": [
-     "Gauge 3.0 x 2.2"
+     "Gauge B 3.0 x 2.2"
     ],
-    "name": "Gauge 3.0 x 2.2 join 37"
+    "name": "Gauge B 3.0 x 2.2 join 37"
    }
   },
   {
@@ -1425,9 +1809,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.0 x 2.2"
+     "Gauge B 3.0 x 2.2"
     ],
-    "name": "Gauge 3.0 x 2.2 cut 38"
+    "name": "Gauge B 3.0 x 2.2 cut 38"
    }
   },
   {
@@ -1443,9 +1827,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.0 x 2.2"
+     "Gauge B 3.0 x 2.2"
     ],
-    "name": "Gauge 3.0 x 2.2 cut 39"
+    "name": "Gauge B 3.0 x 2.2 cut 39"
    }
   },
   {
@@ -1461,9 +1845,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.0 x 2.2"
+     "Gauge B 3.0 x 2.2"
     ],
-    "name": "Gauge 3.0 x 2.2 cut 40"
+    "name": "Gauge B 3.0 x 2.2 cut 40"
    }
   },
   {
@@ -1479,9 +1863,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.0 x 2.2"
+     "Gauge B 3.0 x 2.2"
     ],
-    "name": "Gauge 3.0 x 2.2 cut 41"
+    "name": "Gauge B 3.0 x 2.2 cut 41"
    }
   },
   {
@@ -1500,8 +1884,8 @@
     ],
     "height": "rod_head_len",
     "operation": "new",
-    "body_name": "Gauge 3.0 x 2.3",
-    "name": "Gauge 3.0 x 2.3 new 42"
+    "body_name": "Gauge B 3.0 x 2.3",
+    "name": "Gauge B 3.0 x 2.3 new 42"
    }
   },
   {
@@ -1517,9 +1901,9 @@
     "height": "(0 mm)-(-5 mm)",
     "operation": "cut",
     "targets": [
-     "Gauge 3.0 x 2.3"
+     "Gauge B 3.0 x 2.3"
     ],
-    "name": "Gauge 3.0 x 2.3 cut 43"
+    "name": "Gauge B 3.0 x 2.3 cut 43"
    }
   },
   {
@@ -1535,9 +1919,9 @@
     "height": "(9 mm)-(rod_af+1*0.1 mm)",
     "operation": "cut",
     "targets": [
-     "Gauge 3.0 x 2.3"
+     "Gauge B 3.0 x 2.3"
     ],
-    "name": "Gauge 3.0 x 2.3 cut 44"
+    "name": "Gauge B 3.0 x 2.3 cut 44"
    }
   },
   {
@@ -1553,9 +1937,9 @@
     "height": "(9 mm)-(rod_af+1*0.1 mm-(rod_af-rod_tip_t))",
     "operation": "cut",
     "targets": [
-     "Gauge 3.0 x 2.3"
+     "Gauge B 3.0 x 2.3"
     ],
-    "name": "Gauge 3.0 x 2.3 cut 45"
+    "name": "Gauge B 3.0 x 2.3 cut 45"
    }
   },
   {
@@ -1571,9 +1955,9 @@
     "height": "(2.5 mm)-(0 mm)",
     "operation": "join",
     "targets": [
-     "Gauge 3.0 x 2.3"
+     "Gauge B 3.0 x 2.3"
     ],
-    "name": "Gauge 3.0 x 2.3 join 46"
+    "name": "Gauge B 3.0 x 2.3 join 46"
    }
   },
   {
@@ -1589,9 +1973,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.0 x 2.3"
+     "Gauge B 3.0 x 2.3"
     ],
-    "name": "Gauge 3.0 x 2.3 cut 47"
+    "name": "Gauge B 3.0 x 2.3 cut 47"
    }
   },
   {
@@ -1607,9 +1991,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.0 x 2.3"
+     "Gauge B 3.0 x 2.3"
     ],
-    "name": "Gauge 3.0 x 2.3 cut 48"
+    "name": "Gauge B 3.0 x 2.3 cut 48"
    }
   },
   {
@@ -1625,9 +2009,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.0 x 2.3"
+     "Gauge B 3.0 x 2.3"
     ],
-    "name": "Gauge 3.0 x 2.3 cut 49"
+    "name": "Gauge B 3.0 x 2.3 cut 49"
    }
   },
   {
@@ -1643,9 +2027,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.0 x 2.3"
+     "Gauge B 3.0 x 2.3"
     ],
-    "name": "Gauge 3.0 x 2.3 cut 50"
+    "name": "Gauge B 3.0 x 2.3 cut 50"
    }
   },
   {
@@ -1661,9 +2045,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.0 x 2.3"
+     "Gauge B 3.0 x 2.3"
     ],
-    "name": "Gauge 3.0 x 2.3 cut 51"
+    "name": "Gauge B 3.0 x 2.3 cut 51"
    }
   },
   {
@@ -1682,8 +2066,8 @@
     ],
     "height": "rod_head_len",
     "operation": "new",
-    "body_name": "Gauge 3.1 x 2.1",
-    "name": "Gauge 3.1 x 2.1 new 52"
+    "body_name": "Gauge B 3.1 x 2.1",
+    "name": "Gauge B 3.1 x 2.1 new 52"
    }
   },
   {
@@ -1699,9 +2083,9 @@
     "height": "(0 mm)-(-5 mm)",
     "operation": "cut",
     "targets": [
-     "Gauge 3.1 x 2.1"
+     "Gauge B 3.1 x 2.1"
     ],
-    "name": "Gauge 3.1 x 2.1 cut 53"
+    "name": "Gauge B 3.1 x 2.1 cut 53"
    }
   },
   {
@@ -1717,9 +2101,9 @@
     "height": "(9 mm)-(rod_af+-1*0.1 mm)",
     "operation": "cut",
     "targets": [
-     "Gauge 3.1 x 2.1"
+     "Gauge B 3.1 x 2.1"
     ],
-    "name": "Gauge 3.1 x 2.1 cut 54"
+    "name": "Gauge B 3.1 x 2.1 cut 54"
    }
   },
   {
@@ -1735,9 +2119,9 @@
     "height": "(9 mm)-(rod_af+-1*0.1 mm-(rod_af-rod_tip_t))",
     "operation": "cut",
     "targets": [
-     "Gauge 3.1 x 2.1"
+     "Gauge B 3.1 x 2.1"
     ],
-    "name": "Gauge 3.1 x 2.1 cut 55"
+    "name": "Gauge B 3.1 x 2.1 cut 55"
    }
   },
   {
@@ -1753,9 +2137,9 @@
     "height": "(2.5 mm)-(0 mm)",
     "operation": "join",
     "targets": [
-     "Gauge 3.1 x 2.1"
+     "Gauge B 3.1 x 2.1"
     ],
-    "name": "Gauge 3.1 x 2.1 join 56"
+    "name": "Gauge B 3.1 x 2.1 join 56"
    }
   },
   {
@@ -1771,9 +2155,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.1 x 2.1"
+     "Gauge B 3.1 x 2.1"
     ],
-    "name": "Gauge 3.1 x 2.1 cut 57"
+    "name": "Gauge B 3.1 x 2.1 cut 57"
    }
   },
   {
@@ -1789,9 +2173,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.1 x 2.1"
+     "Gauge B 3.1 x 2.1"
     ],
-    "name": "Gauge 3.1 x 2.1 cut 58"
+    "name": "Gauge B 3.1 x 2.1 cut 58"
    }
   },
   {
@@ -1807,9 +2191,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.1 x 2.1"
+     "Gauge B 3.1 x 2.1"
     ],
-    "name": "Gauge 3.1 x 2.1 cut 59"
+    "name": "Gauge B 3.1 x 2.1 cut 59"
    }
   },
   {
@@ -1825,9 +2209,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.1 x 2.1"
+     "Gauge B 3.1 x 2.1"
     ],
-    "name": "Gauge 3.1 x 2.1 cut 60"
+    "name": "Gauge B 3.1 x 2.1 cut 60"
    }
   },
   {
@@ -1846,8 +2230,8 @@
     ],
     "height": "rod_head_len",
     "operation": "new",
-    "body_name": "Gauge 3.1 x 2.2",
-    "name": "Gauge 3.1 x 2.2 new 61"
+    "body_name": "Gauge B 3.1 x 2.2",
+    "name": "Gauge B 3.1 x 2.2 new 61"
    }
   },
   {
@@ -1863,9 +2247,9 @@
     "height": "(0 mm)-(-5 mm)",
     "operation": "cut",
     "targets": [
-     "Gauge 3.1 x 2.2"
+     "Gauge B 3.1 x 2.2"
     ],
-    "name": "Gauge 3.1 x 2.2 cut 62"
+    "name": "Gauge B 3.1 x 2.2 cut 62"
    }
   },
   {
@@ -1881,9 +2265,9 @@
     "height": "(9 mm)-(rod_af+0*0.1 mm)",
     "operation": "cut",
     "targets": [
-     "Gauge 3.1 x 2.2"
+     "Gauge B 3.1 x 2.2"
     ],
-    "name": "Gauge 3.1 x 2.2 cut 63"
+    "name": "Gauge B 3.1 x 2.2 cut 63"
    }
   },
   {
@@ -1899,9 +2283,9 @@
     "height": "(9 mm)-(rod_af+0*0.1 mm-(rod_af-rod_tip_t))",
     "operation": "cut",
     "targets": [
-     "Gauge 3.1 x 2.2"
+     "Gauge B 3.1 x 2.2"
     ],
-    "name": "Gauge 3.1 x 2.2 cut 64"
+    "name": "Gauge B 3.1 x 2.2 cut 64"
    }
   },
   {
@@ -1917,9 +2301,9 @@
     "height": "(2.5 mm)-(0 mm)",
     "operation": "join",
     "targets": [
-     "Gauge 3.1 x 2.2"
+     "Gauge B 3.1 x 2.2"
     ],
-    "name": "Gauge 3.1 x 2.2 join 65"
+    "name": "Gauge B 3.1 x 2.2 join 65"
    }
   },
   {
@@ -1935,9 +2319,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.1 x 2.2"
+     "Gauge B 3.1 x 2.2"
     ],
-    "name": "Gauge 3.1 x 2.2 cut 66"
+    "name": "Gauge B 3.1 x 2.2 cut 66"
    }
   },
   {
@@ -1953,9 +2337,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.1 x 2.2"
+     "Gauge B 3.1 x 2.2"
     ],
-    "name": "Gauge 3.1 x 2.2 cut 67"
+    "name": "Gauge B 3.1 x 2.2 cut 67"
    }
   },
   {
@@ -1971,9 +2355,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.1 x 2.2"
+     "Gauge B 3.1 x 2.2"
     ],
-    "name": "Gauge 3.1 x 2.2 cut 68"
+    "name": "Gauge B 3.1 x 2.2 cut 68"
    }
   },
   {
@@ -1989,9 +2373,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.1 x 2.2"
+     "Gauge B 3.1 x 2.2"
     ],
-    "name": "Gauge 3.1 x 2.2 cut 69"
+    "name": "Gauge B 3.1 x 2.2 cut 69"
    }
   },
   {
@@ -2007,9 +2391,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.1 x 2.2"
+     "Gauge B 3.1 x 2.2"
     ],
-    "name": "Gauge 3.1 x 2.2 cut 70"
+    "name": "Gauge B 3.1 x 2.2 cut 70"
    }
   },
   {
@@ -2028,8 +2412,8 @@
     ],
     "height": "rod_head_len",
     "operation": "new",
-    "body_name": "Gauge 3.1 x 2.3",
-    "name": "Gauge 3.1 x 2.3 new 71"
+    "body_name": "Gauge B 3.1 x 2.3",
+    "name": "Gauge B 3.1 x 2.3 new 71"
    }
   },
   {
@@ -2045,9 +2429,9 @@
     "height": "(0 mm)-(-5 mm)",
     "operation": "cut",
     "targets": [
-     "Gauge 3.1 x 2.3"
+     "Gauge B 3.1 x 2.3"
     ],
-    "name": "Gauge 3.1 x 2.3 cut 72"
+    "name": "Gauge B 3.1 x 2.3 cut 72"
    }
   },
   {
@@ -2063,9 +2447,9 @@
     "height": "(9 mm)-(rod_af+1*0.1 mm)",
     "operation": "cut",
     "targets": [
-     "Gauge 3.1 x 2.3"
+     "Gauge B 3.1 x 2.3"
     ],
-    "name": "Gauge 3.1 x 2.3 cut 73"
+    "name": "Gauge B 3.1 x 2.3 cut 73"
    }
   },
   {
@@ -2081,9 +2465,9 @@
     "height": "(9 mm)-(rod_af+1*0.1 mm-(rod_af-rod_tip_t))",
     "operation": "cut",
     "targets": [
-     "Gauge 3.1 x 2.3"
+     "Gauge B 3.1 x 2.3"
     ],
-    "name": "Gauge 3.1 x 2.3 cut 74"
+    "name": "Gauge B 3.1 x 2.3 cut 74"
    }
   },
   {
@@ -2099,9 +2483,9 @@
     "height": "(2.5 mm)-(0 mm)",
     "operation": "join",
     "targets": [
-     "Gauge 3.1 x 2.3"
+     "Gauge B 3.1 x 2.3"
     ],
-    "name": "Gauge 3.1 x 2.3 join 75"
+    "name": "Gauge B 3.1 x 2.3 join 75"
    }
   },
   {
@@ -2117,9 +2501,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.1 x 2.3"
+     "Gauge B 3.1 x 2.3"
     ],
-    "name": "Gauge 3.1 x 2.3 cut 76"
+    "name": "Gauge B 3.1 x 2.3 cut 76"
    }
   },
   {
@@ -2135,9 +2519,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.1 x 2.3"
+     "Gauge B 3.1 x 2.3"
     ],
-    "name": "Gauge 3.1 x 2.3 cut 77"
+    "name": "Gauge B 3.1 x 2.3 cut 77"
    }
   },
   {
@@ -2153,9 +2537,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.1 x 2.3"
+     "Gauge B 3.1 x 2.3"
     ],
-    "name": "Gauge 3.1 x 2.3 cut 78"
+    "name": "Gauge B 3.1 x 2.3 cut 78"
    }
   },
   {
@@ -2171,9 +2555,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.1 x 2.3"
+     "Gauge B 3.1 x 2.3"
     ],
-    "name": "Gauge 3.1 x 2.3 cut 79"
+    "name": "Gauge B 3.1 x 2.3 cut 79"
    }
   },
   {
@@ -2189,9 +2573,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.1 x 2.3"
+     "Gauge B 3.1 x 2.3"
     ],
-    "name": "Gauge 3.1 x 2.3 cut 80"
+    "name": "Gauge B 3.1 x 2.3 cut 80"
    }
   },
   {
@@ -2207,9 +2591,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "Gauge 3.1 x 2.3"
+     "Gauge B 3.1 x 2.3"
     ],
-    "name": "Gauge 3.1 x 2.3 cut 81"
+    "name": "Gauge B 3.1 x 2.3 cut 81"
    }
   }
  ]

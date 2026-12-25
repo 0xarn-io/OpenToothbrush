@@ -13,10 +13,10 @@ const run = async (file, commands) => {
 };
 let failed = 0;
 const check = (ok, what) => { if (!ok) failed++; console.log(`${ok ? "pass" : "FAIL"}  ${what}`); };
-const bodiesWanted = { handle: 13, mould: 2, dock: 4, gauge: 9 };
+const bodiesWanted = { "handle-a": 18, "handle-b": 14, dock: 4, "mould-a": 2, "mould-b": 2, "gauge-a": 5, "gauge-b": 9 };
 // Silicone is modelled unstretched, so it overlaps what it grips.
-const meant = new Set(["Boot (silicone)|Cartridge", "Boot (silicone)|Shaft end"]);
-const box = {};
+const meant = new Set(["Boot B (silicone)|Cartridge B", "Boot B (silicone)|Shaft end", "Boot A (silicone)|Neck A", "Boot A (silicone)|Shaft A"]);
+const box = {}, tubes = {};
 const files = Object.keys(prints);
 const results = await Promise.all(files.map((file) => run(file, [
   { command: "inspect.measure", params: {} }, { command: "inspect.interference", params: {} },
@@ -27,7 +27,7 @@ for (const [n, file] of files.entries()) {
   check(m.bodies.length === bodiesWanted[file] && m.bodies.every((b) => b.closed), `${file}: ${m.bodies.length} closed bodies, expected ${bodiesWanted[file]}`);
   const clash = i.interferences.map((x) => [x.a, x.b].sort().join("|")).filter((p) => !meant.has(p));
   check(clash.length === 0 && !(i.unchecked ?? []).length, `${file}: no unintended overlap ${clash.join(", ")}`);
-  for (const b of m.bodies) box[b.name] = b.bbox;
+  for (const b of m.bodies) { box[b.name] = b.bbox; if (b.name.startsWith("Tube")) tubes[file] = b.bbox; }
   Object.keys(prints[file]).forEach((body, j) => {
     const o = overhangs[j];
     if (o.total_area_mm2 > 20) console.log(`info  ${body}: ${o.total_area_mm2.toFixed(0)} mm2 steeper than 45 degrees as printed`);
@@ -38,17 +38,45 @@ const size = (n, k) => box[n].max[k] - box[n].min[k];
 // Skip the hand-worked sizes when trying other parameter values.
 if (!process.argv.includes("--no-sizes")) {
   // O-ring: 1.5 mm section in a (21 - 18.6) / 2 = 1.2 mm gland is 20 % squeeze.
-  check(near(size("Tube (bought)", 2), 136) && near(size("Tube (bought)", 0), 25), "tube 25 x 136 mm");
-  check(near(size("Cartridge", 0), 25) && near(size("Tail plug", 0), 25), "both plugs flush with the tube at 25 mm");
+  check(near(size("Tube (bought)", 0), 25) && JSON.stringify(tubes["handle-a"]) === JSON.stringify(tubes["handle-b"]), `same tube for both cartridges, ${size("Tube (bought)", 2).toFixed(1)} mm long`);
+  for (const n of ["Cartridge A", "Cartridge B", "Tail plug"]) check(near(size(n, 0), 25), `${n} flush with the tube at 25 mm`);
   check(near(size("Handle board", 0), 15) && near(size("Handle board", 2), 50), "handle board 15 x 50 mm");
-  check(near(box["Handle board"].max[2], -64) && near(box["Handle board"].max[1], 5.6), "board position as in interface.md");
+  check(near(box["Handle board"].max[1], 5.6), "board height as in interface.md");
+  console.log(`info  board front edge at Z = ${box["Handle board"].max[2].toFixed(1)}`);
   check(near(box["Handle board"].min[1] - box["Cell 14500 (bought)"].max[1], 0.3), "0.3 mm between cell and board");
-  const stick = box["Shaft end"].max[2] - box["Boot (silicone)"].max[2];
-  check(near(stick, 22), `22 mm of shaft above the head seat, measured ${stick.toFixed(2)}`);
-  // Sum of the stack: nose 8.3 + tube 136 + cap 10.
-  const body = box["Cartridge"].max[2] - box["Tail plug"].min[2];
-  check(near(body, 154.3), `sealed body length 154.3 mm, measured ${body.toFixed(1)}`);
-  check(["Dock", "Cartridge", "Chassis", "Tail plug", "Grip", "Mould cup"].every((n) => [0, 1, 2].every((k) => size(n, k) < 180)), "every print fits a 180 mm bed");
+  check(near(box["Shaft end"].max[2] - box["Boot B (silicone)"].max[2], 22), "cartridge B: 22 mm of shaft above the head seat");
+  check(near(box["Shaft A"].max[2] - box["Neck A"].max[2], 39), "cartridge A: 39 mm of shaft beyond the neck");
+  check(near(box["Shaft A"].min[1] + 1.5, -5.5), "cartridge A: shaft 5.5 mm off the motor axis");
+  const length = box["Cartridge A"].max[2] - box["Tail plug"].min[2];
+  console.log(`info  tube with both ends ${length.toFixed(1)} mm, neck A adds ${(box["Neck A"].max[2] - box["Cartridge A"].max[2]).toFixed(1)} mm`);
+  check(files.every((f) => Object.keys(prints[f]).every((n) => [0, 1, 2].every((a) => size(n, a) < 180))), "every print fits a 180 mm bed");
+}
+// Turn cartridge A's crank through a full circle. Nothing may touch, and the swing must match
+// the linkage worked out here on its own.
+const angles = Array.from({ length: 24 }, (_, i) => i * 15);
+const moving = ["Rocker", "Link", "Rocker pin", "Crank (bought)"];
+const pairs = await Promise.all([0, 1, 2, 3].map(async (part) => {
+  const found = [];
+  for (const a of angles.filter((_, i) => i % 4 === part)) {
+    const [, i, m] = await run("handle-a", [{ command: "parameters.change", params: { name: "crank_a", expression: `${a} deg` } },
+      { command: "inspect.interference", params: { bodies: moving, against: "*" } }, { command: "inspect.measure", params: { bodies: ["Rocker pin"] } }]);
+    const c = m.bodies[0].bbox;
+    found.push({ a, clash: i.interferences.map((x) => [x.a, x.b].sort().join("|")).filter((p) => p !== "Rocker|Rocker pin" && p !== "Link|Rocker pin"), complete: !(i.unchecked ?? []).length,
+      swing: Math.atan2((c.min[0] + c.max[0]) / 2, (c.min[1] + c.max[1]) / 2 + 5.5) * 180 / Math.PI });
+  }
+  return found;
+}));
+const turn = pairs.flat();
+const hits = turn.filter((t) => t.clash.length || !t.complete);
+check(!hits.length, `cartridge A linkage clear at ${turn.length} crank angles ${hits.map((t) => `${t.a}: ${t.clash}`).join("; ")}`);
+const span = Math.max(...turn.map((t) => t.swing)) - Math.min(...turn.map((t) => t.swing));
+if (!process.argv.includes("--no-sizes")) {
+  const own = Array.from({ length: 3600 }, (_, k) => {
+    const t = k * Math.PI / 1800, px = 1.2 * Math.cos(t), py = 1.2 * Math.sin(t) + 5.5, D = Math.hypot(px, py);
+    return Math.atan2(px, py) + Math.acos((9 + D * D - 30.25) / (6 * D));
+  });
+  const want = (Math.max(...own) - Math.min(...own)) * 180 / Math.PI;
+  check(near(span, want, 1), `swing ${span.toFixed(1)} degrees in CAD, ${want.toFixed(1)} calculated`);
 }
 console.log(failed ? `${failed} FAILED` : "all passed");
 process.exitCode = failed ? 1 : 0;

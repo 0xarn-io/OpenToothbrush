@@ -64,6 +64,16 @@ class Design {
       corner: [x0, y0, z0], length: `(${x1})-(${x0})`, width: `(${y1})-(${y0})`, height: `(${z1})-(${z0})`, ...this.how(body, op),
     });
   }
+  // Flat bar of width w between two points whose distance apart is len.
+  bar(body, op, [ax, ay], [bx, by], w, len, z, t) {
+    const nx = `(${ay}-(${by}))/(${len})*(${w})/2`, ny = `((${bx})-(${ax}))/(${len})*(${w})/2`;
+    const at = (x, y, s) => [`(${x})${s}${nx}`, `(${y})${s}${ny}`];
+    const name = `${body} outline ${++this.n}`;
+    this.add("sketch.create", { plane: "XY", offset: z, name });
+    this.add("sketch.line", { points: [at(ax, ay, "+"), at(bx, by, "+"), at(bx, by, "-"), at(ax, ay, "-")], closed: true });
+    this.add("sketch.finish", {});
+    return this.add("solid.extrude", { sketch: name, distance: t, ...this.how(body, op) });
+  }
   ring(body, op, dOut, dIn, z0, z1) {
     const tool = `tool${++this.n}`;
     this.cyl(tool, "new", dOut, z0, z1).cyl(tool, "cut", dIn, `(${z0})-1 mm`, `(${z1})+1 mm`);
@@ -79,10 +89,9 @@ class Design {
 }
 
 // ---------- the parts, placed as assembled ----------
-export function handle() {
-  const d = new Design();
-  // Cartridge: front plug, motor sleeve and shaft seals in one print.
-  const C = "Cartridge";
+// Cartridge B, Sonicare-type: front plug, motor sleeve and shaft seals in one print.
+function cartridgeB(d) {
+  const C = "Cartridge B";
   d.cyl(C, "new", "plug_d", "z_sleeve", "0 mm")
     .cyl(C, "join", "tube_od", "0 mm", "collar_h")
     .cone(C, "join", "tube_od", "boot_d", "collar_h", "z_boss")
@@ -96,6 +105,139 @@ export function handle() {
   for (const s of [1, -1]) d.rod(C, "cut", "screw_pilot", [`${s}*(plug_d/2+1 mm)`, 0, "z_screw_f"], [-s, 0, 0], "screw_grip+1 mm");
   for (const s of [1, -1]) d.rod(C, "cut", "pin_d+0.15 mm", ["-tube_od/2", `${s}*pin_y`, "z_pin"], [1, 0, 0], "tube_od");
 
+  // Holds the inner shaft O-ring in and stops the rod if it is pushed sideways.
+  d.ring("Seal retainer", "new", "coupler_d+0.9 mm", "rod_d+0.3 mm", "z_seal-retainer_t", "z_seal");
+  // Fills the length cartridge A needs and this one does not.
+  d.ring("Motor spacer", "new", "motor_d-0.2 mm", "motor_d-4 mm", "z_sleeve+cap_len", "z_motor-motor_len-0.3 mm");
+  boot(d, "Boot B (silicone)");
+
+  // Stand-ins for bought parts, used for fit checks.
+  const M = "Motor B (bought)";
+  d.cyl(M, "new", "motor_d", "z_motor-motor_len", "z_motor")
+    .cyl(M, "join", "motor_shaft_d", "z_motor-0.5 mm", "z_motor+motor_stub");
+  // Shaft end made from 3 mm stainless rod, joined to the shortened motor shaft.
+  const R = "Shaft end";
+  d.cyl(R, "new", "rod_d", "z_coupler+coupler_len/2", "z_tip")
+    .box(R, "cut", "-rod_d", "rod_d", "rod_af/2", "rod_d", "z_boot", "z_tip+1 mm")
+    .box(R, "cut", "-rod_d", "rod_d", "-rod_d", "-rod_af/2", "z_boot", "z_tip+1 mm")
+    .box(R, "cut", "-rod_d", "rod_d", "rod_tip_t-rod_af/2", "rod_d", "z_tip-rod_tip_len", "z_tip+1 mm");
+  const J = "Metal collar";
+  d.cyl(J, "new", "coupler_d", "z_coupler", "z_coupler+coupler_len")
+    .cyl(J, "cut", "motor_shaft_d", "z_coupler-1 mm", "z_coupler+coupler_len/2")
+    .cyl(J, "cut", "rod_d", "z_coupler", "z_coupler+coupler_len+1 mm");
+  return d;
+}
+
+// Cartridge A, Oral-B classic: a motor turns a crank, and a link rocks the shaft.
+// The shaft sits off the tube axis. Motor and linkage go in from the open sides;
+// the tube then closes them in.
+function cartridgeA(d) {
+  const C = "Cartridge A", y = "ob_y";
+  d.cyl(C, "new", "plug_d", "z_sleeve", "0 mm")
+    .cyl(C, "join", "tube_od", "0 mm", "ob_face")
+    .box(C, "cut", "-motor_a_t/2-0.1 mm", "motor_a_t/2+0.1 mm", "-tube_od", "tube_od", "z_sleeve+cap_len", "z_plug_a")
+    .box(C, "join", "-motor_a_t/2-0.2 mm", "motor_a_t/2+0.2 mm", "-6.4 mm", "6.4 mm", "z_motor_a", "z_motor_a+2 mm")
+    .cyl(C, "cut", "crank_od+1 mm", "z_motor_a-1 mm", "z_motor_a+3 mm")
+    .box(C, "cut", "-crank_od/2-0.5 mm", "crank_od/2+0.5 mm", "0 mm", "tube_od", "z_motor_a-1 mm", "z_motor_a+3 mm")
+    .cyl(C, "cut", "motor_d+motor_gap", "z_sleeve-1 mm", "z_sleeve+cap_len+1 mm")
+    .cyl(C, "cut", "rod_a_d+0.4 mm", "z_plug_a-1 mm", "ob_face+1 mm", 0, y)
+    .cyl(C, "cut", "seal_a_bore", "ob_face-3 mm", "ob_face-1.5 mm", 0, y)
+    .cyl(C, "cut", "bush_od+0.05 mm", "z_plug_a-1 mm", "ob_face-3 mm", 0, y);
+  for (const z of ["z_ring1", "z_ring2"]) d.ring(C, "cut", "plug_d+2 mm", "groove_d", `${z}-groove_w/2`, `${z}+groove_w/2`);
+  for (const s of [1, -1]) d.rod(C, "cut", "screw_pilot", [`${s}*(plug_d/2+1 mm)`, 0, "z_screw_f"], [-s, 0, 0], "screw_grip+1 mm");
+  for (const s of [1, -1]) d.rod(C, "cut", "pin_d+0.15 mm", ["-tube_od/2", `${s}*pin_y`, "z_pin"], [1, 0, 0], "tube_od");
+  const neckScrews = [["0 mm", "-8.6 mm*ob_y/abs(ob_y)"], ["8.2 mm", "3 mm*ob_y/abs(ob_y)"], ["-8.2 mm", "3 mm*ob_y/abs(ob_y)"]];
+  for (const [x, yy] of neckScrews) d.cyl(C, "cut", "screw_pilot", "ob_face-7 mm", "ob_face+1 mm", x, yy);
+
+  // Fixed neck: separate, because its real shape and key are unknown.
+  const K = "Neck A";
+  d.cyl(K, "new", "tube_od", "ob_face", "ob_face+neck_base")
+    .cyl(K, "join", "ob_neck_d", "ob_face+neck_base-0.5 mm", "z_neck", 0, y)
+    .cyl(K, "cut", "boot_a_flange+0.4 mm", "ob_face-1 mm", "ob_face+boot_a_t-boot_a_nip", 0, y)
+    .cyl(K, "cut", "ob_neck_d-2*neck_wall", "ob_face", "z_neck+1 mm", 0, y);
+  for (const [x, yy] of neckScrews) d.cyl(K, "cut", "2.3 mm", "ob_face-1 mm", "ob_face+neck_base+1 mm", x, yy).cyl(K, "cut", "4.2 mm", "ob_face+neck_base-1.4 mm", "ob_face+neck_base+1 mm", x, yy);
+  bootA(d, "Boot A (silicone)");
+
+  // Linkage, drawn at crank angle crank_a.
+  const O = "Rocker";
+  d.cyl(O, "new", "rocker_hub", "z_rocker", "z_rocker+rocker_t", 0, y)
+    .cyl(O, "join", "4.6 mm", "z_rocker", "z_rocker+rocker_t", "rk_x", "rk_y")
+    .bar(O, "join", ["0 mm", y], ["rk_x", "rk_y"], "4.6 mm", "rocker_r", "z_rocker", "rocker_t")
+    .cyl(O, "cut", "rod_a_d", "z_rocker-1 mm", "z_rocker+rocker_t+1 mm", 0, y)
+    .cyl(O, "cut", "link_pin_d", "z_rocker-1 mm", "z_rocker+rocker_t+1 mm", "rk_x", "rk_y")
+    .rod(O, "cut", "cross_pin_d+0.05 mm", [0, "ob_y-5 mm", "z_rocker+rocker_t/2"], [0, 1, 0], "10 mm");
+  const I = "Link";
+  d.cyl(I, "new", "4.4 mm", "z_link", "z_link+link_t", "cp_x", "cp_y")
+    .cyl(I, "join", "4.4 mm", "z_link", "z_link+link_t", "rk_x", "rk_y")
+    .bar(I, "join", ["cp_x", "cp_y"], ["rk_x", "rk_y"], "4.4 mm", "link_l", "z_link", "link_t")
+    .cyl(I, "cut", "link_pin_d+0.1 mm", "z_link-1 mm", "z_link+link_t+1 mm", "cp_x", "cp_y")
+    .cyl(I, "cut", "link_pin_d+0.1 mm", "z_link-1 mm", "z_link+link_t+1 mm", "rk_x", "rk_y");
+  d.cyl("Rocker pin", "new", "link_pin_d", "z_link", "z_rocker+rocker_t", "rk_x", "rk_y");
+
+  // Stand-ins for bought and metal parts.
+  const M = "Motor A (bought)";
+  d.cyl(M, "new", "motor_a_w", "z_motor_a-motor_a_len", "z_motor_a")
+    .box(M, "cut", "motor_a_t/2", "tube_od", "-tube_od", "tube_od", "z_motor_a-motor_a_len-1 mm", "z_motor_a+1 mm")
+    .box(M, "cut", "-tube_od", "-motor_a_t/2", "-tube_od", "tube_od", "z_motor_a-motor_a_len-1 mm", "z_motor_a+1 mm")
+    .cyl(M, "join", "2 mm", "z_motor_a-0.5 mm", "z_crank+0.5 mm");
+  d.cyl("Crank (bought)", "new", "crank_od", "z_crank", "z_crank+crank_t").cyl("Crank (bought)", "cut", "2 mm", "z_crank-1 mm", "z_crank+0.5 mm")
+    .cyl("Crank (bought)", "join", "link_pin_d", "z_crank+crank_t-0.5 mm", "z_link+link_t", "cp_x", "cp_y");
+  const R = "Shaft A";
+  d.cyl(R, "new", "rod_a_d", "z_rocker", "z_neck", 0, y)
+    .cyl(R, "join", "ob_shaft_d", "z_neck-0.5 mm", "z_neck+ob_shaft_len", 0, y)
+    .box(R, "cut", "-rod_a_d", "rod_a_d", `${y}+ob_flat_t-ob_shaft_d/2`, `${y}+rod_a_d`, "z_neck+ob_shaft_len-ob_flat_len", "z_neck+ob_shaft_len+1 mm")
+    .rod(R, "cut", "cross_pin_d", [0, `${y}-5 mm`, "z_rocker+rocker_t/2"], [0, 1, 0], "10 mm");
+  // Groove for a 2.3 mm E-clip against the front face: with the cross-pin it holds the shaft both ways.
+  d.cyl("clip tool", "new", "6 mm", "ob_face+0.1 mm", "ob_face+0.8 mm", 0, y).cyl("clip tool", "cut", "2.3 mm", "ob_face-1 mm", "ob_face+2 mm", 0, y)
+    .add("solid.combine", { target: R, tools: ["clip tool"], operation: "cut", name: "E-clip groove" });
+  for (const [n, z] of [["Bush front", "ob_face-3 mm-bush_l"], ["Bush rear", "z_plug_a"]])
+    d.cyl(n, "new", "bush_od", z, `${z}+bush_l`, 0, y).cyl(n, "cut", "rod_a_d", `${z}-1 mm`, `${z}+bush_l+1 mm`, 0, y);
+  return d;
+}
+
+// Boot A: a gasket flange under the neck, a thin sleeve that twists, and a cuff that grips the shaft.
+function bootA(d, B, x = 0, y = "ob_y") {
+  d.cyl(B, "new", "boot_a_flange", "ob_face", "ob_face+boot_a_t", x, y)
+    .cyl(B, "join", "rod_a_d+0.6 mm+2*boot_a_wall", "ob_face", "z_cuff+boot_a_cuff", x, y);
+  bootACore(d, B, "cut", x, y);
+}
+function bootACore(d, body, op, x, y) {
+  const lead = op === "cut" ? "1 mm" : "0.3 mm";
+  d.cyl(body, op, "7 mm", `ob_face-(${lead})`, "ob_face+1 mm", x, y) // room for the E-clip on the shaft
+    .cyl(body, op, "rod_a_d+0.6 mm", "ob_face", "z_cuff", x, y)
+    .cyl(body, op, "rod_a_d-boot_stretch", "z_cuff-0.1 mm", `z_cuff+boot_a_cuff+${op === "cut" ? "1 mm" : "4 mm"}`, x, y);
+}
+export function mouldA() {
+  const d = new Design();
+  const K = "Mould A core", Q = "Mould A cup";
+  d.cyl(K, "new", "22 mm", "ob_face-4 mm", "ob_face");
+  bootACore(d, K, "join", 0, 0);
+  d.cyl(Q, "new", "28 mm", "ob_face-3 mm", "z_cuff+boot_a_cuff+2.5 mm")
+    .cyl(Q, "cut", "22.3 mm", "ob_face-4 mm", "ob_face")
+    .cyl(Q, "cut", "boot_a_flange", "ob_face-1 mm", "ob_face+boot_a_t")
+    .cyl(Q, "cut", "rod_a_d+0.6 mm+2*boot_a_wall", "ob_face", "z_cuff+boot_a_cuff")
+    .cyl(Q, "cut", "rod_a_d-boot_stretch+0.2 mm", "z_cuff", "z_cuff+boot_a_cuff+4 mm");
+  for (const s of [1, -1]) d.cyl(Q, "cut", "1.4 mm", "z_cuff+boot_a_cuff-1 mm", "z_cuff+boot_a_cuff+4 mm", `${s}*(rod_a_d/2+0.2 mm)`, 0);
+  return d;
+}
+
+// Five pins for finding an Oral-B classic head's real socket. One to five holes: 2.4 to 3.2 mm.
+export const gaugeANames = [2.4, 2.6, 2.8, 3.0, 3.2].map((v) => [`Gauge A ${v.toFixed(1)}`, v]);
+export function gaugeA() {
+  const d = new Design();
+  gaugeANames.forEach(([N, v], k) => {
+    const x = `${k * 14} mm`, r = v / 2;
+    d.rod(N, "new", `${v} mm`, [x, 0, `${r - 0.15} mm`], [0, 1, 0], "24 mm")
+      .box(N, "cut", `${x}-5 mm`, `${x}+5 mm`, "-1 mm", "25 mm", "-5 mm", "0 mm")
+      .box(N, "cut", `${x}-5 mm`, `${x}+5 mm`, "24 mm-ob_flat_len", "25 mm", `${r - 0.15} mm`, "9 mm")
+      .box(N, "join", `${x}-6 mm`, `${x}+6 mm`, "-14 mm", "0.5 mm", "0 mm", "2.4 mm");
+    for (let n = 0; n <= k; n++) d.cyl(N, "cut", "1.4 mm", "-1 mm", "4 mm", `${x}+${(n - 2) * 2.2} mm`, "-6 mm");
+  });
+  return d;
+}
+
+// Everything both cartridges share.
+function common(d) {
   // Chassis: carries the cell and board, plugs into the cartridge behind the motor.
   const H = "Chassis";
   d.cyl(H, "new", "chassis_d", "z_rear", "z_sleeve-0.2 mm")
@@ -109,6 +251,9 @@ export function handle() {
     .box(H, "cut", "-4 mm", "4 mm", "-3 mm", "4.2 mm", "z_sleeve-1 mm", "z_sleeve+cap_len")
     .box(H, "cut", "-4 mm", "4 mm", "pcb_y-pcb_t-0.1 mm", "tube_od", "z_pcb", "z_sleeve-1 mm")
     .box(H, "cut", "-3.5 mm", "3.5 mm", "2 mm", "pcb_y", "z_bay_r", "z_bay_f");
+  // Plus sign at the button end of the cell bay.
+  d.box(H, "cut", "-1.5 mm", "1.5 mm", "-chassis_d/2-1 mm", "-chassis_d/2+0.6 mm", "z_bay_f+1.6 mm", "z_bay_f+2.4 mm")
+    .box(H, "cut", "-0.4 mm", "0.4 mm", "-chassis_d/2-1 mm", "-chassis_d/2+0.6 mm", "z_bay_f+0.5 mm", "z_bay_f+3.5 mm");
   // Raised ring: a cell put in backwards cannot reach the front contact.
   d.add("solid.cylinder", { diameter: "12 mm", base: [0, "cell_y", "z_bay_f-guard_h"], axis: "Z", height: "guard_h+0.5 mm", ...d.how(H, "join") })
     .add("solid.cylinder", { diameter: "7 mm", base: [0, "cell_y", "z_bay_f-guard_h-1 mm"], axis: "Z", height: "guard_h+1 mm", ...d.how(H, "cut") });
@@ -144,38 +289,21 @@ export function handle() {
     .box(G, "cut", "-5.5 mm", "-4.7 mm", "btn_y-0.5 mm", "grip_od", "z_grip+hinge", "z_hall+8.5 mm")
     .box(G, "cut", "4.7 mm", "5.5 mm", "btn_y-0.5 mm", "grip_od", "z_grip+hinge", "z_hall+8.5 mm")
     .box(G, "cut", "-5.5 mm", "5.5 mm", "btn_y-0.5 mm", "grip_od", "z_hall+7.5 mm", "z_hall+8.5 mm")
-    .rod(G, "join", "8 mm", [0, "btn_y+0.2 mm", "z_hall"], [0, 1, 0], "magnet_t+0.8 mm")
-    .rod(G, "cut", "magnet_d+0.1 mm", [0, "btn_y-1 mm", "z_hall"], [0, 1, 0], "magnet_t+1 mm");
+    .rod(G, "join", "8 mm", [0, "btn_y+0.2 mm", "z_hall"], [0, 1, 0], "magnet_t+magnet_pot+0.8 mm")
+    .rod(G, "cut", "magnet_d+0.1 mm", [0, "btn_y-1 mm", "z_hall"], [0, 1, 0], "magnet_t+magnet_pot+1 mm");
   for (const s of [1, -1])
     d.rod(G, "cut", "2.2 mm", [`${s}*tube_od/4`, 0, "z_screw_f"], [s, 0, 0], "tube_od")
       .rod(G, "cut", "4.2 mm", [`${s}*(tube_od/2+0.15 mm+0.8 mm)`, 0, "z_screw_f"], [s, 0, 0], "tube_od");
 
-  // Holds the inner shaft O-ring in and stops the rod if it is pushed sideways.
-  d.ring("Seal retainer", "new", "coupler_d+0.9 mm", "rod_d+0.3 mm", "z_seal-retainer_t", "z_seal");
-
-  // Boot: cast in silicone in the mould below.
-  boot(d, "Boot (silicone)");
-
-  // Stand-ins for bought parts, used for fit checks.
-  const M = "Motor (bought)";
-  d.cyl(M, "new", "motor_d", "z_motor-motor_len", "z_motor")
-    .cyl(M, "join", "motor_shaft_d", "z_motor-0.5 mm", "z_motor+motor_stub");
-  // Shaft end made from 3 mm stainless rod, joined to the shortened motor shaft.
-  const R = "Shaft end";
-  d.cyl(R, "new", "rod_d", "z_coupler+coupler_len/2", "z_tip")
-    .box(R, "cut", "-rod_d", "rod_d", "rod_af/2", "rod_d", "z_boot", "z_tip+1 mm")
-    .box(R, "cut", "-rod_d", "rod_d", "-rod_d", "-rod_af/2", "z_boot", "z_tip+1 mm")
-    .box(R, "cut", "-rod_d", "rod_d", "rod_tip_t-rod_af/2", "rod_d", "z_tip-rod_tip_len", "z_tip+1 mm");
-  const J = "Metal collar";
-  d.cyl(J, "new", "coupler_d", "z_coupler", "z_coupler+coupler_len")
-    .cyl(J, "cut", "motor_shaft_d", "z_coupler-1 mm", "z_coupler+coupler_len/2")
-    .cyl(J, "cut", "rod_d", "z_coupler", "z_coupler+coupler_len+1 mm");
   const L = "Cell 14500 (bought)";
   d.cyl(L, "new", "cell_d", "z_cell-cell_len+1 mm", "z_cell-1 mm", 0, "cell_y").cyl(L, "join", "5.5 mm", "z_cell-1.5 mm", "z_cell", 0, "cell_y");
   d.box("Handle board", "new", "-pcb_w/2", "pcb_w/2", "pcb_y-pcb_t", "pcb_y", "z_pcb-pcb_len", "z_pcb");
   d.cyl("Receiver coil (bought)", "new", "coil_rx_d", "-tube_len-tail_cap+floor_t", "-tube_len-tail_cap+floor_t+coil_rx_t");
   return d;
 }
+
+export const handleA = () => common(cartridgeA(new Design()));
+export const handleB = () => common(cartridgeB(new Design()));
 
 function boot(d, B) {
   d.cyl(B, "new", "boot_d", "z_boss", "z_nose+0.5 mm")
@@ -191,13 +319,13 @@ function bootCore(d, body, op) {
   d.ring(body, op === "cut" ? "join" : "cut", "boss_d-boot_stretch+0.4 mm", "boss_d-2*bead-boot_stretch", "z_boss+1.3 mm", "z_boss+2.3 mm");
 }
 
-export function mould() {
+export function mouldB() {
   const d = new Design();
   // Core stands on its disc; the cup drops over it and the shaft pin centres it.
-  const K = "Mould core";
+  const K = "Mould B core";
   d.cyl(K, "new", "26 mm", "z_boss-4 mm", "z_boss");
   bootCore(d, K, "join");
-  const Q = "Mould cup";
+  const Q = "Mould B cup";
   d.cyl(Q, "new", "32 mm", "z_boss-3 mm", "z_boot+2.5 mm")
     .cyl(Q, "cut", "26.3 mm", "z_boss-4 mm", "z_boss")
     .cyl(Q, "cut", "boot_d", "z_boss-1 mm", "z_nose+0.5 mm")
@@ -235,11 +363,11 @@ export function dock() {
 
 // Nine pins for finding a head's real socket, printed lying on a flat.
 // Holes near the pin count the diameter step, holes at the far end count the flats step.
-export const gaugeNames = [];
-for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) gaugeNames.push([`Gauge ${(3 + i / 10).toFixed(1)} x ${(2.2 + j / 10).toFixed(1)}`, i, j]);
-export function gauge() {
+export const gaugeBNames = [];
+for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) gaugeBNames.push([`Gauge B ${(3 + i / 10).toFixed(1)} x ${(2.2 + j / 10).toFixed(1)}`, i, j]);
+export function gaugeB() {
   const d = new Design();
-  gaugeNames.forEach(([N, i, j], k) => {
+  gaugeBNames.forEach(([N, i, j], k) => {
     const x = `${k * 14} mm`, af = `rod_af+${j}*0.1 mm`, dia = `rod_d+${i}*0.1 mm`;
     d.rod(N, "new", dia, [x, 0, `(${af})/2`], [0, 1, 0], "rod_head_len")
       .box(N, "cut", `${x}-5 mm`, `${x}+5 mm`, "-1 mm", "rod_head_len+1 mm", "-5 mm", "0 mm")
@@ -254,26 +382,35 @@ export function gauge() {
 
 // ---------- printing ----------
 // Print orientation per part: the world direction that points up on the printer.
+const up = [0, 0, 1], down = [0, 0, -1];
+const shared = { Chassis: up, "Tail plug": up, Grip: up };
+export const designs = {
+  "handle-a": handleA, "handle-b": handleB, dock,
+  "mould-a": mouldA, "mould-b": mouldB, "gauge-a": gaugeA, "gauge-b": gaugeB,
+};
 export const prints = {
-  handle: { Cartridge: [0, 0, -1], Chassis: [0, 0, 1], "Tail plug": [0, 0, 1], Grip: [0, 0, 1], "Seal retainer": [0, 0, 1] },
-  mould: { "Mould core": [0, 0, 1], "Mould cup": [0, 0, -1] },
-  dock: { Dock: [0, 0, 1], "Dock lid": [0, 0, 1] },
-  gauge: Object.fromEntries(gaugeNames.map(([n]) => [n, [0, 0, 1]])),
+  "handle-a": { "Cartridge A": down, "Neck A": up, Rocker: up, Link: up, ...shared },
+  "handle-b": { "Cartridge B": down, "Seal retainer": up, "Motor spacer": up },
+  dock: { Dock: up, "Dock lid": up },
+  "mould-a": { "Mould A core": up, "Mould A cup": down },
+  "mould-b": { "Mould B core": up, "Mould B cup": down },
+  "gauge-a": Object.fromEntries(gaugeANames.map(([n]) => [n, up])),
+  "gauge-b": Object.fromEntries(gaugeBNames.map(([n]) => [n, up])),
 };
 const mesh = { chord: 0.02, flat_faces: "compact", curved_faces: "chord" };
 const slug = (s) => s.toLowerCase().replace(/ /g, "-");
 
 if (isMain) {
   for (const f of ["step", "stl", "design"]) mkdirSync(join(out, f), { recursive: true });
-  // The four designs do not depend on each other, so they build side by side.
-  await Promise.all(Object.entries({ handle, mould, dock, gauge }).map(async ([file, make]) => {
+  // The designs do not depend on each other, so they build side by side.
+  await Promise.all(Object.entries(designs).map(async ([file, make]) => {
     const design = join(out, "design", `${file}.sc`);
     await make().run(file, ["--quiet", "--save", design, "--out", join(out, "step", `${file}.step`)]);
     // Turn each printed part to its print direction and export it alone.
     const steps = [];
-    if (file === "gauge") steps.push({ command: "file.export", params: { path: join(out, "stl", "gauge-pins.stl"), ...mesh } });
-    else for (const [body, up] of Object.entries(prints[file])) {
-      if (up[2] < 0) steps.push({ command: "solid.move", params: { bodies: [body], axis: [1, 0, 0], angle: 180, name: `Turn ${body}` } });
+    if (file.startsWith("gauge")) steps.push({ command: "file.export", params: { path: join(out, "stl", `${file}.stl`), ...mesh } });
+    else for (const [body, dir] of Object.entries(prints[file])) {
+      if (dir[2] < 0) steps.push({ command: "solid.move", params: { bodies: [body], axis: [1, 0, 0], angle: 180, name: `Turn ${body}` } });
       steps.push({ command: "file.export", params: { path: join(out, "stl", `${slug(body)}.stl`), bodies: [body], ...mesh } });
     }
     await solidcraft(["run", "-", "--in", design, "--quiet"], JSON.stringify({ commands: steps }));
