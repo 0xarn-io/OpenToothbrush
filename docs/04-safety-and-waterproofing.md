@@ -127,7 +127,7 @@ Use a supply with a resistor load across it, so it can absorb charge current. Li
 |---|---|---|
 | Full cell | Raise the fake cell from 3.2 V | Charging ends by 3.65 V |
 | Protection | Bypass the charger and raise the voltage slowly to 3.8 V | Disconnects between 3.72 and 3.78 V |
-| Low cell | Lower the voltage | Motor stops at 2.7 V; protection opens near 2.1 V |
+| Low cell | Lower the voltage | Motor stops near 2.8 V; protection opens near 2.1 V |
 | Thermistor hot, cold, open, **shorted** | Swap in fixed resistors | Charging stops in all four |
 | Timer | Shorten it in a test build | Charging stops |
 | Receiver overvoltage | Move the dock coil as close as possible with no load | Charger input stays below 6 V |

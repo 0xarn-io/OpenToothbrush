@@ -19,7 +19,7 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 | 3 | Clear acrylic tube, 25 x 21 mm, 20 cm. Cut 145.5 mm for the handle and 40 mm for the first leak test | 1 | 2.18 | 2.18 | [Evolution Shop, Catalonia](https://evolutionshop.cat/es/72-tubo-metacrilato-25x21-mm.html) | Listed |
 | 4 | O-ring 18 x 1.5 mm, 70 Shore | 4 | 4.12 | 4.12 | [123Rodamiento, NBR](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-18x1.50-nbr70) or [EPDM](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-18x1.50-epdm70) | Listed |
 | 5 | O-ring 3 x 1 mm for the shaft | 1 | 1.03 | 1.03 | [Same shop](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-3x1-nbr70) | Listed |
-| 6 | Stainless rod, 3 mm, 1 m | 0.1 | 0.14 | 1.39 | [Comment Fer, ships to Spain](https://www.commentfer.es/hierro-redondo-inox/605-varilla-redonda-acero-inoxidable-diametro-3-mm-3701102705851.html) | Listed |
+| 6 | Stainless rod, 3 mm, 1 m | 0.1 | 0.15 | 1.50 | Local shop, or [Leroy Merlin](https://www.leroymerlin.es/productos/varilla-hierro-redondo-acero-inoxidable-3mm-longitud-1-metro-88312428.html). Not Comment Fer: about €37 delivery | Search |
 | 7 | Plain bush, 3 x 4.5 x 3 mm, igus GSM-0304-03 | 2 | 2.88 | 22.26 | [ERIKS](https://shop.eriks.be/en/bearings-plain-bushes/straight-bushing-maintenance-free-iglidur-g-iglidur-g-series-gsm-pr2412787353808458/), pack of 10. [RS Spain](https://es.rs-online.com/web/p/rodamientos-lineales/6671419) sells 30 for about €43 | Search |
 | 8 | Steel pins, 2 mm and 1 mm, and a 2.3 mm E-clip: 0.70. **Metal for the link and rocker:** 2 mm brass or steel strip, and a 3.5 mm thick piece: 1.00. [Why metal](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/mechanical/drive-check.md) | 1 set | 1.70 | 11.00 | Any hardware shop | Estimate |
 | 9 | Charging: [IKEA LIVBOJ charger](https://www.ikea.com/es/es/p/livboj-cargador-inalambrico-blanco-50457488/) 4.99, [15 mm receiver coil](https://www.digikey.fi/en/products/detail/wurth-electronics-inc/760308101219/732-9675-ND/5870482) 7.99. **Not yet tried together**, see the [review](08-design-review-3.md#charger-for-the-first-prototype) | 1 set | 12.98 | 12.98 | IKEA Spain and DigiKey | Listed; receiver coil from search |
@@ -32,46 +32,45 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 | 16 | M2 screws, 4 x 2 mm magnet, cell contacts | 1 set | 0.50 | 8.00 | [Supermagnete](https://www.supermagnete.es/) and any hardware shop | Estimate |
 | 17 | PETG or ASA filament, about 87 g of parts by the slicer | 100 g | 2.00 | 20.00 | Any | Estimate |
 | 18 | Silicone grease | 1 g | 0.10 | 5.00 | Any | Estimate |
-| | **Total** | | **44.79** | **213.12** | | |
+| | **Total** | | **44.80** | **213.23** | | |
 
 ## What this means for the $25 goal
 
-**We miss it.** €44.79 with VAT is €37.02, or $39.59, without VAT. The previous version said €48.51, with our own dock. A brush with that dock would now cost about €50, if its chip can be bought at the price of the unconfirmed one.
+**We miss it.** €44.80 with VAT is €37.02, or $39.60, without VAT. The previous version said €48.51, with our own dock. A brush with that dock would now cost about €50, if its chip can be bought at the price of the unconfirmed one.
 
-[Ways to lower the cost](#ways-to-lower-the-cost) could bring it to about €36, or $32 without VAT.
+[Ways to lower the cost](#ways-to-lower-the-cost) could bring it to about €35, or $31 without VAT.
 
 **A first build costs far more than the share.** You pay about €213 because silicone, bushes, filament, boards and small electronic parts come in packs. Shipping from six or more shops comes on top.
 
 ## Ways to lower the cost
 
-These are options, not decisions. The design has not changed, and none has been tried. Options that would weaken sealing or safety are listed separately as rejected.
+**Our recommendation is in [First order and sourcing check](10-first-order.md#our-cost-recommendation).** This section keeps the details. These are options, not decisions. The design has not changed, and none has been tried. Options that would weaken sealing or safety are listed separately as rejected.
 
 ### Cost per brush
 
 Value of the parts in one brush, with VAT, before shipping, import charges and assembly.
 
-| Version | 1 brush | 10 brushes | Without VAT, for 1 |
-|---|---:|---:|---:|
-| First prototype, as listed | €44.79 | about €43 | $39.59 |
-| **Step 1:** cheaper O-rings, bushes and receiver coil | €36.63 | about €35 | $32.38 |
-| **Step 2:** also a tube boot | €36.13 | about €35 | $31.93 |
+| Version | 1 brush | Without VAT |
+|---|---:|---:|
+| First prototype, as listed | €44.80 | $39.60 |
+| With all five changes in the [cost recommendation](10-first-order.md#our-cost-recommendation) | about €35 | about $31 |
 
 Making ten saves little on parts, because we found few volume discounts at this size. It mainly spreads the packs, parcels and assembly fees:
 
 | Extra cost per brush | 1 brush | 10 brushes |
 |---|---:|---:|
 | Left-over packs, as listed | about €170 | small |
-| Left-over packs, after step 2 | about €90 | small |
+| Left-over packs, with the bush, boot and cell changes | about €97 | small |
 | Shipping, our estimate of €40 in total | €40 | €4 |
 | Factory assembly of the handle board | €46 | €5 |
 
-Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price): $8.18 setup, $1.53 stencil and $3.07 per special part type. We assumed ten special types. Hand assembly avoids it, but the board has chips with hidden pads, so it needs a hot plate or hot air. **A realistic figure for ten brushes after step 2, with one assembled board each, is about €44 with VAT, plus import charges.** Factory assembly also avoids most left-over electronic parts.
+Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price): $8.18 setup, $1.53 stencil and $3.07 per special part type. We assumed ten special types. Hand assembly avoids it, but the board has chips with hidden pads, so it needs a hot plate or hot air. **A realistic figure for ten brushes with all five changes and one assembled board each is about €44 with VAT, plus import charges.** Factory assembly also avoids most left-over electronic parts.
 
 ### Step 1: small changes
 
 | Option | Saves per brush | Trade-off | What must change |
 |---|---:|---|---|
-| O-rings from [HUG Technik](https://www.hug-technik.com/shop/Praezisions-O-Ring--18-00-x-1-50-mm--NBR70.html), €0.55 each, €0.49 from 25 | €1.92 | Same size and material. Shipping to Spain not checked, and small orders may carry a surcharge | Nothing |
+| O-rings from [SEIN](https://www.sein.es/neum%C3%A1tica-hidr%C3%A1ulica-y-conducci%C3%B3n-de-fluidos/estanqueidad/juntas-t%C3%B3ricas/junta-t%C3%B3rica-18x1-5-28or15001800), €0.23 each with VAT | €3.20 | Same size and hardness. Delivery not checked, so only worth it for several brushes. **We first suggested HUG Technik here. That was a mistake:** it charges €24.99 plus VAT to deliver to Spain, and its page now says out of stock | Nothing |
 | [SF-1 lined metal bushes](https://es.aliexpress.com/w/wholesale-bronze-bushing-3x5x4.html), ten from €2.44 | €2.39 | The price is the lowest of several sizes. SF-1 often has a steel back that can rust, but it sits behind the boot | Case: `bush_od` 5 mm and the length bought |
 | [TDK WR151580-48F2-G](https://www.digikey.com/en/products/detail/tdk-corporation/WR151580-48F2-G/8019506) receiver coil, $3.66, instead of [Würth 760308101219](https://www.digikey.fi/en/products/detail/wurth-electronics-inc/760308101219/732-9675-ND/5870482), €6.60 without VAT | €3.85 | 15 mm wide but listed 2.6 to 2.8 mm thick. The Würth coil is 0.6 mm thick and fits today | Case: `coil_rx_t` from 2.0 to 2.8 mm. Board: tuning capacitors for 27 µH, not 12 µH |
 
@@ -162,13 +161,13 @@ The dock coil had only 6 in stock.
 
 ## Order in this sequence
 
-1. **Now, about €20:** tube, O-rings, rod, one motor and some PETG if you have none (extra). With the [first print](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md), these allow the head-size and seal tests.
-2. **For the bench rig:** bushes, steel pins and the E-clip, plus grease and a cable tie. You also need a bench supply with an adjustable current limit. Printed links are fine here.
+1. **Now, about €26 plus delivery:** the [first order](10-first-order.md#first-order-by-shop), grouped by shop. It covers the seal test and the bench rig: tube, O-rings, bushes, rod, clip and one motor. **Wait until the case accepts the new bush size.** With the [first print](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md), these also allow the head-size test.
+2. **For the bench rig,** from a local shop: steel pins, grease and a cable tie. You also need a bench supply with an adjustable current limit. Printed links are fine here.
 3. **After the shaft and neck are measured, and the rig has run:** silicone, and metal for the link and rocker.
 4. **After the leak test:** handle board, its parts, receiver coil and charger. Test charging before anything else. Do not order the dock board.
 5. **Last:** the cell. It is not needed until [stage 4](04-safety-and-waterproofing.md#stage-4-real-cell) of the test plan.
 
-Not included: the brush head, a certified USB supply, tools, and test equipment.
+Not included: the brush head, a certified USB supply, tools, and test equipment. To program the board you also need a [debug probe with a reset wire](10-first-order.md#debug-probe-for-the-handle-board).
 
 ## Cartridge B, Sonicare-type
 
@@ -183,6 +182,6 @@ Use the main list, but leave out items 1, 5, 7 and 8. Keep the rod, item 6. Add:
 | M2 x 8 screws, which hold the front | 3 | 0.10 | Any hardware shop | Estimate |
 | ID resistor, 3.3 kohm 1%, instead of 10 kohm | 1 | under 0.01 | LCSC | Estimate |
 
-A brush with only cartridge B comes to about **€42**, against €44.79 with cartridge A.
+A brush with only cartridge B comes to about **€42**, against €44.80 with cartridge A.
 
 The front of cartridge B now comes off its [motor bay](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/interface.md#cartridge-space). Another sonic brand would need only a new front, shaft end and boot. The extra joint is one more place to leak, so include it in the leak test.
