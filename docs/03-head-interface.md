@@ -93,7 +93,7 @@ Cross-sections, with the flats facing ±Y:
 | Braun/Oral-B sonic (Pulsonic type) | A [Braun patent](https://patents.google.com/patent/US20050108838A1/en) for a sonic attachment gives 3 to 5 mm, "for example 4 mm", with a D-shaped tip and a detent groove | Medium for shape, low for size |
 | Oclean, Xiaomi, Usmile | No dimensions found | None |
 
-"Sonic" therefore does not imply one common shaft. The brief should not promise other sonic brands.
+"Sonic" therefore does not imply one common shaft. The brief should not promise other sonic brands. The [compatibility page](09-head-compatibility.md) covers more brands and the order we would add them.
 
 ## Motion each head needs
 

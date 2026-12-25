@@ -35,6 +35,7 @@ Then read the documents in this order:
 
 1. [Design brief](docs/02-design-brief.md): what we are building and why
 2. [Head interface](docs/03-head-interface.md): shaft sizes, head motion, and what needs a calliper
+   - [Head compatibility](docs/09-head-compatibility.md): other brands, and which cartridges could come next
 3. [Safety and waterproofing plan](docs/04-safety-and-waterproofing.md): rules, hazards and tests
 4. [Bill of materials](docs/05-bill-of-materials.md): every part, price and shop
 5. Design reviews: [round 1](docs/06-design-review.md), [round 2, circuit boards](docs/07-design-review-2.md) and [round 3, the fixes](docs/08-design-review-3.md): what is solved and what is not

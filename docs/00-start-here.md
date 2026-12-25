@@ -14,7 +14,7 @@ Three draft pull requests, none merged. Their files do not conflict.
 | [PR 1, hardware](https://github.com/0xarn-io/OpenToothbrush/pull/1) | Case, dock and charger ring to print, a [first print set](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md), two circuit boards, and a [build guide](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/build-guide.md) | Handle board ready for a bench order. Dock board is not |
 | [PR 3, firmware](https://github.com/0xarn-io/OpenToothbrush/pull/3) | Program for the handle, with tests that run on a PC | Tests pass. Never run on a real chip |
 
-The brush is a sealed 25 mm tube with a swappable drive. The first drive is for **Oral-B classic** heads. The second, for Sonicare-type heads, is drawn but less developed. Other brands need their own drive later. Parts for one cost about €45 with VAT, or $40 without. **That misses the $25 goal.**
+The brush is a sealed 25 mm tube with a swappable drive. The first drive is for **Oral-B classic** heads. The second, for Sonicare-type heads, is drawn but less developed. Other brands [could follow](09-head-compatibility.md): most sonic ones as variants of the second drive, and Oral-B iO with a new one. Parts for one cost about €45 with VAT, or $40 without. **That misses the $25 goal.**
 
 ## What the reviews concluded
 
