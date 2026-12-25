@@ -23,20 +23,20 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 | 7 | Plain bush, 3 x 4.5 x 3 mm, igus GSM-0304-03 | 2 | 2.88 | 22.26 | [ERIKS](https://shop.eriks.be/en/bearings-plain-bushes/straight-bushing-maintenance-free-iglidur-g-iglidur-g-series-gsm-pr2412787353808458/), pack of 10. [RS Spain](https://es.rs-online.com/web/p/rodamientos-lineales/6671419) sells 30 for about €43 | Search |
 | 8 | Steel pins, 2 mm and 1 mm, and a 2.3 mm E-clip | 1 set | 0.70 | 3.00 | Any hardware shop | Estimate |
 | 9 | Charging: [IKEA LIVBOJ charger](https://www.ikea.com/es/es/p/livboj-cargador-inalambrico-blanco-50457488/) 4.99, [15 mm receiver coil](https://www.digikey.fi/en/products/detail/wurth-electronics-inc/760308101219/732-9675-ND/5870482) 7.99. **Not yet tried together**, see the [review](08-design-review-3.md#charger-for-the-first-prototype) | 1 set | 12.98 | 12.98 | IKEA Spain and DigiKey | Listed; receiver coil from search |
-| 10 | Handle board parts, with two thermistors: see [below](#board-parts) | 1 set | 4.10 | 24.91 | LCSC. Small parts come in packs of 20 to 100 | Listed |
+| 10 | Handle board parts, with two thermistors: see [below](#board-parts) | 1 set | 4.17 | 25.39 | LCSC. Small parts come in packs of 20 to 100 | Listed |
 | 11 | Cable plugs and wire for the cartridge, coil and cell | 1 set | 0.50 | 5.00 | LCSC | Estimate |
-| 12 | Bare handle board, 4 layers | 1 | 1.50 | 15.00 | JLCPCB, five boards. **Change R4 first**, see the [review](08-design-review-3.md#new-finding) | Estimate |
+| 12 | Bare handle board, 4 layers | 1 | 1.50 | 15.00 | JLCPCB, five boards, for [bench tests only](08-design-review-3.md#verdict) | Estimate |
 | 13 | Platinum silicone, food grade, 20 Shore A, 2 kg kit | 10 g | 0.60 | 58.08 | [Feroca, Spain](https://feroca.com/es/92-siliconas-de-platino-adicion), Easyl 925-FDA | Listed |
 | 14 | Adhesive ePTFE vent patch, 8 mm, IP67 or better | 1 | 0.60 | 10.00 | **No small-quantity seller found** | Estimate |
 | 15 | Insulating film between board and cell | 1 | 0.10 | 2.00 | Any | Estimate |
 | 16 | M2 screws, 4 x 2 mm magnet, cell contacts | 1 set | 0.50 | 8.00 | [Supermagnete](https://www.supermagnete.es/) and any hardware shop | Estimate |
 | 17 | PETG or ASA filament, about 87 g of parts by the slicer | 100 g | 2.00 | 20.00 | Any | Estimate |
 | 18 | Silicone grease | 1 g | 0.10 | 5.00 | Any | Estimate |
-| | **Total** | | **43.72** | **204.64** | | |
+| | **Total** | | **43.79** | **205.12** | | |
 
 ## What this means for the $25 goal
 
-**We miss it.** €43.72 with VAT is €36.13, or $38.64, without VAT. The previous version said €48.51, with our own dock. That dock would now cost about €49 in total, if its chip can be bought at the price of the unconfirmed one.
+**We miss it.** €43.79 with VAT is €36.19, or $38.71, without VAT. The previous version said €48.51, with our own dock. That dock would now cost about €49 in total, if its chip can be bought at the price of the unconfirmed one.
 
 [Ways to lower the cost](#ways-to-lower-the-cost) could bring it to about €35, or $31 without VAT.
 
@@ -52,9 +52,9 @@ Value of the parts in one brush, with VAT, before shipping, import charges and a
 
 | Version | 1 brush | 10 brushes | Without VAT, for 1 |
 |---|---:|---:|---:|
-| First prototype, as listed | €43.72 | about €42 | $38.64 |
-| **Step 1:** cheaper O-rings, bushes and receiver coil | €35.56 | about €34 | $31.43 |
-| **Step 2:** also a tube boot | €35.06 | about €34 | $30.99 |
+| First prototype, as listed | €43.79 | about €42 | $38.71 |
+| **Step 1:** cheaper O-rings, bushes and receiver coil | €35.63 | about €34 | $31.49 |
+| **Step 2:** also a tube boot | €35.13 | about €34 | $31.05 |
 
 Making ten saves little on parts, because we found few volume discounts at this size. It mainly spreads the packs, parcels and assembly fees:
 
@@ -131,7 +131,7 @@ The full list, with codes, prices and stock, is the board thread's [bom.csv](htt
 
 | Group | Per brush | If bought in the listed packs |
 |---|---:|---:|
-| Handle board | $3.52 | $21.54 |
+| Handle board | $3.58 | $21.92 |
 | Dock board, **without its main chip** | $2.10 | Not recalculated |
 | Dock thermistor and thermal switch | $1.09 | $1.09 |
 | Two thermistors | $0.10 | $0.52 |
@@ -145,6 +145,7 @@ The parts that matter most:
 | IP6831 receiver | C42411074 | 0.591 |
 | HR8833MTE motor driver | C128666 | 0.363 |
 | CN3058E charger | C112011 | 0.239 |
+| R4 motor current resistor, **0.080 ohm**, 1 W, 1206. Do not substitute another value | C2924519 | 0.070 |
 | PY32F002AW15U6 controller | C5291740 | 0.221 |
 | HY2112-**BB** protection. Prototypes only, see the [review](07-design-review-2.md#the-open-questions) | C161942 | 0.133 |
 | FS8205A switch pair | C2830320 | 0.050 |
@@ -163,7 +164,7 @@ The dock coil had only 6 in stock.
 
 1. **Now, about €20:** tube, O-rings, rod and one motor. These allow the fit and leak tests, which decide everything else.
 2. **After the shaft and neck are measured:** bushes, pins and silicone.
-3. **After R4 is changed:** handle board, its parts, receiver coil and charger. Test charging before anything else. Do not order the dock board.
+3. **After the leak test:** handle board, its parts, receiver coil and charger. Test charging before anything else. Do not order the dock board.
 4. **Last:** the cell. It is not needed until [stage 4](04-safety-and-waterproofing.md#stage-4-real-cell) of the test plan.
 
 Not included: the brush head, a certified USB supply, tools, and test equipment.

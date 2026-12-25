@@ -9,7 +9,7 @@ Reviewed 2026-12-25. This checks only what changed since [round 2](07-design-rev
 
 ## Verdict
 
-**Handle board: ready to order as five bare boards for bench prototypes, once R4 is changed (H7).** The layout does not need to change. Do not pay for factory assembly until a motor has been measured, because R4 may change again.
+**Handle board: ready to order as five bare boards for bench prototypes.** R4 had to change first (H7), and that is [now done](#addendum-the-h7-fix). Do not pay for factory assembly until a motor has been measured, because R4 may change again.
 
 **Dock board: do not order.** Its main chip still has no confirmed source (H5). Use a [bought charger](#charger-for-the-first-prototype) for the first prototype.
 
@@ -31,7 +31,21 @@ We simulated a jammed motor at 93% duty. We covered 3.0 and 3.3 V, 0.15 to 1 mH,
 
 The stall stop needs more than 0.9 A. Cartridge A's winding is estimated at 1.2 to 1.5 ohm, so on an unlucky driver chip the motor could stay jammed at 1.0 to 1.3 A until the session ends. Fuse F1 would not trip at that current.
 
-*Suggested:* change R4 from 0.12 to **0.082 ohm**, in the same 1206 size, and set `CFG_SHUNT_MOHM` to 82. The driver then limits at 1.95 to 2.9 A, above cartridge A's estimated stall current of about 1.9 A, so the reading stays true. A smaller C7 does **not** fix this; we simulated that too. Then hold the shaft of a real motor and check that it stops within 0.5 s, at both a full and a nearly empty cell. The cell protection may trip from 2.1 A in the worst case, which is safe but would need the dock to reset.
+*Suggested:* change R4 from 0.12 to **0.082 ohm**, in the same 1206 size, and set `CFG_SHUNT_MOHM` to 82. The driver then limits at 1.95 to 2.9 A, above cartridge A's estimated stall current of about 1.9 A, so the reading stays true. A smaller C7 does **not** fix this; we simulated that too. Then hold the shaft of a real motor and check that it stops within 0.5 s, at both a full and a nearly empty cell. The cell protection may trip from 2.1 A in the worst case, which is safe. *Corrected: it should then recover by itself, not on the dock.*
+
+## Addendum: the H7 fix
+
+Checked on boards `42d864c` and firmware `372e8b7`. **Confirmed on paper and in simulation. Not tested on a motor.**
+
+- **Board:** R4 is 0.080 ohm, LCSC C2924519, because 0.082 ohm was not in stock. It is the only circuit change. KiCad is still clean, and the copper, mask and drill files match a fresh export. The part had 2,890 in stock.
+- **Driver limit:** now 2.0 to 3.0 A.
+- **Firmware:** the shunt value is 80, matching the board. A new test jams a motor of 0.8 to 2.0 ohm across the driver's whole range, both while running and before the start. It stops every time.
+- **Our own simulation:** with a 1.0 to 1.4 ohm winding, a jammed motor now reads at least 1.36 A. The stall stop needs 0.9 A. The lowest reading, for an unlikely 0.6 ohm motor, was 1.01 A.
+- **Cell protection:** in a hard jam it may cut the power before the firmware acts. Its datasheet says it recovers by itself once the load is gone. The firmware thread added a test that the motor then stays off until a new press. We read that test but did not run it, because it needs a chip emulator.
+
+*Still to do on the bench:* hold a real motor's shaft at a full and a nearly empty cell, and check that it stops within 0.5 s and starts again off the dock.
+
+L12, L13 and L14 are also done. The printed charger ring has not been tried with a real charger.
 
 ## Round 2 findings, checked again
 
@@ -40,8 +54,8 @@ The stall stop needs more than 0.9 A. Cartridge A's winding is estimated at 1.2 
 | H5 dock chip | **Open.** Correctly marked as not orderable |
 | H6 false button press | **Fixed.** With the real `hall.c`, cell drops up to 0.6 V gave no false press, and every 82 mV press was seen |
 | M8 unfused cell voltage | **Fixed.** The pad is beside F1, the net is on the top layer only, with no vias |
-| M9 current reading | Fixed for normal running. **Wrong while the driver limits**, see H7 |
-| M10 hard limit | Set to 1.2 A. It has the same weakness as H7 |
+| M9 current reading | Fixed for normal running. Wrong while the driver limits; solved by the [H7 fix](#addendum-the-h7-fix) |
+| M10 hard limit | Set to 1.2 A. It had the same weakness, solved by the [H7 fix](#addendum-the-h7-fix) |
 | M11 ADC trigger | **Fixed.** Channel 2 now, also in the code that turns the motor off |
 | M12 receiver start-up | **Partly fixed.** The 10k resistor is fitted. The rest does not fit and can be wired by hand |
 | M13 dock temperature | **Fixed on paper.** The thermal switch has no DC rating from its maker, and its metal case may heat beside the coil. Test both |

@@ -29,7 +29,9 @@ The work is in three draft branches until they are merged. **If you do not see a
 | `hardware/` | Case and dock CAD, circuit boards, and the dimensions they share | [project-thread-ra7lg4](https://github.com/0xarn-io/OpenToothbrush/tree/claude/project-thread-ra7lg4) |
 | `firmware/` | Program for the handle, with tests that run on a PC | [project-thread-5iunv0](https://github.com/0xarn-io/OpenToothbrush/tree/claude/project-thread-5iunv0) |
 
-Read the documents in this order:
+**New here? Read [Start here](docs/00-start-here.md) first.** It has the current state, open decisions and first steps.
+
+Then read the documents in this order:
 
 1. [Design brief](docs/02-design-brief.md): what we are building and why
 2. [Head interface](docs/03-head-interface.md): shaft sizes, head motion, and what needs a calliper
@@ -40,7 +42,7 @@ Read the documents in this order:
 
 ## How you would build one
 
-This is the intended path. **Nobody has finished it yet.** The Oral-B shaft and neck are unmeasured, the handle board needs one resistor changed before ordering, and the dock board should not be ordered.
+This is the intended path. **Nobody has finished it yet.** The Oral-B shaft and neck are unmeasured, the handle board is ready only as a bare board for bench tests, and the dock board should not be ordered.
 
 1. **Measure.** Take the [listed sizes](docs/03-head-interface.md#calliper-list) from an Oral-B classic handle or head. Print gauge pins and find the one that fits.
 2. **Buy the cheap parts first:** tube, O-rings, rod and motor, about €20.
@@ -48,7 +50,7 @@ This is the intended path. **Nobody has finished it yet.** The Oral-B shaft and 
 4. **Test for leaks with no electronics inside.** Fix this before spending more.
 5. **Build the crank drive** and run it on a bench supply for 10 hours.
 6. **Cast the silicone boot** in the printed mould.
-7. **Order and test the boards** with a bench supply in place of the cell.
+7. **Order and test the handle board** with a bench supply in place of the cell.
 8. **Load the firmware**, then fit the cell. Watch every charge.
 9. **Pass all five [test stages](docs/04-safety-and-waterproofing.md#test-plan)** before it goes near a mouth.
 
