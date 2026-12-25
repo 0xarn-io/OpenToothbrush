@@ -4,7 +4,7 @@ Status: proposal for the first prototype. Nothing has been built or tested.
 
 **Changed in v0.2:** the Oral-B classic round head is now the main head and the first cartridge. Other brands follow through further cartridges. The cartridge letters have swapped: **A is now Oral-B classic, B is Sonicare-type.**
 
-Evidence is in the [research summary](01-research-summary.md). Shaft dimensions and head motion are in [head interface](03-head-interface.md).
+Evidence is in the [research summary](01-research-summary.md). Shaft dimensions and head motion are in [head interface](03-head-interface.md). Hazards, standards and tests are in the [safety plan](04-safety-and-waterproofing.md).
 
 ## The product in one paragraph
 
@@ -83,6 +83,7 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 ### D3. Cell: one replaceable 14500 LiFePO4, 3.2 V, about 600 mAh
 
 - **Why:** more tolerant chemistry than ordinary Li-ion. It can still vent if abused.
+- **Button-top cells only.** The guard ring that blocks a reversed cell also stops a flat-top cell from making contact.
 - Its voltage suits the chosen chips directly, so no regulator is needed.
 - **Safer mix-up:** if someone fits an ordinary Li-ion 14500, a 3.6 V charger only undercharges it. In the reverse design, a 4.2 V charger would overcharge a LiFePO4 cell. All parts on the battery rail must therefore tolerate 4.2 V.
 - **Enough voltage for cartridge A:** at 70 Hz the motor should need roughly 2.5 V of the 3.2 V available.
@@ -95,7 +96,9 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 - **Why:** nothing passes through the wall, and no exposed metal corrodes or shorts.
 - Handle: receiver coil, then a CN3058E LiFePO4 charger set to about 200 mA. Expect three to four hours.
 - Dock: USB-C input and a potted transmitter, run from any certified USB supply. **We do not design anything connected to mains.**
-- The motor is locked out while charging. A thermistor on the cell stops charging outside the temperature window.
+- The motor is locked out while charging. A thermistor on the cell stops charging outside about 3 to 42 °C.
+- The controller also reads the thermistor, because the charger ignores a shorted one. It must be able to switch off the charger's input, and does so after 5 hours. It must never stop charging by pulling the charger's TEMP pin low.
+- The receiver output must stay below the charger's 6.5 V absolute limit. The dock needs a thermal cut-out.
 - **Rejected:** USB-C port under a flap (depends on the user closing it, and may be plugged in wet); pogo contacts (cheaper and the fallback, but corrode); Oral-B or Sonicare chargers (undocumented and mains-powered).
 
 ### D5. Sealing: smooth tube, printed plugs, rubber boot
@@ -113,7 +116,8 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 - Print plugs upright so the grooves are round, then coat or smooth the sealing faces. PETG or ASA; not PLA.
 - If 25 x 21 mm tube is hard to find, change the tube parameter in the CAD. A fully printed and coated tube is the fallback and must pass the same immersion test.
 - The dock has a drain and does not hold water around the shaft.
-- **Unresolved:** a sealed handle needs a way to release gas if the cell vents. The candidate is a hydrophobic vent patch in the bottom plug. Decide this before any prototype is charged unattended.
+- **Gas release:** a waterproof membrane vent in the tail is required. It equalises pressure, but it is not proven to relieve a failing cell, so **no prototype is charged unattended**.
+- The shaft needs a shoulder or cross-pin so it cannot be pulled out of the plug.
 
 ### D6. Electronics
 
@@ -122,12 +126,14 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 | Controller | PY32F002A, TSSOP-20 | $0.21; 1.7 to 5.5 V, so it runs from the cell |
 | Motor driver | DRV8837 | $0.25; 1.8 A; logic from 1.8 V; 120 nA sleep. Cartridge A's calculated stall current is about 2 A, so ramp the PWM up and stop quickly on a stall |
 | Charger | CN3058E | $0.24; made for LiFePO4, 3.6 V |
-| Cell protection | HY2112 family with FS8205A | About $0.18; **choose the suffix so it trips above the charger's 3.6 V** |
+| Cell protection | HY2112 family with FS8205A | About $0.18; **use suffix BB, or CB; never HB**, which can trip below the charger's maximum. [Why](04-safety-and-waterproofing.md#cell-and-charging) |
+| Fuse | Resettable, about 1.5 A hold | Beside the cell contact, in case the protection fails |
 | Button | UHE4913 Hall switch or similar | $0.08; about 3 uA |
 | Temperature | 10k NTC on the cell | $0.02 |
 | Status | One two-colour LED through the clear tube | |
 
 - Board: up to 16 x 50 mm, parts on one side, 2 mm maximum height. Beside a 14.5 mm cell in a 21 mm bore, the space is 17.4 mm wide at the board's top face and 13.8 mm wide 2 mm above it, so keep tall parts near the centre line.
+- Put insulating film between the cell and the board.
 - Fit a 100 nF capacitor across cartridge A's motor terminals, inside the cartridge. Brushed motors are electrically noisy.
 - Add test pads for programming, a cartridge ID input, a motor current shunt and a footprint for a tactile switch in case the Hall button misreads near the motor.
 - **Alternatives:** ATtiny1616 (easier tools, about $1.05); ESP32 (radio we do not need).
@@ -147,7 +153,7 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 1. Only commercial brush heads enter the mouth. No printed part goes past the head's collar.
 2. The head must pass the pull test on every cartridge and adapter. A loose head is a choking hazard.
 3. No mains, and no exposed live contact on the handle.
-4. First charges are supervised, on a non-flammable surface, with the cell outside the tube.
+4. All prototype charging is supervised, on a non-flammable surface. The first charge is done with the tube open, and the closed handle is charged only with the vent fitted.
 5. No one uses a prototype in the mouth until immersion, pull, temperature and drop checks pass.
 6. No claim of IPX7 or IEC compliance without testing to the standard.
 
@@ -169,9 +175,10 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 | Silicone for boot | 0.50 | Estimate |
 | Screws, magnet, contacts | 0.50 | Estimate |
 | Filament | 1.00 | Estimate |
-| **Total** | **24.78** | Excludes shipping, minimum orders, assembly, USB supply and head |
+| Membrane vent, fuse, insulating film | 0.70 | Estimate |
+| **Total** | **25.48** | Excludes shipping, minimum orders, assembly, USB supply and head |
 
-This is $4 more than v0.1 and leaves almost no margin under the $25 goal. The motor is the first thing to buy elsewhere: similar 180-size motors without a crank are listed at $2 to $5.
+This is about $5 more than v0.1 and **just over the $25 goal**. The motor is the first place to save: similar 180-size motors without a crank are listed at $2 to $5, but then we must make the crank.
 
 A first build will cost more, because boards and tube come in minimum quantities.
 
@@ -192,9 +199,9 @@ A first build will cost more, because boards and tube come in minimum quantities
 
 **CAD (SolidCraft):** make tube, O-ring, motor, cell and shaft sizes named parameters. Start with the top plug, boot and shaft, then chassis, bottom plug and dock. Build cartridge A to the D2 table, with the provisional Oral-B values in [head interface](03-head-interface.md) as parameters. Print the shaft tip and neck as gauges first; cut no metal to those values. The motor no longer fits inside the plug, so it needs its own cradle below it.
 
-**PCB (KiCad or Kelvin):** handle board first, to the outline in D6, then the dock. Read the CN3058E and HY2112 datasheets in full before fixing resistor values and suffix. We used listings and secondary pages for those two.
+**PCB (KiCad or Kelvin):** handle board first, to the outline in D6, then the dock. Starting resistor values and the protection suffix are in the [safety plan](04-safety-and-waterproofing.md#cell-and-charging).
 
-**Bench, once parts exist:** head fit, then crank mechanism, then boot and immersion, then drive strength, then charging temperature.
+**Bench, once parts exist:** head fit, then crank mechanism, then boot and immersion, then drive strength, then charging temperature. The [test plan](04-safety-and-waterproofing.md#test-plan) gives methods and pass limits.
 
 ## For Arnau to decide
 
