@@ -2,7 +2,7 @@
 
 Display, joystick and main chips for the [handle](../hardware/plus.md). This is now the only version. Prices and stock were read on 25 December 2026 and change daily. Nothing has been bought or tested.
 
-**The case is being redrawn** as a thicker, 161 mm handle. The screen in this list is the one for the older, 25 mm handle. The new one takes a [0.91 inch screen](#display), and the plan is now the ready-made Waveshare module, if the new resin housing has room for it. The [pressure light and strain gauge](#pressure-light-and-strain-gauge) are new.
+**The case is being redrawn.** It is a new handle printed in resin, with a [button pad](#button-pad) instead of the joystick. The screen in this list is the one for the older, 25 mm handle. The new one takes a [0.91 inch screen](#display), and the plan is now the ready-made Waveshare module, if the new resin housing has room for it. The [pressure light and strain gauge](#pressure-light-and-strain-gauge) are new.
 
 ## Picks
 
@@ -46,9 +46,29 @@ Arnau chose the layout with the **screen above the thumb and the joystick mid-ha
 
 ### Bench test screen
 
-The [Waveshare 0.91 inch module](https://www.waveshare.com/0.91inch-oled-module.htm) is **only for trying things on a desk.** It is 36 x 12.5 mm, has a plug, and does not fit in the handle. It costs $6.99 from Waveshare and [€5.90 at Welectron](https://www.welectron.com/Waveshare-14657-091inch-OLED-Module_1) in Germany, before delivery. It has the same number of dots, so it shows how the menus look, but its controller is an SSD1306.
+The [Waveshare 0.91 inch module](https://www.waveshare.com/0.91inch-oled-module.htm) does not fit in the older handle. It is planned for the new one, with its plug removed. It is 36 x 12.5 mm. It costs $6.99 from Waveshare and [€5.90 at Welectron](https://www.welectron.com/Waveshare-14657-091inch-OLED-Module_1) in Germany, before delivery. It has the same number of dots, so it shows how the menus look, but its controller is an SSD1306.
 
-## Joystick
+## Button pad
+
+On 2026-12-25 Arnau replaced the joystick with five small push buttons, up, down, left, right and OK, under a rubber pad. The pad is printed in [Formlabs Flexible 80A](https://formlabs.com/eu/products/flexible-80a-resin/). **It is not drawn or tested yet.**
+
+| | Panasonic EVPAA102K, suggested | E-Switch TL3315NF100Q | Omron B3U-1000P |
+|---|---|---|---|
+| LCSC | [C2915163](https://www.lcsc.com/product-detail/C2915163.html), 2,515 in stock | [C173769](https://www.lcsc.com/product-detail/C173769.html), about 2,400 | [C231329](https://www.lcsc.com/product-detail/C231329.html), 53,290 |
+| Price, without VAT | $0.46, or $0.36 from 10 | $0.29 | $0.16 |
+| Size | 3.5 x 2.9 x 1.7 mm | 4.5 x 4.5 x 0.55 mm | 3 x 2.5 x 1.6 mm |
+| Force | 1.0 N | 1.0 N | 1.5 N |
+| Travel | 0.15 mm | 0.2 mm | 0.15 mm |
+| Rated presses | 1,000,000 | 1,000,000 | 200,000 |
+
+- **Not tested for skin.** [Formlabs says](https://formlabs.com/support/Using-Flexible-Resin/) this resin has not been tested for skin safety. Arnau chose it knowing that. See the [safety plan](04-safety-and-waterproofing.md#mouth-skin-and-moving-parts).
+- **The pad is the seal.** None of these buttons is waterproof. The body has a hole under the pad, so the pad's rim must be clamped in a groove, not only glued.
+- **Curing.** [Formlabs' times](https://formlabs.com/support/form-studio-wash-cure-time-settings/) are 5 minutes under water, then 30 minutes in air. The resin is black, so light cannot cure a joint behind it.
+- **Bottle.** Formlabs lists settings for the Form Studio 1, but its shop sells the litre as a Form 4 bottle. Ask before buying.
+
+## Joystick, replaced
+
+The older handle uses this. The new one does not.
 
 - **Sensor backup.** The D1 version has the same pads and range, and only its I2C address differs (0x44 instead of 0x35). Avoid versions ending in 2, which read a wider range more coarsely.
 - **Sensor price.** LCSC is expensive for this part today. Search results showed about $1.15 to $1.24 at DigiKey and Mouser, but we could not open their pages to confirm.

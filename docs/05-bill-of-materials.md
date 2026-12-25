@@ -8,7 +8,7 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 - **Search:** the price came from a search summary, not the page.
 - **Estimate:** our guess. Check before ordering.
 
-**The case is being redrawn, with a housing printed in resin.** On 2026-12-25 Arnau dropped the bought tube. The [pressure light and strain gauge](11-display-version-parts.md#pressure-light-and-strain-gauge) are in this list. **The O-ring, screen and board rows still show the older, 25 mm handle,** so do not buy those yet. The resin row is an estimate until the new body is drawn.
+**The case is being redrawn, with a housing printed in resin.** On 2026-12-25 Arnau dropped the bought tube. The [pressure light and strain gauge](11-display-version-parts.md#pressure-light-and-strain-gauge) are in this list. Arnau also replaced the joystick with [five buttons under a rubber pad](11-display-version-parts.md#button-pad). **The O-ring, screen and board rows still show the older, 25 mm handle, with the joystick's sensor,** so do not buy those yet. The resin row is an estimate until the new body is drawn.
 
 ## Parts for one brush
 
@@ -36,21 +36,21 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 | 18 | Silicone grease | 1 g | 0.10 | 5.00 | Any | Estimate |
 | 19 | Slow epoxy and fine sandpaper, for the [printed crank](../hardware/first-print.md#make-the-crank) and glued joints. An M2 x 3 mm set screw is only a spare | 1 set | 0.30 | 8.00 | Any hardware shop | Estimate |
 | 20 | Display: bare 0.87 inch OLED panel, white on black, [ER-OLED0.87-1W](https://www.buydisplay.com/white-0-87-inch-oled-display-panel-128x32-iic-i2c-ssd1316). [Details](11-display-version-parts.md#display) | 1 | 2.07 | 2.07 | BuyDisplay, $1.83 without VAT | Listed |
-| 21 | Joystick magnet, 6 x 2 mm, N45 | 1 | 0.32 | 3.20 | [Supermagnete](https://www.supermagnete.es/imanes-disco-neodimio/disco-magnetico-6mm-2mm_S-06-02-N), pack of 10 | Listed |
-| 22 | TPU filament for the joystick and the thermistor's plug, 1 g | 1 g | 0.05 | 12.00 | Any. A small spool or a sample is enough | Estimate |
+| 21 | Resin for the [button pad](11-display-version-parts.md#button-pad), Formlabs Flexible 80A V2, about 10 ml with supports and waste. **Sold as a Form 4 bottle: ask Formlabs that it fits the Form Studio 1** | 10 ml | 2.41 | 240.79 | [Formlabs, 1 L](https://formlabs.com/eu/products/flexible-80a-resin/) | Price listed, amount estimated |
+| 22 | TPU filament for the thermistor's plug, 1 g. A TPU grip may be added | 1 g | 0.05 | 12.00 | Any. A small spool or a sample is enough | Estimate |
 | 23 | Dark strip over the display, 12.6 x 55.5 x 1 mm, smoked acrylic or polycarbonate, and 0.2 mm double-sided tape. **We found no 1 mm smoked sheet for sale in Spain in a small size.** [Another way](#the-dark-strip) | 1 | 0.30 | 10.00 | Not found yet | Estimate |
 | 24 | Strain gauge, full bridge, 350 ohm, [BF350-3EB](11-display-version-parts.md#pressure-light-and-strain-gauge) | 1 | 1.61 | 8.06 | [AliExpress](https://es.aliexpress.com/item/1005010445048863.html), pack of 5 | Listed |
 | 25 | Aluminium flat bar, 10 x 2 mm, 1 m. A 21 mm piece carries the gauge. The shop does not state the alloy, so [check it](11-display-version-parts.md#gauge-and-strip) | 1 | 0.10 | 2.19 | [Leroy Merlin](https://www.leroymerlin.es/productos/plano-de-aluminio-gris-alt-0-2-x-an-1-x-l-100-cm-80109372.html) | Listed |
 | 26 | Thin superglue for the strain gauge | 1 drop | 0.05 | 3.00 | Any hardware shop | Estimate |
-| | **Total** | | **62.48** | **282.37** | | |
+| | **Total** | | **64.57** | **519.96** | | |
 
 ## What this means for the $25 goal
 
-**We miss it.** One brush costs **€62.48 with VAT**. That is €51.64, or about $55, without VAT, so twice the goal. The light and gauge add about €4.20 of it. The largest new cost is the joystick sensor, at €3.83. The total counts the slotted drive that is [being tested on the bench rig](../hardware/home-build.md), not the metal crank still drawn in the handle. The ball bearings added €5.60. Four stainless ones from the same shop as the O-rings would cost €26.08, so €14.56 more than steel ones from there. You print the crank and rocker yourself. The dropped version without a display came to €48.76. Our own dock would add about €5, if its chip can be bought at the price of the unconfirmed one.
+**We miss it.** One brush costs **€64.57 with VAT**. That is €53.36, or about $57, without VAT, so twice the goal. The light and gauge add about €4.20 of it. The joystick sensor, €3.83, is still counted and will go when the buttons are on the board. The total counts the slotted drive that is [being tested on the bench rig](../hardware/home-build.md), not the metal crank still drawn in the handle. The ball bearings added €5.60. Four stainless ones from the same shop as the O-rings would cost €26.08, so €14.56 more than steel ones from there. You print the crank and rocker yourself. The dropped version without a display came to €48.76. Our own dock would add about €5, if its chip can be bought at the price of the unconfirmed one.
 
-[Ways to lower the cost](#ways-to-lower-the-cost) could bring it to about €54, or $47 without VAT.
+[Ways to lower the cost](#ways-to-lower-the-cost) could bring it to about €56, or $49 without VAT.
 
-**A first build costs far more than the share.** You pay about €282 because resin, silicone, filament, boards and small electronic parts come in packs. Shipping from six or more shops comes on top.
+**A first build costs far more than the share.** You pay about €520, and €284 of that is two full litres of resin. The rest is high because silicone, filament, boards and small electronic parts come in packs. Shipping from six or more shops comes on top.
 
 ## Ways to lower the cost
 
@@ -62,8 +62,8 @@ Value of the parts in one brush, with VAT, before shipping, import charges and a
 
 | Version | 1 brush | Without VAT |
 |---|---:|---:|
-| First prototype, as listed | €62.48 | $55.22 |
-| With the cheaper cell, O-rings and coil in the [cost recommendation](10-first-order.md#our-cost-recommendation) | about €54 | about $47 |
+| First prototype, as listed | €64.57 | $57.07 |
+| With the cheaper cell, O-rings and coil in the [cost recommendation](10-first-order.md#our-cost-recommendation) | about €56 | about $49 |
 
 Making ten saves little on parts, because we found few volume discounts at this size. It mainly spreads the packs, parcels and assembly fees:
 
@@ -73,7 +73,7 @@ Making ten saves little on parts, because we found few volume discounts at this 
 | Shipping, our estimate of €40 in total | €40 | €4 |
 | Factory assembly of the handle board, current parts | about €101 | about €10 |
 
-Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price): $8.18 setup, $1.53 stencil and $3.07 per special part type. **About 26 part types count as special:** 24 on the finished board, plus the LED and the gauge amplifier. We checked them on 2026-12-25. Our earlier figure of €46 assumed ten. Hand assembly avoids it, but the board has chips with hidden pads, so it needs a hot plate or hot air. **A realistic figure for ten brushes with those three changes and one assembled board each is about €68 with VAT, plus import charges.** Factory assembly also avoids most left-over electronic parts. **The plan is to buy boards assembled** once five hand-built ones have passed their tests, because the hidden pads are hard to solder at home. For a single brush that adds about €101. The display is soldered on by hand afterwards.
+Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price): $8.18 setup, $1.53 stencil and $3.07 per special part type. **About 26 part types count as special:** 24 on the finished board, plus the LED and the gauge amplifier. We checked them on 2026-12-25. Our earlier figure of €46 assumed ten. Hand assembly avoids it, but the board has chips with hidden pads, so it needs a hot plate or hot air. **A realistic figure for ten brushes with those three changes and one assembled board each is about €70 with VAT, plus import charges.** Factory assembly also avoids most left-over electronic parts. **The plan is to buy boards assembled** once five hand-built ones have passed their tests, because the hidden pads are hard to solder at home. For a single brush that adds about €101. The display is soldered on by hand afterwards.
 
 ### Step 1: small changes
 
@@ -234,6 +234,6 @@ Use the main list, but leave out items 1, 5, 7, 8 and 19. Keep the rod, item 6. 
 | M2 x 8 screws, which hold the front | 3 | 0.10 | Any hardware shop | Estimate |
 | ID resistor, 3.3 kohm 1%, instead of 10 kohm | 1 | under 0.01 | LCSC | Estimate |
 
-A brush with only cartridge B comes to about **€54**, against €61 with cartridge A. That assumes the same strain gauge, but its place in cartridge B has not been drawn.
+A brush with only cartridge B comes to about **€57**, against €65 with cartridge A. That assumes the same strain gauge, but its place in cartridge B has not been drawn.
 
 The front of cartridge B now comes off its [motor bay](../hardware/interface.md#cartridge-space). Another sonic brand would need only a new front, shaft end and boot. The extra joint is one more place to leak, so include it in the leak test.

@@ -6,7 +6,7 @@ What to buy first, where, and which parts are hard to find. Checked 2026-12-25 f
 
 ## Short answer
 
-- **First order: about €24 of parts for the bench rig, plus delivery from up to four shops.** Epoxy and a few small items are not priced. It covers the Oral-B drive on the bench. The leak test waits for the new housing. The [screen and joystick parts](#5-screen-and-joystick-to-try-on-a-desk) are optional now, about €11 more plus delivery.
+- **First order: about €24 of parts for the bench rig, plus delivery from up to four shops.** Epoxy and a few small items are not priced. It covers the Oral-B drive on the bench. The leak test waits for the new housing. The [screen and joystick parts](#5-screen-and-joystick-to-try-on-a-desk) are optional now: one screen, €5.90 plus delivery.
 - **The bench rig parts are ready to order,** with a plain motor instead of one with a crank. Choose an FF-180SH-**2290**.
 - **Everything can be done at home:** 3D printing, a saw, a file, a hand drill and epoxy. No part needs a machine shop.
 - **From the [first print plate](../hardware/first-print.md), print only the head gauges and drive parts now.** The whole plate takes about 2 h 35 and 56 g. The drive changed on 25 December: the current plate has a **crank gauge and shaft collars**. If yours has not, download it again.
@@ -84,18 +84,13 @@ If that listing is gone: [the same 2290 at €4.79](https://es.aliexpress.com/it
 
 ### 5. Screen and joystick, to try on a desk
 
-Optional. None of this is needed for the seal test or the bench rig, and it is not in the €24.
+Optional, and not in the €24. **The joystick is gone,** so do not buy its magnet or sensor.
 
 | Part | Qty | Total | For |
 |---|---:|---:|---|
-| [Waveshare 0.91 inch OLED module](https://www.welectron.com/Waveshare-14657-091inch-OLED-Module_1), Welectron, Germany | 1 | €5.90 | **Bench test only.** It has a plug, so nothing needs soldering. It does not fit in the handle |
-| [Bare 0.87 inch panel, ER-OLED0.87-1W](https://www.buydisplay.com/white-0-87-inch-oled-display-panel-128x32-iic-i2c-ssd1316), BuyDisplay | 1 | about €2.07 | The one that goes in the handle. Order one to check its size and black look |
-| [Magnet 6 x 2 mm](https://www.supermagnete.es/imanes-disco-neodimio/disco-magnetico-6mm-2mm_S-06-02-N), Supermagnete, 10 pieces | 1 | €3.20 | The joystick |
-| A little TPU filament | | not priced | The joystick. PETG is too stiff |
+| [Waveshare 0.91 inch OLED module](https://www.welectron.com/Waveshare-14657-091inch-OLED-Module_1), Welectron, Germany | 1 | €5.90 | Now also the planned screen for the handle. **Measure its thickness without the plug,** because no seller states it. Welectron showed about 3 months for delivery |
 
-The two screens show the same 128 x 32 dots but use **different controller chips**, SSD1306 in the module and SSD1316 in the panel. A picture on the module does not prove that the panel's settings are right.
-
-To run the firmware on a desk you also need an ESP32-C2 development board and a TMAG5273A1 breakout. We have not checked prices for these.
+To run the firmware on a desk you also need an ESP32-C2 development board. We have not checked its price.
 
 ### What you also need
 
@@ -129,7 +124,7 @@ Nobody has tried this on our board, because it does not exist yet.
 |---|---:|---|
 | Buy the cell from [Enerprof](https://enerprof.de/en/products/enerpower-14500-aa-3-2v-600-mah-2c-iec-button-top-nuppel), €1.99 instead of €3.60 | €1.61 | Low, if its datasheet and size match. Delivery to Spain is not checked |
 
-The first build then costs **about €281** before delivery, or **about €224** if the silicone tube replaces the casting kit. That includes a full litre of resin. A brush holds about €62 of parts.
+The first build then costs **about €519** before delivery, or **about €462** if the silicone tube replaces the casting kit. That includes €284 for two full litres of resin, one clear and one flexible. A brush holds about €64 of parts.
 
 **Do these when making about ten:**
 
@@ -138,7 +133,7 @@ The first build then costs **about €281** before delivery, or **about €224**
 | O-rings from [SEIN](https://www.sein.es/neum%C3%A1tica-hidr%C3%A1ulica-y-conducci%C3%B3n-de-fluidos/estanqueidad/juntas-t%C3%B3ricas/junta-t%C3%B3rica-18x1-5-28or15001800), €0.19 before VAT | €3.20 | Low. Same size and hardness. Delivery not checked |
 | TDK receiver coil instead of Würth | €3.85 | Medium. It is thicker and needs different tuning parts. First prove charging with the Würth coil |
 
-**With these three, a brush comes to about €54 with VAT, or $47 without.** That still misses the $25 goal. Leaving the €4.99 charger out of the price, for people who already own a suitable Qi pad, would bring it to about $43. We have not proved that any bought pad works with our small coil.
+**With these three, a brush comes to about €56 with VAT, or $49 without.** That still misses the $25 goal. Leaving the €4.99 charger out of the price, for people who already own a suitable Qi pad, would bring it to about $45. We have not proved that any bought pad works with our small coil.
 
 **Planned, not proven: a boot cut from [silicone tube](https://serveiestacio.com/es/tubo-de-silicona-alimentaria.html).** It saves €57 on the first build and €0.53 per brush, and nobody has to cast silicone at home. The case work now calculates that it twists about as easily as the cast boot. Earlier we said 5 to 7 times stiffer. It needs a new neck and a test in water.
 
@@ -160,7 +155,7 @@ The first build then costs **about €281** before delivery, or **about €224**
 | Steel dowel pin 2 x 8 mm | Medium | A standard size, but we found no shop with a confirmed price and small order | Ask a local screw or bearing shop |
 | Ball bearing MR52ZZ, 2 x 5 x 2.5 mm | Easy | In stock at 123Rodamiento, and listed at NoSoloRodamientos | None |
 | M2 screws | Easy | Standard | None |
-| Joystick magnet, 6 x 2 mm | Easy | Two shops checked | None |
+| Flexible 80A resin for the button pad | Easy, but €240.79 a litre | [Formlabs](https://formlabs.com/eu/products/flexible-80a-resin/) | Printed TPU, which can leak between layers |
 | Display, bare 0.87 inch panel | Medium | BuyDisplay and AliExpress. No Spanish shop found | A [0.69 inch panel](11-display-version-parts.md#display) uses the same pads, but shows less |
 | Ball bearing MR63ZZ, 3 x 6 x 2.5 mm | Easy | In stock at 123Rodamiento and Tormodel. Stainless at 123Rodamiento and NoSoloRodamientos | A 3 x 6 x 5 mm bronze bush fits instead of each pair |
 | Plain motor, FF-180SH-2290 | Medium | Several AliExpress sellers at €4 to €5. No Spanish shop found at a similar price | Match the winding number, not the advertised speed |
@@ -180,7 +175,7 @@ Stock was read from LCSC on 2026-12-25.
 |---|---|---|---|
 | Ordinary resistors, capacitors, LEDs, small transistors | Easy | Standard sizes, mostly in large stock | None |
 | JST-SH connectors and 4-pin cables | Easy | Common, and sold ready-made as STEMMA QT or Qwiic cables | None |
-| TMAG5273A1 joystick sensor | Easy | 19,570 at LCSC. Also at Mouser and DigiKey by search results | The D1 version, 231 in stock, needs a changed address |
+| Small push buttons | Easy | Three types in stock at LCSC | [See the picks](11-display-version-parts.md#button-pad) |
 | Würth receiver coil | Easy | DigiKey and RS | None |
 | WS2812B-2020-V6 LED | Easy | 766,255 at LCSC. No Spanish shop found | [WS2812C-2020-V6](11-display-version-parts.md#pressure-light-and-strain-gauge), dimmer |
 | NAU7802 gauge amplifier | Medium | 1,746 at LCSC. One maker | Ready-made boards are sold for bench tests |

@@ -87,7 +87,8 @@ Do the loose thermistor test in [stage 4](#stage-4-real-cell). Until it has pass
 | O-rings | Scratches from a rough bore or a sharp edge | Chamfer the housing; grease |
 | Warm to cold | A handle closed at 40 °C and cooled to 15 °C pulls about 8 kPa of suction, like 0.8 m more water [C] | The vent equalises it; the cycle test below checks it |
 | Vent membrane | Toothpaste clogs it or lifts its edge | Recess it; rinse; include it in the soak test |
-| Joystick | None through the wall. The nub moves outside the housing, and a sensor reads its magnet through it | Water gets behind the nub, so rinse it. Look for mould and rust |
+| Button pad, planned | The body has a hole under the pad. The pad's rim can lift, lose its squeeze or tear | Clamp the rim in a groove; glue alone is not enough. Repeat the leak test after a few thousand presses |
+| Joystick, older handle | None through the wall. The nub moves outside the housing, and a sensor reads its magnet through it | Water gets behind the nub, so rinse it. Look for mould and rust |
 | Display | None through the wall. It sits inside the clear housing | Damp or fog under the window means a leak: stop using it |
 | Longer handle, about 12 mm more than the first design | More length to bend or crack when dropped | Repeat the drop test on the final length |
 | Printed resin housing cracks | Clear resin is much more brittle than [tough resin](05-bill-of-materials.md#resin-for-the-housing). Not tested yet | Round every inside corner; no threadlocker on the resin. Drop-test the final body, then repeat the leak test. Do not use a cracked body |
@@ -101,7 +102,9 @@ At 1 m depth, water pushes on a plug with only about 3.4 N, or 6.2 N with the co
 |---|---|
 | Head comes off | 20 N pull test on every head type [J]. The neck key and shaft fit are unmeasured, so expect to iterate |
 | Shaft pulls out of the handle | **Add a shoulder or cross-pin.** Friction alone is not enough. Glue alone is not either, unless the joint survives a pull test after soaking and after the jam test |
-| Joystick magnet, 6 x 2 mm, comes loose | **Seal it completely inside the flexible nub with epoxy.** Pull and bend the nub before use, and stop using it if the TPU tears. A swallowed magnet is dangerous, and two are far worse |
+| Skin contact with the button pad | **Its resin, Flexible 80A, [has not been tested for skin safety](https://formlabs.com/support/Using-Flexible-Resin/).** Arnau knows and chose it. Wash and cure it fully. Stop using it if the thumb gets red or itchy |
+| A button sticks, or water bridges it | Holding OK must never start the motor again, and the 3 min limit must stay. Test with a button held down |
+| Joystick magnet, 6 x 2 mm, comes loose (older handle) | **Seal it completely inside the flexible nub with epoxy.** Pull and bend the nub before use, and stop using it if the TPU tears. A swallowed magnet is dangerous, and two are far worse |
 | Screw or spring comes loose | Screws sit below the surface |
 | Joystick pressed by accident, or by another magnet | The motor is off on the dock by hardware, and stops after 3 min at most. A failed sensor stops it too |
 | The pressure light is wrong | It is a hint, not a protection. It stays dark if the gauge is missing, fails or was never calibrated. It must never change a safety limit. The motor's own stall stop works without it |
