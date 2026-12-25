@@ -2,19 +2,17 @@
 
 Everything you print, order or cut. **None of it has been built or tested.**
 
-![All handle parts, named](img/exploded.png)
+The brush has a screen and a joystick on a sealed handle. **[Read how it is laid out](plus.md).** Its case is being redrawn and its board is not laid out, so only the first print is ready.
+
+![The bench rig with motor, crank and slotted rocker](img/bench-rig-slot.png)
 
 | I want to | Go to |
 |---|---|
 | Try something this weekend | [First print](first-print.md) |
-| Build a whole handle | [Build guide](build-guide.md) |
+| See the case, screen, joystick and circuit | [Screen and joystick handle](plus.md) |
+| See how a whole handle goes together | [Build guide](build-guide.md). It still describes an earlier handle with one button |
 | Print a part | [Print table](mechanical/README.md#printing), with files in [`mechanical/stl`](mechanical/stl) |
 | Open or change the case | [Mechanical design](mechanical/README.md). STEP files are in [`mechanical/step`](mechanical/step) |
-| See the circuit | [Electronics](electronics/README.md), or the [handle schematic](electronics/handle/handle-schematic.pdf) as a PDF |
-| Order the handle board | [Order guide](electronics/handle/ORDER.md). Bare boards only, for bench tests |
-| See the version with a screen | [Display version](plus.md), in progress |
 | Design a new cartridge | [Cartridge space](interface.md#cartridge-space) and the other [shared sizes](interface.md) |
 
-**Do not order the dock board.** Its main chip has no confirmed seller. The [build guide](build-guide.md#a-bought-charger-for-the-first-prototype) uses a bought charger.
-
-![The handle board in the case, with the tube and grip removed](img/handle-board-in-case.png)
+**Do not order any circuit board yet.** The handle board is not finished, and the dock board's main chip has no confirmed seller. The [build guide](build-guide.md#a-bought-charger-for-the-first-prototype) uses a bought charger.

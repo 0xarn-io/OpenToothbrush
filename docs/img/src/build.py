@@ -1,4 +1,6 @@
-"""Draws the README pictures: renders the CAD, sets the pages in Chrome, and joins the animation.
+"""Draws the README pictures: sets the pages in Chrome, renders the bench rig and joins the animation.
+
+layout.png is the CAD layout model with its background cut away. Replace it when the new case is drawn.
 
     pip install pillow
     python build.py
@@ -13,7 +15,7 @@ from PIL import Image
 HERE = Path(__file__).parent
 TMP = HERE / "tmp"
 CHROME = os.environ.get("CHROME", "C:/Program Files/Google/Chrome/Application/chrome.exe")
-PAGES = {"hero": (1600, 760, 2), "anatomy": (1600, 640, 2), "simple": (1000, 440, 2), "display": (1000, 440, 2)}
+PAGES = {"hero": (1600, 760, 2), "anatomy": (1600, 500, 2)}
 
 
 def shoot(page, w, h, scale, out, query=""):

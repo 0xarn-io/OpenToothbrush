@@ -1,6 +1,6 @@
 # Safety and waterproofing plan
 
-For the first prototype of the [design brief](02-design-brief.md), v0.2. Written 2026-12-25 from datasheets, regulations and calculation. **No test here has been run, and this is not a certification claim.**
+For the first prototype of the [design brief](02-design-brief.md), v0.3, which has a display, a joystick and Bluetooth. Written 2026-12-25 from datasheets, regulations and calculation. **No test here has been run, and this is not a certification claim.**
 
 Tags: **[S]** source read by us, **[R]** seen only in search results or a summary, **[C]** our calculation, **[J]** our own judgement or chosen limit.
 
@@ -20,14 +20,15 @@ Tags: **[S]** source read by us, **[R]** seen only in search results or a summar
 | Hazard | Control | Still open |
 |---|---|---|
 | Overcharge | Charger stops at 3.55 to 3.65 V [S]. A separate protection chip disconnects above that | Pick the right chip suffix, below |
-| Charging too cold or too hot | The cell allows 0 to 45 °C [S]. The charger watches a thermistor on the cell | **If the thermistor shorts, the charger silently ignores temperature** [S] |
-| Charging that never ends | We found no safety timer in the charger datasheet [S]. Firmware counts time | Firmware needs a real way to cut charging |
+| Charging too cold or too hot | The cell allows 0 to 45 °C [S]. The charger watches a thermistor on the cell | **If the thermistor shorts, the charger may ignore temperature** [S]. The board adds a resistor that should prevent this, by calculation only. There is [no second reading of the cell](#one-cell-thermistor-is-not-enough) |
+| Charging that never ends | We found no safety timer in the charger datasheet [S]. Firmware counts time and can switch the charger off | Test it on the board |
 | Too much voltage from the receiver | The charger's absolute limit is 6.5 V [S] | The receiver must be regulated, or clamped below that |
-| Short circuit | Protection chip, then a resettable fuse at the cell contact | Fuse is new; not yet in the design |
+| Short circuit | Protection chip, then a resettable fuse at the cell contact | Fuse is in the circuit. Test it on the bench |
 | Cell fitted backwards | A guard ring stops a flat end touching the front contact | **It needs a button-top cell.** Some 14500 LiFePO4 cells are flat-top [S] and will not connect |
 | Ordinary Li-ion cell fitted | It is only undercharged. Firmware refuses above 3.9 V | A partly charged one still looks normal |
 | Cell vents in a sealed tube | Membrane vent in the tail cap | Flow is neither calculated nor tested. The gas is flammable, mainly hydrogen [R] |
 | Brushed motor sparks near vented gas | Cartridge A's motor shares the sealed space with the cell. The motor is locked out on the dock, and stops when the cell is hot | Lower the running limit to 50 °C. A gas barrier has not been studied |
+| Cell slowly emptied in storage | Standby is estimated at 0.2 mA, so a full cell lasts about 3 to 4 months [C]. The protection chip then disconnects | Charge before storing. Recharge a cell found empty only while watching it |
 | Cell rubs on the board | 0.3 mm gap, no exposed pads on the back | Add insulating film at least 0.1 mm thick |
 | Metal object on the dock heats up | Supply current limit | Add a thermal cut-out; do the coin test |
 
@@ -42,12 +43,21 @@ Tags: **[S]** source read by us, **[R]** seen only in search results or a summar
 
 The currents assume about 50 mΩ for the FS8205A pair [J]; check its datasheet. The HY2112 datasheet also says the part is not intended for equipment affecting the human body [S]. That is acceptable for a prototype, but a product needs a different part or the maker's agreement.
 
+#### One cell thermistor is not enough
+
+**This is an open problem in the display version.** The earlier board had two thermistors on the cell: one for the charger and one for the controller. The new circuit keeps only the charger's, because the controller has no pin left. The controller instead reads the temperature inside the joystick sensor, on the board. That is not the cell, and the firmware's charging limit there is 55 °C, while the cell allows 45 °C [S].
+
+So one failed or loose thermistor could leave the cell without a correct temperature check during charging.
+
+*Suggested, before the board is laid out [J]:* add a small I2C temperature sensor that touches the cell, on the bus that the display and joystick already use. It needs no extra pin. Until then, **every charge is watched, with a separate thermometer on the cell.**
+
 **Charger settings** for the CN3058E [C, from the datasheet]:
 
-- 6.09 kΩ sets 200 mA, ±15%. That suits both cells we checked; one limits charging to 250 mA.
-- Thermistor divider, for a 10k B3950 part: 5.76 kΩ from the input to TEMP, 115 kΩ from TEMP to ground. Charging runs from about 3 to 42 °C, and part tolerance should keep the hot limit below 45 °C.
-- An open thermistor suspends charging. A shorted one does not, so **the controller needs its own second thermistor on the cell** and must stop charging with a switch on the charger's input. **Never stop charging by pulling TEMP low: that turns the temperature check off.**
+- The board uses 6.8 kΩ, which sets about 179 mA, or 152 to 206 mA with tolerance. That suits both cells we checked; one limits charging to 250 mA.
+- Thermistor divider, for a 10k B3950 part: 7.15 kΩ and 750 kΩ, with 1 kΩ in series. Charging runs from about 3 to 42 °C, and part tolerance should keep the hot limit below 45 °C.
+- An open thermistor suspends charging. A shorted one should too, because of the 1 kΩ resistor, but that is calculated and not tested. **The controller therefore needs its own temperature reading of the cell** and stops charging with a switch on the charger's input. **Never stop charging by pulling TEMP low: that turns the temperature check off.**
 - Charge timer: 5 hours. A normal charge takes 3 to 4.
+- **The controller now also runs the screen and Bluetooth.** Cell protection, the charger's own full stop and its thermistor work without it, and must stay that way.
 
 ### Water
 
@@ -59,6 +69,9 @@ The currents assume about 50 mΩ for the FS8205A pair [J]; check its datasheet. 
 | O-rings | Scratches from a rough bore or a sharp edge | Chamfer the tube; grease |
 | Warm to cold | A handle closed at 40 °C and cooled to 15 °C pulls about 8 kPa of suction, like 0.8 m more water [C] | The vent equalises it; the cycle test below checks it |
 | Vent membrane | Toothpaste clogs it or lifts its edge | Recess it; rinse; include it in the soak test |
+| Joystick | None through the wall. The nub moves outside the tube, and a sensor reads its magnet through it | Water gets behind the nub, so rinse it. Look for mould and rust |
+| Display | None through the wall. It sits inside the clear tube | Damp or fog under the tube means a leak: stop using it |
+| Longer tube, about 12 mm more | More length to bend or crack when dropped | Repeat the drop test on the final length |
 | Tube cracks | Polycarbonate can crack near drilled holes and with some threadlockers [J] | No threadlocker on the tube; deburr holes; inspect |
 
 At 1 m depth, water pushes on a plug with only about 3.4 N, or 6.2 N with the cooling suction added [C]. The screws hold easily; leakage is the problem, not strength.
@@ -69,7 +82,11 @@ At 1 m depth, water pushes on a plug with only about 3.4 N, or 6.2 N with the co
 |---|---|
 | Head comes off | 20 N pull test on every head type [J]. The neck key and shaft fit are unmeasured, so expect to iterate |
 | Shaft pulls out of the handle | **Add a shoulder or cross-pin.** Friction alone is not enough. Glue alone is not either, unless the joint survives a pull test after soaking and after the jam test |
-| Magnet, screw or spring comes loose | Pot or cap the button magnet. Screws sit below the surface. A swallowed magnet is dangerous |
+| Joystick magnet, 6 x 2 mm, comes loose | **Seal it completely inside the flexible nub with epoxy.** Pull and bend the nub before use, and stop using it if the TPU tears. A swallowed magnet is dangerous, and two are far worse |
+| Screw or spring comes loose | Screws sit below the surface |
+| Joystick pressed by accident, or by another magnet | The motor is off on the dock by hardware, and stops after 3 min at most. A failed sensor stops it too |
+| Display glass breaks | It is inside the tube. If the tube or glass is cracked, do not use the brush |
+| Bluetooth starts or changes something | It must never start the motor or change a safety limit. Pairing needs a joystick press. The radio stays off while the motor runs |
 | Head jams or bites | Firmware stops on a stall within about 0.3 s. The output is limited by the motor's small power |
 | Pinch at the neck | Keep the gap around the shaft covered by the boot |
 | Materials near the mouth | Only commercial heads go in the mouth. Boot: platinum-cure silicone sold for food or skin contact |
@@ -87,6 +104,7 @@ We have not bought or tested to any of these. Read the current text before relyi
 | [ISO 20127:2025](https://cdn.standards.iteh.ai/samples/82097/86215a169a74496ba55187aa03f7ffe0/ISO-20127-2025.pdf) | Powered toothbrushes | Tuft retention, mechanical strength, chemical resistance, bristle ends, electrical safety [S, contents and sample only] |
 | IEC 60529, IPX7 | Immersion | 30 min at 1 m [R]. Still water, so it does not cover wear, soap or heat |
 | [EU 2023/1542](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1542), Article 11 | Batteries in products sold in the EU | From 18 Feb 2027, users must be able to remove portable batteries with common tools, with instructions. There is a narrow exception for washable appliances [S]. Our screw-in design already fits the main rule |
+| [EU 2014/53/EU](https://eur-lex.europa.eu/eli/dir/2014/53/oj), radio equipment | The brush now has Bluetooth, with our own antenna circuit | It [covers radio, electrical safety and interference together](https://vde.com/resource/blob/2257746/305090fb24a3738e51dbe4a523c4be35/red-kundeninformation-en-data.pdf) [R]. We use a bare chip, so there is no tested radio module to rely on |
 | 21 CFR 872.6865 | US class for powered toothbrushes | Treated as a medical device by the FDA [R] |
 
 These matter if anyone sells or gives away finished units. A personal build is a different case, but the hazards are the same.
@@ -114,7 +132,7 @@ Ten hours is 300 two-minute sessions, or five months at two a day. It shows earl
 1. **Quick bubble check.** Block the vent. Close the handle at 20 °C and hold it in 45 °C water for 2 min. No steady bubbles.
 2. **Immersion.** Vent open, 30 min at 1 m. Paper dry.
 3. **Warm to cold.** 15 min in 40 °C water, then straight into 15 °C water for 15 min. Five cycles. Paper dry.
-4. **Pull.** Head: 20 N for 10 s. Shaft, plugs and boot: 50 N for 1 min. Nothing moves or loosens.
+4. **Pull.** Head: 20 N for 10 s. Shaft, plugs and boot: 50 N for 1 min. Joystick nub: 20 N for 10 s [J]. Nothing moves or loosens.
 5. **Drop.** With the dummy weight, 1 m onto hard floor, on each end and on two sides. No cracks, no loose parts.
 6. **Soak.** 24 h in toothpaste slurry, then rinse. No swelling, clouding, or lifted vent edge.
 7. **Repeat steps 2 and 4.** This repeat is the result that counts.
@@ -128,11 +146,14 @@ Use a supply with a resistor load across it, so it can absorb charge current. Li
 | Full cell | Raise the fake cell from 3.2 V | Charging ends by 3.65 V |
 | Protection | Bypass the charger and raise the voltage slowly to 3.8 V | Disconnects between 3.72 and 3.78 V |
 | Low cell | Lower the voltage | Motor stops near 2.8 V; protection opens near 2.1 V |
-| Thermistor hot, cold, open, **shorted** | Swap in fixed resistors | Charging stops in all four |
+| Thermistor hot, cold, open, **shorted** | Swap in fixed resistors | The charger stops in all four **by itself**, with the controller held in reset |
+| Controller's own temperature stop | Warm its sensor slowly, with a thermometer beside it | Charging stops before the cell could pass 45 °C. **The present circuit may not be able to pass this** |
 | Timer | Shorten it in a test build | Charging stops |
 | Receiver overvoltage | Move the dock coil as close as possible with no load | Charger input stays below 6 V |
 | Stall | Hold the shaft | Stops within 0.5 s; protection does not trip; supply does not collapse |
-| Frozen firmware | Halt the main loop in a test build | Motor off by watchdog |
+| Frozen firmware | Halt the main loop in a test build, also with the screen and Bluetooth busy | Motor off by watchdog |
+| Joystick | Unplug or block the sensor while running. Hold a strong magnet near the handle. Set it on the dock and press | Motor stops; no start on the dock |
+| Display fault | Disconnect the display, then short its two data lines | Motor stops, or keeps working normally. Never runs on without control |
 | Coin on the dock | Steel coin, 10 min, watched, on a tile | Coin and dock below 60 °C |
 
 ### Stage 4. Real cell
@@ -158,13 +179,13 @@ Changes marked "brief" are already written into the [design brief](02-design-bri
 | # | Change | For |
 |---|---|---|
 | 1 | Protection suffix BB, or CB. Never HB | Brief, PCB |
-| 2 | Controller reads a second thermistor and can cut the charger's input. 5 h timer | Brief, PCB, firmware |
+| 2 | Controller reads a second thermistor and can cut the charger's input. 5 h timer | Brief, PCB, firmware. **The second thermistor is missing from the display version's circuit** |
 | 3 | Receiver output regulated or clamped below 6.5 V | Brief, PCB |
 | 4 | Resettable fuse, about 1.5 A hold, beside the cell contact | Brief, PCB |
 | 5 | Button-top cell only; mark polarity inside the tube | Brief, CAD |
 | 6 | Vent is required, not optional. The draft CAD already has a 2.5 mm hole and 8 mm patch (now 3 mm and 10 mm); use 3 mm or more if there is room, and confirm gas can get past the cell and coil to reach it | Brief, CAD |
 | 7 | Shaft held by a shoulder or cross-pin, not friction | Brief, CAD |
-| 8 | Insulating film between cell and board; button magnet potted or capped | Brief, CAD |
+| 8 | Insulating film between cell and board; joystick magnet sealed inside its nub | Brief, CAD |
 | 9 | Thermal cut-out in the dock | Brief, dock PCB |
 
 ## Biggest things we do not know
@@ -173,3 +194,5 @@ Changes marked "brief" are already written into the [design brief](02-design-bri
 2. How long the boot lasts at ±25 degrees.
 3. Whether printed crank parts last beyond a few hours.
 4. The real grip of an Oral-B head on our shaft and neck.
+5. How hot the cell is when the board's own sensor says it is safe.
+6. How long the flexible joystick lasts before it tears.
