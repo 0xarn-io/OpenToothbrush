@@ -38,11 +38,17 @@ node build.mjs --out /some/folder --param "tube_id=22 mm" --param "groove_d=19.6
 The board outline and positions shared with the electronics are in
 [interface.md](../interface.md).
 
+## First step: measure the tube
+
+Measure the bore in two directions at both ends. Put the result in `tube_id`, set
+`groove_d` to 2.4 mm less, and rebuild. A bore 0.3 mm larger than modelled halves
+the O-ring squeeze, and one 0.3 mm smaller leaves the plugs no clearance.
+
 ## Cartridge A assembly, Oral-B classic
 
 1. Cut a 3 mm stainless shaft. File the tip to the measured head. Cut the groove
    for a 2.3 mm E-clip and drill the 1 mm cross-pin hole.
-2. Press a 3 x 5 x 4 mm plain bush into each end of the shaft bore. Put a greased
+2. Press a 3 x 4.5 x 3 mm plain bush into each end of the shaft bore. Put a greased
    3 x 1 mm O-ring in front of the front bush.
 3. Push the shaft in from the front until the E-clip meets the face. Fit the
    rocker behind it and drive in the 1 mm steel cross-pin. The clip and the pinned
@@ -52,7 +58,8 @@ The board outline and positions shared with the electronics are in
 5. Fit crank, link and 2 mm steel pins. Slide the motor in from the open side.
    The motor's wires must not reach the linkage.
 6. Pull the cast boot over the shaft and clamp its flange under the neck with
-   three M2 screws.
+   three M2 screws. Drain slots at the neck's foot let you rinse around the boot.
+7. Solder a **10 kohm 1%** resistor between ID and GND in the cartridge's plug.
 
 ## Cartridge B assembly, Sonicare-type
 
@@ -61,12 +68,13 @@ The board outline and positions shared with the electronics are in
 2. Put a 3 x 1.5 mm O-ring and the seal retainer in the cartridge. Slide the motor
    in from behind, then the motor spacer.
 3. Stretch the cast boot over the nose and the shaft.
+4. Solder a **3.3 kohm 1%** resistor between ID and GND in the cartridge's plug.
 
 ## Handle assembly, same for both
 
 1. Push the chassis into the back of the cartridge and pin it with two pieces of
    1.75 mm filament. The tube keeps the pins in.
-2. Fit the cell and board. **Put insulating film between them.** Use a button-top
+2. Tape the two thermistors to the middle of the cell. Fit the cell and board. **Put insulating film between them.** Use a button-top
    14500 cell with its button at the + mark. A guard ring keeps a reversed cell off
    the front contact. A flat-top cell will not make contact either.
 3. Fit the O-rings and slide everything into the tube from the front.
@@ -138,6 +146,7 @@ for a Bambu X1 Carbon, strength profile, generic PETG:
 | Coils: 16 mm receiver, 30 mm transmitter | Limits set by the space |
 | Button magnet: 4 x 2 mm | Depends on the Hall sensor and needs a bench test |
 | **Cell gas release** | An 8 mm adhesive membrane vent sits over a 3 mm hole. Gas reaches it along the board slot and the open cell bay. This equalises pressure. **Whether it can relieve a failing cell fast enough is not calculated or tested**, so never charge unattended |
+| **Motor sparks near the cell** | Cartridge A's brushed motor shares the sealed space with the cell, whose gas is flammable if it fails. There is no barrier. Do not run a handle that is hot, smells or was dropped |
 | Drop and sealing | Not analysed |
 
 The space between the shaft O-ring and the boot is closed, not drained as the

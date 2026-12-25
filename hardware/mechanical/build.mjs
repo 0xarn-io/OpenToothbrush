@@ -156,6 +156,9 @@ function cartridgeA(d) {
     .cyl(K, "cut", "boot_a_flange+0.4 mm", "ob_face-1 mm", "ob_face+boot_a_t-boot_a_nip", 0, y)
     .cyl(K, "cut", "ob_neck_d-2*neck_wall", "ob_face", "z_neck+1 mm", 0, y);
   for (const [x, yy] of neckScrews) d.cyl(K, "cut", "2.3 mm", "ob_face-1 mm", "ob_face+neck_base+1 mm", x, yy).cyl(K, "cut", "4.2 mm", "ob_face+neck_base-1.4 mm", "ob_face+neck_base+1 mm", x, yy);
+  // Drain slots at the foot of the neck, so water does not stay around the boot.
+  d.box(K, "cut", "-1 mm", "1 mm", "-tube_od", "ob_y", "ob_face+neck_base-0.6 mm", "ob_face+neck_base+3 mm")
+    .box(K, "cut", "-ob_neck_d", "ob_neck_d", "ob_y-1 mm", "ob_y+1 mm", "ob_face+neck_base", "ob_face+neck_base+3 mm");
   bootA(d, "Boot A (silicone)");
 
   // Linkage, drawn at crank angle crank_a.

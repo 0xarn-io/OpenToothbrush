@@ -36,7 +36,37 @@ Fixed positions, measured from the front edge along the board:
 | Receiver coil connector, 2-pin | At the rear edge, cable leaving backwards |
 | BAT+ wire pad | Front end |
 | BAT- wire pad | Rear end |
-| Cell thermistor wire pads | Middle |
+| Cell thermistor wire pads | Middle, **two separate pairs**: one for the charger, one for the controller |
+
+## Button
+
+One magnet moving 1.5 mm changes the field only about 1.7 times. No digital Hall
+switch has thresholds tight enough for that, so the sensor is **linear**, powered
+from a controller pin and sampled about 20 times a second. Firmware learns the
+resting level and looks for a rise.
+
+| Item | Value |
+|---|---|
+| Magnet | 4 x 2 mm N35 disc |
+| Field at the sensor, calculated | 6.1 to 7.3 mT at rest, 10.2 to 12.6 mT pressed |
+| Assumes | Sensing plane 0.9 to 1.45 mm above the board, 1.2 T magnet, on its axis |
+
+## Cartridge ID
+
+A 1% resistor in the cartridge, between ID and GND. The board pulls ID up with 10 kohm.
+
+| Cartridge | Resistor |
+|---|---|
+| A, Oral-B classic | 10 kohm |
+| B, Sonicare-type | 3.3 kohm |
+
+The connector must be keyed so it cannot be fitted backwards.
+
+## Safety items that cross both sides
+
+- About 1.5 A hold resettable fuse at the cell contact.
+- Vent path: open cell bay and board slot, coil bore, 3 mm hole, membrane. Keep it
+  open. Glue behind the coil stays under 0.5 mm.
 
 ## Coils
 

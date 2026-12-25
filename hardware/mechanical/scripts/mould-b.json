@@ -324,15 +324,15 @@
    "command": "parameters.add",
    "params": {
     "name": "bush_od",
-    "expression": "5 mm",
-    "comment": "Plain bush, 3 x 5 x 4 mm"
+    "expression": "4.5 mm",
+    "comment": "Plain bush, 3 x 4.5 x 3 mm"
    }
   },
   {
    "command": "parameters.add",
    "params": {
     "name": "bush_l",
-    "expression": "4 mm",
+    "expression": "3 mm",
     "comment": "Plain bush length"
    }
   },
