@@ -13,6 +13,7 @@
 #include "esp_task_wdt.h"
 #include "motor.h"
 #include "readings.h"
+#include "sense.h"
 #include "sensor.h"
 #include "store.h"
 
