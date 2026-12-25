@@ -50,7 +50,7 @@ The [Waveshare 0.91 inch module](https://www.waveshare.com/0.91inch-oled-module.
 
 ## Touch controls
 
-On 2026-12-25 Arnau chose **touch only**: no buttons, no rubber pad and no hole in the wall. The thumb swipes in four directions or taps. **Nothing here is tested, and the board is not drawn yet.** Arnau has not approved the shape either.
+On 2026-12-25 Arnau chose **touch only**: no buttons, no rubber pad and no hole in the wall. The thumb swipes in four directions or taps. **Nothing here is tested.** The board is drawn in [draft PR 11](https://github.com/0xarn-io/OpenToothbrush/pull/11), but it needs a [change](05-bill-of-materials.md#before-ordering-the-boards) before anyone orders it. Arnau has not approved the shape either.
 
 **The chip: Microchip MTCH2120-V/REB,** [C45606479](https://www.lcsc.com/product-detail/C45606479.html), $3.17 for one, 128 at LCSC. A search showed about 3,600 at DigiKey for about $1. The facts below are from its [datasheet](https://datasheet.lcsc.com/datasheet/pdf/ba73ee23bc7d27512874526285c92c58.pdf?productCode=C45606479).
 
@@ -66,26 +66,26 @@ On 2026-12-25 Arnau chose **touch only**: no buttons, no rubber pad and no hole 
 - **Watch the supply.** The chip needs at least 3.0 V, so our 3.3 V must not dip much when the motor starts.
 - **Bridged water can still fool it.** Microchip says a large spill that reaches a grounded part may look like a touch.
 
-**Pads and wall,** our own layout from [Microchip's design guide](https://ww1.microchip.com/downloads/en/Appnotes/Capacitive-Touch-Sensor-Design-Guide-DS00002934-B.pdf):
+**Pads and wall,** as drawn, following [Microchip's design guide](https://ww1.microchip.com/downloads/en/Appnotes/Capacitive-Touch-Sensor-Design-Guide-DS00002934-B.pdf):
 
 - Five pads in a 15 x 19 mm area with 0.5 mm gaps. Up and down are 15 x 5.5 mm. Left and right are 4.5 x 7 mm, and the centre is 5 x 7 mm.
-- A 1 mm shield ring around them with one break. The board is 19 x 24 mm.
-- A flat, rigid board with two copper layers, 0.8 mm thick, glued behind the wall with no air gap. The chip and small parts sit on the back at one end, clear of the centre, left and right pads. Behind the pads there is only a light copper hatch on the shield signal, and no ground.
-- A wall of 1.0 to 1.5 mm. We set 2.0 mm as the limit until a test shows more. Microchip gives no maximum.
+- A 0.7 mm shield ring around them, open at the chip end. The board is 19 x 24.4 mm. **Ground must stay at least 1 mm from every pad.** Next to the lower pad it is only 0.35 mm away now, so that part has to be redrawn.
+- A flat, rigid board with two copper layers, 0.8 mm thick, glued behind the wall with no air gap. The chip and small parts sit on the back at one end. Behind the pads there is only a light copper hatch on the shield signal, and no ground.
+- A wall of 1.0 to 1.5 mm. As drawn it is 1.25 mm in the hollow and 2.0 mm at the edges. We set 2.0 mm as the limit until a test shows more. Microchip gives no maximum.
 - No metallic or carbon-filled paint over the pads.
-- The thumb hollow must drain. A pool of water would sit right over the pads.
+- The thumb hollow has no drain as drawn, so water can stay right over the pads. Test it full of water. If that fails, only the window needs a new print.
 
 **Test before drawing the final board.** Microchip's EV64Z42A test board, about $31 by a search, takes our own pads.
 
 1. Log every pad with the motor off, starting and running, and nobody touching.
-2. Repeat with a dry thumb, a wet thumb, a hollow full of water, running water and toothpaste foam, through Tough 1500 pieces 1.0, 1.5 and 2.0 mm thick.
+2. Repeat with a dry thumb, a wet thumb, a hollow full of water, running water and toothpaste foam, through clear resin pieces 1.0, 1.5 and 2.0 mm thick.
 3. It passes with no false touches, and if it works again within a few seconds after the water stops.
 
-**If it fails,** the version with five push buttons under a rubber pad is kept in [draft PR 11](https://github.com/0xarn-io/OpenToothbrush/pull/11).
+**If it fails,** the version with five push buttons under a rubber pad is kept in [an earlier commit](https://github.com/0xarn-io/OpenToothbrush/commit/a4c73e2).
 
 ## Soft grip
 
-On 2026-12-25 Arnau chose **printed TPU now, and perhaps cast silicone later.** This replaces the plan for Flexible 80A. The sleeve is 11.8 ml, about 14 g.
+On 2026-12-25 Arnau chose **printed TPU now, and perhaps cast silicone later.** This replaces the plan for Flexible 80A. The sleeve is 12.3 ml, about 15 g.
 
 - **Skin.** Pick a filament whose maker shows skin-contact tests. [Siraya Tech](https://siraya.tech/blogs/news/siraya-tech-flex-tpu-filaments-achieve-iso-biocompatibility-certification) links ISO 10993 reports for its Flex TPU 85A. [Ultrafuse](https://forward-am.com/gain-knowledge/blog/biocompatibility-for-ultrafuse-filaments/) states tests for its TPU 85A and 95A, and says the finished part must be tested again. Colours can change the result, so ask about the exact one.
 - **Not PolyFlex TPU90 on its word alone.** Polymaker's [skin page](https://wiki.polymaker.com/polymaker-products/more-about-our-products/safety-in-3d-printing/skin-contact-safety) links "ISO 10993 results", but the file we opened is a food-contact test, and it fails the overall migration limit in acid.

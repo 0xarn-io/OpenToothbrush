@@ -163,6 +163,8 @@ Write down the date, handle number, print settings and result for each. A failed
 | Test | Method | Pass |
 |---|---|---|
 | Housing leak | The empty housing, closed with its real plugs, indicator paper inside, 30 min at 1 m. Repeat for every printed body | Paper dry |
+| Window joint leak | First the printed test cup with its window, filled with water and left on paper for a day. Then the real body with its glued window, held under water with the window down, 30 min at 1 m. Look along the whole joint. Repeat the body test after the drop test | Paper dry; no water in the joint |
+| Coil wire hole leak | The body with the coil's two wires through the hole behind the cell, and the hole, groove and pocket filled with epoxy. Indicator paper inside at the hole, 30 min at 1 m. Then pull each wire gently and repeat | Paper dry; the epoxy has not come loose |
 | Plug leak | Plug in a short printed piece of the housing, indicator paper inside, 30 min at 1 m | Paper dry |
 | Boot leak | Same, with the shaft fitted | Paper dry |
 | Crank life | Run the drive on a bench supply for 10 h with a head on, brush lightly loaded | Under 10% change in speed or current; no metal dust; no new rattle |
