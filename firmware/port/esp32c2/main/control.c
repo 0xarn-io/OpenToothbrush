@@ -70,15 +70,13 @@ static wake_t reset_reason(void)
 
 static void pins_init(void)
 {
-    ESP_ERROR_CHECK(gpio_hold_dis(PIN_SCREEN_RST)); /* held through deep sleep */
     gpio_set_level(PIN_CHG_OFF, 0);
-    gpio_set_level(PIN_SCREEN_RST, 0); /* display.c ends the reset */
-    gpio_config_t out = { .pin_bit_mask = BIT64(PIN_CHG_OFF) | BIT64(PIN_SCREEN_RST), .mode = GPIO_MODE_OUTPUT };
+    gpio_config_t out = { .pin_bit_mask = BIT64(PIN_CHG_OFF), .mode = GPIO_MODE_OUTPUT };
     ESP_ERROR_CHECK(gpio_config(&out));
     gpio_config_t in = { .pin_bit_mask = BIT64(PIN_DOCK_N) | BIT64(PIN_JOY_N), .mode = GPIO_MODE_INPUT };
     ESP_ERROR_CHECK(gpio_config(&in));
     /* Without this, pins let go in light sleep, and the charger would switch on. */
-    static const gpio_num_t keep[] = { PIN_SCREEN_RST, PIN_DOCK_N, PIN_JOY_N, PIN_IN1, PIN_IN2,
+    static const gpio_num_t keep[] = { PIN_DOCK_N, PIN_JOY_N, PIN_IN1, PIN_IN2,
                                        PIN_AWAKE, PIN_CHG_OFF };
     for (unsigned i = 0; i < sizeof keep / sizeof keep[0]; i++)
         ESP_ERROR_CHECK(gpio_sleep_sel_dis(keep[i]));
@@ -88,7 +86,6 @@ static void pins_init(void)
  * keep the bridge off, and the charger has no input away from the dock. */
 static void deep_sleep(void)
 {
-    ESP_ERROR_CHECK(gpio_hold_en(PIN_SCREEN_RST)); /* keep it asleep, not in reset */
     ESP_ERROR_CHECK(esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_ALL));
     ESP_ERROR_CHECK(esp_sleep_enable_gpio_wakeup_on_hp_periph_powerdown(
         BIT64(PIN_DOCK_N) | BIT64(PIN_JOY_N), ESP_GPIO_WAKEUP_GPIO_LOW));
@@ -254,7 +251,6 @@ static void control(void *arg)
     calibration_t c;
     store_load_calibration(&c);
     coach_init(&coach, &c);
-    light_init();
     radio_init();
     analog_init();
     i2c_master_bus_handle_t bus = sensor_init(esp_reset_reason() == ESP_RST_DEEPSLEEP, &press);
@@ -278,6 +274,7 @@ static void control(void *arg)
 void app_main(void)
 {
     motor_pins_safe();
+    light_init(); /* first, because the chip's start-up text may have lit it */
     pins_init();
     BaseType_t made = xTaskCreate(control, "control", 4096, NULL, configMAX_PRIORITIES - 2, NULL);
     assert(made == pdPASS);

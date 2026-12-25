@@ -1,4 +1,4 @@
-/* The light ring's WS2812B-2020-V6 LEDs (NeoPixels) in a chain, all alike. They share the pin that is used for flashing the chip. */
+/* The light bar's WS2812B-2020-V6 LEDs (NeoPixels) in a chain, all alike. They share the pin that is used for flashing the chip. */
 #ifndef LIGHT_H
 #define LIGHT_H
 #include "coach.h"

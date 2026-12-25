@@ -61,7 +61,6 @@ void light_init(void)
     ESP_ERROR_CHECK(spi_bus_initialize(SPI2_HOST, &b, SPI_DMA_CH_AUTO));
     ESP_ERROR_CHECK(spi_bus_add_device(SPI2_HOST, &d, &dev));
     ESP_ERROR_CHECK(gpio_sleep_sel_dis(PIN_LIGHT));
-    /* The chip's start-up text may have lit it. */
     send((light_t){ 0 });
 }
 
