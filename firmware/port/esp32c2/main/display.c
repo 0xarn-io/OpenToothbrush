@@ -16,26 +16,18 @@
 #define COMMAND  0x00
 #define DATA     0x40
 
-#ifdef SCREEN_SSD1306
-/* Bench module, 0.91 inch. From the datasheet of its panel, UG-2832HSWEG02. */
+/* The brush's panel is an ER-OLED0.91-7, the same as Univision's UG-2832HSWEG02, whose datasheet
+ * gives these. In order: 7.5 V from the charge pump, rows in sequence, brightness (MEASURE),
+ * precharge, and the level of rows that are off. */
 #define ROWS_DOWN 0xC8
 #define ROWS_UP   0xC0
 #define DRIVER    0x8D, 0x14, 0xDA, 0x02, 0x81, 0x8F, 0xD9, 0xF1, 0xDB, 0x40
-#else
-/* The brush's panel, ER-OLED0.87-1, SSD1316. Its datasheet has no start-up commands. These follow
- * the SSD1316's datasheet and u8g2's setup for a similar panel. In order: 7.5 V from the charge
- * pump (this panel allows no more), current set by the resistor on the board, segments wired
- * from both sides, brightness (MEASURE), precharge, and the level of rows that are off. */
-#define ROWS_DOWN 0xC0
-#define ROWS_UP   0xC8
-#define DRIVER    0x8D, 0x15, 0xAD, 0x02, 0xDA, 0x12, 0x81, 0x7F, 0xD9, 0x22, 0xDB, 0x20
-#endif
 static const uint8_t setup[] = {
     COMMAND, 0xAE, 0xD5, 0x80, 0xA8, SCREEN_W - 1, 0xD3, 0x00, 0x40, 0x20, 0x00, 0xA4, 0xA6,
     SCREEN_TURNED ? 0xA0 : 0xA1, SCREEN_TURNED ? ROWS_UP : ROWS_DOWN, DRIVER,
 };
 static const uint8_t turn_on[] = { COMMAND, 0xAF };
-/* Also stops the charge pump, which is fed straight from the cell. So does a reset. */
+/* Also stops the charge pump, which would drain the cell. So does a reset. */
 static const uint8_t turn_off[] = { COMMAND, 0xAE, 0x8D, 0x10 };
 
 static i2c_master_dev_handle_t dev;
@@ -66,6 +58,14 @@ static bool start(void)
     return send(setup, sizeof setup);
 }
 
+/* A bench module has no reset pin, so try more than once. */
+static void go_dark(void)
+{
+    for (int i = 0; i < 3; i++)
+        if (send(turn_off, sizeof turn_off)) return;
+    reset_low();
+}
+
 static void draw(void *arg)
 {
     (void)arg;
@@ -79,7 +79,7 @@ static void draw(void *arg)
         portEXIT_CRITICAL(&lock);
 
         if (!v.on) {
-            if (running && !send(turn_off, sizeof turn_off)) reset_low(); /* also dark */
+            if (running) go_dark();
             running = false;
             xSemaphoreGive(went_off);
             continue;

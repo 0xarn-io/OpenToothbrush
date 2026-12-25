@@ -10,7 +10,7 @@ joystick are tested on a PC. The chip layer compiles on GitHub. **Nothing has ru
 ![What the display shows](screens.png)
 
 These pictures come from the tests (`tests <folder>` writes them), not from a real display. The screen stands upright: 32 dots wide and 128 tall,
-about 5 x 21 mm. Only six small letters fit side by side, so every word on it has at most six and the times are large digits.
+about 5.6 x 22 mm. Only six small letters fit side by side, so every word on it has at most six and the times are large digits.
 
 ## Joystick
 
@@ -63,20 +63,20 @@ Bluetooth can't start the motor. Pairing has to be opened with the joystick.
 Build it with ESP-IDF 6.1.1: `idf.py build` in `port/esp32c2`. GitHub also builds it for every pull request.
 Bluetooth uses the NimBLE library that comes with it.
 
-**Display:** ER-OLED0.87-1, 0.87 inch, 128 x 32, SSD1316. Its datasheet gives no start-up commands, so these follow the controller's
-datasheet and the u8g2 library's setup for a similar panel. The panel's own supply is limited to 7.5 V and is switched off whenever the display is.
+**Display:** ER-OLED0.91-7, 0.91 inch, 128 x 32, SSD1306. It's a bare panel that is soldered to the board. The panel's own supply is limited to 7.5 V and is
+switched off whenever the display is.
 To turn the picture by 180 degrees, change `SCREEN_TURNED` in `board.h`.
 The brush works the same if the display is missing or fails.
 
 **First bench test:** a development board with an ESP32-C2, a 0.91 inch SSD1306 module and a TMAG5273A1 breakout, wired to the pins in
 `port/esp32c2/main/board.h`. Many C2 boards have a 26 MHz crystal. For those, set `CONFIG_XTAL_FREQ_26=y` instead of 40.
 For serial output, build with `idf.py -DBENCH_LOG=1 build`. The light shares that pin and stays dark then.
-For the SSD1306 module, build with `idf.py -DBENCH_SCREEN=1 build`. It has the same dots, so the picture is the same, but larger.
+The Waveshare 0.91 inch module should work with the same firmware. It has no reset pin, so if it ever hangs, switch its supply off and on.
 If the joystick sensor sits differently on the breakout, change `JOY_TO_HEAD` and `JOY_TO_RIGHT` in `plus/joystick.h`.
 
 ## The light: are you brushing well?
 
-One small RGB light (a NeoPixel) shows how hard you press. The screen says the same in words.
+A light ring around the handle, lit by two small RGB LEDs (NeoPixels), shows how hard you press. The screen says the same in words.
 
 | Light | Screen | Meaning |
 |---|---|---|
@@ -104,8 +104,8 @@ Pushing down, or leaving the page, gives up and keeps the old calibration. So do
 At each start the zero is corrected by up to 30 g if the brush runs in the air for the first two seconds or so. A larger difference is ignored, because
 then you are probably pressing already.
 
-**Parts:** a WS2812B-2020-**V6** and a NAU7802 amplifier. Older WS2812B types don't work well from 3.3 V and use too much current when dark.
-The light shares the pin that is used for flashing (TXD), so it flickers while flashing and can flash briefly at a restart.
+**Parts:** two WS2812B-2020-**V6** in a chain and a NAU7802 amplifier. Older WS2812B types don't work well from 3.3 V and use too much current when dark.
+The LEDs share the pin that is used for flashing (TXD), so they flicker while flashing and can flash briefly at a restart.
 
 ## Bluetooth
 
@@ -147,7 +147,7 @@ A paired phone can **read** the last session, the battery and problems. It can't
 6. The cell voltage at the end of a charge, which decides when the screen says "full".
 7. Speed at each level.
 8. How long the radio takes to switch off when the motor starts, and whether the supply holds up meanwhile.
-9. The light at 3.3 V, the lowest its datasheet allows, and how bright it should be through the case.
+9. The light at 3.3 V, the lowest its datasheet allows, how bright it should be through the case, and whether two LEDs light the ring evenly.
 10. The strain gauge: counts for 200 g, noise with the motor running, drift with temperature, and whether 3.0 V for the bridge is stable from a 3.3 V supply.
     At that voltage the amplifier's inputs must sit in the middle, at 1.5 V, with no room to spare.
 11. Motor current in the air and on teeth, at every speed. One calibration has to fit them all, or it needs one for each speed.

@@ -13,10 +13,6 @@ target_compile_options(${COMPONENT_LIB} PRIVATE -Wall -Wextra -Werror)
 # The charger's own thermistor on the cell comes first. This is a second check with the joystick
 # sensor, which is on the board and usually warmer than the cell while charging. MEASURE.
 target_compile_definitions(${COMPONENT_LIB} PRIVATE CFG_CHG_T_MIN=5 CFG_CHG_T_MAX=45)
-# For a 0.91 inch SSD1306 module on the bench: idf.py -DBENCH_SCREEN=1 build
-if(BENCH_SCREEN)
-  target_compile_definitions(${COMPONENT_LIB} PRIVATE SCREEN_SSD1306)
-endif()
 # To read the serial output. The light shares its pin and stays dark: idf.py -DBENCH_LOG=1 build
 if(BENCH_LOG)
   target_compile_definitions(${COMPONENT_LIB} PRIVATE BENCH_LOG)

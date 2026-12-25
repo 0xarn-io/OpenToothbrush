@@ -23,7 +23,7 @@ void light_wake(void) {}
 #define REPEAT_MS 200u         /* a disturbed message is soon corrected */
 
 static spi_device_handle_t dev;
-static DMA_ATTR uint8_t bytes[1 + 12 + LATCH];
+static DMA_ATTR uint8_t bytes[1 + 12 * LIGHTS + LATCH];
 static spi_transaction_t message;
 static bool sending;
 static light_t shown;
@@ -45,7 +45,8 @@ static bool finish(TickType_t wait)
 
 static void send(light_t l)
 {
-    put(put(put(bytes + 1, l.g), l.r), l.b);
+    uint8_t *p = bytes + 1;
+    for (int i = 0; i < LIGHTS; i++) p = put(put(put(p, l.g), l.r), l.b);
     message = (spi_transaction_t){ .length = sizeof bytes * 8, .tx_buffer = bytes };
     sending = spi_device_queue_trans(dev, &message, 0) == ESP_OK;
     shown = l;
