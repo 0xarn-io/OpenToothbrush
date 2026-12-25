@@ -15,14 +15,16 @@
  * is too low, so every limit here must be well below that.
  * All voltages, currents and times are MEASURE values: no motor has been tested. */
 static const cartridge_t table[] = {
-    { /* A: FF-180SH motor with a crank, one motor turn per oscillation. 70 Hz at
-         the head is 4200 rpm. The seller gives 6300 rpm at 3 V with no load, so
-         2100 mV sets the speed and the current term makes up for winding
-         resistance: about 1.5 ohm by the brief's 2 A stall estimate, plus 0.4
-         for driver and shunt. Compensating all of it would be unstable, so 1.4
-         is used. */
-      .id_code = 2048, .mode = DRIVE_DC, .motor_mv = 2100,
-      .r_comp_mohm = 1400, .boost_max_mv = 800,
+    { /* A: FF-180SH-2290 motor with a crank, one motor turn per oscillation. 70 Hz
+         at the head is 4200 rpm. The seller gives 6223 rpm and 80 mA at 3 V with no
+         load, and 1.8 A stalled, so the winding is about 1.7 ohm. The driver, shunt
+         and wires add about 0.4.
+         r_comp must stay below the real resistance, or the motor speeds up under
+         load. The lowest we expect is 1.65: a cold motor at the low end of its
+         tolerance. In simulation these values give 71 Hz with no brush, 67 in
+         normal use and 53 pressed hard, with a full cell. */
+      .id_code = 2048, .mode = DRIVE_DC, .motor_mv = 2060,
+      .r_comp_mohm = 1600, .boost_max_mv = 1100,
       .i_hard_ma = 1200, .i_stall_ma = 900, .stall_ms = 300, .i_min_ma = 40,
       .i_press_ma = 0 },
     { /* B: sonic motor, reversed at the head's frequency. */

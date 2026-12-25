@@ -109,7 +109,7 @@ Raise the supply limit to 1 A. Connect 10 Ω 5 W across the motor pins. Put the 
 |---:|---|---|
 | 5.1 | Press | Green. Drive rises over 0.6 s. TP8 stays high and TP9 switches at 20 kHz |
 | 5.2 | `motor_ma` | ≈ 320, within 10% of the voltage across the resistor **during the driven part**, divided by its value |
-| 5.3 | `duty` | ≈ 0.78 |
+| 5.3 | `duty` | ≈ 0.80 |
 | 5.4 | Let it finish | Short pauses at 30, 60 and 90 s. Off at 120 s |
 | 5.5 | Press, then press again | Second press stops it |
 | 5.6 | Change the ID to 3.3k and press | Direction reverses at 260 Hz. Put 10k back |

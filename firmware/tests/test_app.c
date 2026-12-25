@@ -45,9 +45,9 @@ static void soft_start(void)
     CHECK(last > 740 && last < 810); /* about 2500 mV from a 3.3 V cell under load */
 }
 
-/* Steady speed of cartridge A's motor from the brief's figures: 2100 rpm per
- * volt left after 1.88 ohm of winding, driver and shunt. */
-static double head_hz(double cell_mv, double load_ma)
+/* Steady speed of cartridge A's motor from the seller's figures: 2171 rpm per
+ * volt left after the winding, driver and shunt, 2.07 ohm together. */
+static double head_hz_r(double cell_mv, double load_ma, double ohm)
 {
     sim_init(&s, WAKE_BUTTON);
     s.cell_mv = cell_mv;
@@ -59,15 +59,18 @@ static double head_hz(double cell_mv, double load_ma)
         ma = s.app.i_avg / 16.0;
     }
     CHECK_EQ(s.app.state, ST_RUN);
-    return (s.out.drive.duty_pm / 1000.0 * s.app.batt_mv - ma * 1.88) * 2.1 / 60.0;
+    return (s.out.drive.duty_pm / 1000.0 * s.app.batt_mv - ma * ohm) * 2.171 / 60.0;
 }
+static double head_hz(double cell_mv, double load_ma) { return head_hz_r(cell_mv, load_ma, 2.07); }
 
 static void head_speed_holds(void)
 {
     double ref = head_hz(3300, 200);
     CHECK(ref > 67 && ref < 73);
     CHECK(head_hz(3050, 200) > ref - 1.5 && head_hz(3550, 200) < ref + 1.5);
-    CHECK(head_hz(3300, 350) > 65);
+    CHECK(head_hz(3300, 400) > 66);
+    /* A motor with the least resistance we expect must not speed up under load. */
+    CHECK(head_hz_r(3300, 600, 1.65) <= head_hz_r(3300, 200, 1.65) + 0.2);
     CHECK(head_hz(3300, 500) > 63); /* the bottom of the target range */
 }
 
@@ -77,7 +80,7 @@ static void boost_is_limited(void)
     CHECK(sim_start(&s));
     s.motor_ma = 1100; /* just under the stall limit at this duty */
     sim_run(&s, 250);
-    CHECK((uint32_t)s.out.drive.duty_pm * s.app.batt_mv / 1000u <= 2905);
+    CHECK((uint32_t)s.out.drive.duty_pm * s.app.batt_mv / 1000u <= 3165);
 }
 
 static void press_stops(void)
@@ -188,13 +191,13 @@ static void expect_stop(fault_t f, uint32_t ms)
     CHECK_EQ(s.motor_ms, m);
 }
 
-/* A jammed motor of 0.8 to 2 ohm, with the driver limiting the current across its
+/* A jammed motor of 0.8 to 2.4 ohm, driver included, with the driver limiting the current across its
  * whole tolerance. Jammed while running, and before the start. */
 static void stops_when_driver_limits(void)
 {
-    for (int cell = 3100; cell <= 3400; cell += 100)
+    for (int cell = 3000; cell <= 3400; cell += 100)
         for (int limit = 2000; limit <= 3000; limit += 200)
-            for (int ohm = 800; ohm <= 2000; ohm += 100) {
+            for (int ohm = 800; ohm <= 2400; ohm += 100) {
                 sim_init(&s, WAKE_BUTTON);
                 s.cell_mv = cell; s.limit_ma = limit;
                 CHECK(sim_start(&s));
