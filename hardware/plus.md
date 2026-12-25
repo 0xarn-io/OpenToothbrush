@@ -44,6 +44,7 @@ A ready-made [Waveshare 0.91 inch module](https://www.waveshare.com/wiki/0.91inc
 upright when the head points up.
 
 - Take off its plug. It lies on the board over the motor, on thin tape. Four wires, about 60 mm long, join it to the pads of J9, so that it can go in through the window's opening.
+- **Parts on its back may be only about 1.1 mm high**, because the main chip lies below. Check a real module before ordering boards.
 - **Its thickness is a guess:** 4.8 mm, one setting (`oled_t`). The maker's drawing does not give it. Measure yours before printing the body. The
   space behind the module's rear end is not final until then.
 - Board parts below it must stay under 0.9 mm high.

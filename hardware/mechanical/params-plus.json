@@ -180,7 +180,7 @@
     "Window pocket, rear end: the window also covers the touch area"
   ],
   "z_ok": [
-    "-70.3 mm",
+    "-69.55 mm",
     "Middle of the touch area"
   ],
   "in_c_top": [
@@ -260,7 +260,7 @@
     "Touch board, thickness"
   ],
   "touch_up": [
-    "11.5 mm",
+    "10.75 mm",
     "Touch board: from the middle of its pads to its edge at the head end"
   ]
 }

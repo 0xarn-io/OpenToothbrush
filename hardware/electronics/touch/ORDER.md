@@ -30,17 +30,18 @@ Upload [`fab/bom.csv`](fab/bom.csv) and [`fab/cpl.csv`](fab/cpl.csv): 9 parts of
 
 ## Soldered by hand afterwards
 
-Six wires to J11 on the [main board](../handle-plus/ORDER.md): 3V3, GND, RST, SCL and SDA from top to bottom at the right edge, seen from the parts side with
-the head end up. INT is alone at the lower left. **The main board has them in another order, so go by the names.**
+Six wires to J11 on the [main board](../handle-plus/ORDER.md). The names are printed on the parts side, one list at each edge, in the same order as the pads
+below it. With the head end up: SDA, INT, RST at the left edge and SCL, 3V3, GND at the right edge. **The main board has them in another order, so go by the names.**
 
 ## For the reviewer
 
 The layout was made by a script, not by a person.
 
-- **Shield:** a 0.7 mm ring around the pads and a mesh behind them, both on the chip's shield output. The ring has a wide opening at the chip end, where the parts are.
-- One pad line passes behind other pads, so touching one pad may show a little on another.
-- A small patch of the mesh, behind the lower pad and next to the chip, is missing.
-- The chip overlaps the lower pad's area by about 0.4 mm.
+- **Shield:** a 0.7 mm ring around the pads, copper between the lower pad and the parts, and a mesh behind all pads. All of it is on the chip's shield output. The ring has one
+  0.6 mm break, at the chip end.
+- Ground, 3.3 V, the I2C lines, INT and RST stay at least 1 mm from every pad, on both sides.
+- **Four pad lines pass behind other pads.** Up, left, right and middle pass behind the lower pad. Up also passes behind the left pad, and left behind the middle pad. Touching one pad may
+  show a little on another.
 - The pull-ups for SCL, SDA, INT and RST are on the main board.
 
 ## For the firmware

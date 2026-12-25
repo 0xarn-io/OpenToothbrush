@@ -10,8 +10,8 @@ Nothing here has been checked on physical parts.
 | [Handle with a display](plus.md) | Value |
 |---|---|
 | Main board | 17 x 105.5 mm, 1.0 mm thick, 2 layers, Z = -22 to -127.5, parts at Y = +7.25 and up |
-| Touch board | 19 x 24.4 mm, 0.8 mm thick, 2 layers, Z = -58.8 to -83.2, touch side at Y = +13.35. Middle of the pads at Z = -70.3 |
-| Touch pads | Up and down 15 x 5.5 mm, middle row 4.5, 5 and 4.5 mm wide and 7 mm high, gaps 0.5 mm |
+| Touch board | 19 x 24.4 mm, 0.8 mm thick, 2 layers, Z = -58.8 to -83.2, touch side at Y = +13.35. Middle of the pads at Z = -69.55 |
+| Touch pads | Up and down 15 x 4.75 mm, 6.375 mm above and below the middle. Middle row 7 mm high: left and right 4.5 mm wide, 5.25 mm to each side, middle pad 5 mm wide. Gaps 0.5 mm |
 | Wires between the boards | J11 on the main board to J1 on the touch board, same names: INT, RST, SDA, SCL, GND, 3V3 |
 | Display module | 36 x 12.5 mm, Z = -28 to -64. Its thickness, 4.8 mm, is a guess |
 | Charging coil | Round, 22 mm, in the back of the body at Z = -98 |

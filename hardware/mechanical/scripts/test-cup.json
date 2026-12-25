@@ -1748,7 +1748,7 @@
    "command": "parameters.add",
    "params": {
     "name": "z_ok",
-    "expression": "-70.3 mm",
+    "expression": "-69.55 mm",
     "comment": "Middle of the touch area"
    }
   },
@@ -1908,7 +1908,7 @@
    "command": "parameters.add",
    "params": {
     "name": "touch_up",
-    "expression": "11.5 mm",
+    "expression": "10.75 mm",
     "comment": "Touch board: from the middle of its pads to its edge at the head end"
    }
   },
@@ -2202,14 +2202,14 @@
     "base": [
      "-1 mm",
      "flat_y-win_t+0.4 mm",
-     "z_ok+(1)*6.1 mm"
+     "z_ok+(1)*6.4 mm"
     ],
     "axis": [
      0,
      1,
      0
     ],
-    "height": "win_t-0.5 mm-(0.5 mm-0.22 mm)",
+    "height": "win_t-0.5 mm-(0.46 mm-0.22 mm)",
     "operation": "join",
     "targets": [
      "Test window 0.1"
@@ -2224,14 +2224,14 @@
     "base": [
      "1 mm",
      "flat_y-win_t+0.4 mm",
-     "z_ok+(1)*6.1 mm"
+     "z_ok+(1)*6.4 mm"
     ],
     "axis": [
      0,
      1,
      0
     ],
-    "height": "win_t-0.5 mm-(0.5 mm-0.22 mm)",
+    "height": "win_t-0.5 mm-(0.46 mm-0.22 mm)",
     "operation": "join",
     "targets": [
      "Test window 0.1"
@@ -2245,11 +2245,11 @@
     "corner": [
      "-1 mm",
      "flat_y-win_t+0.4 mm",
-     "z_ok+(1)*6.1 mm-0.35 mm"
+     "z_ok+(1)*6.4 mm-0.35 mm"
     ],
     "length": "(1 mm)-(-1 mm)",
-    "width": "(flat_y-0.1 mm-(0.5 mm-0.22 mm))-(flat_y-win_t+0.4 mm)",
-    "height": "(z_ok+(1)*6.1 mm+0.35 mm)-(z_ok+(1)*6.1 mm-0.35 mm)",
+    "width": "(flat_y-0.1 mm-(0.46 mm-0.22 mm))-(flat_y-win_t+0.4 mm)",
+    "height": "(z_ok+(1)*6.4 mm+0.35 mm)-(z_ok+(1)*6.4 mm-0.35 mm)",
     "operation": "join",
     "targets": [
      "Test window 0.1"
@@ -2264,14 +2264,14 @@
     "base": [
      "-1 mm",
      "flat_y-win_t+0.4 mm",
-     "z_ok+(-1)*6.1 mm"
+     "z_ok+(-1)*6.4 mm"
     ],
     "axis": [
      0,
      1,
      0
     ],
-    "height": "win_t-0.5 mm-(0.5 mm-0.22 mm)",
+    "height": "win_t-0.5 mm-(0.46 mm-0.22 mm)",
     "operation": "join",
     "targets": [
      "Test window 0.1"
@@ -2286,14 +2286,14 @@
     "base": [
      "1 mm",
      "flat_y-win_t+0.4 mm",
-     "z_ok+(-1)*6.1 mm"
+     "z_ok+(-1)*6.4 mm"
     ],
     "axis": [
      0,
      1,
      0
     ],
-    "height": "win_t-0.5 mm-(0.5 mm-0.22 mm)",
+    "height": "win_t-0.5 mm-(0.46 mm-0.22 mm)",
     "operation": "join",
     "targets": [
      "Test window 0.1"
@@ -2307,11 +2307,11 @@
     "corner": [
      "-1 mm",
      "flat_y-win_t+0.4 mm",
-     "z_ok+(-1)*6.1 mm-0.35 mm"
+     "z_ok+(-1)*6.4 mm-0.35 mm"
     ],
     "length": "(1 mm)-(-1 mm)",
-    "width": "(flat_y-0.1 mm-(0.5 mm-0.22 mm))-(flat_y-win_t+0.4 mm)",
-    "height": "(z_ok+(-1)*6.1 mm+0.35 mm)-(z_ok+(-1)*6.1 mm-0.35 mm)",
+    "width": "(flat_y-0.1 mm-(0.46 mm-0.22 mm))-(flat_y-win_t+0.4 mm)",
+    "height": "(z_ok+(-1)*6.4 mm+0.35 mm)-(z_ok+(-1)*6.4 mm-0.35 mm)",
     "operation": "join",
     "targets": [
      "Test window 0.1"
@@ -2558,14 +2558,14 @@
     "base": [
      "-1 mm",
      "flat_y-win_t+0.4 mm",
-     "z_ok+(1)*6.1 mm"
+     "z_ok+(1)*6.4 mm"
     ],
     "axis": [
      0,
      1,
      0
     ],
-    "height": "win_t-0.5 mm-(0.5 mm-0.22 mm)",
+    "height": "win_t-0.5 mm-(0.46 mm-0.22 mm)",
     "operation": "join",
     "targets": [
      "Test window 0.2"
@@ -2580,14 +2580,14 @@
     "base": [
      "1 mm",
      "flat_y-win_t+0.4 mm",
-     "z_ok+(1)*6.1 mm"
+     "z_ok+(1)*6.4 mm"
     ],
     "axis": [
      0,
      1,
      0
     ],
-    "height": "win_t-0.5 mm-(0.5 mm-0.22 mm)",
+    "height": "win_t-0.5 mm-(0.46 mm-0.22 mm)",
     "operation": "join",
     "targets": [
      "Test window 0.2"
@@ -2601,11 +2601,11 @@
     "corner": [
      "-1 mm",
      "flat_y-win_t+0.4 mm",
-     "z_ok+(1)*6.1 mm-0.35 mm"
+     "z_ok+(1)*6.4 mm-0.35 mm"
     ],
     "length": "(1 mm)-(-1 mm)",
-    "width": "(flat_y-0.1 mm-(0.5 mm-0.22 mm))-(flat_y-win_t+0.4 mm)",
-    "height": "(z_ok+(1)*6.1 mm+0.35 mm)-(z_ok+(1)*6.1 mm-0.35 mm)",
+    "width": "(flat_y-0.1 mm-(0.46 mm-0.22 mm))-(flat_y-win_t+0.4 mm)",
+    "height": "(z_ok+(1)*6.4 mm+0.35 mm)-(z_ok+(1)*6.4 mm-0.35 mm)",
     "operation": "join",
     "targets": [
      "Test window 0.2"
@@ -2620,14 +2620,14 @@
     "base": [
      "-1 mm",
      "flat_y-win_t+0.4 mm",
-     "z_ok+(-1)*6.1 mm"
+     "z_ok+(-1)*6.4 mm"
     ],
     "axis": [
      0,
      1,
      0
     ],
-    "height": "win_t-0.5 mm-(0.5 mm-0.22 mm)",
+    "height": "win_t-0.5 mm-(0.46 mm-0.22 mm)",
     "operation": "join",
     "targets": [
      "Test window 0.2"
@@ -2642,14 +2642,14 @@
     "base": [
      "1 mm",
      "flat_y-win_t+0.4 mm",
-     "z_ok+(-1)*6.1 mm"
+     "z_ok+(-1)*6.4 mm"
     ],
     "axis": [
      0,
      1,
      0
     ],
-    "height": "win_t-0.5 mm-(0.5 mm-0.22 mm)",
+    "height": "win_t-0.5 mm-(0.46 mm-0.22 mm)",
     "operation": "join",
     "targets": [
      "Test window 0.2"
@@ -2663,11 +2663,11 @@
     "corner": [
      "-1 mm",
      "flat_y-win_t+0.4 mm",
-     "z_ok+(-1)*6.1 mm-0.35 mm"
+     "z_ok+(-1)*6.4 mm-0.35 mm"
     ],
     "length": "(1 mm)-(-1 mm)",
-    "width": "(flat_y-0.1 mm-(0.5 mm-0.22 mm))-(flat_y-win_t+0.4 mm)",
-    "height": "(z_ok+(-1)*6.1 mm+0.35 mm)-(z_ok+(-1)*6.1 mm-0.35 mm)",
+    "width": "(flat_y-0.1 mm-(0.46 mm-0.22 mm))-(flat_y-win_t+0.4 mm)",
+    "height": "(z_ok+(-1)*6.4 mm+0.35 mm)-(z_ok+(-1)*6.4 mm-0.35 mm)",
     "operation": "join",
     "targets": [
      "Test window 0.2"

@@ -54,6 +54,7 @@ One path from an empty table to a sealed, tested handle for Oral-B classic heads
 |---|---|
 | Motor body width, thickness, length | `motor_a_w`, `motor_a_t`, `motor_a_len` |
 | Display thickness, and thermistor bead | `oled_t` and `ntc_t` in `params-plus.json`. **The display has only 0.2 to 0.3 mm to spare** |
+| Parts on the back of the display module, height | **At most about 1.1 mm**, because the main chip lies below. Check this on a real module before ordering boards |
 | Motor's raised ring around the shaft, height | At most 1.6 mm, or raise `crank_gap` |
 | Bearing outside diameter, and the length of two together | `bush_od`, `bush_l` |
 
@@ -114,7 +115,7 @@ This test body stays closed. The real one is glued in step 8, so print two.
 2. Follow the [first power-up procedure](../firmware/bring-up.md) from start to end, including loading the firmware. A current-limited
    supply, **no cell**.
 3. Join the touch board to J11 with six thin wires, about 35 mm long. **The pads are not in the same order on both boards.** Go by the printed names.
-   INT has no name on the touch board: it is the pad alone in its corner.
+   Then cover its parts side with thin polyimide tape. It slides in lying on the main board, with the cell already fitted.
 4. Try the touch board behind a piece of the window, dry, wet and with foam.
 5. Solder the coil to J6 for a bench test on your charging pad, with a load and **no cell**. The receiver's voltage must never pass 6.5 V.
    Do the coin test in the safety plan.
@@ -136,7 +137,8 @@ little room to spare. **Try them first with an unglued body and no cell.**
    negative side.
 5. Solder the motor and the force gauge. Solder two 60 mm wires to J6 for the coil, and four 60 mm wires to J9 for the display.
 6. Glue the light bar into the body. Fit the cell with its button at the + mark.
-7. Lay the touch board flat on the main board, pads up and about 5 mm further forward than its final place. Grease the O-rings. Slide everything into the body together. Guide the
+7. Check that the tape covers all parts of the touch board. Keep every wire away from U9 and U5: there is only about 0.65 mm above them.
+   Lay the touch board flat on the main board, pads up and about 5 mm further forward than its final place. Grease the O-rings. Slide everything into the body together. Guide the
    coil's wires out through the hole at the tail, and the display's wires out through the window's opening. Do not use force.
 8. Fix the motor holder with two M2 screws from the sides.
 9. Lift the touch board from outside, for example with a piece of tape, push it back into its recess, and glue it under the edge of the body.

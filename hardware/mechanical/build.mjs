@@ -692,10 +692,10 @@ function clearWindow(d, W, gap) {
   for (const s of ["+", "-"]) d.add("solid.sphere", { diameter: `2*${R}`, center: [0, y, `z_ok${s}touch_len/2`], ...d.how(W, "cut") });
   const up = (x0, z0, dia, top) => d.rod(W, "join", dia, [x0, "flat_y-win_t+0.4 mm", z0], [0, 1, 0], `win_t-0.5 mm-(${top})`);
   up(0, "z_ok", "2 mm", "touch_deep-0.35 mm");
-  for (const [x, z, down] of [[0, 1, 0.5], [0, -1, 0.5], [1, 0, 0.35], [-1, 0, 0.35]]) {
-    const at = (k) => [x ? `${x}*4.7 mm` : `${k} mm`, x ? `z_ok+${k} mm` : `z_ok+(${z})*6.1 mm`], top = `${down} mm-0.22 mm`;
+  for (const [x, z, down] of [[0, 1, 0.46], [0, -1, 0.46], [1, 0, 0.35], [-1, 0, 0.35]]) {
+    const at = (k) => [x ? `${x}*4.7 mm` : `${k} mm`, x ? `z_ok+${k} mm` : `z_ok+(${z})*6.4 mm`], top = `${down} mm-0.22 mm`;
     for (const k of [-1, 1]) up(...at(k), "0.7 mm", top);
-    d.box(W, "join", x ? `${x}*4.7 mm-0.35 mm` : "-1 mm", x ? `${x}*4.7 mm+0.35 mm` : "1 mm", "flat_y-win_t+0.4 mm", `flat_y-0.1 mm-(${top})`, x ? "z_ok-1 mm" : `z_ok+(${z})*6.1 mm-0.35 mm`, x ? "z_ok+1 mm" : `z_ok+(${z})*6.1 mm+0.35 mm`);
+    d.box(W, "join", x ? `${x}*4.7 mm-0.35 mm` : "-1 mm", x ? `${x}*4.7 mm+0.35 mm` : "1 mm", "flat_y-win_t+0.4 mm", `flat_y-0.1 mm-(${top})`, x ? "z_ok-1 mm" : `z_ok+(${z})*6.4 mm-0.35 mm`, x ? "z_ok+1 mm" : `z_ok+(${z})*6.4 mm+0.35 mm`);
   }
 }
 function windowPocket(d) {
