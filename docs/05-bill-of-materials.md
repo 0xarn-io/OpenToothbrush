@@ -172,4 +172,17 @@ Not included: the brush head, a certified USB supply, tools, and test equipment.
 
 ## Cartridge B, Sonicare-type
 
-Replace items 1 and 6 to 8 with a [16 mm sonic motor](https://nfpshop.com/product/16mm-3-7v-dc-sonic-motor-low-nosie-model-nfp-161242-020-02-used-as-electric-toothbrush-motor), listed at $5, and a rod with a metal collar, estimated at €1.
+Use the main list, but leave out items 1, 5, 7 and 8. Keep the rod, item 6. Add:
+
+| Part | Qty | € with VAT | Where | Basis |
+|---|---:|---:|---|---|
+| 16 mm sonic motor | 1 | 5.66 | [NFP](https://nfpshop.com/product/16mm-3-7v-dc-sonic-motor-low-nosie-model-nfp-161242-020-02-used-as-electric-toothbrush-motor), $5 | Listed |
+| Metal collar, 8 mm, to join the shaft end to the motor | 1 | 1.00 | Any hardware shop | Estimate |
+| O-ring 10 x 1.5 mm, between the motor bay and the front | 1 | 1.03 | [123Rodamiento](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-10x1.50-nbr70) | Listed |
+| O-ring 3 x 1.5 mm for the shaft. Cartridge A uses 3 x 1 mm | 1 | 1.03 | [Same shop](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-3x1.50-nbr70) | Listed |
+| M2 x 8 screws, which hold the front | 3 | 0.10 | Any hardware shop | Estimate |
+| ID resistor, 3.3 kohm 1%, instead of 10 kohm | 1 | under 0.01 | LCSC | Estimate |
+
+A brush with only cartridge B comes to about **€42**, against €44.79 with cartridge A.
+
+The front of cartridge B now comes off its [motor bay](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/interface.md#cartridge-space). Another sonic brand would need only a new front, shaft end and boot. The extra joint is one more place to leak, so include it in the leak test.

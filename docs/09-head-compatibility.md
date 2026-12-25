@@ -104,7 +104,7 @@ Scores are our judgement, from 1 (few users, little work) to 5. Higher users per
 
 ## What to keep open now
 
-None of this needs a change to the handle board.
+None of this needs a change to the handle board. The [case](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/interface.md#cartridge-space) and the [firmware](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-5iunv0/firmware/core/cartridge.c) now follow this list. The firmware refuses the reserved cartridges until they exist.
 
 | Item | Keep |
 |---|---|

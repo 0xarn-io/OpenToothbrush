@@ -14,7 +14,7 @@ Three draft pull requests, none merged. Their files do not conflict.
 | [PR 1, hardware](https://github.com/0xarn-io/OpenToothbrush/pull/1) | Case, dock and charger ring to print, a [first print set](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md), two circuit boards, and a [build guide](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/build-guide.md) | Handle board ready for a bench order. Dock board is not |
 | [PR 3, firmware](https://github.com/0xarn-io/OpenToothbrush/pull/3) | Program for the handle, with tests that run on a PC | Tests pass. Never run on a real chip |
 
-The brush is a sealed 25 mm tube with a swappable drive. The first drive is for **Oral-B classic** heads. The second, for Sonicare-type heads, is drawn but less developed. Other brands [could follow](09-head-compatibility.md): most sonic ones as variants of the second drive, and Oral-B iO with a new one. Parts for one cost about €45 with VAT, or $40 without. **That misses the $25 goal.**
+The brush is a sealed 25 mm tube with a swappable drive. The first drive is for **Oral-B classic** heads. The second, for Sonicare-type heads, is drawn but less developed. Its front comes off, so other sonic heads can reuse its motor. Other brands [could follow](09-head-compatibility.md): most sonic ones as variants of the second drive, and Oral-B iO with a new one. Parts for one cost about €45 with VAT, or $40 without. **That misses the $25 goal.**
 
 ## What the reviews concluded
 
@@ -36,6 +36,7 @@ One reviewer did all three rounds, and it was the same assistant that wrote the 
 | 4 | **Which [savings](05-bill-of-materials.md#ways-to-lower-the-cost)?** | Take the cheaper O-rings now, if shipping is reasonable. Keep the listed bushes for the bench rig, because the cheaper ones need a model change. Leave the cheaper coil until charging works. Consider the silicone tube boot, which avoids a €58 silicone kit but needs a case change and new tests |
 | 5 | **Which licence?** | CERN-OHL-S for hardware and MIT for firmware. The first asks people who share changed versions to share their files too. Until you choose, others may not reuse the work |
 | 6 | **Merge the pull requests?** | Yes, once you have read them: **2, then 1, then 3**. Documents come first because the others link to them. Keep the three branches after merging until the links that point to them are changed |
+| 7 | **Which electric toothbrushes do you or your friends own?** | Send us the brand and model of each. After Oral-B classic, we most need measurements of Sonicare, then Xiaomi or Soocas, Oclean and Oral-B iO. We have no trustworthy shaft size for any of them, and your answer may change [which brand comes next](09-head-compatibility.md#recommended-order) |
 
 ## First steps, in order
 
