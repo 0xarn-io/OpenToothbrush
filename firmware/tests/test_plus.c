@@ -89,7 +89,7 @@ static void settings_are_sane(void)
     settings_init(&s);
     for (unsigned i = 0; i < SET_COUNT; i++) {
         const setting_def_t *d = &setting_defs[i];
-        CHECK(d->standard < SET_OPTIONS);
+        CHECK(d->standard < d->usable && d->usable <= SET_OPTIONS);
         CHECK(strlen(d->key) <= 15); /* limit of the chip's storage */
         CHECK(strlen(d->name) <= 16);
         for (unsigned o = 0; o < SET_OPTIONS; o++) CHECK(strlen(d->option[o]) <= 16);

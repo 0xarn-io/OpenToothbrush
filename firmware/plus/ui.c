@@ -5,8 +5,9 @@
 
 #define NOTE_MS 1500u
 
-/* Bluetooth joins when it exists. */
-static const uint8_t menu[] = { SET_SPEED, SET_SESSION, SET_SCREEN, SET_DEEP_SLEEP };
+#define PAIR_PHONE SET_COUNT /* an action, not a setting */
+static const uint8_t menu[] = { SET_SPEED, SET_SESSION, SET_SCREEN, SET_BLUETOOTH, PAIR_PHONE, SET_DEEP_SLEEP };
+#define PAIR_TITLE "Pair phone"
 #define MENU_COUNT ((int)sizeof menu)
 
 static const char *const fault_text[] = {
@@ -53,6 +54,8 @@ static bool user(ui_t *ui, app_t *a, settings_t *s, joy_dir_t dir)
     } else if (!ui->menu) {
         ui->menu = true;       /* the first movement only opens it */
         ui->item = 0;
+    } else if (vertical && menu[ui->item] == PAIR_PHONE) {
+        ui->ask_pair = dir == JOY_UP && settings_value(s, SET_BLUETOOTH) != BT_OFF;
     } else if (vertical) {
         changed = settings_step(s, menu[ui->item], step);
     } else {
@@ -62,11 +65,32 @@ static bool user(ui_t *ui, app_t *a, settings_t *s, joy_dir_t dir)
     return changed;
 }
 
-static void show(ui_t *ui, const app_t *a, const settings_t *s, bool full)
+static void show_pairing(view_t *v, const settings_t *s, const ui_in_t *in)
 {
+    put(v->title, PAIR_TITLE);
+    switch (in->pair) {
+    case PAIR_WAITING: put(v->main, "Wait"); break;
+    case PAIR_CODE:
+        put(v->title, "Type on phone");
+        snprintf(v->main, sizeof v->main, "%06u", (unsigned)(in->code % 1000000u));
+        break;
+    case PAIR_DONE: put(v->main, "Paired"); break;
+    case PAIR_FAILED: put(v->main, "Failed"); break;
+    default: put(v->main, settings_value(s, SET_BLUETOOTH) == BT_OFF ? "Blue tooth off" : "Push up"); break;
+    }
+}
+
+static void show(ui_t *ui, const app_t *a, const settings_t *s, const ui_in_t *in)
+{
+    bool full = in->full;
     view_t *v = &ui->view;
     *v = (view_t){ .on = true, .bars = ui->bars };
 
+    if (ui->menu && menu[ui->item] == PAIR_PHONE) {
+        show_pairing(v, s, in);
+        v->menu = true;
+        return;
+    }
     if (ui->menu) {
         const setting_def_t *d = &setting_defs[menu[ui->item]];
         put(v->title, d->name);
@@ -101,9 +125,10 @@ static void show(ui_t *ui, const app_t *a, const settings_t *s, bool full)
     }
 }
 
-bool ui_step(ui_t *ui, app_t *a, settings_t *s, joy_dir_t dir, bool moved, bool full)
+bool ui_step(ui_t *ui, app_t *a, settings_t *s, const ui_in_t *in)
 {
-    bool changed = user(ui, a, s, dir);
+    ui->ask_pair = false;
+    bool changed = user(ui, a, s, in->dir);
     bool new_state = a->state != ui->before;
 
     if (a->state == ST_FAULT) ui->fault = a->fault;
@@ -123,7 +148,8 @@ bool ui_step(ui_t *ui, app_t *a, settings_t *s, joy_dir_t dir, bool moved, bool 
     if (a->state == ST_FAULT || a->state == ST_CHARGE) ui->menu &= !new_state;
 
     /* Going to sleep isn't news. */
-    if (dir || moved || (new_state && a->state != ST_SLEEP)) ui->quiet_ms = 0;
+    bool pairing = ui->menu && (in->pair == PAIR_WAITING || in->pair == PAIR_CODE);
+    if (in->dir || in->moved || pairing || (new_state && a->state != ST_SLEEP)) ui->quiet_ms = 0;
     else if (ui->quiet_ms < UINT32_MAX) ui->quiet_ms++;
     if (ui->note_ms) ui->note_ms--;
     ui->before = a->state;
@@ -131,7 +157,7 @@ bool ui_step(ui_t *ui, app_t *a, settings_t *s, joy_dir_t dir, bool moved, bool 
     bool on = a->state == ST_RUN || a->state == ST_FAULT
            || ui->quiet_ms < settings_value(s, SET_SCREEN);
     if (on) {
-        show(ui, a, s, full);
+        show(ui, a, s, in);
     } else {
         ui->menu = false;
         ui->view = (view_t){ 0 };
@@ -178,7 +204,7 @@ void ui_draw(const view_t *v, screen_t *s)
     else digits(s, y, v->main);
     if (v->menu) {
         for (int i = 0; i < MENU_COUNT; i++) { /* which of the settings this is */
-            const char *name = setting_defs[menu[i]].name;
+            const char *name = menu[i] == PAIR_PHONE ? PAIR_TITLE : setting_defs[menu[i]].name;
             bool here = strcmp(v->title, name) == 0;
             screen_fill(s, i * 5 + 1, here ? 124 : 125, 4, here ? 4 : 1);
         }

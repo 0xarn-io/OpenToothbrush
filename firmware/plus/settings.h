@@ -17,6 +17,7 @@ typedef struct {
     const char *option[SET_OPTIONS]; /* the same */
     uint32_t value[SET_OPTIONS];
     uint8_t standard;
+    uint8_t usable;                  /* options offered: the first so many */
 } setting_def_t;
 
 typedef struct { uint8_t chosen[SET_COUNT]; } settings_t;

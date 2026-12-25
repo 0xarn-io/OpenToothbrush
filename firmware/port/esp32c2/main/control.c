@@ -13,7 +13,10 @@
 #include "esp_sleep.h"
 #include "esp_system.h"
 #include "esp_task_wdt.h"
+#include "esp_timer.h"
+#include "link.h"
 #include "motor.h"
+#include "radio.h"
 #include "readings.h"
 #include "sense.h"
 #include "sensor.h"
@@ -29,6 +32,9 @@
 static const char *TAG = "control";
 static settings_t settings;
 static bool unsaved;
+static link_t phone_link;
+static record_t record;
+static int64_t session_end_us = -1; /* -1: before the last reset */
 static uint16_t rest_mv;    /* cell voltage when it last went to sleep */
 
 static bool docked(void) { return !gpio_get_level(PIN_DOCK_N); }
@@ -125,6 +131,31 @@ static wake_t sleep_until_wanted(bool *press)
     return dock_changed ? WAKE_DOCK : WAKE_BUTTON;
 }
 
+/* Bluetooth, once in every step. */
+static void phone(const app_t *app, const ui_t *ui)
+{
+    static uint8_t every;
+    uint32_t sessions = record.count;
+    if (link_step(&phone_link, app, &record)) {
+        if (record.count != sessions) session_end_us = esp_timer_get_time();
+        store_save_record(&record); /* the motor is off: a session or fault has just ended it */
+    }
+    if (ui->ask_pair) {
+        link_pair(&phone_link);
+        radio_set_pairing(PAIR_WAITING);
+    }
+    uint32_t code;
+    if (phone_link.pair_ms && radio_pairing(&code) == PAIR_DONE) link_paired(&phone_link);
+    radio_want(link_radio(&phone_link, app, &settings));
+    if (++every == 0) {
+        uint8_t report[REPORT_BYTES];
+        uint32_t age = session_end_us < 0 ? AGE_UNKNOWN
+                     : (uint32_t)((esp_timer_get_time() - session_end_us) / 1000000);
+        link_report(report, &record, ui->bars, (uint8_t)settings_value(&settings, SET_SPEED), age);
+        radio_report(report);
+    }
+}
+
 /* From waking up until there is nothing left to do. The display can stay on after core/
  * has finished. False: a press or the dock came in that time, so start again at once. */
 static bool run(wake_t *wake, bool *press)
@@ -138,6 +169,7 @@ static bool run(wake_t *wake, bool *press)
     bool seen = false, was_pressed = false, dock_at_sleep = false;
 
     ui_init(&ui);
+    radio_set_pairing(PAIR_NONE); /* forget how the last try ended */
     app_init(&app, *wake);
     settings_apply(&settings, &app);
     analog_restart();
@@ -164,7 +196,10 @@ static bool run(wake_t *wake, bool *press)
         motor_checkin();
         ESP_ERROR_CHECK(esp_task_wdt_reset());
 
-        unsaved |= ui_step(&ui, &app, &settings, sensor_direction(), s.moved, in.chg_done);
+        ui_in_t u = { .dir = sensor_direction(), .moved = s.moved, .full = in.chg_done };
+        u.pair = radio_pairing(&u.code);
+        unsaved |= ui_step(&ui, &app, &settings, &u);
+        phone(&app, &ui);
         display_show(&ui.view);
         if (unsaved && app.state != ST_RUN) {
             store_save(&settings);
@@ -180,7 +215,7 @@ static bool run(wake_t *wake, bool *press)
             *wake = WAKE_DOCK;
             *press = false;
             return false;
-        } else if (!s.moved && !ui.view.on) {
+        } else if (!s.moved && !ui.view.on && radio_is_off()) {
             rest_mv = app.batt_mv;
             return true;
         }
@@ -194,6 +229,8 @@ static void control(void *arg)
     wake_t wake = reset_reason();
     bool press;
     store_load(&settings);
+    store_load_record(&record);
+    radio_init();
     analog_init();
     display_init(sensor_init(esp_reset_reason() == ESP_RST_DEEPSLEEP, &press));
     motor_init(xTaskGetCurrentTaskHandle());

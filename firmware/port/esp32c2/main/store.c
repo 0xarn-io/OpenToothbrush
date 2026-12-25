@@ -34,3 +34,26 @@ void store_save(const settings_t *s)
     }
     if (e != ESP_OK) ESP_LOGW("store", "settings not saved: %s", esp_err_to_name(e));
 }
+
+void store_load_record(record_t *r)
+{
+    nvs_handle_t h;
+    record_t got;
+    size_t n = sizeof got;
+    *r = (record_t){ .format = RECORD_FORMAT };
+    if (nvs_open(SPACE, NVS_READONLY, &h) != ESP_OK) return;
+    if (nvs_get_blob(h, "session", &got, &n) == ESP_OK && n == sizeof got && got.format == RECORD_FORMAT) *r = got;
+    nvs_close(h);
+}
+
+void store_save_record(const record_t *r)
+{
+    nvs_handle_t h;
+    esp_err_t e = nvs_open(SPACE, NVS_READWRITE, &h);
+    if (e == ESP_OK) {
+        e = nvs_set_blob(h, "session", r, sizeof *r);
+        if (e == ESP_OK) e = nvs_commit(h);
+        nvs_close(h);
+    }
+    if (e != ESP_OK) ESP_LOGW("store", "session not saved: %s", esp_err_to_name(e));
+}

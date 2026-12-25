@@ -1,13 +1,13 @@
 set(FW ${CMAKE_CURRENT_LIST_DIR}/../../..)
 idf_component_register(
-  SRCS control.c motor.c analog.c sensor.c display.c store.c
+  SRCS control.c motor.c analog.c sensor.c display.c radio.c store.c
        ${FW}/core/app.c ${FW}/core/bridge.c ${FW}/core/cartridge.c ${FW}/core/guard.c
        ${FW}/core/hall.c ${FW}/core/sense.c ${FW}/core/tune.c
        ${FW}/plus/joystick.c ${FW}/plus/readings.c ${FW}/plus/settings.c
-       ${FW}/plus/screen.c ${FW}/plus/font.c ${FW}/plus/ui.c
+       ${FW}/plus/screen.c ${FW}/plus/font.c ${FW}/plus/ui.c ${FW}/plus/link.c
   INCLUDE_DIRS . ${FW}/core ${FW}/plus
-  REQUIRES esp_adc esp_driver_gpio esp_driver_gptimer esp_driver_i2c esp_driver_ledc
-           esp_hal_gpio esp_hal_ledc esp_rom esp_system nvs_flash
+  REQUIRES bt esp_adc esp_driver_gpio esp_driver_gptimer esp_driver_i2c esp_driver_ledc
+           esp_hal_gpio esp_hal_ledc esp_rom esp_system esp_timer nvs_flash
   LDFRAGMENTS guard.lf)
 target_compile_options(${COMPONENT_LIB} PRIVATE -Wall -Wextra -Werror)
 # The charger's own thermistor on the cell comes first. This is a second check with the joystick
