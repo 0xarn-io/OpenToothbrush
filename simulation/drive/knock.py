@@ -13,27 +13,30 @@ import drive, mj
 from run import CASES, load
 
 
-def slot(d, f, gap, k, hz=70.0, ms=400, dt=0.002, volts=None, plain=None, jam_at=None, jam_angle=0.0):
+def slot(d, f, gap, k, hz=70.0, ms=400, dt=0.002, volts=None, plain=None, jam_at=None, jam_angle=0.0, th0=0.0, ramp=0, cell=3.2):
     """Crank and slotted rocker as two MuJoCo bodies that touch only through the slot walls.
     plain: friction figure for a bare 2 mm pin sliding in the slot, instead of a ball bearing."""
     p, i = d.p, d.i; r, g, t = p["slot_r"], -p["ob_y"], p["slot_t"]; rb = i["rocker_density"]
     a, b = g - r, g + r
     _, J0 = drive.flat_part([(0, 0, 8), (b, 0, 8)], [((0, 0), (b, 0), 8)], [(q, 0, 5.1) for q in np.linspace(a, b, 60)], t, rb, (0, 0))
     Jr = J0 + math.pi * 3.2**2 * p["rocker_t"] * rb * 3.2**2 / 2 + d.J_parts["shaft"] + d.J_parts["head"]
+    Jr = getattr(d, "slot_J", Jr)  # home.py works it out for the drive as drawn now
     Jc = d.Jc + 0.35 * r * r; fl = f'solreffriction="{4*dt} 1" solimpfriction=".999 .999 .001"'
     m = mujoco.MjModel.from_xml_string(f"""<mujoco><compiler angle="radian" inertiafromgeom="false"/>
       <option timestep="{dt}" gravity="0 0 0" integrator="implicitfast" iterations="50" tolerance="1e-12"><flag contact="disable"/></option>
       <worldbody><body><inertial pos="0 0 0" mass="1" diaginertia="{Jc} {Jc} {Jc}"/><joint name="crank" axis="0 0 1" frictionloss="{d.drag}" {fl}/></body>
       <body pos="0 {-g} 0"><inertial pos="0 0 0" mass="1" diaginertia="{Jr} {Jr} {Jr}"/><joint name="rocker" axis="0 0 1" stiffness="{d.boot}" springref="0" frictionloss="{f}" {fl}/></body></worldbody></mujoco>""")
-    x = mujoco.MjData(m); w = 2 * math.pi * hz / 1000; psi0 = math.atan2(g, r) - math.pi / 2
-    x.qpos[1] = psi0; x.qvel[:] = w, w * r * math.cos(psi0 + math.pi / 2) / math.hypot(g, r)
+    x = mujoco.MjData(m); w = 2 * math.pi * hz / 1000; C0 = np.array([r * math.cos(th0), r * math.sin(th0) + g]); psi0 = math.atan2(C0[1], C0[0]) - math.pi / 2
+    x.qpos[:] = th0, psi0; x.qvel[:] = w, w * r * (C0[1] * math.sin(th0) + C0[0] * math.cos(th0)) / (C0 @ C0)
     c = 0.3 * math.sqrt(k * Jr / g**2); sm = lambda v: math.tanh(v / 0.01)
-    wf, integ, V, N = w, 2.6, 2.6, 0.0; n = int(ms / dt); log = np.empty((n, 9)); hits = []
+    wf, integ, V, N, If = w, 2.6, 2.6, 0.0, 0.0; n = int(ms / dt); log = np.empty((n, 9)); hits = []
     for q in range(n):
         th, ps = x.qpos; wc, wr = x.qvel
         if jam_at is not None and q * dt > jam_at and (th - jam_angle) % (2 * math.pi) < 1.5 * wc * dt:
             m.dof_frictionloss[1] = 1e5; jam_at = None  # the brush stops dead
-        wf += (wc - wf) * dt / 15; e = w - wf; integ += 0.15 * e * dt; V = volts or integ + 2 * e; amp = (V - d.kt * wc) / d.Rt
+        wf += (wc - wf) * dt / 15; e = w - wf; integ += 0.15 * e * dt; V = volts or integ + 2 * e
+        if ramp: V = min(i["fw_volts"] + min(i["fw_comp_ohm"] * If, i["fw_boost_max"]), cell) * min(1, q * dt / ramp)  # the firmware's soft start
+        amp = (V - d.kt * wc) / d.Rt; If += (amp - If) * dt / 15
         Cx, Cy = r * math.cos(th), r * math.sin(th); vx, vy = -Cy * wc, Cx * wc
         ux, uy = -math.sin(ps), math.cos(ps)  # along the slot
         rho = Cx * ux + (Cy + g) * uy; y = -Cx * uy + (Cy + g) * ux; vy_ = -vx * uy + vy * ux - rho * wr; vs = vx * ux + vy * uy

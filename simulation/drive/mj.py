@@ -79,7 +79,7 @@ def xml(d, pins="tight", play=None, dt=0.002, contact_k=None, view=False):
 
 
 def run(d, load, volts=None, law="volts", ms=300, pins="tight", play=None, dt=0.002, friction=True, cell=None,
-        contact_k=None, jam_at=None, jam_angle=0.0, start_hz=60.0, start_angle=0.0, every=1, frames=None):
+        contact_k=None, jam_at=None, jam_angle=0.0, start_hz=60.0, start_angle=0.0, every=1, frames=None, ramp=0):
     """Simulate from a running start. `load` is friction at the head plus seal, N mm.
     jam_at: after this many ms, lock the brush shaft solid when the crank next passes jam_angle.
     frames(model, data, t): called every step if given."""
@@ -109,7 +109,7 @@ def run(d, load, volts=None, law="volts", ms=300, pins="tight", play=None, dt=0.
     for q in range(n):
         wc, wl, wr = x.qvel[vc], x.qvel[vl], x.qvel[vr]
         if law == "firmware":
-            V = min(i["fw_volts"] + min(i["fw_comp_ohm"] * If, i["fw_boost_max"]), cell)
+            V = min(i["fw_volts"] + min(i["fw_comp_ohm"] * If, i["fw_boost_max"]), cell) * (min(1, q * dt / ramp) if ramp else 1)
         elif law == "speed":  # find the voltage that holds start_hz
             wf += (wc - wf) * dt / 15; err = 2 * math.pi * start_hz / 1000 - wf; integ += 0.15 * err * dt; V = integ + 2 * err
         amp = (V - d.kt * wc) / d.Rt; If += (amp - If) * dt / 15

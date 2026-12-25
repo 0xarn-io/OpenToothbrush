@@ -141,6 +141,21 @@ finite element model (`plate.py`) of a 54 N jam gives:
 So the floor helps, and the new plate stays below the assumed 45 in that jam, with little to spare. In brushing it sees under 10.
 With 102 N, if parts are stiffer than assumed, it would reach 70 to 75 and could crack. The corner figures still rise with finer cells.
 
+**The movement, run again with those parts** (`home.py`, `start.py`). The printed parts are lighter than the brass ones used in the comparison above,
+but the 8 mm hub puts the slot further behind the bushes, so they rub more:
+
+| | Earlier slotted model | As drawn now |
+|---|---:|---:|
+| Current at 70 Hz, normal / hard | 0.36 / 0.61 A | 0.34 / 0.63 A |
+| Speed pressing hard, 3.2 V / 2.9 V | 70 / 60 Hz | 68 / 58 Hz |
+| Knocking peak at 0.1 mm gap, normal | 9 N | 7 N |
+| Sudden jam, printed / stiffer parts | 54 / 102 N | 52 / 101 N |
+
+**Starting is the weak point.** The slot's quick return stroke needs up to 1.45 A of motor torque at the hardest load, twice its average.
+With the firmware's soft start it gets going from all 12 crank positions at 150 g, at 200 g, and at 250 g on a slippery surface. Pressed with 250 g on a
+draggy surface, the firmware's 1.2 A limit stops it from nearly every position. The link drive starts from all of them.
+The brush also restarts after its pause every 30 s, so this can happen in use. Allowing 1.5 A while starting cures it in the model.
+
 - **No holes drilled in steel:** glue the rocker to a flat filed on the brush shaft, instead of the 1 mm cross-pin. The glue carries
   about 2 N/mm2 in use and 8 in a jam.
 - **Unknown: wear of the slot.** The bearing passes over the same plastic millions of times a year. Only a long run on the rig can show how long it lasts.
@@ -165,8 +180,9 @@ linkage, then with a wet brush at 100, 150 and 250 g. The rig has no shaft seal,
 | `simplify.py` | Compares drives with fewer parts, writes `simplify.json` |
 | `diy.py` | Rough strength of printed parts, writes `diy.json` |
 | `plate.py` | Jam stress in the slotted plate, writes `plate.json` |
+| `home.py`, `start.py` | The home-made drive as drawn now, and whether it starts; write `home.json` and `start.json` |
 | `charts.py`, `animate.py`, `compare.py` | Draw the pictures |
-| `params-used.json` | Copy of the CAD sizes behind these results (`params.json` of commit 99bacb2) |
+| `params-used.json` | Copy of the CAD sizes behind these results (`params.json` of commit 54035dd) |
 
 The two models solve the motion in different ways from the same inputs. In the table's cases they agree within 0.1% on speed with no
 brush and less than 1% with hard pressing. They share the motor and friction figures, so this checks the
@@ -175,7 +191,7 @@ mechanics, not the assumptions.
 ```bash
 pip install -r requirements.txt
 python run.py && python charts.py && python animate.py
-python improve.py && python compare.py && python knock.py && python simplify.py && python diy.py && python plate.py
+python improve.py && python compare.py && python knock.py && python simplify.py && python diy.py && python plate.py && python home.py && python start.py
 ```
 
 Sizes come from `hardware/mechanical/params.json` when it is there, otherwise from the saved copy.
