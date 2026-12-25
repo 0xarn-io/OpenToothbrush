@@ -1,6 +1,7 @@
 /* The display version's own parts. */
 #include "check.h"
 #include "config.h"
+#include "joystick.h"
 #include "readings.h"
 #include "sense.h"
 #include "settings.h"
@@ -168,12 +169,86 @@ static void jam_stops_at_every_level(void)
             }
 }
 
+/* Field in 0.01 mT, with some noise, sampled every 10 ms for `ms`. */
+static joystick_t joy;
+static int joy_events[5];
+static void joy_field(int x, int y, int z, int ms)
+{
+    for (; ms > 0; ms -= 10) {
+        int n = rand() % 9 - 4;
+        joy_events[joystick_update(&joy, (int16_t)((x + n) * 41 / 5), (int16_t)((y - n) * 41 / 5),
+                                   (int16_t)((z + n) * 41 / 5), 10)]++;
+    }
+}
+static void joy_rest(int x, int y, int z)
+{
+    memset(&joy, 0, sizeof joy);
+    joy_field(x, y, z, 2000);
+    memset(joy_events, 0, sizeof joy_events);
+}
+
+static void joystick_moves(void)
+{
+    static const int rest[] = { 1250, 1450, 1700 }, side[] = { 160, 190, 220 }, in[] = { 2000, 2350, 2700 };
+    for (int i = 0; i < 3; i++)
+        for (int flip = -1; flip <= 1; flip += 2)
+            for (int off = -200; off <= 200; off += 100) { /* sensor or magnet out of place */
+                int z = rest[i] * flip, zs = z - 50 * flip;
+                joy_rest(off, -off, z);
+                for (int n = 1; n <= 20; n++) {
+                    joy_field(off, -off + side[i], zs, 300); joy_field(off, -off, z, 200);
+                    joy_field(off, -off - side[i], zs, 300); joy_field(off, -off, z, 200);
+                    joy_field(off - side[i], -off, zs, 300); joy_field(off, -off, z, 200);
+                    joy_field(off + side[i], -off, zs, 300); joy_field(off, -off, z, 200);
+                    CHECK(!joy.press.pressed);
+                    for (int d = JOY_UP; d <= JOY_RIGHT; d++) CHECK_EQ(joy_events[d], n);
+                }
+                joy_field(off + 60, -off, in[i] * flip, 200);
+                CHECK(joy.press.pressed);
+                joy_field(off, -off, z, 100);
+                CHECK(!joy.press.pressed);
+                CHECK_EQ(joy_events[JOY_UP] + joy_events[JOY_DOWN] + joy_events[JOY_LEFT] + joy_events[JOY_RIGHT], 80);
+            }
+}
+
+static void joystick_drift_and_jam(void)
+{
+    joy_rest(0, 0, 1450);
+    for (int i = 0; i <= 300; i++) joy_field(i, -i, 1450 + i, 1000); /* 3 mT over five minutes */
+    CHECK_EQ(joy_events[JOY_NONE], 301 * 100);
+    CHECK(!joy.press.pressed);
+    joy_field(300, -100, 1750, 11000); /* stuck to one side: becomes the new rest */
+    CHECK_EQ(joy.dir, JOY_NONE);
+    joy_field(300, -100, 2700, 11000); /* stuck in */
+    CHECK(!joy.press.pressed);
+}
+
+/* The sensor compares by itself while the chip sleeps. */
+static void joystick_wakes(void)
+{
+    uint8_t l[3];
+    memset(&joy, 0, sizeof joy);
+    CHECK(!joystick_wake_levels(&joy, l));
+    for (int z = 1250; z <= 1700; z += 50) {
+        joy_rest(40, -30, -z);
+        CHECK(joystick_wake_levels(&joy, l));
+        CHECK(l[2] * 3125 / 100 > z + 200);         /* not at rest */
+        CHECK(l[2] * 3125 / 100 < z * 160 / 100);   /* but on a press */
+        CHECK(l[0] * 3125 / 100 > 90 && l[0] * 3125 / 100 < 180);
+        CHECK(joystick_woke_by_press(&joy, (int16_t)(-z * 160 / 100 * 41 / 5)));
+        CHECK(!joystick_woke_by_press(&joy, (int16_t)(-z * 41 / 5)));
+    }
+}
+
 void test_plus(void)
 {
     RUN(readings_survive_conversion);
     RUN(bad_readings_stay_bad);
     RUN(sensor_temperature);
     RUN(full_is_recognised);
+    RUN(joystick_moves);
+    RUN(joystick_drift_and_jam);
+    RUN(joystick_wakes);
     RUN(settings_are_sane);
     RUN(settings_reach_the_motor);
     RUN(changes_while_brushing);

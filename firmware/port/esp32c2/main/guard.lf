@@ -1,0 +1,5 @@
+# The guard runs from RAM, so it works while flash is busy.
+[mapping:guard]
+archive: libmain.a
+entries:
+    guard (noflash)
