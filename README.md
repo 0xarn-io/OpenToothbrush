@@ -35,7 +35,8 @@ Read the documents in this order:
 2. [Head interface](docs/03-head-interface.md): shaft sizes, head motion, and what needs a calliper
 3. [Safety and waterproofing plan](docs/04-safety-and-waterproofing.md): rules, hazards and tests
 4. [Bill of materials](docs/05-bill-of-materials.md): every part, price and shop
-5. [Research summary](docs/01-research-summary.md): earlier projects and the evidence
+5. [Design review](docs/06-design-review.md): what does not fit together yet
+6. [Research summary](docs/01-research-summary.md): earlier projects and the evidence
 
 ## How you would build one
 

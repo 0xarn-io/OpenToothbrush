@@ -33,7 +33,7 @@ Out of scope for v1: building cartridge B, Oral-B iO, apps, wireless data, displ
                                                                  [ USB dock ]
 ```
 
-Estimated body length is 138 mm: boot and nose 14, crank mechanism 16, motor 32, wiring 6, cell and contacts 56, coil and cap 14. The head neck and shaft stick out beyond that.
+The CAD gives 155 mm for the tube with both ends, plus 13 mm for the head neck. The shaft sticks out beyond that.
 
 ## Decisions
 
@@ -97,7 +97,7 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 - Handle: receiver coil, then a CN3058E LiFePO4 charger set to about 200 mA. Expect three to four hours.
 - Dock: USB-C input and a potted transmitter, run from any certified USB supply. **We do not design anything connected to mains.**
 - The motor is locked out while charging. A thermistor on the cell stops charging outside about 3 to 42 °C.
-- The controller also reads the thermistor, because the charger ignores a shorted one. It must be able to switch off the charger's input, and does so after 5 hours. It must never stop charging by pulling the charger's TEMP pin low.
+- The controller reads a second thermistor of its own, because the charger ignores a shorted one. It must be able to switch off the charger's input, and does so after 5 hours. It must never stop charging by pulling the charger's TEMP pin low.
 - The receiver output must stay below the charger's 6.5 V absolute limit. The dock needs a thermal cut-out.
 - **Rejected:** USB-C port under a flap (depends on the user closing it, and may be plugged in wet); pogo contacts (cheaper and the fallback, but corrode); Oral-B or Sonicare chargers (undocumented and mains-powered).
 
@@ -108,7 +108,7 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 | Wall | Extruded polycarbonate or acrylic tube, not a printed wall. Polycarbonate preferred for drops |
 | Both ends | Printed plug with two 18 x 1.5 mm O-rings against the smooth bore. Starting groove diameter 18.6 mm: 20% squeeze, 3% stretch |
 | Shaft | Silicone boot clamped to both the shaft and the plug, with at least 8 mm of free sleeve, 0.8 mm wall. At ±25 degrees the shaft surface moves about 0.65 mm each way, so the sleeve twists by about 8% strain and nothing slides |
-| Shaft, backup | An inner greased O-ring or lip seal, which does slide, and a drain gap between the two seals |
+| Shaft, backup | An inner greased O-ring or lip seal, which does slide, behind the boot. The space between them is closed, because a drain would let water past the boot |
 | Button | None. A magnet in the outer grip is read through the wall by a Hall sensor |
 | Plug screws | Radial M2 screws, placed **outside** the O-rings |
 
@@ -128,7 +128,7 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 | Charger | CN3058E | $0.24; made for LiFePO4, 3.6 V |
 | Cell protection | HY2112 family with FS8205A | About $0.18; **use suffix BB, or CB; never HB**, which can trip below the charger's maximum. [Why](04-safety-and-waterproofing.md#cell-and-charging) |
 | Fuse | Resettable, about 1.5 A hold | Beside the cell contact, in case the protection fails |
-| Button | UHE4913 Hall switch or similar | $0.08; about 3 uA |
+| Button | **Open.** A UHE4913 Hall switch cannot tell pressed from released at this distance | See [review finding H1](06-design-review.md#findings-that-need-a-change) |
 | Temperature | 10k NTC on the cell | $0.02 |
 | Status | One two-colour LED through the clear tube | |
 
@@ -161,7 +161,7 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 
 The priced list, with shops that deliver to Spain, is the [bill of materials](05-bill-of-materials.md). It is the only place prices are kept.
 
-Parts for one brush come to €31.53 with VAT, or about $28 without. **That misses the $25 goal by about $3.** The list shows three ways to get back under it. A first build costs much more, because many parts come in packs.
+Parts for one brush come to €31.83 with VAT, or about $28 without. **That misses the $25 goal by about $3.** The list shows three ways to get back under it. A first build costs much more, because many parts come in packs.
 
 ## Main risks
 

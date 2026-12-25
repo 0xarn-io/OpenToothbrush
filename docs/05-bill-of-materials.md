@@ -18,25 +18,25 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 | 2 | 14500 LiFePO4 cell, 600 mAh, **button top** | 1 | 3.60 | 3.60 | [Akkuteile, Germany](https://www.akkuteile.de/en/ifr-14500j-aa-600mah-3-2v-lifepo4-battery-button-top-unprotected_100111_1128) | Listed |
 | 3 | Clear acrylic tube, 25 x 21 mm, 20 cm | 1 | 2.18 | 2.18 | [Evolution Shop, Catalonia](https://evolutionshop.cat/es/72-tubo-metacrilato-25x21-mm.html) | Listed |
 | 4 | O-ring 18 x 1.5 mm, 70 Shore | 4 | 4.12 | 4.12 | [123Rodamiento, NBR](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-18x1.50-nbr70) or [EPDM](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-18x1.50-epdm70) | Listed |
-| 5 | O-ring 3 x 1.5 mm for the shaft | 1 | 1.00 | 1.00 | Same shop | Estimate |
+| 5 | O-ring 3 x 1 mm for the shaft | 1 | 1.00 | 1.00 | Same shop | Estimate |
 | 6 | Stainless rod, 3 mm, 1 m | 0.1 | 0.14 | 1.39 | [Comment Fer, ships to Spain](https://www.commentfer.es/hierro-redondo-inox/605-varilla-redonda-acero-inoxidable-diametro-3-mm-3701102705851.html) | Listed |
-| 7 | Plain bush, 3 x 4.5 x 3 mm, igus GSM-0304-03 | 2 | 2.88 | 22.26 | [ERIKS](https://shop.eriks.be/en/bearings-plain-bushes/straight-bushing-maintenance-free-iglidur-g-iglidur-g-series-gsm-pr2412787353808458/), pack of 10. [RS Spain](https://es.rs-online.com/web/p/rodamientos-lineales/6671419) sells 30 for about €43 | Search |
-| 8 | 2 mm steel pins for the link | 2 | 0.50 | 3.00 | Any hardware shop | Estimate |
+| 7 | Plain bush, 3 x 4.5 x 3 mm, igus GSM-0304-03. The CAD still shows 3 x 5 x 4 mm | 2 | 2.88 | 22.26 | [ERIKS](https://shop.eriks.be/en/bearings-plain-bushes/straight-bushing-maintenance-free-iglidur-g-iglidur-g-series-gsm-pr2412787353808458/), pack of 10. [RS Spain](https://es.rs-online.com/web/p/rodamientos-lineales/6671419) sells 30 for about €43 | Search |
+| 8 | Steel pins, 2 mm and 1 mm, and a 2.3 mm E-clip | 1 set | 0.70 | 3.00 | Any hardware shop | Estimate |
 | 9 | Wireless coil pair and dock electronics | 1 | 3.75 | 7.00 | Marketplace 5 V sets; check the receiver coil is 16 mm or less | Estimate |
 | 10 | Chips: see [below](#chips) | 1 set | 1.07 | 1.07 | JLCPCB or LCSC | Listed |
 | 11 | Passives, LED, connectors | 1 set | 0.50 | 5.00 | LCSC | Estimate |
 | 12 | Handle and dock boards | 1 set | 1.50 | 15.00 | JLCPCB, five of each | Estimate |
 | 13 | Platinum silicone, food grade, 20 Shore A | 10 g | 0.60 | 58.08 | [Feroca, Spain](https://feroca.com/es/92-siliconas-de-platino-adicion), Easyl 925-FDA | Listed; size not shown |
 | 14 | Adhesive ePTFE vent patch, 8 mm, IP67 or better | 1 | 0.60 | 10.00 | **No small-quantity seller found** | Estimate |
-| 15 | Resettable fuse, insulating film, dock thermal cut-out | 1 set | 0.40 | 3.00 | LCSC | Estimate |
-| 16 | M2 screws, 3 x 1 mm magnet, cell contacts | 1 set | 0.50 | 8.00 | [Supermagnete](https://www.supermagnete.es/) and any hardware shop | Estimate |
+| 15 | Resettable fuse, second thermistor, charger input switch, insulating film, dock thermal cut-out | 1 set | 0.50 | 3.00 | LCSC | Estimate |
+| 16 | M2 screws, 4 x 2 mm magnet, cell contacts | 1 set | 0.50 | 8.00 | [Supermagnete](https://www.supermagnete.es/) and any hardware shop | Estimate |
 | 17 | PETG or ASA filament | 100 g | 2.00 | 20.00 | Any | Estimate |
 | 18 | Silicone grease | 1 g | 0.10 | 5.00 | Any | Estimate |
-| | **Total** | | **31.53** | **175.79** | | |
+| | **Total** | | **31.83** | **175.79** | | |
 
 ## What this means for the $25 goal
 
-**We miss it.** €31.53 with VAT is €26.06, or $27.87, without VAT. The earlier $25.48 used cheap guesses for O-rings and bushes that real shops do not match in ones and twos.
+**We miss it.** €31.83 with VAT is €26.31, or $28.13, without VAT. The earlier $25.48 used cheap guesses for O-rings and bushes that real shops do not match in ones and twos.
 
 Three changes would bring it back:
 
@@ -59,7 +59,7 @@ JLCPCB catalogue, price for one, in dollars without VAT. All were in stock on 20
 | CN3058E charger | C112011 | 0.235 |
 | HY2112-**BB** protection | C161942 | 0.131 |
 | FS8205A switch pair | C2830320 | 0.050 |
-| UHE4913 Hall switch | C86815 | 0.090 |
+| Button sensor, [not settled](06-design-review.md#findings-that-need-a-change); price is for a UHE4913 | C86815 | 0.090 |
 | 10k B3950 thermistor | | 0.020, estimate |
 
 ## Buying from Spain

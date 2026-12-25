@@ -27,6 +27,7 @@ Tags: **[S]** source read by us, **[R]** seen only in search results or a summar
 | Cell fitted backwards | A guard ring stops a flat end touching the front contact | **It needs a button-top cell.** Some 14500 LiFePO4 cells are flat-top [S] and will not connect |
 | Ordinary Li-ion cell fitted | It is only undercharged. Firmware refuses above 3.9 V | A partly charged one still looks normal |
 | Cell vents in a sealed tube | Membrane vent in the tail cap | Flow is neither calculated nor tested. The gas is flammable, mainly hydrogen [R] |
+| Brushed motor sparks near vented gas | Cartridge A's motor shares the sealed space with the cell. The motor is locked out on the dock, and stops when the cell is hot | Lower the running limit to 50 °C. A gas barrier has not been studied |
 | Cell rubs on the board | 0.3 mm gap, no exposed pads on the back | Add insulating film at least 0.1 mm thick |
 | Metal object on the dock heats up | Supply current limit | Add a thermal cut-out; do the coin test |
 
@@ -45,7 +46,7 @@ The currents assume about 50 mΩ for the FS8205A pair [J]; check its datasheet. 
 
 - 6.09 kΩ sets 200 mA, ±15%. That suits both cells we checked; one limits charging to 250 mA.
 - Thermistor divider, for a 10k B3950 part: 5.76 kΩ from the input to TEMP, 115 kΩ from TEMP to ground. Charging runs from about 3 to 42 °C, and part tolerance should keep the hot limit below 45 °C.
-- An open thermistor suspends charging. A shorted one does not, so **the controller must read the thermistor too** and stop charging with a switch on the charger's input. **Never stop charging by pulling TEMP low: that turns the temperature check off.**
+- An open thermistor suspends charging. A shorted one does not, so **the controller needs its own second thermistor on the cell** and must stop charging with a switch on the charger's input. **Never stop charging by pulling TEMP low: that turns the temperature check off.**
 - Charge timer: 5 hours. A normal charge takes 3 to 4.
 
 ### Water
@@ -157,7 +158,7 @@ Changes marked "brief" are already written into the [design brief](02-design-bri
 | # | Change | For |
 |---|---|---|
 | 1 | Protection suffix BB, or CB. Never HB | Brief, PCB |
-| 2 | Controller reads the thermistor and can cut the charger's input. 5 h timer | Brief, PCB, firmware |
+| 2 | Controller reads a second thermistor and can cut the charger's input. 5 h timer | Brief, PCB, firmware |
 | 3 | Receiver output regulated or clamped below 6.5 V | Brief, PCB |
 | 4 | Resettable fuse, about 1.5 A hold, beside the cell contact | Brief, PCB |
 | 5 | Button-top cell only; mark polarity inside the tube | Brief, CAD |
