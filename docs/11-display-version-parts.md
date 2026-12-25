@@ -68,16 +68,17 @@ On 2026-12-25 Arnau chose **touch only**: no buttons, no rubber pad and no hole 
 
 **Pads and wall,** our own layout from [Microchip's design guide](https://ww1.microchip.com/downloads/en/Appnotes/Capacitive-Touch-Sensor-Design-Guide-DS00002934-B.pdf):
 
-- Five pads in a 15 x 20 mm area with 0.5 mm gaps. Up and down are 15 x 6 mm. Left and right are 4.5 x 7 mm, and the centre is 5 x 7 mm.
-- A shield ring around them with one break, about 21 x 26 mm in total.
-- A flat, rigid board, 0.8 mm thick, glued behind the wall with no air gap.
+- Five pads in a 15 x 19 mm area with 0.5 mm gaps. Up and down are 15 x 5.5 mm. Left and right are 4.5 x 7 mm, and the centre is 5 x 7 mm.
+- A 1 mm shield ring around them with one break. The board is 19 x 24 mm.
+- A flat, rigid board with two copper layers, 0.8 mm thick, glued behind the wall with no air gap. The chip and small parts sit on the back at one end, clear of the centre, left and right pads. Behind the pads there is only a light copper hatch on the shield signal, and no ground.
 - A wall of 1.0 to 1.5 mm. We set 2.0 mm as the limit until a test shows more. Microchip gives no maximum.
 - No metallic or carbon-filled paint over the pads.
+- The thumb hollow must drain. A pool of water would sit right over the pads.
 
 **Test before drawing the final board.** Microchip's EV64Z42A test board, about $31 by a search, takes our own pads.
 
 1. Log every pad with the motor off, starting and running, and nobody touching.
-2. Repeat with a dry thumb, a wet thumb, running water and toothpaste foam, through Tough 1500 pieces 1.0, 1.5 and 2.0 mm thick.
+2. Repeat with a dry thumb, a wet thumb, a hollow full of water, running water and toothpaste foam, through Tough 1500 pieces 1.0, 1.5 and 2.0 mm thick.
 3. It passes with no false touches, and if it works again within a few seconds after the water stops.
 
 **If it fails,** the version with five push buttons under a rubber pad is kept in [draft PR 11](https://github.com/0xarn-io/OpenToothbrush/pull/11).
