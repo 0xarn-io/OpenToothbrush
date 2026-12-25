@@ -78,13 +78,24 @@ the O-ring squeeze, and one 0.3 mm smaller leaves the plugs no clearance.
    14500 cell with its button at the + mark. A guard ring keeps a reversed cell off
    the front contact. A flat-top cell will not make contact either.
 3. Fit the O-rings and slide everything into the tube from the front.
-4. Glue the button magnet into the grip and cover it with epoxy to the rim, so it
+4. Glue the button magnet into the grip, **north pole facing the board**, and cover it with epoxy to the rim, so it
    cannot come loose. Slide the grip on from the rear. Two M2 x 6 screws go through
    grip and tube into the cartridge, outside its O-rings.
 5. Connect the coil and push in the tail plug. Lock it with three M2 x 3 grub
    screws. They thread into the tube and press into blind dimples in the plug.
    Glue behind the coil must stay under 0.5 mm, or it blocks the vent hole.
 6. Stick the membrane vent into the recess in the tail cap.
+
+## Dock assembly
+
+1. Trim the USB socket tabs flush with the back of the board. The pocket has no
+   room for them.
+2. Glue the coil against the floor of the cup, ferrite side down, and solder it to
+   the two pads.
+3. Lay the board in its pocket with the parts facing down and the socket in its
+   opening. Test it, then cover the board with potting compound, keeping it out of
+   the socket.
+4. Screw on the lid with three M2 screws.
 
 ## Printing
 
@@ -143,9 +154,9 @@ for a Bambu X1 Carbon, strength profile, generic PETG:
 | Head locking on B | **No detent is modelled**, because none is documented. A head may pull off |
 | Motor B: 16 x 40 mm, 4 mm shaft | Listed body size; shaft is from a similar motor. It needs tape or adhesive so it cannot turn |
 | Boot shapes and stiffness | Guesses. Test them first |
-| Coils: 16 mm receiver, 30 mm transmitter | Limits set by the space |
-| Button magnet: 4 x 2 mm | Depends on the Hall sensor and needs a bench test |
-| **Cell gas release** | An 8 mm adhesive membrane vent sits over a 3 mm hole. Gas reaches it along the board slot and the open cell bay. This equalises pressure. **Whether it can relieve a failing cell fast enough is not calculated or tested**, so never charge unattended |
+| Coils: 16 mm receiver, 30 mm transmitter | Limits set by the space. The boards name coils that fit |
+| Button magnet: 4 x 2 mm | The field at the sensor is calculated, not measured |
+| **Cell gas release** | An 8 mm adhesive membrane vent sits over a 3 mm hole. No good small-quantity source for the patch was found; for prototypes cut one from ePTFE sheet, which has no rating. Gas reaches it along the board slot and the open cell bay. This equalises pressure. **Whether it can relieve a failing cell fast enough is not calculated or tested**, so never charge unattended |
 | **Motor sparks near the cell** | Cartridge A's brushed motor shares the sealed space with the cell, whose gas is flammable if it fails. There is no barrier. Do not run a handle that is hot, smells or was dropped |
 | Drop and sealing | Not analysed |
 

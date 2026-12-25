@@ -12,7 +12,7 @@ towards negative Z. +Y is the button side.
 
 | Item | Value |
 |---|---|
-| Outline | 15.0 x 50.0 mm rectangle, 1.0 mm thick (the brief said 16 mm; that left too little rail wall) |
+| Outline | 15.0 x 50.0 mm rectangle, 1.0 mm thick, 4 copper layers (the brief said 16 mm; that left too little rail wall) |
 | Position in the handle | Front edge at Z = -71, rear edge at Z = -121, with either cartridge; component face at Y = +5.6, facing +Y |
 | Components | One side only. **No through-hole parts or pins on the back**: the cell is 0.3 mm behind it |
 | Mounting | Slides from the rear into two slots along the long edges, up to a front stop. No screws or holes |
@@ -36,7 +36,7 @@ Fixed positions, measured from the front edge along the board:
 | Receiver coil connector, 2-pin | At the rear edge, cable leaving backwards |
 | BAT+ wire pad | Front end |
 | BAT- wire pad | Rear end |
-| Cell thermistor wire pads | Middle, **two separate pairs**: one for the charger, one for the controller |
+| Cell thermistor wire pads | **Two separate pairs**: controller at 18 and 21 mm, charger at 25 and 33 mm |
 
 ## Button
 
@@ -47,7 +47,8 @@ resting level and looks for a rise.
 
 | Item | Value |
 |---|---|
-| Magnet | 4 x 2 mm N35 disc |
+| Magnet | 4 x 2 mm N35 disc, **north pole facing the board**, so the reading rises on a press |
+| Sensor | DRV5053RA linear Hall, output to PA6, supply switched by PA0 (low = on) |
 | Field at the sensor, calculated | 6.1 to 7.3 mT at rest, 10.2 to 12.6 mT pressed |
 | Assumes | Sensing plane 0.9 to 1.45 mm above the board, 1.2 T magnet, on its axis |
 
@@ -75,6 +76,11 @@ The connector must be keyed so it cannot be fitted backwards.
 | Handle receiver, with ferrite | 16.0 mm diameter, 2.0 mm thick; sits behind a 1.2 mm floor |
 | Dock transmitter, with ferrite | 30 mm diameter, 3.0 mm thick; sits behind a 1.2 mm floor |
 | Expected gap between coils | About 3 mm including clearance |
+
+Coils the tuning is calculated for: Wurth 760308101219 (15 x 0.6 mm) in the handle,
+TDK WT303012-12F2-ID (30 x 2.15 mm) in the dock. Another coil means new capacitors.
+
+The controller pin table is in [electronics](electronics/README.md).
 
 ## Dock board
 
