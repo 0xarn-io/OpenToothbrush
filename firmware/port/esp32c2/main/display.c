@@ -11,17 +11,31 @@
 #define I2C_MS   10
 #define CHUNK    64      /* 1.6 ms on the bus, so the joystick never waits long */
 #define CHUNKS   (SCREEN_BYTES / CHUNK)
+#define PANEL_W  SCREEN_H /* the panel lies on its side, see screen.h */
 #define RETRY_MS 1000
 #define COMMAND  0x00
 #define DATA     0x40
 
-/* From the datasheet of the 0.91 inch panel, UG-2832HSWEG02, with its internal charge
- * pump. A0 and C0 in place of A1 and C8 turn the picture upside down. */
+#ifdef SCREEN_SSD1306
+/* Bench module, 0.91 inch. From the datasheet of its panel, UG-2832HSWEG02. */
+#define ROWS_DOWN 0xC8
+#define ROWS_UP   0xC0
+#define DRIVER    0x8D, 0x14, 0xDA, 0x02, 0x81, 0x8F, 0xD9, 0xF1, 0xDB, 0x40
+#else
+/* The brush's panel, ER-OLED0.87-1, SSD1316. Its datasheet has no start-up commands. These follow
+ * the SSD1316's datasheet and u8g2's setup for a similar panel. In order: 7.5 V from the charge
+ * pump (this panel allows no more), current set by the resistor on the board, segments wired
+ * from both sides, brightness (MEASURE), precharge, and the level of rows that are off. */
+#define ROWS_DOWN 0xC0
+#define ROWS_UP   0xC8
+#define DRIVER    0x8D, 0x15, 0xAD, 0x02, 0xDA, 0x12, 0x81, 0x7F, 0xD9, 0x22, 0xDB, 0x20
+#endif
 static const uint8_t setup[] = {
-    COMMAND, 0xAE, 0xD5, 0x80, 0xA8, SCREEN_H - 1, 0xD3, 0x00, 0x40, 0x8D, 0x14,
-    0x20, 0x00, 0xA1, 0xC8, 0xDA, 0x02, 0x81, 0x8F, 0xD9, 0xF1, 0xDB, 0x40, 0xA4, 0xA6,
+    COMMAND, 0xAE, 0xD5, 0x80, 0xA8, SCREEN_W - 1, 0xD3, 0x00, 0x40, 0x20, 0x00, 0xA4, 0xA6,
+    SCREEN_TURNED ? 0xA0 : 0xA1, SCREEN_TURNED ? ROWS_UP : ROWS_DOWN, DRIVER,
 };
 static const uint8_t turn_on[] = { COMMAND, 0xAF };
+/* Also stops the charge pump, which is fed straight from the cell. So does a reset. */
 static const uint8_t turn_off[] = { COMMAND, 0xAE, 0x8D, 0x10 };
 
 static i2c_master_dev_handle_t dev;
@@ -34,7 +48,7 @@ static bool send(const uint8_t *b, size_t n) { return i2c_master_transmit(dev, b
 
 static bool send_chunk(const screen_t *s, int i)
 {
-    uint8_t col = (uint8_t)(i * CHUNK % SCREEN_W), page = (uint8_t)(i * CHUNK / SCREEN_W);
+    uint8_t col = (uint8_t)(i * CHUNK % PANEL_W), page = (uint8_t)(i * CHUNK / PANEL_W);
     const uint8_t where[] = { COMMAND, 0x21, col, (uint8_t)(col + CHUNK - 1), 0x22, page, page };
     uint8_t b[CHUNK + 1] = { DATA };
     memcpy(b + 1, s->dots + i * CHUNK, CHUNK);

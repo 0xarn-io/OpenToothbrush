@@ -15,4 +15,8 @@
 #define PIN_SCL        GPIO_NUM_9
 #define PIN_AWAKE      GPIO_NUM_10 /* high: motor bridge and cartridge ID powered */
 #define PIN_CHG_OFF    GPIO_NUM_18 /* high: charger off */
+
+/* 1 turns the picture by 180 degrees. At 0 the panel's flexible tail is at the bottom, towards the
+ * thumb. CHECK on the first panel. */
+#define SCREEN_TURNED 0
 #endif

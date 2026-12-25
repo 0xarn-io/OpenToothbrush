@@ -11,15 +11,15 @@ static const uint8_t menu[] = { SET_SPEED, SET_SESSION, SET_SCREEN, SET_DEEP_SLE
 
 static const char *const fault_text[] = {
     [FAULT_NONE] = "",
-    [FAULT_BATTERY_EMPTY] = "Battery empty",
-    [FAULT_CARTRIDGE] = "Check cartridge",
-    [FAULT_OVERCURRENT] = "Motor blocked",
+    [FAULT_BATTERY_EMPTY] = "Needs charge",
+    [FAULT_CARTRIDGE] = "Check drive",
+    [FAULT_OVERCURRENT] = "Motor jammed",
     [FAULT_MOTOR_OPEN] = "Motor not found",
     [FAULT_TEMPERATURE] = "Too hot or cold",
-    [FAULT_SENSOR] = "Sensor problem",
-    [FAULT_BATTERY_OVER] = "Battery too full",
-    [FAULT_CHARGE_TIME] = "Charging stopped",
-    [FAULT_INTERNAL] = "Restarted itself",
+    [FAULT_SENSOR] = "Sensor failed",
+    [FAULT_BATTERY_OVER] = "Cell too full",
+    [FAULT_CHARGE_TIME] = "Charge failed",
+    [FAULT_INTERNAL] = "Had to reset",
 };
 
 /* A LiFePO4 cell stays near 3.3 V for most of its charge, so this is coarse. MEASURE. */
@@ -76,7 +76,7 @@ static void show(ui_t *ui, const app_t *a, const settings_t *s, bool full)
     }
     switch (a->state) {
     case ST_RUN:
-        put(v->title, ui->note_ms ? "Speed" : a->pressing ? "Press softer" : a->low_batt ? "Charge soon" : "Brushing");
+        put(v->title, ui->note_ms ? "Speed" : a->pressing ? "Press softer" : a->low_batt ? "Charge soon" : "Time left");
         if (ui->note_ms) put(v->main, setting_defs[SET_SPEED].option[a->level]);
         else put_time(v->main, a->session_ms - a->t + 999u);
         v->progress = (uint8_t)(a->t * 100u / a->session_ms);
@@ -84,15 +84,15 @@ static void show(ui_t *ui, const app_t *a, const settings_t *s, bool full)
     case ST_CHARGE:
         /* The voltage says little during a charge, so no level is shown. */
         put(v->title, a->charge_hold && !full ? "Too hot or cold" : "On the dock");
-        put(v->main, full ? "Full" : a->charge_hold ? "Waiting" : "Charging");
+        put(v->main, full ? "Full" : a->charge_hold ? "Wait" : "Not full yet");
         v->bars = full ? BARS : NO_BATTERY;
         break;
     default:
         if (ui->fault) {
-            snprintf(v->title, sizeof v->title, "Problem %u", (unsigned)ui->fault % 100u);
+            snprintf(v->title, sizeof v->title, "Error %u", (unsigned)ui->fault % 100u);
             put(v->main, fault_text[ui->fault]);
         } else if (ui->last_run_ms) {
-            put(v->title, ui->finished ? "All done" : "Stopped");
+            put(v->title, ui->finished ? "All done" : "Ended");
             put_time(v->main, ui->last_run_ms + 500u);
         } else {
             put(v->title, a->low_batt || ui->bars == 0 ? "Charge soon" : "Hello");
@@ -141,29 +141,48 @@ bool ui_step(ui_t *ui, app_t *a, settings_t *s, joy_dir_t dir, bool moved, bool 
 
 static void battery(screen_t *s, int x, int y, uint8_t bars)
 {
-    screen_fill(s, x, y, 19, 1);
-    screen_fill(s, x, y + 7, 19, 1);
-    screen_fill(s, x, y, 1, 8);
-    screen_fill(s, x + 18, y, 1, 8);
-    screen_fill(s, x + 19, y + 2, 1, 4);
-    for (int i = 0; i < bars; i++) screen_fill(s, x + 2 + 4 * i, y + 2, 3, 4);
+    screen_fill(s, x, y, 21, 1);
+    screen_fill(s, x, y + 8, 21, 1);
+    screen_fill(s, x, y, 1, 9);
+    screen_fill(s, x + 20, y, 1, 9);
+    screen_fill(s, x + 21, y + 3, 2, 3);
+    for (int i = 0; i < bars; i++) screen_fill(s, x + 2 + 4 * i + i / 2, y + 2, 4, 5);
+}
+
+/* A time has minutes above seconds. The pairing code has three pairs of digits. */
+static void digits(screen_t *s, int y, const char *text)
+{
+    while (*text) {
+        int n = text[1] >= '0' && text[1] <= '9' ? 2 : 1;
+        for (int i = 0; i < n; i++)
+            screen_digit(s, n == 2 ? i * (SCREEN_W - DIGIT_W) : (SCREEN_W - DIGIT_W) / 2, y, text[i] - '0');
+        y += DIGIT_H + 4;
+        text += n;
+        if (*text == ':') {
+            screen_fill(s, 11, y, 3, 3);
+            screen_fill(s, 18, y, 3, 3);
+            y += 7;
+            text++;
+        }
+    }
 }
 
 void ui_draw(const view_t *v, screen_t *s)
 {
     screen_clear(s);
     if (!v->on) return;
-    int scale = screen_text_width(2, v->main) <= SCREEN_W ? 2 : 1;
-    screen_text(s, 0, 0, 1, v->title);
-    screen_text(s, 0, scale == 2 ? 11 : 15, scale, v->main);
+    if (v->bars != NO_BATTERY && !v->menu) battery(s, 4, 0, v->bars);
+    int y = v->menu ? 0 : 16;
+    y += 10 * screen_words(s, y, false, v->title) + 6;
+    if (v->main[strspn(v->main, "0123456789:")]) screen_words(s, y, true, v->main);
+    else digits(s, y, v->main);
     if (v->menu) {
-        int dots = MENU_COUNT;  /* which of the settings this is */
-        for (int i = 0; i < dots; i++) {
-            bool here = strcmp(v->title, setting_defs[menu[i]].name) == 0;
-            screen_fill(s, i * 8, here ? 29 : 30, 5, here ? 3 : 1);
+        for (int i = 0; i < MENU_COUNT; i++) { /* which of the settings this is */
+            const char *name = setting_defs[menu[i]].name;
+            bool here = strcmp(v->title, name) == 0;
+            screen_fill(s, i * 5 + 1, here ? 124 : 125, 4, here ? 4 : 1);
         }
-    } else {
-        if (v->bars != NO_BATTERY && screen_text_width(1, v->title) <= SCREEN_W - 22) battery(s, SCREEN_W - 20, 0, v->bars);
-        if (v->progress) screen_fill(s, 0, 30, SCREEN_W * v->progress / 100, 2);
+    } else if (v->progress) {
+        screen_fill(s, 0, 125, SCREEN_W * v->progress / 100, 3);
     }
 }

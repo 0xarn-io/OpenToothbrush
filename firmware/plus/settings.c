@@ -2,9 +2,9 @@
 
 const setting_def_t setting_defs[SET_COUNT] = {
     [SET_SPEED]      = { "speed", "Speed", { "Gentle", "Medium", "Normal" }, { 0, 1, 2 }, 2 },
-    [SET_SESSION]    = { "session", "Brushing time", { "1 min", "2 min", "2.5 min" },
+    [SET_SESSION]    = { "session", "Brush time", { "1 min", "2 min", "2.5 min" },
                          { 60000, 120000, 150000 }, 1 },
-    [SET_BLUETOOTH]  = { "bluetooth", "Bluetooth", { "Off", "After brushing", "Always" },
+    [SET_BLUETOOTH]  = { "bluetooth", "Blue tooth", { "Off", "After use", "Always" },
                          { BT_OFF, BT_AFTER_BRUSHING, BT_ALWAYS }, BT_AFTER_BRUSHING },
     [SET_SCREEN]     = { "screen", "Screen stays on", { "5 s", "10 s", "20 s" }, { 5000, 10000, 20000 }, 1 },
     [SET_DEEP_SLEEP] = { "deepsleep", "Deep sleep", { "Never", "Nearly empty", "Always" },

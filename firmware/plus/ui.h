@@ -13,10 +13,10 @@
 /* Everything on the display, small enough to hand from one task to another. */
 typedef struct {
     bool on;
-    char title[17];   /* small line */
-    char main[17];    /* large if it fits */
+    char title[17];   /* small. Words of at most 6 letters, so that each fits on a line */
+    char main[17];    /* taller, or large digits */
     uint8_t bars;     /* battery, 0 to BARS, or NO_BATTERY */
-    uint8_t progress; /* 0 to 100, a line along the bottom; 0 = none */
+    uint8_t progress; /* 0 to 100, a line at the bottom; 0 = none */
     bool menu;
 } view_t;
 

@@ -21,11 +21,22 @@ static void begin(wake_t wake)
     full = false;
 }
 
+static bool fits(const char *text)
+{
+    size_t word = 0;
+    if (strlen(text) > 16) return false;
+    for (; *text; text++) {
+        word = *text == ' ' ? 0 : word + 1;
+        if (word > LINE_CHARS && !strchr("0123456789", *text)) return false;
+    }
+    return true;
+}
+
 static bool one(joy_dir_t d)
 {
     sim_step(&s);
     bool changed = ui_step(&ui, &s.app, &set, d, d != JOY_NONE, full);
-    CHECK(strlen(ui.view.title) <= 16 && strlen(ui.view.main) <= 16);
+    CHECK(fits(ui.view.title) && fits(ui.view.main));
     if (s.app.state == ST_RUN || s.app.state == ST_FAULT) CHECK(ui.view.on);
     return changed;
 }
@@ -65,17 +76,25 @@ static void letters(void)
 {
     static screen_t scr;
     screen_clear(&scr);
-    CHECK_EQ(screen_text(&scr, 0, 0, 1, "L"), 8);
+    screen_text(&scr, 0, 0, false, "L", 1);
     int lit = 0;
-    for (int y = 0; y < 8; y++) for (int x = 0; x < 8; x++) lit += screen_dot(&scr, x, y);
-    CHECK(lit > 8);
-    CHECK(!screen_dot(&scr, 5, 1) && screen_dot(&scr, 1, 1)); /* not mirrored, not upside down */
-    CHECK(screen_dot(&scr, 5, 6));
+    for (int y = 0; y < 8; y++) for (int x = 0; x < 5; x++) lit += screen_dot(&scr, x, y);
+    CHECK(lit == 9);
+    CHECK(!screen_dot(&scr, 3, 1) && screen_dot(&scr, 0, 1)); /* not mirrored, not upside down */
+    CHECK(screen_dot(&scr, 3, 6));
+    /* Turned a quarter: the top right corner is the panel's first dot, the bottom its last column. */
+    screen_clear(&scr);
+    screen_fill(&scr, SCREEN_W - 1, 0, 1, 1);
+    CHECK_EQ(scr.dots[0], 1);
+    screen_fill(&scr, 0, SCREEN_H - 1, 1, 1);
+    CHECK_EQ(scr.dots[SCREEN_BYTES - 1], 0x80);
     /* Drawing outside must not touch other memory. */
     struct { uint8_t a[64]; screen_t s; uint8_t b[64]; } m;
     memset(&m, 0, sizeof m);
-    screen_text(&m.s, -20, -5, 3, "ABCDEFGHIJKLMNOP\x7f\x80\n");
-    screen_text(&m.s, 100, 25, 3, "XYZ");
+    screen_text(&m.s, -20, -5, true, "ABCDEFGHIJKLMNOP\x7f\x80\n", 19);
+    screen_text(&m.s, 25, 120, true, "XYZ", 3);
+    screen_digit(&m.s, 25, 120, 8);
+    CHECK_EQ(screen_words(&m.s, 100, true, "One two three four"), 4);
     screen_fill(&m.s, -100, -100, 1000, 1000);
     for (int i = 0; i < 64; i++) CHECK(m.a[i] == 0 && m.b[i] == 0);
 }
@@ -86,9 +105,9 @@ static void a_normal_session(void)
     press();
     CHECK(sim_until(&s, ST_RUN, 1000));
     wait(1000);
-    CHECK(!strcmp(ui.view.title, "Brushing"));
+    CHECK(!strcmp(ui.view.title, "Time left"));
     wait(28000 - s.app.t);
-    CHECK(shows("Brushing", "1:32"));
+    CHECK(shows("Time left", "1:32"));
     CHECK_EQ(ui.view.bars, ui_bars(3300));
     picture("brushing");
     CHECK(one(JOY_DOWN));
@@ -98,7 +117,7 @@ static void a_normal_session(void)
     CHECK(one(JOY_DOWN) && !one(JOY_DOWN) && !one(JOY_LEFT));
     CHECK(shows("Speed", "Gentle"));
     wait(2000);
-    CHECK(!strcmp(ui.view.title, "Brushing"));
+    CHECK(!strcmp(ui.view.title, "Time left"));
     while (s.app.state == ST_RUN) one(JOY_NONE);
     wait(1500);
     CHECK(shows("All done", "2:00"));
@@ -117,7 +136,7 @@ static void stopped_early(void)
     while (s.app.state != ST_RUN) one(JOY_NONE);
     while (s.app.t < 65000) one(JOY_NONE);
     press();
-    CHECK(shows("Stopped", "1:05"));
+    CHECK(shows("Ended", "1:05"));
 }
 
 static void the_menu(void)
@@ -129,10 +148,10 @@ static void the_menu(void)
     CHECK(!one(JOY_UP));             /* only opens it */
     CHECK(shows("Speed", "Normal"));
     CHECK(!one(JOY_RIGHT));
-    CHECK(shows("Brushing time", "2 min"));
+    CHECK(shows("Brush time", "2 min"));
     picture("menu");
     CHECK(one(JOY_UP));
-    CHECK(shows("Brushing time", "2.5 min"));
+    CHECK(shows("Brush time", "2.5 min"));
     CHECK(!one(JOY_UP));
     CHECK(!one(JOY_RIGHT));
     CHECK(shows("Screen stays on", "10 s"));
@@ -164,7 +183,7 @@ static void problems_and_charging(void)
     begin(WAKE_BUTTON);
     s.in.id_code = 4095;
     press();
-    CHECK(shows("Problem 2", "Check cartridge"));
+    CHECK(shows("Error 2", "Check drive"));
     picture("problem");
     s.in.id_code = ID_ORALB;
     wait(15000);
@@ -173,7 +192,7 @@ static void problems_and_charging(void)
     begin(WAKE_DOCK);
     s.in.dock = s.in.chg_active = true;
     wait(1000);
-    CHECK(shows("On the dock", "Charging"));
+    CHECK(shows("On the dock", "Not full yet"));
     picture("charging");
     wait(12000);
     CHECK(!ui.view.on);              /* dark on the bathroom shelf */
@@ -193,10 +212,14 @@ static void every_text_fits(void)
         s.app.fault = (fault_t)f;
         ui_step(&ui, &s.app, &set, JOY_NONE, false, false);
         CHECK(f == FAULT_NONE || strlen(ui.view.main) > 4);
+        CHECK(fits(ui.view.main));
         ui_draw(&ui.view, &scr);
     }
     for (unsigned i = 0; i < SET_COUNT; i++)
-        CHECK(screen_text_width(1, setting_defs[i].name) <= SCREEN_W);
+        {
+        CHECK(fits(setting_defs[i].name));
+        for (int o = 0; o < SET_OPTIONS; o++) CHECK(fits(setting_defs[i].option[o]));
+    }
     CHECK_EQ(ui_bars(0), 0);
     CHECK_EQ(ui_bars(3340), BARS);
 }

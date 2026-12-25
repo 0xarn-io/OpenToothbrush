@@ -1,5 +1,8 @@
 # Firmware
 
+**The brush is now built around the [display version](plus/README.md).** Its firmware uses `core/` and its tests from here. The rest of this page is
+about the first, simple board without a display (PY32F002A). That version is no longer developed. Its files stay for reference, and as a second check of `core/` in an emulator.
+
 Firmware for the toothbrush handle. Written on 2026-12-25 with no hardware: **it has never run on a real chip.**
 
 It follows the [design brief](../docs/02-design-brief.md) (D6, D7) and the [safety plan](../docs/04-safety-and-waterproofing.md).
