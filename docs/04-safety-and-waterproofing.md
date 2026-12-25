@@ -68,7 +68,7 @@ At 1 m depth, water pushes on a plug with only about 3.4 N, or 6.2 N with the co
 | Hazard | Control |
 |---|---|
 | Head comes off | 20 N pull test on every head type [J]. The neck key and shaft fit are unmeasured, so expect to iterate |
-| Shaft pulls out of the handle | **Add a shoulder or cross-pin.** Friction alone is not enough |
+| Shaft pulls out of the handle | **Add a shoulder or cross-pin.** Friction alone is not enough. Glue alone is not either, unless the joint survives a pull test after soaking and after the jam test |
 | Magnet, screw or spring comes loose | Pot or cap the button magnet. Screws sit below the surface. A swallowed magnet is dangerous |
 | Head jams or bites | Firmware stops on a stall within about 0.3 s. The output is limited by the motor's small power |
 | Pinch at the neck | Keep the gap around the shaft covered by the boot |

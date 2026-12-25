@@ -4,11 +4,12 @@ What to buy first, where, and which parts are hard to find. Checked 2026-12-25 f
 
 ## Short answer
 
-- **First order: about €30 of parts, plus delivery from up to five shops.** Epoxy and a few small items are not priced. It covers the seal test and the Oral-B drive on the bench. No electronics yet.
+- **First order: about €32 of parts, plus delivery from up to five shops.** Epoxy and a few small items are not priced. It covers the seal test and the Oral-B drive on the bench. No electronics yet.
 - **Ready to order,** with a plain motor instead of one with a crank. Choose an FF-180SH-**2290**.
-- **Print the whole [first print plate](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md) now.** The bench rig fits the plain motor and includes a crank to [finish by hand](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md#make-the-crank). If your copy has no cranks on it, it is an old one, so download it again.
+- **Everything can be done at home:** 3D printing, a saw, a file, a hand drill and epoxy. No part needs a machine shop.
+- **Print the whole [first print plate](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md) now,** about 2 h 35 and 56 g. The drive changed on 25 December: the current plate has a **crank gauge and shaft collars**. If yours has not, download it again.
 - **Do not order the steel rod from Comment Fer or the O-rings from HUG Technik.** We suggested both before checking delivery. They charge about €37 and €30 to send a few cheap parts to Spain.
-- **Biggest saving still open:** the casting silicone for the boot costs €58. A boot cut from silicone tube could avoid it, but it needs a new seal design and tests.
+- **Do not buy the €58 casting silicone.** We plan to use a piece of bought silicone tube as the boot instead. It still needs a new neck and a test in water.
 
 ## First order, by shop
 
@@ -19,8 +20,8 @@ What to buy first, where, and which parts are hard to find. Checked 2026-12-25 f
 | [O-ring 18 x 1.5 mm, NBR](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-18x1.50-nbr70) | 4 | €1.03 | €4.12 |
 | [O-ring 3 x 1 mm, NBR](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-3x1-nbr70), one spare | 2 | €1.03 | €2.06 |
 | [Ball bearing MR63ZZ, 3 x 6 x 2.5 mm](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/mr63-zz) | 4 | €2.88 | €11.52 |
-| [E-clip, 2.3 mm](https://www.123rodamiento.es/accessorios/anillos-seguridad/e-clip/e-clip-2.3) | 1 | €1.03 | €1.03 |
-| Parts | | | **€18.73** |
+| [Ball bearing MR52ZZ, 2 x 5 x 2.5 mm](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/mr52-zz), for the crank pin | 1 | €3.93 | €3.93 |
+| Parts | | | **€21.63** |
 | Delivery, as given in the shop's page data | | | €8.94 |
 
 All were in stock on 2026-12-25.
@@ -29,28 +30,28 @@ All were in stock on 2026-12-25.
 - **Steel or stainless?** Steel is fine for the bench rig. For a brush in use, prefer stainless [SMR63ZZ](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/smr63-zz-inox), €6.52 each, because steel rusts if the shaft seal leaks.
 - **Other shops:** [Tormodel](https://www.tormodel.com/rodamientos/2945-rodamiento-3x6x25-mr63zz.html), Spain, asks €1.95. [NoSoloRodamientos](https://nosolorodamientos.com/1-hilera-de-bolas/1678-rodamiento-inox-smr63-zz-3x6x25.html) asks €4.99 for the stainless one, but showed only 2 in stock. A second parcel may cost more than it saves.
 - **Already bought bronze bushes?** Two of 3 x 6 x 5 mm still fit, one for each pair of bearings. They add friction, so the motor works harder.
-- **Optional second test:** the first print also holds a [slotted rocker](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md#optional-the-slotted-rocker). It needs one [MR52ZZ bearing, 2 x 5 x 2.5 mm](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/mr52-zz), €3.93, plus another 4.8 mm piece of 2 mm rod and another set screw.
+- **The small bearing** also costs [€1.99 at NoSoloRodamientos](https://nosolorodamientos.com/1-hilera-de-bolas/570-rodamiento-dep-mr52-zz-2x5x25-.html). Its stock there was not checked.
 
 ### 2. Evolution Shop, Catalonia
 
 | Part | Qty | Total |
 |---|---:|---:|
-| [Clear acrylic tube, 25 x 21 mm](https://evolutionshop.cat/es/72-tubo-metacrilato-25x21-mm.html), 20 cm | 1 | €2.18 |
+| [Clear acrylic tube, 25 x 21 mm](https://evolutionshop.cat/es/72-tubo-metacrilato-25x21-mm.html), 20 cm | 2 | €4.36 |
 
-In stock. Tubes never ship free, and the cost only shows in the basket. **Near Barcelona?** [Servei Estació](https://serveiestacio.com/es/tubo-de-metacrilato-transparente.html) lists 1 m of the same size for €6.07. It also sells the [E-clips](https://serveiestacio.com/es/arandela-de-seguridad-inoxidable-eje-2-3mm-din-6799-10u.html) and silicone tube. Its online delivery starts at €6.90.
+In stock. One tube is enough for the handle as drawn. The second is a cheap spare: the new drive may make the handle about 8 mm longer, and then the first tube has almost nothing left over. Tubes never ship free, and the cost only shows in the basket. **Near Barcelona?** [Servei Estació](https://serveiestacio.com/es/tubo-de-metacrilato-transparente.html) lists 1 m of the same size for €6.07. It also sells silicone tube. Its online delivery starts at €6.90.
 
 ### 3. A hardware or metal shop
 
 | Part | Qty | Total |
 |---|---:|---:|
-| Stainless rod, 3 mm, at least 10 cm. [Leroy Merlin](https://www.leroymerlin.es/productos/varilla-hierro-redondo-acero-inoxidable-3mm-longitud-1-metro-88312428.html) lists 1 m, online only | 1 | about €1.50, from search |
-| Steel rod, **2 mm**, for two pins of 4.8 and 5.8 mm. [RC Madrid](https://rcmadrid.com/varillaje/1844-varilla-de-acero-de-2-mm-x-1-m.html) lists 1 m | 1 | about €1.90, from search |
-| Steel pin or wire, 1 mm, for the cross-pin | 1 | not priced |
-| **M2 x 3 mm headless set screw** (*prisionero*, DIN 913 or 916), for the crank. One is needed, so buy a few. [Fechtner, Germany](https://fechtner-modellbau.de/es/Tornillo-prisionero-M2-x-3-DIN913-VA-10-piezas.-Hex%C3%A1gono-interior./11066) lists ten | 10 | €1.70, from search |
-| Two-part epoxy | 1 | not priced |
-| M2 screws, cable tie, silicone grease | a few | not priced |
+| Stainless rod, 3 mm. You need 78 mm. [Leroy Merlin](https://www.leroymerlin.es/productos/varilla-hierro-redondo-acero-inoxidable-3mm-longitud-1-metro-88312428.html) lists 1 m, online only | 1 | about €1.50, from search |
+| **Steel dowel pin, 2 x 8 mm** (*pasador cilíndrico*, ISO 2338, or the older DIN 7), for the crank. Buy a few | 1 | about €0.35 at [KIPP](https://www.kipp.es/es/Productos/ELEMENTOS-DE-MANDO/Elementos-de-m%C3%A1quinas-elementos-de-dispositivos/Tornillos-tuercas-arandelas/Pasadores-cil%C3%ADndricos-ISO-2338/p/agid.27670), from search |
+| Slow two-part epoxy, not the 5 minute kind, and fine sandpaper | 1 | not priced |
+| M2 screws, cable tie, silicone grease. One M2 x 3 mm headless set screw is a useful spare, if the crank ever slips | a few | not priced |
 
-Try a local screw shop for the set screw first, because delivery from Germany would cost more than the screws. You also need 1.6 mm and 2 mm drills, a small file, and the hex key that fits the set screw.
+Buy the dowel pin at a local screw or bearing shop, because delivery would cost far more than the pin. **Ask for tolerance h8.** The common m6 kind is made slightly thicker than 2 mm, so the small bearing may not slide on. If you only find m6, rub the end with fine sandpaper until it does.
+
+You also need 1.6 mm and 2 mm drills, a saw and a small file.
 
 Ask for **stainless** for the 3 mm rod. Piano wire looks the same but rusts.
 
@@ -74,20 +75,20 @@ These are sellers' figures, not a maker's datasheet. Nobody has measured one for
 
 - **Aim for 6,000 to 6,500 rpm at 3 V.** The firmware applies a fixed voltage, so a 7,500 rpm motor would move the brush at about 83 Hz instead of 70 Hz. It works only after changing the firmware's motor values. A slower one may lack force when the cell is low.
 - **Ignore the big number in the title.** Shops sell the 2290 as "14,600 rpm", but that is at 7.4 V. At 3 V it is about 6,000 rpm. Always compare speeds at 3 V.
-- **Check in the listing:** a plain round 2 mm shaft that reaches **at least 5.7 mm from the motor's flat face**, and a body of about 20.5 x 15.5 x 32 mm. The raised ring around the shaft may be at most 1.6 mm high. Sellers list shafts of 7 to 8.4 mm, which you cut down.
+- **Check in the listing:** a plain round 2 mm shaft, **7 to 8.6 mm long measured from the motor's flat face**, and a body of about 20.5 x 15.5 x 32 mm. The raised ring around the shaft may be at most 1.6 mm high. Sellers list shafts of 7 to 8.4 mm, so no cutting is needed.
 - **Test it when it arrives:** at 3.0 V with nothing attached it should turn at about 6,000 to 6,500 rpm and draw roughly 0.1 A.
 
 If that listing is gone: [the same 2290 at €4.79](https://es.aliexpress.com/item/32951872796.html), 38 sold, or [a listing with several windings at €4.69](https://es.aliexpress.com/item/1005006422210996.html), 139 sold, where you must pick 2290. A [€3.59 one](https://es.aliexpress.com/item/1005011926531639.html) is called FF-180S**V**-2290. It has few sales, and we don't know if it is the same. Amazon.es asked [€18.20](https://www.amazon.es/FF-180SH-2290-cepillo-velocidad-Afeitadora-el%C3%A9ctrica/dp/B0CPBXFXY1) for a 2290.
 
 ### What you also need
 
-About 50 g of PETG, an Oral-B classic head, a caliper, and a bench supply with an adjustable current limit.
+About 60 g of PETG, an Oral-B classic head, a caliper, and a bench supply with an adjustable current limit.
 
 ### Leave for later
 
 | Part | When |
 |---|---|
-| Silicone, metal for the link and rocker | After the shaft and neck are measured and the rig has run |
+| Silicone tube, 3 x 5 mm, for the boot | After the neck is measured and redrawn |
 | Handle board, chips, receiver coil, charger and [debug probe](#debug-probe-for-the-handle-board) | After the leak test. See the board's [order guide](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/electronics/handle/ORDER.md) |
 | Cell | Last |
 | Our own dock | Not now. Its main chip has no confirmed seller |
@@ -114,7 +115,7 @@ Nobody has tried any of these on our board. Do not let the probe power it.
 |---|---:|---|
 | Buy the cell from [Enerprof](https://enerprof.de/en/products/enerpower-14500-aa-3-2v-600-mah-2c-iec-button-top-nuppel), €1.99 instead of €3.60 | €1.61 | Low, if its datasheet and size match. Delivery to Spain is not checked |
 
-The first build then costs **about €209** before delivery. A brush holds about €47 of parts. Our totals assume you make the metal crank, link and rocker yourself. We have no machine shop price.
+The first build then costs **about €204** before delivery, or **about €147** if the silicone tube replaces the casting kit. A brush holds about €47 of parts.
 
 **Do these when making about ten:**
 
@@ -125,7 +126,9 @@ The first build then costs **about €209** before delivery. A brush holds about
 
 **With these three, a brush comes to about €40 with VAT, or $35 without.** That still misses the $25 goal. Leaving the €4.99 charger out of the price, for people who already own a suitable Qi pad, would bring it to about $31. We have not proved that any bought pad works with our small coil.
 
-**Not settled: a boot cut from [silicone tube](https://serveiestacio.com/es/tubo-de-silicona-alimentaria.html).** It would save €57 on the first build and €0.53 per brush. It needs a new shaft seal and a clamp, and may be 5 to 7 times stiffer by our calculation. Try it on the bench rig before counting on it. If it works, the first build drops to about €152.
+**Planned, not proven: a boot cut from [silicone tube](https://serveiestacio.com/es/tubo-de-silicona-alimentaria.html).** It saves €57 on the first build and €0.53 per brush, and nobody has to cast silicone at home. The case work now calculates that it twists about as easily as the cast boot. Earlier we said 5 to 7 times stiffer. It needs a new neck and a test in water.
+
+**Extra cost to expect: assembled handle boards.** Soldering chips with hidden pads is hard at home, so the plan is to buy boards assembled once five hand-built ones have passed. That is [about €46 more for a single brush](05-bill-of-materials.md#cost-per-brush), or €5 each for ten.
 
 **Do not save on** the number of O-rings, the fuse, the vent, the thermistors or a branded cell. Those protect the user.
 
@@ -140,13 +143,14 @@ The first build then costs **about €209** before delivery. A brush holds about
 | O-rings 18 x 1.5, 3 x 1, 3 x 1.5 and 10 x 1.5 mm | Easy | Metric sizes. The 18 x 1.5 is at several Spanish shops. The small ones were only checked at one | None |
 | Acrylic tube 25 x 21 mm | Easy | Three or more Spanish shops | None. Polycarbonate in this size was only found in 2 m lengths |
 | Stainless rod 3 mm | Easy | Common, but delivery can cost far more than the rod | Buy it locally |
-| E-clip 2.3 mm, DIN 6799 | Easy | Two Spanish shops | None |
+| Steel dowel pin 2 x 8 mm | Medium | A standard size, but we found no shop with a confirmed price and small order | Ask a local screw or bearing shop |
+| Ball bearing MR52ZZ, 2 x 5 x 2.5 mm | Easy | In stock at 123Rodamiento, and listed at NoSoloRodamientos | None |
 | M2 screws, 4 x 2 mm magnet | Easy | Standard | None |
 | Ball bearing MR63ZZ, 3 x 6 x 2.5 mm | Easy | In stock at 123Rodamiento and Tormodel. Stainless at 123Rodamiento and NoSoloRodamientos | A 3 x 6 x 5 mm bronze bush fits instead of each pair |
 | Plain motor, FF-180SH-2290 | Medium | Several AliExpress sellers at €4 to €5. No Spanish shop found at a similar price | Match the winding number, not the advertised speed |
-| **Metal crank, link and rocker** | **Hard** | Must be made. For tests, all three are printed, and the crank is finished by hand | [STEP files](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/mechanical/README.md#made-easy-to-source) are ready for a machine shop. No price yet |
+| Crank and rocker | Easy | Printed and glued, with a bought bearing and pin | **The older drive with metal parts is still drawn in the handle.** It is replaced if the [rig test](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/home-build.md) goes well |
 | **Vent patch, 10 mm** | **Hard** | The case now takes this more common size. The only pack found has 100 pieces | Use cut ePTFE sheet for prototypes. It has no waterproof rating |
-| **Casting silicone** | **Hard** | Easy to find, but the food-grade kit is 2 kg for one 10 g boot | None yet. The silicone tube boot is not proven |
+| **Casting silicone** | **Hard** | Easy to find, but the food-grade kit is 2 kg for one 10 g boot | Planned: a piece of bought silicone tube. Not proven yet |
 | 14500 LiFePO4 cell, button top | Medium | Two German shops. No Spanish shop with confirmed stock | Keep it. A flat 14500 or an ordinary 3.7 V cell is **not** a substitute |
 | 16 mm sonic motor, cartridge B | Medium | One shop checked | Look for a second seller before finishing cartridge B |
 

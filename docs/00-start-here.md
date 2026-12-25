@@ -14,7 +14,7 @@ Three draft pull requests, none merged. Their files do not conflict.
 | [PR 1, hardware](https://github.com/0xarn-io/OpenToothbrush/pull/1) | Case, dock and charger ring to print, a [first print set](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md), two circuit boards, and a [build guide](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/build-guide.md) | Handle board ready for a bench order. Dock board is not |
 | [PR 3, firmware](https://github.com/0xarn-io/OpenToothbrush/pull/3) | Program for the handle, with tests that run on a PC | Tests pass. Never run on a real chip |
 
-The brush is a sealed 25 mm tube with a swappable drive. The first drive is for **Oral-B classic** heads. The second, for Sonicare-type heads, is drawn but less developed. Its front comes off, so other sonic heads can reuse its motor. Other brands [could follow](09-head-compatibility.md): most sonic ones as variants of the second drive, and Oral-B iO with a new one. Parts for one cost about €49 with VAT, or $43 without. **That misses the $25 goal.** Most parts are easy to buy, but [a few are not](10-first-order.md#is-each-part-easy-to-source).
+The brush is a sealed 25 mm tube with a swappable drive. The first drive is for **Oral-B classic** heads. The second, for Sonicare-type heads, is drawn but less developed. Its front comes off, so other sonic heads can reuse its motor. Other brands [could follow](09-head-compatibility.md): most sonic ones as variants of the second drive, and Oral-B iO with a new one. Parts for one cost about €49 with VAT, or $43 without. **That misses the $25 goal.** Everything should be buildable at home, but [the handle as drawn is not yet](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/home-build.md). Most parts are easy to buy, but [a few are not](10-first-order.md#is-each-part-easy-to-source).
 
 ## What the reviews concluded
 
@@ -31,9 +31,9 @@ One reviewer did all three rounds, and it was the same assistant that wrote the 
 | # | Decision | Our suggestion |
 |---:|---|---|
 | 1 | **Can you measure an Oral-B classic handle and head?** | Yes, first. Use this [list](03-head-interface.md#calliper-list). The shaft is only estimated, at 2.5 to 3.1 mm, and the neck is not modelled |
-| 2 | **Order five bare handle boards?** | Wait for the first leak test, unless you want to test charging in parallel. If you order, take bare boards only and follow the [order guide](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/electronics/handle/ORDER.md). Allow about €15, plus about €25 for parts. Some chips have hidden pads and need hot air or a hot plate. **Tell us first if you want extra lights or a display,** because they need a different board |
+| 2 | **Order five bare handle boards?** | Wait for the first leak test, unless you want to test charging in parallel. If you order, take bare boards only and follow the [order guide](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/electronics/handle/ORDER.md). Allow about €15, plus about €25 for parts. Some chips have hidden pads and need hot air or a hot plate, so later boards should come assembled. **Tell us first if you want extra lights or a display,** because they need a different board |
 | 3 | **Which charger for the first prototype?** | [IKEA LIVBOJ](https://www.ikea.com/es/es/p/livboj-cargador-inalambrico-blanco-50457488/), €4.99. It **may not charge** our small coil. Do not order our own dock board |
-| 4 | **Which [savings](10-first-order.md#our-cost-recommendation)?** | Take the cheaper cell shop now. Leave the cheaper O-rings and coil until you make about ten. Try a boot cut from silicone tube on the bench rig: if it works, it avoids a €58 silicone kit. The first build costs about €211 before delivery |
+| 4 | **Which [savings](10-first-order.md#our-cost-recommendation)?** | Take the cheaper cell shop now. Leave the cheaper O-rings and coil until you make about ten. Do not buy the €58 silicone kit: a boot from bought silicone tube is planned. The first build costs about €204 before delivery, or €147 with that boot |
 | 5 | **Which licence?** | CERN-OHL-S for hardware and MIT for firmware. The first asks people who share changed versions to share their files too. Until you choose, others may not reuse the work |
 | 6 | **Merge the pull requests?** | Yes, once you have read them: **2, then 1, then 3**. Documents come first because the others link to them. Keep the three branches after merging until the links that point to them are changed |
 | 7 | **Which electric toothbrushes do you or your friends own?** | Send us the brand and model of each. After Oral-B classic, we most need measurements of Sonicare, then Xiaomi or Soocas, Oclean and Oral-B iO. We have no trustworthy shaft size for any of them, and your answer may change [which brand comes next](09-head-compatibility.md#recommended-order) |
@@ -42,11 +42,11 @@ One reviewer did all three rounds, and it was the same assistant that wrote the 
 
 1. **Read** this page and the [stop rules](04-safety-and-waterproofing.md#stop-rules). Then merge if you are happy.
 2. **Measure** an Oral-B classic handle and head. Send the numbers and a few photos.
-3. **Print the [first print set](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md),** one plate, about 2 h 25 and 52 g of PETG. Its gauge pins show which size fits your head. You need no other parts for this.
-4. **Place the [first order](10-first-order.md#first-order-by-shop),** about €30 plus delivery. It covers the next two steps, apart from the steel pins and a few small items from a local shop.
-5. **Test the seals** on a 40 mm piece of the tube, with the two printed plugs. One 20 cm tube is enough for this and the handle.
-6. **Run the bench rig,** which is the Oral-B drive in the open. Measure its current with a wet head, freely and with the shaft held for under a second. The simulation gives about 0.34 A in normal brushing and 0.65 A when pressing hard. Your numbers decide whether resistor R4 and the firmware limits are right.
-7. **Print the case** once we have corrected the model from your numbers. Do the [full leak test](04-safety-and-waterproofing.md#stage-2-sealed-handle-dummy-cell-no-electronics) with a dummy weight and no electronics. Make the crank, link and rocker from **metal** for any brush you will use.
+3. **Print the [first print set](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-ra7lg4/hardware/first-print.md),** one plate, about 2 h 35 and 56 g of PETG. Its gauge pins show which size fits your head. You need no other parts for this.
+4. **Place the [first order](10-first-order.md#first-order-by-shop),** about €32 plus delivery. It covers the next two steps, apart from the dowel pin, epoxy and a few small items from a local shop.
+5. **Test the seals** on a 40 mm piece of the tube, with the two printed plugs. One 20 cm tube is enough for this and the handle as drawn. The order list has a spare.
+6. **Run the bench rig,** which is the Oral-B drive in the open. Measure its current with a wet head, freely and with the shaft held for under a second. The simulation gives about 0.34 A in normal brushing and 0.65 A when pressing hard. Listen for knocking, and do the jam test last. Your numbers decide whether resistor R4 and the firmware limits are right.
+7. **Print the case** once we have corrected the model from your numbers. Do the [full leak test](04-safety-and-waterproofing.md#stage-2-sealed-handle-dummy-cell-no-electronics) with a dummy weight and no electronics. Wait for the new drive to be drawn in the handle, which follows the rig test.
 8. **Build one handle board** and test it on a current-limited supply, with no cell. Check charging on the LIVBOJ and that a jammed motor stops.
 9. **Fit the cell last,** and only after every earlier stage passes.
 
@@ -55,7 +55,7 @@ Do not put a prototype in your mouth before all five test stages pass, and never
 ## What could still stop this
 
 - The real Oral-B neck may need the front of the case redrawn.
-- The crank drive may wear or run too weakly. Printed links are expected to wear loose, so the crank, link and rocker must be metal. In simulation, hard pressing slows the brush from 70 Hz to about 67 Hz with a normal cell, and to about 56 Hz with a nearly empty one.
+- The new home-made drive may knock, wear or slip at its glued joints. Only the bench rig can show that. In simulation, hard pressing slows the brush from 70 Hz to about 67 Hz with a normal cell, and to about 56 Hz with a nearly empty one.
 - The rubber boot has to survive about 6 million twists a year. Nobody has tested it.
 - The bought charger may couple too weakly with a 15 mm coil.
 - The cell protection chip's maker excludes equipment that affects the human body. It is for bench prototypes only, and must be replaced before a brush is sold or given away.
