@@ -1727,7 +1727,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm_ThermalVias"
+		(property "Footprint" "Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm"
 			(at 0 -30 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2260,7 +2260,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "OLED_96x16"
+	(symbol "OLED_14pad"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -2277,7 +2277,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "OLED_96x16"
+		(property "Value" "OLED_14pad"
 			(at -7.62 -20.32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2299,7 +2299,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://cdn.shopify.com/s/files/1/0264/7629/files/DM-OLED069-642.pdf"
+		(property "Datasheet" "https://www.buydisplay.com/download/manual/ER-OLED0.87-1_Datasheet.pdf"
 			(at 0 -32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2310,7 +2310,7 @@
 				)
 			)
 		)
-		(property "Description" "0.69 inch 96x16 OLED panel, SSD1306, soldered tail"
+		(property "Description" "OLED panel with a 14 pad soldered tail: ER-OLED0.87-1 (SSD1316) or DM-OLED069-642 (SSD1306)"
 			(at 0 -34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2354,7 +2354,7 @@
 				)
 			)
 		)
-		(symbol "OLED_96x16_0_1"
+		(symbol "OLED_14pad_0_1"
 			(rectangle
 				(start -7.62 19.05)
 				(end 7.62 -19.05)
@@ -2367,7 +2367,7 @@
 				)
 			)
 		)
-		(symbol "OLED_96x16_1_1"
+		(symbol "OLED_14pad_1_1"
 			(pin passive line
 				(at -10.16 16.51 0)
 				(length 2.54)
