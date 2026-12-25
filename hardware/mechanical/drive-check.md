@@ -11,29 +11,36 @@ are fine for the bench rig and the first few hours of testing.
   minutes a day. Cut it from 2 mm brass or steel, with holes 5.5 mm apart, and grease it.
 - **Rocker: metal.** Only 0.5 mm of plastic separates its two holes. In normal use the load
   is small, but a sudden jam could press the cross-pin through it.
-- **Motor: strong enough on paper**, with little to spare when the cell is low and the user
-  presses hard.
-
+- **Motor: fine for normal brushing, but it slows down under hard pressing.** The
+  [simulation](https://github.com/0xarn-io/OpenToothbrush/tree/claude/project-thread-mysyok/simulation/drive) adds the friction of the shaft seal and
+  bearings, which this page leaves out. It gives 0.42 A in normal use, and 0.83 A at 43 Hz instead
+  of 70 when pressing hard. It does not stall.
 - **Crank: metal** for use, for example brass with a steel pin. The printed one holds on with a
   screw in a plastic thread and is for the bench only.
 
 Use different metals for a pin and its hole, for example a steel pin in brass.
 
+**Keep the pin holes tight and greased.** In the simulation 0.1 mm of play makes the pins knock,
+with several times the normal force. Low friction in the pins and bearings is also the best way to
+get more speed under load: 55 Hz instead of 43. The crank pin sits 9.7 mm in front of the motor, so
+the motor's front bearing carries about 1.4 times the pin's force. A shorter metal crank would help.
+
 ## Numbers
 
 At 70 Hz, from [`drive-check.mjs`](drive-check.mjs):
 
-| Case | Brush force, friction | Torque at the head | Motor current | Motor voltage needed | Link force, peak |
+| Case | Brush force, friction | Torque at the head | Motor current | Voltage needed at the driver | Link force, peak |
 |---|---|---:|---:|---:|---:|
-| Light | 1.0 N, 0.1 | 0.4 mN m | 0.12 A | 2.1 V | 0.3 N |
-| Normal | 1.5 N, 0.3 | 1.9 mN m | 0.26 A | 2.3 to 2.4 V | 0.9 N |
-| Hard | 2.5 N, 0.5 | 5.4 mN m | **0.58 A** | 2.8 to 2.9 V | 2.3 N |
+| Light | 1.0 N, 0.1 | 0.4 mN m | 0.12 A | 2.2 V | 0.3 N |
+| Normal | 1.5 N, 0.3 | 1.9 mN m | 0.26 A | 2.4 to 2.5 V | 0.9 N |
+| Hard | 2.5 N, 0.5 | 5.4 mN m | **0.58 A** | 3.0 to 3.2 V | 2.3 N |
 | Shaft held still, 3.0 V | | | 1.8 to 2.0 A | | about 21 N |
 
-- The electronics notes plan for no more than about 0.6 A. Normal brushing stays well
-  under it. Hard pressing may reach it.
-- The firmware stops above 0.9 A after 0.3 s, so on paper it should not stop during
-  normal brushing.
+- These are the lowest figures to expect, because seal and bearing friction are left out.
+- The electronics notes plan for no more than about 0.6 A. Normal brushing stays under it. Hard
+  pressing goes above it in the simulation.
+- The firmware stops above 0.9 A after 0.3 s. The simulation reaches that at about 2.8 N with
+  draggy bristles, so a very hard press may stop the brush.
 - A sudden jam also has to stop the spinning rotor. That could put 44 to 108 N on the
   link. A printed link breaks near 115 N, so the margin is thin or none.
 
@@ -55,8 +62,9 @@ Wear of the crank hole in the normal case, to 0.2 mm of play:
 | Friction, brush size, moving mass, boot stiffness | **Assumed** |
 | Head turns as far as the shaft does | **Assumed**; the real gearing inside a head is unknown |
 | Wear rates | **Assumed.** We found no figure we could confirm for a printed hole on a steel pin |
+| Driver, shunt and wires 0.4 ohm | **Assumed** |
 | Rotor weight, stiffness, printed strength 25 MPa | **Assumed** |
 
-Not covered: the motor's own bearing, which carries the link force on an overhanging
+Not covered: friction of the shaft seal, the bushes and the motor's bearing, bending of the motor
 shaft, and noise. The [first print](../first-print.md) rig measures the current and shows
 the wear.

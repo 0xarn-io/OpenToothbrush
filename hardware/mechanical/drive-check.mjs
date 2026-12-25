@@ -9,6 +9,7 @@ const r = mm("crank_r"), R = mm("rocker_r"), L = mm("link_l"), Y = mm("ob_y"), p
 const f = 70, w = 2 * Math.PI * f; // Hz, docs/02
 const motor = { v: 3, rpm: 6223, i0: 0.08, ohm: [1.5, 1.7] }; // seller of the FF-180SH-2290: 6,223 rpm, 80 mA, 1.8 A stalled. Winding: 3 V / 1.8 A, and 10 % less
 const kt = (motor.v - motor.i0 * 1.6) / (motor.rpm * Math.PI / 30); // N m per A
+const loop = 0.4; // ohm, driver, shunt and wires, assumed
 const contact = 4.3e-3; // m, 2/3 of an assumed 6.5 mm brush radius
 const cases = { light: { force: 1.0, mu: 0.1 }, normal: { force: 1.5, mu: 0.3 }, hard: { force: 2.5, mu: 0.5 } }; // N; friction is an assumption
 const boot = 0.4e6 * 2 * Math.PI * (2.2e-3) ** 3 * 0.8e-3 / mm("boot_a_free"); // N m per rad, thin sleeve, soft silicone (0.4 MPa assumed)
@@ -45,7 +46,7 @@ for (const [name, c] of Object.entries(cases)) {
   }
   const Tm = work / (2 * Math.PI), i = motor.i0 + Tm / kt;
   const o = out[name] = { mean: sum / N, peak, wearC: wearC * f, wearR: wearR * f };
-  console.log(`${name.padEnd(8)}${(head * 1000).toFixed(1).padStart(6)}${(Tm * 1000).toFixed(2).padStart(12)}${i.toFixed(2).padStart(9)}   ${motor.ohm.map((x) => (kt * w + i * x).toFixed(1)).join(" to ")}${o.mean.toFixed(1).padStart(12)} / ${peak.toFixed(1)}${(o.wearC / (pin * tLink) / 1e6).toFixed(2).padStart(16)}${(slideC * f * 120).toFixed(0).padStart(20)} / ${(slideR * f * 120).toFixed(0)}`);
+  console.log(`${name.padEnd(8)}${(head * 1000).toFixed(1).padStart(6)}${(Tm * 1000).toFixed(2).padStart(12)}${i.toFixed(2).padStart(9)}   ${motor.ohm.map((x) => (kt * w + i * (x + loop)).toFixed(1)).join(" to ")}${o.mean.toFixed(1).padStart(12)} / ${peak.toFixed(1)}${(o.wearC / (pin * tLink) / 1e6).toFixed(2).padStart(16)}${(slideC * f * 120).toFixed(0).padStart(20)} / ${(slideR * f * 120).toFixed(0)}`);
 }
 // Wear: volume = k x force x distance, spread over pin diameter x link thickness.
 // The wear rates are assumed. We found no source we could confirm for a printed hole on a steel pin.

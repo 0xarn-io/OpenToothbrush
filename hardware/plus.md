@@ -60,20 +60,22 @@ No new parts. The bridge already controls the motor by PWM.
 
 ## Brushing force
 
-**First try the motor current**, which the board already measures. On paper it rises from about
-0.26 A in normal brushing to 0.58 A when pressing hard. It also depends on toothpaste, angle and
-wear, so it can warn "too hard" but cannot show grams. The [bench rig](first-print.md#measure)
-gives the real numbers. This works for the Oral-B drive only.
+**Motor current is a weak answer.** The board already measures it, but it shows drag, not force. In
+the [simulation](https://github.com/0xarn-io/OpenToothbrush/tree/claude/project-thread-mysyok/simulation/drive) the same 2.4 N, where Oral-B warns, reads
+0.32, 0.56 or 0.80 A depending on how slippery the bristles are. It can catch a very hard press.
+A dependable "too hard" warning needs a sensor. The [bench rig](first-print.md#measure) will show how
+much the current really varies. For Sonicare-type heads current has not been studied.
 
-**A strain gauge** would measure force itself, but not without changing the cartridge:
+**A strain gauge** measures force itself, but the cartridge has to change:
 
-- The gauge must sit on something that bends inside the sealed part. Today the neck is bolted to
-  a solid plug, so a thin bending section would have to be added.
-- It needs an amplifier such as the NAU7802 or HX711, more wires than the 4-pin cartridge plug
-  has, careful gluing, and calibration in each brush.
+- It must sit on something that bends inside the sealed part. Today the neck is bolted to a solid
+  plug, so a thin bending section has to be designed. **Not drawn yet.**
+- Its signal is tiny, so the amplifier (such as the NAU7802) should sit in the cartridge beside it.
+- The cartridge plug then needs three more wires: 3 V, clock and data. That makes 7 pins instead of 4.
+- It needs careful gluing, and calibration in each brush.
 
-The plan keeps four pads (3 V, ground, data, clock) for an amplifier, in case the current is not
-good enough.
+The board plan therefore reserves room for a **7-pin cartridge plug**. A cartridge without a gauge
+leaves those three pins open.
 
 ## Board plan
 
@@ -85,11 +87,12 @@ good enough.
 | 3.0 V supply, always on | TPS7A0230PDBVR (C3747031, 12,868 in stock, $0.34). Feeds the joystick sensor, the display's logic and the I2C pull-ups. It draws [0.025 uA](https://www.ti.com/lit/ds/symlink/tps7a02.pdf) by itself. The sensor allows 3.6 V at most and our cell reaches 3.65 V on the dock |
 | Display supply | TPS610995DRVR, 3.6 V (C2071098), with a 2.2 uH coil. Its enable pin hangs on the sensor supply that PA0 switches, so it is off in standby. Firmware blanks the display by command |
 | Cartridge ID and thermistor pull-ups | Stay on the supply that PA0 switches |
+| Cartridge plug | 7 pins, 1 mm apart, instead of 4: room for a strain gauge amplifier |
 | Added parts cost | About $6 plus the display |
 
 Room, from the parts' outlines: they fill about 75 % of the usable area today. The new parts
 would make it about 90 % on the present board, which would probably not route, and about 80 % on
-the 56 mm board. **This is an estimate, not a layout.** Parts under the display may be 2.6 mm
+the 56 mm board. The longer plug adds about 2 % more. **This is an estimate, not a layout.** Parts under the display may be 2.6 mm
 tall, and 1.7 mm under its frame's ends.
 
 | Pin | Signal | Pin | Signal |
@@ -132,6 +135,6 @@ grip over the tube, which holds both in place.
 
 ## Next
 
-1. Run the bench rig, to see whether motor current is good enough for force.
+1. Run the bench rig, to see how much the motor current varies, and draw the bending section for a gauge.
 2. Print the grip, seat and joystick and try the feel. This needs no electronics.
 3. Then draw the 56 mm board.

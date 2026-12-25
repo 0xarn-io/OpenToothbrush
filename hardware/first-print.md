@@ -82,15 +82,18 @@ Wear glasses and keep fingers and hair off the linkage. **Do not put it in your 
 
 Set the current limit to 3 A. Start at 1 V and turn it up. Film the rocker in slow motion,
 or use a phone tuner app, to find the speed. **70 swings a second (70 Hz)** is the target.
-For the brush cases, press a wet head on a kitchen scale.
+For the brush cases, press a wet head on a kitchen scale. Keep this order: each step shows one
+source of friction. The rig itself has no shaft seal, so the brush cases read a little lower than a real
+brush. The higher figures include the drag we assume for the seal and bearings.
 
 | Case | Voltage at 70 Hz | Current | Expected on paper |
 |---|---|---|---|
 | Motor alone, link off, at 3.0 V | | | about 0.08 A, 6,200 rpm |
 | With the linkage | | | under 0.2 A |
-| Brush at 100 g | | | 0.2 A |
-| Brush at 150 g | | | 0.3 A |
-| Brush at 250 g | | | 0.6 A |
+| The same with the shaft seal: neck off, fit block with its greased O-ring and bush slid onto the shaft and held still | | | about 0.2 A |
+| Brush at 100 g | | | 0.2 to 0.35 A |
+| Brush at 150 g | | | 0.3 to 0.4 A |
+| Brush at 250 g | | | 0.6 to 0.85 A, may not reach 70 Hz at 3 V |
 | Shaft held with pliers, 3.0 V, **under 1 second** | | | 1.8 to 2.0 A |
 
 Please send these numbers back. They set the firmware's stop limits and may change one
