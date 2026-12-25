@@ -126,7 +126,7 @@ Nobody has tried this on our board, because it does not exist yet.
 |---|---:|---|
 | Buy the cell from [Enerprof](https://enerprof.de/en/products/enerpower-14500-aa-3-2v-600-mah-2c-iec-button-top-nuppel), €1.99 instead of €3.60 | €1.61 | Low, if its datasheet and size match. Delivery to Spain is not checked |
 
-The first build then costs **about €614** before delivery, or **about €557** if the silicone tube replaces the casting kit. That includes €380 for three full litres of resin: tough, clear and flexible. A brush holds about €69 of parts.
+The first build then costs **about €608** before delivery, or **about €551** if the silicone tube replaces the casting kit. That includes €380 for three full litres of resin: tough, clear and flexible. A brush holds about €71 of parts.
 
 **Do these when making about ten:**
 
@@ -135,7 +135,7 @@ The first build then costs **about €614** before delivery, or **about €557**
 | O-rings from [SEIN](https://www.sein.es/neum%C3%A1tica-hidr%C3%A1ulica-y-conducci%C3%B3n-de-fluidos/estanqueidad/juntas-t%C3%B3ricas/junta-t%C3%B3rica-18x1-5-28or15001800), €0.19 before VAT | €3.20 | Low. Same size and hardness. Delivery not checked |
 | TDK receiver coil instead of Würth | €3.85 | Medium. It is thicker and needs different tuning parts. First prove charging with the Würth coil |
 
-**With these three, a brush comes to about €61 with VAT, or $54 without.** That still misses the $25 goal. Leaving the €4.99 charger out of the price, for people who already own a suitable Qi pad, would bring it to about $49. We have not proved that any bought pad works with our small coil.
+**With these three, a brush comes to about €63 with VAT, or $56 without.** That still misses the $25 goal. Leaving the €4.99 charger out of the price, for people who already own a suitable Qi pad, would bring it to about $51. We have not proved that any bought pad works with our small coil.
 
 **Planned, not proven: a boot cut from [silicone tube](https://serveiestacio.com/es/tubo-de-silicona-alimentaria.html).** It saves €57 on the first build and €0.53 per brush, and nobody has to cast silicone at home. The case work now calculates that it twists about as easily as the cast boot. Earlier we said 5 to 7 times stiffer. It needs a new neck and a test in water.
 
@@ -184,7 +184,7 @@ Stock was read from LCSC on 2026-12-25.
 | HR8833 motor driver | Easy | 8,100 at LCSC | **Second source:** TI's DRV8833PWPR (C50506), about $1.59, sold by many shops |
 | **ESP8684H4X controller** | **Medium** | Only 86 at LCSC and 215 at JLCPCB. Search results showed thousands at Mouser and DigiKey, not confirmed | Buy it with the first board, with a spare |
 | TPS63900 3.3 V supply | Medium | 3,603 at LCSC. One maker | The same part at Mouser or DigiKey |
-| Dark strip over the display, 1 mm smoked sheet | **Hard** | No small piece found in Spain | Clear sheet with [dark window film](05-bill-of-materials.md#the-dark-strip), not tried |
+| Dark strip over the display, 1 mm smoked sheet, older handle only | **Hard** | No small piece found in Spain | Clear sheet with [dark window film](05-bill-of-materials.md#the-dark-strip), not tried |
 | Crystal and antenna | Easy | 18,420 and 420 at LCSC, both with a [backup](11-display-version-parts.md#picks) | The backup antenna must be tuned again |
 | CN3058E charger | Medium | 4,185 at LCSC | **Second source:** CN3158 (C559032). Same maker, and charges 2.5% slower |
 | R4, 0.080 ohm, 1 W, 1206 | Easy | 2,890 of the first choice | **Second sources:** C48579210 and C50314688. Keep the value at 0.080 ohm |

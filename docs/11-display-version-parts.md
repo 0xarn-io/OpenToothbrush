@@ -2,7 +2,7 @@
 
 Display, joystick and main chips for the [handle](../hardware/plus.md). This is now the only version. Prices and stock were read on 25 December 2026 and change daily. Nothing has been bought or tested.
 
-**The case is being redrawn.** It is a new handle printed in resin, with a [button pad](#button-pad) instead of the joystick. The screen in this list is the one for the older, 25 mm handle. The new one takes a [0.91 inch screen](#display), and the plan is now the ready-made Waveshare module, if the new resin housing has room for it. The [pressure light and strain gauge](#pressure-light-and-strain-gauge) are new.
+**The case is being redrawn.** It is a new handle printed in resin, with a [button pad](#button-pad) instead of the joystick. **The table below still lists the older handle's screen, joystick sensor and magnet.** The new one takes a [0.91 inch screen](#display), and the plan is now the ready-made Waveshare module, if the new resin housing has room for it. The [pressure light and strain gauge](#pressure-light-and-strain-gauge) are new.
 
 ## Picks
 
@@ -50,9 +50,11 @@ The [Waveshare 0.91 inch module](https://www.waveshare.com/0.91inch-oled-module.
 
 ## Button pad
 
-On 2026-12-25 Arnau replaced the joystick with five small push buttons, up, down, left, right and OK, under a rubber pad. The pad is printed in [Formlabs Flexible 80A](https://formlabs.com/eu/products/flexible-80a-resin/). **It is not drawn or tested yet.**
+**Provisional:** Arnau has not approved the shape yet.
 
-| | Panasonic EVPAA102K, suggested | E-Switch TL3315NF100Q | Omron B3U-1000P |
+On 2026-12-25 Arnau replaced the joystick with five small push buttons, up, down, left, right and OK, under a rubber pad. The pad is printed in [Formlabs Flexible 80A](https://formlabs.com/eu/products/flexible-80a-resin/). Five EVPAA102K buttons sit on the main board. A clear frame, cured onto the body, holds the pad's rim, so **the pad cannot be replaced**. Nothing is tested.
+
+| | Panasonic EVPAA102K, planned | E-Switch TL3315NF100Q | Omron B3U-1000P |
 |---|---|---|---|
 | LCSC | [C2915163](https://www.lcsc.com/product-detail/C2915163.html), 2,515 in stock | [C173769](https://www.lcsc.com/product-detail/C173769.html), about 2,400 | [C231329](https://www.lcsc.com/product-detail/C231329.html), 53,290 |
 | Price, without VAT | $0.46, or $0.36 from 10 | $0.29 | $0.16 |
