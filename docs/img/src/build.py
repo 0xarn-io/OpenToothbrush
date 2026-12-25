@@ -1,6 +1,6 @@
 """Draws the README pictures: sets the pages in Chrome, renders the bench rig and joins the animation.
 
-layout.png is the CAD layout model with its background cut away. Replace it when the new case is drawn.
+The brush itself comes from hardware/img/plus-front.png and plus-angle.png.
 
     pip install pillow
     python build.py

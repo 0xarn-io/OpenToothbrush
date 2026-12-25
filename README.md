@@ -1,4 +1,4 @@
-![OpenToothbrush: a layout model of the brush on its own and in a hand, with a small screen above an orange joystick](docs/img/hero.png)
+![OpenToothbrush: the brush from the front and at an angle, with a small screen above an orange joystick](docs/img/hero.png)
 
 > [!WARNING]
 > **This is a design on paper.** As far as we know, nobody has printed, built or tested one. Every figure here is calculated, simulated or read from a datasheet. Please do not put one in your mouth yet.
@@ -11,20 +11,22 @@ OpenToothbrush is an electric toothbrush for people who own a 3D printer and lik
 
 ![The brush on its side, with labels for the charging end, handle, joystick, screen, cartridge and brush head](docs/img/anatomy.png)
 
-- **One strip on the front.** The joystick sits where your thumb rests, with the screen just above it. The handle is about 175 mm long, which is still an estimate.
+- **One strip on the front.** The joystick sits where your thumb rests, with the screen just above it. The handle is 188 mm long without the brush head, and about 30 mm thick.
 - **Nothing passes through the wall.** The handle is a sealed clear tube with printed ends. You read the screen through the tube, and a sensor feels a magnet in the joystick. There is no charging port.
 - **The drive is a cartridge.** Oral-B classic heads come first. A second cartridge, for Sonicare-type heads, is drawn, and [other brands could follow](docs/09-head-compatibility.md).
 - **Most parts are ordinary.** A common motor, small ball bearings, O-rings, an AA-size cell and a piece of plastic tube.
 
-These pictures show a layout model, which sets sizes and positions. The final shape is still being drawn. [More about the design](hardware/plus.md)
+![The handle without its grip and tube: drive, motor with the screen on it, circuit board and charging end](hardware/img/plus-inside.png)
+
+With the grip and tube removed, you see the drive and motor on the left, the screen lying on the motor, the circuit board, and the charging end. The cell is behind the board. [More about the design](hardware/plus.md)
 
 ## Screen and joystick
 
-![Eight screens: ready, brushing time, speed, all done, brushing time setting, a problem message, charging and full](docs/img/screens.png)
+![Nine tall screens: ready, time left, speed, all done, brushing time setting, phone pairing code, a problem message, not full yet and full](firmware/plus/screens.png)
 
-Press the joystick to start or stop. Push it up or down while brushing to change speed. When the brush is off, any direction opens the settings: speed, brushing time, Bluetooth, how long the screen stays on, and deep sleep.
+Press the joystick to start or stop. Slide it up or down while brushing to change speed. When the brush is off, any direction opens the settings: speed, brushing time, Bluetooth, how long the screen stays on, and deep sleep.
 
-These are the screens the [firmware](firmware/plus/README.md) draws, taken from a PC. One ESP32-C2 chip runs the screen, joystick, motor and Bluetooth. The menu and Bluetooth are still being finished.
+These are the screens the [firmware](firmware/plus/README.md) draws, taken from a PC. One ESP32-C2 chip runs the screen, joystick, motor and Bluetooth. The menu is written. Changing settings from a phone is not.
 
 ## How it moves
 
@@ -32,7 +34,7 @@ These are the screens the [firmware](firmware/plus/README.md) draws, taken from 
 
 The motor turns a small crank. A ball bearing on the crank runs in a slot and rocks the brush shaft through about 49 degrees, 70 times a second. There are no gears, and nothing needs a machine shop: you print, buy or file every part. The animation shows it slowed down, on the [bench rig](hardware/first-print.md#3-bench-rig) that will test it.
 
-In [simulation](simulation/drive/README.md) this drive needs about 0.34 A in normal brushing, and it slows a little when you press hard. The open questions are noise and wear, and only a real one can answer them. If the rig works, this drive goes into the handle.
+In [simulation](simulation/drive/README.md) this drive needs about 0.34 A in normal brushing, and it slows a little when you press hard. The open questions are noise and wear, and only a real one can answer them. The handle is still drawn with a metal crank. If the rig works, this drive replaces it.
 
 ## Build along
 
@@ -43,7 +45,7 @@ You can start today with a printer, some PETG and an Oral-B classic head.
 | 1 | **[Print the first plate](hardware/first-print.md).** Its gauge pins show which shaft size fits your head | 56 g of PETG, about 2 h 35 | Yes |
 | 2 | **Test the seals, then run the drive** on the bench | [About €32 of parts](docs/10-first-order.md), plus delivery, and a bench supply | Yes |
 | 3 | **Print the case** and test it for leaks with no electronics inside | Tube, O-rings and a tank of water | Waits for the results of steps 1 and 2 |
-| 4 | **Build the board** and test it without a cell | The handle board | Not yet. The circuit is drawn, but the board is not laid out, so there is nothing to order |
+| 4 | **Build the board** and test it without a cell | The handle board | Not yet. The board is drawn, but someone has to [review it](hardware/plus.md#board) before anyone orders it |
 | 5 | **Fit the cell, close it** and pass every [safety test](docs/04-safety-and-waterproofing.md#test-plan) | A LiFePO4 cell and a bought charger | Last |
 
 One brush holds about €57 of parts, or $50 without VAT. The goal is $25, so [we are not there yet](docs/05-bill-of-materials.md#what-this-means-for-the-25-goal). A first build costs about €216 before delivery, because many parts come in packs.

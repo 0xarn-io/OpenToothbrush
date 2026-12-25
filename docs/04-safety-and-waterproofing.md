@@ -51,18 +51,16 @@ The earlier board had two thermistors on the cell. The display version keeps onl
 |---|---|
 | loses a wire | Charging stops [S] |
 | shorts | Charging should stop, because of a 1 kΩ resistor. Calculated, not tested: the datasheet says that a grounded pin turns the check off, but not at what voltage [S] |
-| **comes loose from the cell** | **Still open.** It reads too cool, so the charger can go on while the cell is too hot. The lower stop temperature does not fix this |
+| **comes loose from the cell** | **Still open until tested.** A printed plug should prevent it. If it happens, the thermistor reads too cool, so the charger can go on while the cell is too hot. The lower stop temperature does not fix this |
 
 **What limits the danger of a loose thermistor today.** None of these detects it:
 
-- **Fixing.** The [build guide](../hardware/build-guide.md) only tapes the thermistor to the middle of the cell. Tape can lift with heat and age, and it has to be done again whenever the cell is changed.
+- **Fixing.** A soft printed plug presses the thermistor on the middle of the cell, and the closed tube holds the plug in place. It is drawn, but not printed or tested. It has to be put back whenever the cell is changed.
 - **Time.** The firmware stops charging after 5 hours. A normal charge takes 3 to 4, so a cell can be hot for hours first. The charger chip has no timer of its own that we found.
 - **Current and voltage.** Charging is limited to about 0.2 A, and ends at 3.65 V at most, whatever the thermistor says.
 - **Board temperature.** The controller reads the temperature inside the joystick sensor. Its present limit is 55 °C, and that is not the cell, so it helps only when the whole handle is hot.
 
-*Suggested [J]:* hold the thermistor against the cell with a printed clip or spring in the chassis, so that closing the handle presses it on, with tape only to keep it in place. **This is not drawn yet.** Then do the loose thermistor test in [stage 4](#stage-4-real-cell).
-
-Until that is solved, **put a separate thermometer on the cell for every charge, and stop at 45 °C.** Charging stays watched after that too, as the [stop rules](#stop-rules) say.
+Do the loose thermistor test in [stage 4](#stage-4-real-cell). Until it has passed, **put a separate thermometer on the cell for every charge, and stop at 45 °C.** Charging stays watched after that too, as the [stop rules](#stop-rules) say.
 
 **Charger settings** for the CN3058E [C, from the datasheet]:
 

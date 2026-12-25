@@ -25,7 +25,7 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 | 9 | Charging: [IKEA LIVBOJ charger](https://www.ikea.com/es/es/p/livboj-cargador-inalambrico-blanco-50457488/) 4.99, [15 mm receiver coil](https://www.digikey.fi/en/products/detail/wurth-electronics-inc/760308101219/732-9675-ND/5870482) 7.99. **Not yet tried together**, see the [review](08-design-review-3.md#charger-for-the-first-prototype) | 1 set | 12.98 | 12.98 | IKEA Spain and DigiKey | Listed; receiver coil from search |
 | 10 | Handle board parts, with one 10k B3950 1% thermistor: see [below](#board-parts) | 1 set | 10.20 | 31.19 | LCSC. Small parts come in packs of 20 to 100 | Listed |
 | 11 | Cable plugs and wire for the cartridge, coil and cell | 1 set | 0.50 | 5.00 | LCSC | Estimate |
-| 12 | Bare handle board, 2 layers. **Not ready to order:** the layout is not finished | 1 | 1.00 | 5.00 | JLCPCB, five boards | Estimate |
+| 12 | Bare handle board, 2 layers. **Not ready to order:** nobody has reviewed the layout | 1 | 1.00 | 5.00 | JLCPCB, five boards | Estimate |
 | 13 | Platinum silicone, food grade, 20 Shore A, 2 kg kit | 10 g | 0.60 | 58.08 | [Feroca, Spain](https://feroca.com/es/92-siliconas-de-platino-adicion), Easyl 925-FDA | Listed |
 | 14 | Adhesive ePTFE vent patch, **10 mm**, IP67 or better | 1 | 0.60 | 10.00 | **No small pack found.** The case work found a [pack of 100](https://www.aliexpress.us/item/3256808954606325.html) listed as IP67 | Estimate |
 | 15 | Insulating film between board and cell | 1 | 0.10 | 2.00 | Any | Estimate |
@@ -131,7 +131,7 @@ For prototypes we suggest the sheet. For anything used in water every day, use a
 
 ## Board parts
 
-Taken from the [display version's circuit](../hardware/plus.md#board) as drawn on 2026-12-25, with the resistor, capacitor and transistor changes chosen that day. The layout is not finished, so the list can still change. **There is no order file for this board yet.** Prices are for the smallest pack at LCSC on 2026-12-25, in dollars without VAT. One coil, C74301, was listed only at JLCPCB.
+Taken from the [display version's circuit](../hardware/plus.md#board) as drawn on 2026-12-25, with the resistor, capacitor and transistor changes chosen that day. The layout has not been reviewed, so the list can still change. **There is no order file for this board yet.** Prices are for the smallest pack at LCSC on 2026-12-25, in dollars without VAT. One coil, C74301, was listed only at JLCPCB.
 
 | Group | Per brush | If bought in the listed packs |
 |---|---:|---:|
@@ -172,7 +172,7 @@ Backups for the new parts are in [parts for the display version](11-display-vers
 1. **Now, about €32 plus delivery:** the [first order](10-first-order.md#first-order-by-shop), grouped by shop. It covers the seal test and the bench rig: tube, O-rings, ball bearings, rod, dowel pin and one motor. With the [first print](../hardware/first-print.md), these also allow the head-size test.
 2. **For the bench rig,** from a local shop: steel pins, grease and a cable tie. You also need a bench supply with an adjustable current limit. Printed links are fine here.
 3. **After the shaft and neck are measured, and the rig has run:** silicone, and metal for the link and rocker.
-4. **After the leak test:** handle board, its parts, the display, receiver coil and charger, once the board is laid out and checked. Test charging before anything else. Do not order the dock board.
+4. **After the leak test:** handle board, its parts, the display, receiver coil and charger, once the board has been reviewed. Test charging before anything else. Do not order the dock board.
 5. **Last:** the cell. It is not needed until [stage 4](04-safety-and-waterproofing.md#stage-4-real-cell) of the test plan.
 
 Not included: the brush head, a certified USB supply, tools, and test equipment. To program the board you also need a [3.3 V serial adapter](10-first-order.md#programming-the-handle-board).

@@ -1,6 +1,6 @@
 # Documents
 
-New here? Read **[Start here](00-start-here.md)** first. Nothing in these pages has been built or tested. Some still describe an earlier handle with one button, and we are updating them.
+New here? Read **[Start here](00-start-here.md)** first. Nothing in these pages has been built or tested.
 
 ## I want to build one
 

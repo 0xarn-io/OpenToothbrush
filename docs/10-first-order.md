@@ -104,7 +104,7 @@ About 60 g of PETG, an Oral-B classic head, a caliper, and a bench supply with a
 | Part | When |
 |---|---|
 | Silicone tube, 3 x 5 mm, for the boot | After the neck is measured and redrawn |
-| Handle board, chips, receiver coil, charger and [serial adapter](#programming-the-handle-board) | After the leak test, and once the new board is laid out and checked. **The older board without a display is no longer the one to order** |
+| Handle board, chips, receiver coil, charger and [serial adapter](#programming-the-handle-board) | After the leak test, and once the new board has been reviewed. **The older board without a display is no longer the one to order** |
 | Cell | Last |
 | Our own dock | Not now. Its main chip has no confirmed seller |
 
