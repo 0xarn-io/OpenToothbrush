@@ -188,6 +188,28 @@ static void expect_stop(fault_t f, uint32_t ms)
     CHECK_EQ(s.motor_ms, m);
 }
 
+/* A jammed motor of 0.8 to 2 ohm, with the driver limiting the current across its
+ * whole tolerance. Jammed while running, and before the start. */
+static void stops_when_driver_limits(void)
+{
+    for (int cell = 3100; cell <= 3400; cell += 100)
+        for (int limit = 1950; limit <= 2900; limit += 190)
+            for (int ohm = 800; ohm <= 2000; ohm += 100) {
+                sim_init(&s, WAKE_BUTTON);
+                s.cell_mv = cell; s.limit_ma = limit;
+                CHECK(sim_start(&s));
+                s.motor_ma = cell * 1000.0 / ohm;
+                expect_stop(FAULT_OVERCURRENT, 400);
+
+                sim_init(&s, WAKE_BUTTON);
+                s.cell_mv = cell; s.limit_ma = limit;
+                s.motor_ma = cell * 1000.0 / ohm;
+                sim_run(&s, 100);
+                sim_press(&s);
+                expect_stop(FAULT_OVERCURRENT, 1000);
+            }
+}
+
 static void stops_on_faults(void)
 {
 #define BEGIN() do { sim_init(&s, WAKE_BUTTON); CHECK(sim_start(&s)); } while (0)
@@ -372,6 +394,7 @@ void test_app(void)
     RUN(press_while_docking_is_forgotten);
     RUN(stuck_button_runs_once);
     RUN(refuses_to_start);
+    RUN(stops_when_driver_limits);
     RUN(stops_on_faults);
     RUN(current_offset_learned);
     RUN(brief_spikes_tolerated);

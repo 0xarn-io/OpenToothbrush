@@ -6,7 +6,7 @@
  *   PA1  TIM1_CH4 (AF13)  bridge IN2
  *   PA2  ADC_IN2          charger state as a level, 0 V when off the dock
  *   PA3  TIM1_CH1 (AF13)  bridge IN1
- *   PA4  ADC_IN4          motor current: 0.12 ohm, then a 100 us filter
+ *   PA4  ADC_IN4          motor current: 0.082 ohm, then a 100 us filter
  *   PA5  ADC_IN5          cartridge ID
  *   PA6  ADC_IN6          linear Hall sensor (the button)
  *   PA7  ADC_IN7          cell thermistor

@@ -17,6 +17,7 @@ typedef struct {
     /* knobs */
     double cell_mv, cell_mohm, temp_c;
     double motor_ma;      /* at full duty, normal load */
+    double limit_ma;      /* where the motor driver starts to limit; 1950 to 2900 */
     double resonance_hz;  /* 0 = flat */
     bool adc_dead;
     bool ignore_sleep;

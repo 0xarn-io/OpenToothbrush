@@ -66,7 +66,7 @@ class Chip:
         assert self.rd(PA) >> 2 * ch & 3 == 3 or ch == 12, "ADC pin %d not in analog mode" % ch
         if ch == 4:                    # filtered, so the average over whole cycles
             on, duty = self.bridge()
-            return 5 + volts(self.load_ma * abs(duty) * 0.12 if on else 0)
+            return 5 + volts(self.load_ma * abs(duty) * 0.082 if on else 0)
         if ch == 12:
             assert self.rd(ADC + 0x308) >> 22 & 1, "reference off"
             return volts(1200)

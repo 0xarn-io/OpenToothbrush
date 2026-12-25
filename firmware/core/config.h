@@ -64,10 +64,10 @@
 #define CFG_HOLD_MAX_MS (4u * 3600u * 1000u) /* too hot or cold to charge: give up and sleep */
 
 /* --- Current sense --- */
-#define CFG_SHUNT_MOHM           120u  /* low-side shunt, no amplifier */
+#define CFG_SHUNT_MOHM            82u  /* low-side shunt, no amplifier */
 #define CFG_I_DUTY_MIN           150u  /* per mille; see read_sensors() */
 #define CFG_I_ZERO_MAX            40u  /* ADC codes; more means a broken sense path */
-#define CFG_HARD_OC_SAMPLES       10u  /* the driver itself clips at 1.33 to 2.0 A */
+#define CFG_HARD_OC_SAMPLES       10u  /* the driver itself limits at 1.95 to 2.9 A */
 #define CFG_ENV_BAD_MS           100u  /* cartridge or temperature wrong for this long */
 #define CFG_OPEN_MS              500u
 #define CFG_SENSE_LOST_MS         20u

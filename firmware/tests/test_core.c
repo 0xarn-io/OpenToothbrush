@@ -30,8 +30,8 @@ static void battery_voltage(void)
 
 static void current_scaling(void)
 {
-    /* 500 mA through 0.12 ohm is 60 mV, or 77 codes at 3.2 V. */
-    uint16_t ma = sense_current_ma(77 + 5, 5, 3200);
+    /* 500 mA through 0.082 ohm is 41 mV, or 52 codes at 3.2 V. */
+    uint16_t ma = sense_current_ma(52 + 5, 5, 3200);
     CHECK(ma >= 490 && ma <= 510);
     CHECK_EQ(sense_current_ma(3, 5, 3200), 0);
     CHECK(sense_current_ma(4095, 0, 6500) > 30000); /* no overflow */
