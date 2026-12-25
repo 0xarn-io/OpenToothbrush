@@ -126,7 +126,7 @@ Nobody has tried this on our board, because it does not exist yet.
 |---|---:|---|
 | Buy the cell from [Enerprof](https://enerprof.de/en/products/enerpower-14500-aa-3-2v-600-mah-2c-iec-button-top-nuppel), €1.99 instead of €3.60 | €1.61 | Low, if its datasheet and size match. Delivery to Spain is not checked |
 
-The first build then costs **about €608** before delivery, or **about €551** if the silicone tube replaces the casting kit. That includes €380 for three full litres of resin: tough, clear and flexible. A brush holds about €71 of parts.
+The first build then costs **about €602** before delivery, or **about €545** if the silicone tube replaces the casting kit. That includes €380 for three full litres of resin: tough, clear and flexible. A brush holds about €71 of parts.
 
 **Do these when making about ten:**
 
@@ -182,7 +182,7 @@ Stock was read from LCSC on 2026-12-25.
 | WS2812B-2020-V6 LED | Easy | 766,255 at LCSC. No Spanish shop found | [WS2812C-2020-V6](11-display-version-parts.md#pressure-light-and-strain-gauge), dimmer |
 | NAU7802 gauge amplifier | Medium | 1,746 at LCSC. One maker | Ready-made boards are sold for bench tests |
 | HR8833 motor driver | Easy | 8,100 at LCSC | **Second source:** TI's DRV8833PWPR (C50506), about $1.59, sold by many shops |
-| **ESP8684H4X controller** | **Medium** | Only 86 at LCSC and 215 at JLCPCB. Search results showed thousands at Mouser and DigiKey, not confirmed | Buy it with the first board, with a spare |
+| **ESP8684H4X controller** | **Medium** | Only 56 at LCSC and 215 at JLCPCB. Search results showed thousands at Mouser and DigiKey, not confirmed | Buy it with the first board, with a spare |
 | TPS63900 3.3 V supply | Medium | 3,603 at LCSC. One maker | The same part at Mouser or DigiKey |
 | Dark strip over the display, 1 mm smoked sheet, older handle only | **Hard** | No small piece found in Spain | Clear sheet with [dark window film](05-bill-of-materials.md#the-dark-strip), not tried |
 | Crystal and antenna | Easy | 18,420 and 420 at LCSC, both with a [backup](11-display-version-parts.md#picks) | The backup antenna must be tuned again |

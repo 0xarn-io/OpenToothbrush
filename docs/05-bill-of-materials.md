@@ -25,7 +25,7 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 | 7 | Ball bearing **MR63ZZ**, 3 x 6 x 2.5 mm | 4 | 7.80 | 11.52 | Share: [Tormodel, Spain](https://www.tormodel.com/rodamientos/2945-rodamiento-3x6x25-mr63zz.html), €1.95. You pay: [123Rodamiento](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/mr63-zz), €2.88, in the same parcel as the O-rings. Stainless [SMR63ZZ](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/smr63-zz-inox), €6.52, is better for a brush in use | Listed |
 | 8 | For the crank: one MR52ZZ ball bearing, 2 x 5 x 2.5 mm, and one steel dowel pin, 2 x 8 mm | 1 set | 2.34 | 5.93 | Bearing: [NoSoloRodamientos](https://nosolorodamientos.com/1-hilera-de-bolas/570-rodamiento-dep-mr52-zz-2x5x25-.html), €1.99, or [123Rodamiento](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/mr52-zz), €3.93. Pin: [about €0.35](10-first-order.md#3-a-hardware-or-metal-shop), smallest order not checked | Bearing listed, pin estimate |
 | 9 | Charging: [IKEA LIVBOJ charger](https://www.ikea.com/es/es/p/livboj-cargador-inalambrico-blanco-50457488/) 4.99, [15 mm receiver coil](https://www.digikey.fi/en/products/detail/wurth-electronics-inc/760308101219/732-9675-ND/5870482) 7.99. **Not yet tried together**, see the [review](08-design-review-3.md#charger-for-the-first-prototype) | 1 set | 12.98 | 12.98 | IKEA Spain and DigiKey | Listed; receiver coil from search |
-| 10 | Handle board parts, with one 10k B3950 1% thermistor, two RGB LEDs, the gauge amplifier and five push buttons: see [below](#board-parts) | 1 set | 11.43 | 35.61 | LCSC. Small parts come in packs of 20 to 100 | Listed |
+| 10 | Handle board parts, with one 10k B3950 1% thermistor, two RGB LEDs, the gauge amplifier and five push buttons: see [below](#board-parts) | 1 set | 10.85 | 29.42 | LCSC. Small parts come in packs of 20 to 100 | Listed |
 | 11 | Short wires for the display, motor, coil, cell and force sensor. All are soldered | 1 set | 0.50 | 5.00 | LCSC | Estimate |
 | 12 | Bare handle board, 15 x 71.5 mm, 1 mm thick, 2 layers. **Not ready to order:** [two things are missing](#before-ordering-the-board) | 1 | 1.00 | 5.00 | JLCPCB, five boards | Estimate |
 | 13 | Platinum silicone, food grade, 20 Shore A, 2 kg kit | 10 g | 0.60 | 58.08 | [Feroca, Spain](https://feroca.com/es/92-siliconas-de-platino-adicion), Easyl 925-FDA | Listed |
@@ -42,15 +42,15 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 | 25 | Aluminium flat bar, 10 x 2 mm, 1 m. A 21 mm piece carries the gauge. The shop does not state the alloy, so [check it](11-display-version-parts.md#gauge-and-strip) | 1 | 0.10 | 2.19 | [Leroy Merlin](https://www.leroymerlin.es/productos/plano-de-aluminio-gris-alt-0-2-x-an-1-x-l-100-cm-80109372.html) | Listed |
 | 26 | Thin superglue for the strain gauge | 1 drop | 0.05 | 3.00 | Any hardware shop | Estimate |
 | 27 | Clear resin, Alpha Clear, about 10 ml, for two parts: the window, 15.5 x 35.9 x 2 mm, and the pad frame, 15.5 x 19.8 mm outside and 1.5 mm wide. **Not agreed yet.** The backup for the window is a [glued clear sheet](#resin-for-the-housing) | 10 ml | 0.44 | 43.56 | [Formlabs, 1 L](https://formlabs.com/eu/products/materials/form-studio-1/) | Price listed, amount estimated |
-| | **Total** | | **71.45** | **609.65** | | |
+| | **Total** | | **70.87** | **603.46** | | |
 
 ## What this means for the $25 goal
 
-**We miss it.** One brush costs **€71.45 with VAT**. That is €59.05, or about $63, without VAT, so more than twice the goal. The light and gauge add about €4.20 of it. Five buttons cost €1.24 less than the joystick sensor they replace. The complete screen module costs €3.83 more than the bare panel before it. The total counts the slotted drive that is [being tested on the bench rig](../hardware/home-build.md), not the metal crank still drawn in the handle. The ball bearings added €5.60. Four stainless ones from the same shop as the O-rings would cost €26.08, so €14.56 more than steel ones from there. You print the crank and rocker yourself. The dropped version without a display came to €48.76. Our own dock would add about €5, if its chip can be bought at the price of the unconfirmed one.
+**We miss it.** One brush costs **€70.87 with VAT**. That is €58.57, or about $63, without VAT, so more than twice the goal. The light and gauge add about €4.20 of it. Five buttons cost €1.24 less than the joystick sensor they replace. The complete screen module costs €3.83 more than the bare panel before it. The total counts the slotted drive that is [being tested on the bench rig](../hardware/home-build.md), not the metal crank still drawn in the handle. The ball bearings added €5.60. Four stainless ones from the same shop as the O-rings would cost €26.08, so €14.56 more than steel ones from there. You print the crank and rocker yourself. The dropped version without a display came to €48.76. Our own dock would add about €5, if its chip can be bought at the price of the unconfirmed one.
 
 [Ways to lower the cost](#ways-to-lower-the-cost) could bring it to about €63, or $56 without VAT.
 
-**A first build costs far more than the share.** You pay about €610, and €380 of that is three full litres of resin. The rest is high because silicone, filament, boards and small electronic parts come in packs. Shipping from six or more shops comes on top.
+**A first build costs far more than the share.** You pay about €603, and €380 of that is three full litres of resin. The rest is high because silicone, filament, boards and small electronic parts come in packs. Shipping from six or more shops comes on top.
 
 ## Ways to lower the cost
 
@@ -62,18 +62,18 @@ Value of the parts in one brush, with VAT, before shipping, import charges and a
 
 | Version | 1 brush | Without VAT |
 |---|---:|---:|
-| First prototype, as listed | €71.45 | $63.15 |
+| First prototype, as listed | €70.87 | $62.64 |
 | With the cheaper cell, O-rings and coil in the [cost recommendation](10-first-order.md#our-cost-recommendation) | about €63 | about $56 |
 
 Making ten saves little on parts, because we found few volume discounts at this size. It mainly spreads the packs, parcels and assembly fees:
 
 | Extra cost per brush | 1 brush | 10 brushes |
 |---|---:|---:|
-| Left-over packs, as listed | about €182 | small |
+| Left-over packs, as listed | about €533 | small |
 | Shipping, our estimate of €40 in total | €40 | €4 |
-| Factory assembly of the handle board, current parts | about €101 | about €10 |
+| Factory assembly of the handle board, current parts | about €94 | about €9 |
 
-Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price): $8.18 setup, $1.53 stencil and $3.07 per special part type. **About 26 part types count as special:** 24 on the finished board, plus the LED and the gauge amplifier. We checked them on 2026-12-25. Our earlier figure of €46 assumed ten. Hand assembly avoids it, but the board has chips with hidden pads, so it needs a hot plate or hot air. **A realistic figure for ten brushes with those three changes and one assembled board each is about €77 with VAT, plus import charges.** Factory assembly also avoids most left-over electronic parts. **The plan is to buy boards assembled** once five hand-built ones have passed their tests, because the hidden pads are hard to solder at home. For a single brush that adds about €101. The display is soldered on by hand afterwards.
+Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price): $8.18 setup, $1.53 stencil and $3.07 per special part type. **24 part types on the new board count as special.** We checked them on 2026-12-25. Our earlier figure of €46 assumed ten. Hand assembly avoids it, but the board has chips with hidden pads, so it needs a hot plate or hot air. **A realistic figure for ten brushes with those three changes and one assembled board each is about €76 with VAT, plus import charges.** Factory assembly also avoids most left-over electronic parts. **The plan is to buy boards assembled** once five hand-built ones have passed their tests, because the hidden pads are hard to solder at home. For a single brush that adds about €94. The display is soldered on by hand afterwards.
 
 ### Step 1: small changes
 
@@ -142,18 +142,20 @@ For prototypes we suggest the sheet. For anything used in water every day, use a
 
 ## Board parts
 
-Counted from the finished board's [parts list](../hardware/electronics/handle-plus/bom.csv): 94 parts of 48 types, plus the display. **This is the board of the older, 25 mm handle.** **The new board is laid out, but nobody has reviewed or ordered it.** Until its final parts list arrives, this is an estimate. Below, the joystick sensor is taken out, and the buttons, light and gauge parts are added. The new board has no plugs J1, J6 and J10, because those wires are soldered. The totals still count J1 and J6, so they are slightly high. Prices are for the smallest pack at LCSC on 2026-12-25, in dollars without VAT. One coil, C74301, was listed only at JLCPCB.
+Counted from the new board's parts list in [the draft with the button version's board](https://github.com/0xarn-io/OpenToothbrush/pull/11): 111 parts of 52 types. **It is a draft, and nobody has built it.** Prices are for the smallest pack at LCSC on 2026-12-25, in dollars without VAT.
 
 | Group | Per brush | If bought in the listed packs |
 |---|---:|---:|
-| Handle board without the joystick sensor, 47 part types | $5.60 | $23.92 |
-| Five push buttons, [C2915163](https://www.lcsc.com/product-detail/C2915163.html). You buy ten | $2.29 | $3.63 |
-| Two LEDs, the gauge amplifier and a few small parts. The small parts are a guess | $2.16 | $3.41 |
+| Handle board, 52 part types, with the buttons, lights and gauge amplifier | $9.54 | $25.48 |
 | One thermistor for the cell, [C13879](https://www.lcsc.com/product-detail/C13879.html) | $0.05 | $0.52 |
+
+Three parts were short that day. LCSC had 56 of the main chip, and JLCPCB had 215. LCSC also had 40 of the 10 µF capacitor C19702 and none of the 22 µF capacitor C45783. JLCPCB had millions of both.
 
 **Do not swap the thermistor for another type.** The [charging limits](04-safety-and-waterproofing.md#one-thermistor-on-the-cell) depend on it.
 
 ### Before ordering the board
+
+**This section is about the older board, for the joystick version.** The new board's notes are in the draft linked above.
 
 We checked the finished board on 2026-12-25 against the parts' datasheets. The pins and the pads of the main chips match, and KiCad's checks find no errors. This was a check on a computer, by Claude. No person has reviewed the board, and nobody has built it.
 
@@ -168,10 +170,9 @@ The parts that matter most:
 | Part | Code | $ |
 |---|---|---:|
 | EVPAA102K push button, five per brush. The OK button gets a 10k pull-up resistor | C2915163 | 0.458 |
-| ESP8684H4X controller with Bluetooth. **Only 86 in stock at LCSC** | C48929155 | 1.408 |
+| ESP8684H4X controller with Bluetooth. **Only 56 in stock at LCSC** | C48929155 | 1.408 |
 | TPS63900 3.3 V supply | C1518762 | 1.003 |
 | IP6831 receiver | C42411074 | 0.591 |
-| 7-pin cartridge connector, older board only | C160406 | 0.436 |
 | HR8833MTE motor driver | C128666 | 0.363 |
 | CN3058E charger | C112011 | 0.239 |
 | R4 motor current resistor, **0.080 ohm**, 1 W, 1206. Do not substitute another value | C2924519 | 0.070 |
@@ -237,6 +238,6 @@ Use the main list, but leave out items 1, 5, 7, 8 and 19. Keep the rod, item 6. 
 | M2 x 8 screws, which hold the front | 3 | 0.10 | Any hardware shop | Estimate |
 | ID resistor on the main board, 3.3 kohm 1%, instead of 10 kohm | 1 | under 0.01 | LCSC | Estimate |
 
-A brush with only cartridge B comes to about **€64**, against €71 with cartridge A. That assumes the same strain gauge, but its place in cartridge B has not been drawn.
+A brush with only cartridge B comes to about **€64**, against about €71 with cartridge A. That assumes the same strain gauge, but its place in cartridge B has not been drawn.
 
 The front of cartridge B now comes off its [motor bay](../hardware/interface.md#cartridge-space). Another sonic brand would need only a new front, shaft end and boot. The extra joint is one more place to leak, so include it in the leak test.
