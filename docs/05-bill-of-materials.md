@@ -114,10 +114,10 @@ There is also a [Qi transmitter and receiver kit sold for toothbrushes](https://
 |---|---|---:|---|
 | Würth 760308101219, in the list now | 15 mm round, 0.6 mm thick | about 30% | €7.99 |
 | [TDK WR222230-26M8-G](https://www.lcsc.com/product-detail/C3606555.html) | 22 mm round, 0.87 mm thick, up to 2 W | about 80% | $4.40, 28 at LCSC |
-| [Vishay IWAS3222CZEB190JF1](https://www.lcsc.com/product-detail/C3606533.html), for the back of the handle | 32 x 22 mm, up to 3.0 mm thick with its shield | about 100% | $5.18, 24 at LCSC |
+| [Vishay IWAS3222CZEB190JF1](https://www.lcsc.com/product-detail/C3606533.html), 32 mm long | 32 x 22 mm, up to 3.0 mm thick with its shield and wires | about 75% | $5.18, 24 at LCSC |
 
-- **A longer coil on the back makes "any pad" far more likely.** By the same calculation, the 32 x 22 mm coil still gets more than twice as much voltage at 7 mm as the 15 mm coil gets at 3 mm. It also forgives sliding better. The brush would charge lying down.
-- **If the brush stands, try the 22 mm coil.** It needs a wider pocket than the 16 mm drawn now.
+- **A larger coil makes "any pad" far more likely.** The 22 mm and 32 mm coils come out about equal, because the winding on the long one is only about 30 x 17 mm. By the same calculation, either gets about 1.8 times as much voltage at 7 mm as the 15 mm coil gets at 3 mm.
+- **Try the 22 mm coil first.** It is 2 mm thinner and cheaper. It fits the back, so the brush can charge lying down. In the base it needs a wider pocket than the 16 mm drawn now. Its thin ferrite may screen the steel cell less well than the thick shield of the long coil, so test it with the cell can in place.
 - Either coil needs new tuning capacitors on the board. Keep the coil's ferrite between it and the cell, and keep both away from the antenna.
 - **Leave a magnet out of the brush.** A magnet is metal, so it can warm up in the field, look like a foreign object to the pad, or weaken the ferrite. This is our reasoning, not a test. A printed stand does the same job.
 - **When the cell is full,** the pad may switch off and not start again until the brush is lifted. Our firmware also waits for that.
