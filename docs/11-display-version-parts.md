@@ -68,13 +68,30 @@ On 2026-12-25 Arnau replaced the joystick with five small push buttons, up, down
 - **Curing.** [Formlabs' times](https://formlabs.com/support/form-studio-wash-cure-time-settings/) are 5 minutes under water, then 30 minutes in air. The resin is black, so light cannot cure a joint behind it.
 - **Bottle.** Formlabs lists settings for the Form Studio 1, but its shop sells the litre as a Form 4 bottle. Ask before buying.
 
-### Soft grip, same resin
+### Touch keys instead?
 
-On 2026-12-25 Arnau chose Flexible 80A for the grip sleeve too, instead of TPU.
+Arnau asked about touch keys on 2026-12-25. **Our advice is to keep real buttons.** Arnau has not decided.
 
-- **Black only.** [Formlabs describes it](https://formlabs.com/eu/products/flexible-80a-resin/) as matte black. It also warns that [adding dyes to its resins](https://formlabs.com/support/Can-I-dye-Formlabs-resin/) may stop them from curing properly. A coloured accent has to come from another part.
-- **Coating.** Formlabs accepts a medical-grade coating for long-term skin contact, but names no product, and says coatings may make the rubber stretch less. We found no coating shown to stick to this resin.
-- **Fit.** The resin keeps about a third of a long squeeze, so the sleeve may loosen with time. Let its shape hold it too, not only its stretch.
+- **Running water blocks them.** The [CY8CMBR3108](https://datasheet.lcsc.com/datasheet/pdf/84bf84c5d972f25ef307ff42131728d5.pdf) copes with drops and wet hands, but locks its keys under streaming water. [Infineon says](https://community.infineon.com/t5/PSoC-4/CY8CMBR3108-Streaming-Water-Resistance/m-p/194597) a stream and a finger cannot be told apart. So the brush might not stop while you rinse it.
+- **They need another chip and use power all the time.** The ESP8684 has no touch inputs. That chip costs $0.74 and draws up to 0.1 mA with eight keys, or about 72 mAh a month.
+- **Toothpaste foam:** we found no tests.
+
+## Soft grip
+
+On 2026-12-25 Arnau chose **printed TPU now, and perhaps cast silicone later.** This replaces the plan for Flexible 80A. The sleeve is 11.8 ml, about 14 g.
+
+- **Skin.** Pick a filament whose maker shows skin-contact tests. [Siraya Tech](https://siraya.tech/blogs/news/siraya-tech-flex-tpu-filaments-achieve-iso-biocompatibility-certification) links ISO 10993 reports for its Flex TPU 85A. [Ultrafuse](https://forward-am.com/gain-knowledge/blog/biocompatibility-for-ultrafuse-filaments/) states tests for its TPU 85A and 95A, and says the finished part must be tested again. Colours can change the result, so ask about the exact one.
+- **Not PolyFlex TPU90 on its word alone.** Polymaker's [skin page](https://wiki.polymaker.com/polymaker-products/more-about-our-products/safety-in-3d-printing/skin-contact-safety) links "ISO 10993 results", but the file we opened is a food-contact test, and it fails the overall migration limit in acid.
+- **Cleaning.** Printed layers hold dirt and water. Take the sleeve off to rinse and dry it.
+
+### Later: a silicone grip
+
+**An idea, not tested.**
+
+- **Mould:** four printed parts, two outer halves, a core and an end cap, with the seams down the left and right sides. Fill it slowly from below with a syringe, and let the air out through small holes at the top.
+- **Thinnest wall:** 1.5 mm, so the sleeve's tail grows by about 0.6 mm. [Formlabs](https://formlabs.com/white-papers/silicone-part-production-with-3d-printed-tools/) suggests at least 2 mm when silicone is cast over a part.
+- **Print the mould in PETG.** Resin prints can stop platinum silicone from curing. We found no test with PETG, so cast a small sample first. Resin moulds have worked for some users after a full wash and cure, often with an acrylic coat.
+- **Silicone:** [Easyl 925-FDA Translucent](https://feroca.com/es/siliconas-de-platino-adicion/1105-3127-easyl-925-fda-translucent-silicona-alimentaria-.html), 20 Shore A, food grade, €58.08 for 2 kg. It can be opened after 1.5 to 3 hours. Food grade is not the same as tested for skin.
 
 ## Joystick, replaced
 

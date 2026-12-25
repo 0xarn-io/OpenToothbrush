@@ -114,7 +114,7 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 
 ### D5. Sealing: smooth tube, printed plugs, rubber boot
 
-**Changed on 2026-12-25:** Arnau chose a housing printed in resin instead of the bought tube. The new body is being drawn. The wall, plug and O-ring notes below still describe the tube. Every printed body must pass the [immersion test](04-safety-and-waterproofing.md#stage-1-parts-alone-no-cell) before any electronics go in.
+**Changed on 2026-12-25:** Arnau chose a housing printed in resin instead of the bought tube. The new body is being drawn. The wall, plug and O-ring notes below still describe the tube. In the new body, the front plug takes two 23 x 1.5 mm O-rings, squeezed 20%. Every printed body must pass the [immersion test](04-safety-and-waterproofing.md#stage-1-parts-alone-no-cell) before any electronics go in.
 
 | Leak path | Solution |
 |---|---|
@@ -176,7 +176,7 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 
 The priced list, with shops that deliver to Spain, is the [bill of materials](05-bill-of-materials.md). It is the only place prices are kept.
 
-Parts for one brush come to €75.68 with VAT, or about $67 without. **That misses the $25 goal.** The list shows [options](05-bill-of-materials.md#ways-to-lower-the-cost) that could bring it to about $60. A first build costs much more, because many parts come in packs.
+Parts for one brush come to €67.83 with VAT, or about $60 without. **That misses the $25 goal.** The list shows [options](05-bill-of-materials.md#ways-to-lower-the-cost) that could bring it to about $55. A first build costs much more, because many parts come in packs.
 
 ## Main risks
 
