@@ -1,0 +1,5519 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tube_od",
+    "expression": "25 mm",
+    "comment": "Bought tube, outside diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tube_id",
+    "expression": "21 mm",
+    "comment": "Bought tube, bore; the O-rings seal on this"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_d",
+    "expression": "16 mm",
+    "comment": "Sonic motor body diameter (listed for the 16 mm motors in the brief)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_len",
+    "expression": "40 mm",
+    "comment": "Sonic motor body length (listed for Constar 1640ZDF)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_gap",
+    "expression": "0.2 mm",
+    "comment": "Motor to sleeve, on diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_shaft_d",
+    "expression": "4 mm",
+    "comment": "UNCONFIRMED: motor shaft diameter, from a similar motor"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_stub",
+    "expression": "6 mm",
+    "comment": "Motor shaft left after shortening"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rod_d",
+    "expression": "3 mm",
+    "comment": "DRAFT, low confidence: Sonicare shaft diameter (docs/03-head-interface.md)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rod_af",
+    "expression": "2.2 mm",
+    "comment": "DRAFT, low confidence: across the two flats"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rod_head_len",
+    "expression": "22 mm",
+    "comment": "DRAFT, low confidence: shaft length above the head seat"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rod_tip_len",
+    "expression": "8 mm",
+    "comment": "DRAFT, low confidence: length of the thinner tip"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rod_tip_t",
+    "expression": "1.7 mm",
+    "comment": "DRAFT, low confidence: thickness of the tip"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "skirt_h",
+    "expression": "7 mm",
+    "comment": "DRAFT, low confidence: slim neck below the head seat; must stay under 8.4 mm diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "coupler_d",
+    "expression": "8 mm",
+    "comment": "Metal collar joining rod and motor shaft"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "coupler_len",
+    "expression": "10 mm",
+    "comment": "Metal collar length"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plug_d",
+    "expression": "tube_id-0.3 mm",
+    "comment": "Printed plugs, 0.15 mm clear of the bore all round"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "groove_d",
+    "expression": "18.6 mm",
+    "comment": "O-ring groove, for 18 x 1.5 mm rings in a 21 mm bore"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "groove_w",
+    "expression": "2 mm",
+    "comment": "O-ring groove width"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "groove_ch",
+    "expression": "0.6 mm",
+    "comment": "45 degree chamfer on the groove side that prints as a ledge"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "chassis_d",
+    "expression": "20.5 mm",
+    "comment": "Chassis, 0.25 mm clear of the bore all round"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "chassis_lip",
+    "expression": "1.2 mm",
+    "comment": "Rails over the board edges; the chassis prints lying on them"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "collar_h",
+    "expression": "0.8 mm",
+    "comment": "Cartridge B motor bay: height of its front face, where the changeable front screws on"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "nose_in",
+    "expression": "13.3 mm",
+    "comment": "Nose inside the tube, ahead of the motor; holds the metal collar"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cap_len",
+    "expression": "6 mm",
+    "comment": "Overlap of cartridge sleeve and chassis"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_d",
+    "expression": "13 mm",
+    "comment": "Boss the boot fits on"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_d",
+    "expression": "17 mm",
+    "comment": "Boot base diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bead",
+    "expression": "0.8 mm",
+    "comment": "Depth of the boot bead groove"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_stretch",
+    "expression": "0.3 mm",
+    "comment": "Boot made this much smaller than what it grips, on diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_cone",
+    "expression": "3.2 mm",
+    "comment": "Length of the flexing cone"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shaft_seal_bore",
+    "expression": "5.7 mm",
+    "comment": "Inner shaft O-ring seat, 3 x 1.5 mm ring"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shaft_seal_w",
+    "expression": "2 mm",
+    "comment": "Inner shaft O-ring seat depth"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "face_ring_id",
+    "expression": "10 mm",
+    "comment": "O-ring between motor bay B and its front, 10 x 1.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "face_ring_depth",
+    "expression": "1.15 mm",
+    "comment": "Groove depth for it, 23 % squeeze"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "retainer_t",
+    "expression": "1.2 mm",
+    "comment": "Seal retainer thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_shaft_d",
+    "expression": "2.8 mm",
+    "comment": "DRAFT, low confidence: Oral-B classic shaft diameter (docs/03-head-interface.md)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_shaft_len",
+    "expression": "39 mm",
+    "comment": "DRAFT, low confidence: shaft length beyond the neck"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_flat_len",
+    "expression": "12 mm",
+    "comment": "DRAFT, low confidence: length of the flat at the tip"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_flat_t",
+    "expression": "1.25 mm",
+    "comment": "DRAFT, low confidence: thickness left at the flat"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_neck_d",
+    "expression": "9 mm",
+    "comment": "DRAFT, low confidence: neck outside diameter. Its key is unknown and not modelled"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_y",
+    "expression": "-5.5 mm",
+    "comment": "Cartridge A output shaft, offset from the motor axis"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ob_face",
+    "expression": "2 mm",
+    "comment": "Cartridge A front face, which the boot gasket seals on"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "neck_base",
+    "expression": "3 mm",
+    "comment": "Neck base plate"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "neck_wall",
+    "expression": "1.3 mm",
+    "comment": "Neck wall"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rod_a_d",
+    "expression": "3 mm",
+    "comment": "Cartridge A stainless shaft; its tip is filed down to fit the head"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bush_od",
+    "expression": "6 mm",
+    "comment": "MR63ZZ ball bearings, 3 x 6 x 2.5 mm, in pairs. One 3 x 6 x 5 mm bronze bush fits instead of a pair"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "bush_l",
+    "expression": "5 mm",
+    "comment": "Length of a pair of bearings, or of a bush"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "race_d",
+    "expression": "3.9 mm",
+    "comment": "Raised ring on the rocker, touching only the inner ring of the bearing"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "race_h",
+    "expression": "0.2 mm",
+    "comment": "Its height"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "seal_a_bore",
+    "expression": "4.7 mm",
+    "comment": "Cartridge A inner shaft seal seat, 3 x 1 mm O-ring, greased"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_a_flange",
+    "expression": "10 mm",
+    "comment": "Boot A gasket flange"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_a_t",
+    "expression": "2 mm",
+    "comment": "Boot A gasket thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_a_nip",
+    "expression": "0.4 mm",
+    "comment": "Boot A gasket squeeze under the neck"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_a_wall",
+    "expression": "0.8 mm",
+    "comment": "Boot A sleeve wall"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_a_free",
+    "expression": "8 mm",
+    "comment": "Boot A length that twists"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boot_a_cuff",
+    "expression": "2.5 mm",
+    "comment": "Boot A length gripping the shaft"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_cuff",
+    "expression": "ob_face+boot_a_t+boot_a_free",
+    "comment": "Start of the boot A cuff"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_neck",
+    "expression": "z_cuff+boot_a_cuff+0.5 mm",
+    "comment": "Top of the neck"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_a_w",
+    "expression": "20.5 mm",
+    "comment": "FF-180SH motor, wide side; sellers list 20.4 to 20.5"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_a_t",
+    "expression": "15.5 mm",
+    "comment": "FF-180SH motor, across its flats; sellers list 15.4 to 15.5"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_a_len",
+    "expression": "32.1 mm",
+    "comment": "FF-180SH motor body length (Weizhen WFF-180SH drawing)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_boss_d",
+    "expression": "6.15 mm",
+    "comment": "Bearing boss on both ends of the motor (same drawing)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_boss_l",
+    "expression": "1.6 mm",
+    "comment": "Height of the front boss (same drawing)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_tag_l",
+    "expression": "2.1 mm",
+    "comment": "Terminals behind the motor (same drawing)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_a_slide",
+    "expression": "2.5 mm",
+    "comment": "Room to push the motor back so its crank pin can enter the link; the two motor shims then fill it, beside the terminals"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_r",
+    "expression": "1.6 mm",
+    "comment": "Throw of our own crank: motor axis to pin"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rocker_r",
+    "expression": "3.93 mm",
+    "comment": "Rocker arm; shorter swings further. Not under 3 mm, or its two holes meet"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "link_l",
+    "expression": "4.8 mm",
+    "comment": "Link, pin to pin. Not under 4.4 mm, or its two ends merge"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_r",
+    "expression": "2.27 mm",
+    "comment": "Bench rig, slotted version: crank throw. Swing is 2*asin(slot_r/5.5 mm)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_od",
+    "expression": "8.4 mm",
+    "comment": "Slotted version: crank diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_brg_d",
+    "expression": "5 mm",
+    "comment": "Slotted version: MR52ZZ ball bearing on the crank pin, 2 x 5 x 2.5 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_brg_t",
+    "expression": "2.5 mm",
+    "comment": "The same bearing, width"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_gap",
+    "expression": "0.1 mm",
+    "comment": "Slot wider than the bearing by this much. More knocks, less binds"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_t",
+    "expression": "2.6 mm",
+    "comment": "Slotted version: depth of the slot"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_floor",
+    "expression": "1.4 mm",
+    "comment": "Slotted version: closed side of the slot, which ties its two walls together"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slot_w",
+    "expression": "8.5 mm",
+    "comment": "Slotted version: plate width"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_a",
+    "expression": "0 deg",
+    "comment": "Crank angle the linkage is drawn at"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sp_x",
+    "expression": "slot_r*cos(crank_a)",
+    "comment": "Slotted version: crank pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sp_y",
+    "expression": "slot_r*sin(crank_a)",
+    "comment": "Slotted version: crank pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "sp_d",
+    "expression": "sqrt(sp_x*sp_x+(sp_y-ob_y)*(sp_y-ob_y))",
+    "comment": "Slotted version: brush shaft to crank pin"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_od",
+    "expression": "8 mm",
+    "comment": "Crank diameter; leaves 3 mm of thread for the set screw"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_t",
+    "expression": "6.5 mm",
+    "comment": "Crank length: grip on the motor shaft, then the pin hole"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_grip",
+    "expression": "4 mm",
+    "comment": "Depth of the motor shaft hole in the crank"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "crank_gap",
+    "expression": "1.9 mm",
+    "comment": "Motor face to crank; the motor's front boss needs 1.6 mm of it"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_shaft_a_d",
+    "expression": "2 mm",
+    "comment": "FF-180SH motor shaft"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "motor_shaft_a_l",
+    "expression": "8.55 mm",
+    "comment": "Its length from the motor face, uncut (Weizhen WFF-180SH drawing); sellers list 7 to 8.4"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "shaft_flat",
+    "expression": "0.6 mm",
+    "comment": "Depth of the flat filed on the brush shaft for a glued rocker"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cross_pin_d",
+    "expression": "1 mm",
+    "comment": "Steel cross-pin locking the rocker to the shaft"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "link_pin_d",
+    "expression": "2 mm",
+    "comment": "Steel linkage pins"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "link_t",
+    "expression": "2 mm",
+    "comment": "Link thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rocker_t",
+    "expression": "3.5 mm",
+    "comment": "Rocker thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rocker_hub",
+    "expression": "6.4 mm",
+    "comment": "Rocker hub diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_plug_a",
+    "expression": "-15.5 mm",
+    "comment": "Rear of cartridge A's solid plug"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_rocker",
+    "expression": "z_plug_a-0.3 mm-rocker_t",
+    "comment": "Rocker"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_link",
+    "expression": "z_rocker-0.3 mm-link_t",
+    "comment": "Link"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_crank",
+    "expression": "z_link-0.3 mm-crank_t",
+    "comment": "Crank disc"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_motor_a",
+    "expression": "z_crank-crank_gap",
+    "comment": "Motor A front face"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cp_x",
+    "expression": "crank_r*cos(crank_a)",
+    "comment": "Crank pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cp_y",
+    "expression": "crank_r*sin(crank_a)",
+    "comment": "Crank pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lk_d",
+    "expression": "sqrt(cp_x*cp_x+(cp_y-ob_y)*(cp_y-ob_y))",
+    "comment": "Output shaft to crank pin"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lk_a",
+    "expression": "(rocker_r*rocker_r-link_l*link_l+lk_d*lk_d)/(2*lk_d)",
+    "comment": "Linkage geometry"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lk_h",
+    "expression": "sqrt(rocker_r*rocker_r-lk_a*lk_a)",
+    "comment": "Linkage geometry"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rk_x",
+    "expression": "(cp_x*lk_a+(cp_y-ob_y)*lk_h)/lk_d",
+    "comment": "Rocker pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rk_y",
+    "expression": "ob_y+((cp_y-ob_y)*lk_a-cp_x*lk_h)/lk_d",
+    "comment": "Rocker pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_motor",
+    "expression": "-nose_in",
+    "comment": "Motor front face"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_sleeve",
+    "expression": "z_motor_a-motor_a_len-motor_a_slide-0.4 mm-cap_len",
+    "comment": "Rear end of either cartridge; cartridge A is the longer one"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_coupler",
+    "expression": "z_motor+1 mm",
+    "comment": "Rear of the metal collar"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_seal",
+    "expression": "z_coupler+coupler_len+0.5 mm+retainer_t",
+    "comment": "Rear of the inner shaft O-ring seat"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_boss",
+    "expression": "4.8 mm",
+    "comment": "Boot seat"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_nose",
+    "expression": "z_boss+3.5 mm",
+    "comment": "Front of the boss"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_boot",
+    "expression": "z_nose+boot_cone+skirt_h",
+    "comment": "Front of the boot, where the head seats"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_tip",
+    "expression": "z_boot+rod_head_len",
+    "comment": "Shaft tip"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_ring1",
+    "expression": "-9.5 mm",
+    "comment": "Front O-ring"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_ring2",
+    "expression": "-13 mm",
+    "comment": "Second O-ring"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "screw_pilot",
+    "expression": "1.6 mm",
+    "comment": "Hole for M2 screws cutting their own thread"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "screw_grip",
+    "expression": "4 mm",
+    "comment": "Depth of the front screw holes in the cartridge"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_screw_f",
+    "expression": "-3.5 mm",
+    "comment": "Front screws, outside the O-rings"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_d",
+    "expression": "1.75 mm",
+    "comment": "Cartridge to chassis pins, cut from filament"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_y",
+    "expression": "5.2 mm",
+    "comment": "Pin offset from the axis"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_pin",
+    "expression": "z_sleeve+cap_len/2",
+    "comment": "Pin position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cell_d",
+    "expression": "14.5 mm",
+    "comment": "14500 cell diameter, with wrap"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cell_len",
+    "expression": "50.5 mm",
+    "comment": "14500 cell length over the button"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cell_y",
+    "expression": "-2.95 mm",
+    "comment": "Cell axis offset from the tube axis"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "guard_h",
+    "expression": "1.4 mm",
+    "comment": "Height of the reverse-cell guard ring"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_bay_f",
+    "expression": "z_sleeve-4 mm",
+    "comment": "Front wall of the cell bay"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_cell",
+    "expression": "z_bay_f-1 mm",
+    "comment": "Tip of the cell button"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_bay_r",
+    "expression": "z_cell-cell_len-5.5 mm",
+    "comment": "Rear wall of the cell bay, leaves 5.5 mm for the spring"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_rear",
+    "expression": "z_bay_r-2.5 mm",
+    "comment": "Rear end of the chassis"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pcb_w",
+    "expression": "15 mm",
+    "comment": "Handle board width"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pcb_len",
+    "expression": "50 mm",
+    "comment": "Handle board length"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pcb_t",
+    "expression": "1 mm",
+    "comment": "Handle board thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pcb_y",
+    "expression": "5.6 mm",
+    "comment": "Component face of the handle board"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_pcb",
+    "expression": "z_sleeve-6 mm",
+    "comment": "Front edge of the handle board"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tail_len",
+    "expression": "13.5 mm",
+    "comment": "Tail plug length inside the tube"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tube_len",
+    "expression": "-z_rear+1 mm+tail_len",
+    "comment": "Tube cut length; follows from the parts inside"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tail_cap",
+    "expression": "12 mm",
+    "comment": "Tail cap height; leaves room for the vent above the coil"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "vent_patch_d",
+    "expression": "10.2 mm",
+    "comment": "Recess for an adhesive waterproof membrane vent, 10 mm outside diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "vent_hole_d",
+    "expression": "3 mm",
+    "comment": "Hole behind the vent membrane"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "vent_recess",
+    "expression": "1.6 mm",
+    "comment": "Recess depth at the middle, so nothing rubs the membrane"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "floor_t",
+    "expression": "1.2 mm",
+    "comment": "Wall in front of each coil"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "coil_rx_d",
+    "expression": "16 mm",
+    "comment": "Receiver coil with ferrite, diameter limit"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "coil_rx_t",
+    "expression": "2 mm",
+    "comment": "Receiver coil with ferrite, thickness limit"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_vent",
+    "expression": "-tube_len-tail_cap/2+0.3 mm",
+    "comment": "Vent position, clear of the coil"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_screw_r",
+    "expression": "-tube_len+3.5 mm",
+    "comment": "Rear grub screws, outside the O-rings"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dimple",
+    "expression": "1.3 mm",
+    "comment": "Blind dimple the rear grub screws enter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_ring3",
+    "expression": "-tube_len+7 mm",
+    "comment": "Rear O-ring, outer"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_ring4",
+    "expression": "-tube_len+10.5 mm",
+    "comment": "Rear O-ring, inner"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "grip_od",
+    "expression": "29.5 mm",
+    "comment": "Grip outside diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_hall",
+    "expression": "z_pcb-10 mm",
+    "comment": "Hall sensor and button magnet position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_grip",
+    "expression": "z_hall-17 mm",
+    "comment": "Rear end of the grip"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hinge",
+    "expression": "2 mm",
+    "comment": "Solid root of the button spring"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "btn_y",
+    "expression": "14 mm",
+    "comment": "Underside of the button spring; tube surface is at 12.5"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "btn_t",
+    "expression": "1.2 mm",
+    "comment": "Button spring thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "magnet_d",
+    "expression": "4 mm",
+    "comment": "Button magnet diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "magnet_pot",
+    "expression": "0.6 mm",
+    "comment": "Epoxy over the button magnet"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "magnet_t",
+    "expression": "2 mm",
+    "comment": "Button magnet thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "chg_d",
+    "expression": "91 mm",
+    "comment": "Bought round charger, diameter (IKEA LIVBOJ, listed)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "chg_h",
+    "expression": "10 mm",
+    "comment": "Bought round charger, height"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ring_wall",
+    "expression": "2.4 mm",
+    "comment": "Charger ring wall, measured level"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_ring_top",
+    "expression": "chg_h+2 mm+(chg_d+0.2 mm-tube_od)/2",
+    "comment": "Charger ring: where the 45 degree cone meets the collar"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dock_d",
+    "expression": "66 mm",
+    "comment": "Dock base diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dock_h",
+    "expression": "13.4 mm",
+    "comment": "Dock cup floor height"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dock_cup",
+    "expression": "22 mm",
+    "comment": "Dock cup depth"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dock_wall",
+    "expression": "2.4 mm",
+    "comment": "Dock cup wall"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dock_lid_t",
+    "expression": "2 mm",
+    "comment": "Dock lid recess"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dock_pcb_l",
+    "expression": "40 mm",
+    "comment": "Dock board length"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dock_pcb_w",
+    "expression": "20 mm",
+    "comment": "Dock board width"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dock_pcb_t",
+    "expression": "1.6 mm",
+    "comment": "Dock board thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "dock_pcb_z",
+    "expression": "6.8 mm",
+    "comment": "Dock board underside, which carries the parts"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tsw_l",
+    "expression": "20 mm",
+    "comment": "Dock thermal switch pocket, length"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tsw_w",
+    "expression": "8 mm",
+    "comment": "Dock thermal switch pocket, width"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tsw_h",
+    "expression": "5 mm",
+    "comment": "Dock thermal switch, height limit"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "coil_tx_d",
+    "expression": "30 mm",
+    "comment": "Transmitter coil with ferrite, diameter limit"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "coil_tx_t",
+    "expression": "3 mm",
+    "comment": "Transmitter coil with ferrite, thickness limit"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "plug_d",
+    "base": [
+     0,
+     0,
+     "z_sleeve"
+    ],
+    "height": "(0 mm)-(z_sleeve)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Cartridge A",
+    "name": "Cartridge A new 1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "tube_od",
+    "base": [
+     0,
+     0,
+     "0 mm"
+    ],
+    "height": "(ob_face)-(0 mm)",
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Cartridge A"
+    ],
+    "name": "Cartridge A join 2"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "-tube_od",
+    "name": "Cartridge A outline 3"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(motor_a_t/2+0.1 mm)",
+      "-(z_plug_a)"
+     ],
+     [
+      "(motor_a_t/2+0.1 mm)",
+      "-(z_sleeve+cap_len)"
+     ],
+     [
+      "5.6 mm",
+      "-(z_sleeve+cap_len-((motor_a_t/2+0.1 mm)-5.6 mm))"
+     ],
+     [
+      "5.6 mm",
+      "-(z_sleeve-1 mm)"
+     ],
+     [
+      "-5.6 mm",
+      "-(z_sleeve-1 mm)"
+     ],
+     [
+      "-5.6 mm",
+      "-(z_sleeve+cap_len-((motor_a_t/2+0.1 mm)-5.6 mm))"
+     ],
+     [
+      "-(motor_a_t/2+0.1 mm)",
+      "-(z_sleeve+cap_len)"
+     ],
+     [
+      "-(motor_a_t/2+0.1 mm)",
+      "-(z_plug_a)"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Cartridge A outline 3",
+    "distance": "(tube_od)-(-tube_od)",
+    "operation": "cut",
+    "targets": [
+     "Cartridge A"
+    ],
+    "name": "Cartridge A cut 4"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-motor_a_t/2-0.2 mm",
+     "-6.4 mm",
+     "z_motor_a"
+    ],
+    "length": "(motor_a_t/2+0.2 mm)-(-motor_a_t/2-0.2 mm)",
+    "width": "(6.4 mm)-(-6.4 mm)",
+    "height": "(z_motor_a+2 mm+((motor_a_t/2+0.1 mm)-(crank_od/2+0.5 mm)))-(z_motor_a)",
+    "operation": "join",
+    "targets": [
+     "Cartridge A"
+    ],
+    "name": "Cartridge A join 5"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "-6.5 mm",
+    "name": "Cartridge A outline 6"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(motor_a_t/2+0.1 mm)",
+      "-(z_motor_a+2 mm+((motor_a_t/2+0.1 mm)-(crank_od/2+0.5 mm)))"
+     ],
+     [
+      "(crank_od/2+0.5 mm)",
+      "-(z_motor_a+2 mm)"
+     ],
+     [
+      "-(crank_od/2+0.5 mm)",
+      "-(z_motor_a+2 mm)"
+     ],
+     [
+      "-(motor_a_t/2+0.1 mm)",
+      "-(z_motor_a+2 mm+((motor_a_t/2+0.1 mm)-(crank_od/2+0.5 mm)))"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Cartridge A outline 6",
+    "distance": "(6.5 mm)-(-6.5 mm)",
+    "operation": "cut",
+    "targets": [
+     "Cartridge A"
+    ],
+    "name": "Cartridge A cut 7"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "crank_od+1 mm",
+    "base": [
+     0,
+     0,
+     "z_motor_a-1 mm"
+    ],
+    "height": "(z_motor_a+3 mm)-(z_motor_a-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Cartridge A"
+    ],
+    "name": "Cartridge A cut 8"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-crank_od/2-0.5 mm",
+     "0 mm",
+     "z_motor_a-1 mm"
+    ],
+    "length": "(crank_od/2+0.5 mm)-(-crank_od/2-0.5 mm)",
+    "width": "(tube_od)-(0 mm)",
+    "height": "(z_motor_a+3 mm)-(z_motor_a-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Cartridge A"
+    ],
+    "name": "Cartridge A cut 9"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "motor_d+motor_gap",
+    "base": [
+     0,
+     0,
+     "z_sleeve-1 mm"
+    ],
+    "height": "(z_sleeve+cap_len+1 mm)-(z_sleeve-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Cartridge A"
+    ],
+    "name": "Cartridge A cut 10"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "rod_a_d+0.4 mm",
+    "base": [
+     0,
+     "ob_y",
+     "z_plug_a-1 mm"
+    ],
+    "height": "(ob_face+1 mm)-(z_plug_a-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Cartridge A"
+    ],
+    "name": "Cartridge A cut 11"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "seal_a_bore",
+    "base": [
+     0,
+     "ob_y",
+     "ob_face-3 mm"
+    ],
+    "height": "(ob_face-1.5 mm)-(ob_face-3 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Cartridge A"
+    ],
+    "name": "Cartridge A cut 12"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "bush_od+0.05 mm",
+    "base": [
+     0,
+     "ob_y",
+     "z_plug_a-1 mm"
+    ],
+    "height": "(ob_face-3 mm)-(z_plug_a-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Cartridge A"
+    ],
+    "name": "Cartridge A cut 13"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "plug_d+2 mm",
+    "base": [
+     0,
+     0,
+     "(z_ring1)-groove_w/2"
+    ],
+    "height": "((z_ring1)+groove_w/2)-((z_ring1)-groove_w/2)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Cartridge A groove 14",
+    "name": "Cartridge A groove 14 new 15"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "groove_d",
+    "base": [
+     0,
+     0,
+     "(z_ring1)-5 mm"
+    ],
+    "height": "((z_ring1)+5 mm)-((z_ring1)-5 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Cartridge A groove 14"
+    ],
+    "name": "Cartridge A groove 14 cut 16"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Cartridge A",
+    "tools": [
+     "Cartridge A groove 14"
+    ],
+    "operation": "cut",
+    "name": "Cartridge A groove 14"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "plug_d+2 mm",
+    "base": [
+     0,
+     0,
+     "(z_ring1)+(-1)*groove_w/2-groove_ch"
+    ],
+    "height": "((z_ring1)+(-1)*groove_w/2)-((z_ring1)+(-1)*groove_w/2-groove_ch)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Cartridge A groove 14 cone",
+    "name": "Cartridge A groove 14 cone new 17"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "plug_d",
+    "top_diameter": "plug_d-2*groove_ch",
+    "base": [
+     0,
+     0,
+     "(z_ring1)+(-1)*groove_w/2-groove_ch"
+    ],
+    "height": "groove_ch",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Cartridge A groove 14 cone"
+    ],
+    "name": "Cartridge A groove 14 cone cut 18"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Cartridge A",
+    "tools": [
+     "Cartridge A groove 14 cone"
+    ],
+    "operation": "cut",
+    "name": "Cartridge A groove 14 cone"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "plug_d+2 mm",
+    "base": [
+     0,
+     0,
+     "(z_ring2)-groove_w/2"
+    ],
+    "height": "((z_ring2)+groove_w/2)-((z_ring2)-groove_w/2)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Cartridge A groove 19",
+    "name": "Cartridge A groove 19 new 20"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "groove_d",
+    "base": [
+     0,
+     0,
+     "(z_ring2)-5 mm"
+    ],
+    "height": "((z_ring2)+5 mm)-((z_ring2)-5 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Cartridge A groove 19"
+    ],
+    "name": "Cartridge A groove 19 cut 21"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Cartridge A",
+    "tools": [
+     "Cartridge A groove 19"
+    ],
+    "operation": "cut",
+    "name": "Cartridge A groove 19"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "plug_d+2 mm",
+    "base": [
+     0,
+     0,
+     "(z_ring2)+(-1)*groove_w/2-groove_ch"
+    ],
+    "height": "((z_ring2)+(-1)*groove_w/2)-((z_ring2)+(-1)*groove_w/2-groove_ch)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Cartridge A groove 19 cone",
+    "name": "Cartridge A groove 19 cone new 22"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "plug_d",
+    "top_diameter": "plug_d-2*groove_ch",
+    "base": [
+     0,
+     0,
+     "(z_ring2)+(-1)*groove_w/2-groove_ch"
+    ],
+    "height": "groove_ch",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Cartridge A groove 19 cone"
+    ],
+    "name": "Cartridge A groove 19 cone cut 23"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Cartridge A",
+    "tools": [
+     "Cartridge A groove 19 cone"
+    ],
+    "operation": "cut",
+    "name": "Cartridge A groove 19 cone"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_pilot",
+    "base": [
+     "1*(plug_d/2+1 mm)",
+     0,
+     "z_screw_f"
+    ],
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "height": "screw_grip+1 mm",
+    "operation": "cut",
+    "targets": [
+     "Cartridge A"
+    ],
+    "name": "Cartridge A cut 24"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_pilot",
+    "base": [
+     "-1*(plug_d/2+1 mm)",
+     0,
+     "z_screw_f"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "height": "screw_grip+1 mm",
+    "operation": "cut",
+    "targets": [
+     "Cartridge A"
+    ],
+    "name": "Cartridge A cut 25"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pin_d+0.15 mm",
+    "base": [
+     "-tube_od/2",
+     "1*pin_y",
+     "z_pin"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "height": "tube_od",
+    "operation": "cut",
+    "targets": [
+     "Cartridge A"
+    ],
+    "name": "Cartridge A cut 26"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pin_d+0.15 mm",
+    "base": [
+     "-tube_od/2",
+     "-1*pin_y",
+     "z_pin"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "height": "tube_od",
+    "operation": "cut",
+    "targets": [
+     "Cartridge A"
+    ],
+    "name": "Cartridge A cut 27"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_pilot",
+    "base": [
+     "0 mm",
+     "-8.6 mm*ob_y/abs(ob_y)",
+     "ob_face-7 mm"
+    ],
+    "height": "(ob_face+1 mm)-(ob_face-7 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Cartridge A"
+    ],
+    "name": "Cartridge A cut 28"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_pilot",
+    "base": [
+     "8.2 mm",
+     "3 mm*ob_y/abs(ob_y)",
+     "ob_face-7 mm"
+    ],
+    "height": "(ob_face+1 mm)-(ob_face-7 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Cartridge A"
+    ],
+    "name": "Cartridge A cut 29"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_pilot",
+    "base": [
+     "-8.2 mm",
+     "3 mm*ob_y/abs(ob_y)",
+     "ob_face-7 mm"
+    ],
+    "height": "(ob_face+1 mm)-(ob_face-7 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Cartridge A"
+    ],
+    "name": "Cartridge A cut 30"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "tube_od",
+    "base": [
+     0,
+     0,
+     "ob_face"
+    ],
+    "height": "(ob_face+neck_base)-(ob_face)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Neck A",
+    "name": "Neck A new 31"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ob_neck_d",
+    "base": [
+     0,
+     "ob_y",
+     "ob_face+neck_base-0.5 mm"
+    ],
+    "height": "(z_neck)-(ob_face+neck_base-0.5 mm)",
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Neck A"
+    ],
+    "name": "Neck A join 32"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "boot_a_flange+0.4 mm",
+    "base": [
+     0,
+     "ob_y",
+     "ob_face-1 mm"
+    ],
+    "height": "(ob_face+boot_a_t-boot_a_nip)-(ob_face-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Neck A"
+    ],
+    "name": "Neck A cut 33"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ob_neck_d-2*neck_wall",
+    "base": [
+     0,
+     "ob_y",
+     "ob_face"
+    ],
+    "height": "(z_neck+1 mm)-(ob_face)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Neck A"
+    ],
+    "name": "Neck A cut 34"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.3 mm",
+    "base": [
+     "0 mm",
+     "-8.6 mm*ob_y/abs(ob_y)",
+     "ob_face-1 mm"
+    ],
+    "height": "(ob_face+neck_base+1 mm)-(ob_face-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Neck A"
+    ],
+    "name": "Neck A cut 35"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "4.2 mm",
+    "base": [
+     "0 mm",
+     "-8.6 mm*ob_y/abs(ob_y)",
+     "ob_face+neck_base-1.4 mm"
+    ],
+    "height": "(ob_face+neck_base+1 mm)-(ob_face+neck_base-1.4 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Neck A"
+    ],
+    "name": "Neck A cut 36"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.3 mm",
+    "base": [
+     "8.2 mm",
+     "3 mm*ob_y/abs(ob_y)",
+     "ob_face-1 mm"
+    ],
+    "height": "(ob_face+neck_base+1 mm)-(ob_face-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Neck A"
+    ],
+    "name": "Neck A cut 37"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "4.2 mm",
+    "base": [
+     "8.2 mm",
+     "3 mm*ob_y/abs(ob_y)",
+     "ob_face+neck_base-1.4 mm"
+    ],
+    "height": "(ob_face+neck_base+1 mm)-(ob_face+neck_base-1.4 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Neck A"
+    ],
+    "name": "Neck A cut 38"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.3 mm",
+    "base": [
+     "-8.2 mm",
+     "3 mm*ob_y/abs(ob_y)",
+     "ob_face-1 mm"
+    ],
+    "height": "(ob_face+neck_base+1 mm)-(ob_face-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Neck A"
+    ],
+    "name": "Neck A cut 39"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "4.2 mm",
+    "base": [
+     "-8.2 mm",
+     "3 mm*ob_y/abs(ob_y)",
+     "ob_face+neck_base-1.4 mm"
+    ],
+    "height": "(ob_face+neck_base+1 mm)-(ob_face+neck_base-1.4 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Neck A"
+    ],
+    "name": "Neck A cut 40"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-1 mm",
+     "-tube_od",
+     "ob_face+neck_base-0.6 mm"
+    ],
+    "length": "(1 mm)-(-1 mm)",
+    "width": "(ob_y)-(-tube_od)",
+    "height": "(ob_face+neck_base+3 mm)-(ob_face+neck_base-0.6 mm)",
+    "operation": "cut",
+    "targets": [
+     "Neck A"
+    ],
+    "name": "Neck A cut 41"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-ob_neck_d",
+     "ob_y-1 mm",
+     "ob_face+neck_base"
+    ],
+    "length": "(ob_neck_d)-(-ob_neck_d)",
+    "width": "(ob_y+1 mm)-(ob_y-1 mm)",
+    "height": "(ob_face+neck_base+3 mm)-(ob_face+neck_base)",
+    "operation": "cut",
+    "targets": [
+     "Neck A"
+    ],
+    "name": "Neck A cut 42"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "boot_a_flange",
+    "base": [
+     0,
+     "ob_y",
+     "ob_face"
+    ],
+    "height": "(ob_face+boot_a_t)-(ob_face)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Boot A (silicone)",
+    "name": "Boot A (silicone) new 43"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "rod_a_d+0.6 mm+2*boot_a_wall",
+    "base": [
+     0,
+     "ob_y",
+     "ob_face"
+    ],
+    "height": "(z_cuff+boot_a_cuff)-(ob_face)",
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Boot A (silicone)"
+    ],
+    "name": "Boot A (silicone) join 44"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "7 mm",
+    "base": [
+     0,
+     "ob_y",
+     "ob_face-(1 mm)"
+    ],
+    "height": "(ob_face+1 mm)-(ob_face-(1 mm))",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Boot A (silicone)"
+    ],
+    "name": "Boot A (silicone) cut 45"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "rod_a_d+0.6 mm",
+    "base": [
+     0,
+     "ob_y",
+     "ob_face"
+    ],
+    "height": "(z_cuff)-(ob_face)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Boot A (silicone)"
+    ],
+    "name": "Boot A (silicone) cut 46"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "rod_a_d-boot_stretch",
+    "base": [
+     0,
+     "ob_y",
+     "z_cuff-0.1 mm"
+    ],
+    "height": "(z_cuff+boot_a_cuff+1 mm)-(z_cuff-0.1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Boot A (silicone)"
+    ],
+    "name": "Boot A (silicone) cut 47"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "rocker_hub",
+    "base": [
+     0,
+     "ob_y",
+     "z_rocker"
+    ],
+    "height": "(z_rocker+rocker_t)-(z_rocker)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Rocker",
+    "name": "Rocker new 48"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "4.6 mm",
+    "base": [
+     "rk_x",
+     "rk_y",
+     "z_rocker"
+    ],
+    "height": "(z_rocker+rocker_t)-(z_rocker)",
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Rocker"
+    ],
+    "name": "Rocker join 49"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "z_rocker",
+    "name": "Rocker outline 50"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(0 mm)+(ob_y-(rk_y))/(rocker_r)*(4.6 mm)/2",
+      "(ob_y)+((rk_x)-(0 mm))/(rocker_r)*(4.6 mm)/2"
+     ],
+     [
+      "(rk_x)+(ob_y-(rk_y))/(rocker_r)*(4.6 mm)/2",
+      "(rk_y)+((rk_x)-(0 mm))/(rocker_r)*(4.6 mm)/2"
+     ],
+     [
+      "(rk_x)-(ob_y-(rk_y))/(rocker_r)*(4.6 mm)/2",
+      "(rk_y)-((rk_x)-(0 mm))/(rocker_r)*(4.6 mm)/2"
+     ],
+     [
+      "(0 mm)-(ob_y-(rk_y))/(rocker_r)*(4.6 mm)/2",
+      "(ob_y)-((rk_x)-(0 mm))/(rocker_r)*(4.6 mm)/2"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Rocker outline 50",
+    "distance": "rocker_t",
+    "operation": "join",
+    "targets": [
+     "Rocker"
+    ],
+    "name": "Rocker join 51"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "race_d",
+    "base": [
+     0,
+     "ob_y",
+     "z_rocker+rocker_t-0.1 mm"
+    ],
+    "height": "(z_rocker+rocker_t+race_h)-(z_rocker+rocker_t-0.1 mm)",
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Rocker"
+    ],
+    "name": "Rocker join 52"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "rod_a_d",
+    "base": [
+     0,
+     "ob_y",
+     "z_rocker-1 mm"
+    ],
+    "height": "(z_rocker+rocker_t+1 mm)-(z_rocker-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Rocker"
+    ],
+    "name": "Rocker cut 53"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "cross_pin_d+0.05 mm",
+    "base": [
+     0,
+     "ob_y-5 mm",
+     "z_rocker+rocker_t/2"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "height": "10 mm",
+    "operation": "cut",
+    "targets": [
+     "Rocker"
+    ],
+    "name": "Rocker cut 54"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "link_pin_d",
+    "base": [
+     "rk_x",
+     "rk_y",
+     "z_rocker-1 mm"
+    ],
+    "height": "(z_rocker+rocker_t+1 mm)-(z_rocker-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Rocker"
+    ],
+    "name": "Rocker cut 55"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "4.4 mm",
+    "base": [
+     "cp_x",
+     "cp_y",
+     "z_link"
+    ],
+    "height": "(z_link+link_t)-(z_link)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Link",
+    "name": "Link new 56"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "4.4 mm",
+    "base": [
+     "rk_x",
+     "rk_y",
+     "z_link"
+    ],
+    "height": "(z_link+link_t)-(z_link)",
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Link"
+    ],
+    "name": "Link join 57"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "z_link",
+    "name": "Link outline 58"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(cp_x)+(cp_y-(rk_y))/(link_l)*(4.4 mm)/2",
+      "(cp_y)+((rk_x)-(cp_x))/(link_l)*(4.4 mm)/2"
+     ],
+     [
+      "(rk_x)+(cp_y-(rk_y))/(link_l)*(4.4 mm)/2",
+      "(rk_y)+((rk_x)-(cp_x))/(link_l)*(4.4 mm)/2"
+     ],
+     [
+      "(rk_x)-(cp_y-(rk_y))/(link_l)*(4.4 mm)/2",
+      "(rk_y)-((rk_x)-(cp_x))/(link_l)*(4.4 mm)/2"
+     ],
+     [
+      "(cp_x)-(cp_y-(rk_y))/(link_l)*(4.4 mm)/2",
+      "(cp_y)-((rk_x)-(cp_x))/(link_l)*(4.4 mm)/2"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Link outline 58",
+    "distance": "link_t",
+    "operation": "join",
+    "targets": [
+     "Link"
+    ],
+    "name": "Link join 59"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "link_pin_d+0.1 mm",
+    "base": [
+     "cp_x",
+     "cp_y",
+     "z_link-1 mm"
+    ],
+    "height": "(z_link+link_t+1 mm)-(z_link-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Link"
+    ],
+    "name": "Link cut 60"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "link_pin_d+0.1 mm",
+    "base": [
+     "rk_x",
+     "rk_y",
+     "z_link-1 mm"
+    ],
+    "height": "(z_link+link_t+1 mm)-(z_link-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Link"
+    ],
+    "name": "Link cut 61"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "link_pin_d",
+    "base": [
+     "rk_x",
+     "rk_y",
+     "z_link"
+    ],
+    "height": "(z_rocker+rocker_t)-(z_link)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Rocker pin",
+    "name": "Rocker pin new 62"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "crank_od",
+    "base": [
+     0,
+     0,
+     "z_crank"
+    ],
+    "height": "(z_crank+crank_t)-(z_crank)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Crank",
+    "name": "Crank new 63"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "link_pin_d",
+    "base": [
+     "cp_x",
+     "cp_y",
+     "z_crank+crank_grip"
+    ],
+    "height": "(z_crank+crank_t+1 mm)-(z_crank+crank_grip)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Crank"
+    ],
+    "name": "Crank cut 64"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "motor_shaft_a_d",
+    "base": [
+     0,
+     0,
+     "z_crank-1 mm"
+    ],
+    "height": "(z_crank+crank_grip)-(z_crank-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Crank"
+    ],
+    "name": "Crank cut 65"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_pilot",
+    "base": [
+     0,
+     0,
+     "z_crank+crank_grip/2"
+    ],
+    "axis": [
+     "-cos(crank_a)",
+     "-sin(crank_a)",
+     "0"
+    ],
+    "height": "crank_od",
+    "operation": "cut",
+    "targets": [
+     "Crank"
+    ],
+    "name": "Crank cut 66"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "link_pin_d",
+    "base": [
+     "cp_x",
+     "cp_y",
+     "z_crank+crank_grip"
+    ],
+    "height": "(z_link+link_t)-(z_crank+crank_grip)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Crank pin",
+    "name": "Crank pin new 67"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "motor_a_w-0.2 mm",
+    "base": [
+     0,
+     0,
+     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm"
+    ],
+    "height": "(z_motor_a-motor_a_len-0.2 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Motor shim",
+    "name": "Motor shim new 68"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-tube_od",
+     "-tube_od",
+     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm"
+    ],
+    "length": "(3.6 mm)-(-tube_od)",
+    "width": "(tube_od)-(-tube_od)",
+    "height": "(z_motor_a-motor_a_len-0.2 mm+1 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Motor shim"
+    ],
+    "name": "Motor shim cut 69"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "motor_a_t/2-0.1 mm",
+     "-tube_od",
+     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm"
+    ],
+    "length": "(tube_od)-(motor_a_t/2-0.1 mm)",
+    "width": "(tube_od)-(-tube_od)",
+    "height": "(z_motor_a-motor_a_len-0.2 mm+1 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Motor shim"
+    ],
+    "name": "Motor shim cut 70"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "motor_a_w-0.2 mm",
+    "base": [
+     0,
+     0,
+     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm"
+    ],
+    "height": "(z_motor_a-motor_a_len-0.2 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Motor shim 2",
+    "name": "Motor shim 2 new 71"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-3.6 mm",
+     "-tube_od",
+     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm"
+    ],
+    "length": "(tube_od)-(-3.6 mm)",
+    "width": "(tube_od)-(-tube_od)",
+    "height": "(z_motor_a-motor_a_len-0.2 mm+1 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Motor shim 2"
+    ],
+    "name": "Motor shim 2 cut 72"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-tube_od",
+     "-tube_od",
+     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm"
+    ],
+    "length": "(-motor_a_t/2+0.1 mm)-(-tube_od)",
+    "width": "(tube_od)-(-tube_od)",
+    "height": "(z_motor_a-motor_a_len-0.2 mm+1 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Motor shim 2"
+    ],
+    "name": "Motor shim 2 cut 73"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "motor_a_w",
+    "base": [
+     0,
+     0,
+     "z_motor_a-motor_a_len"
+    ],
+    "height": "(z_motor_a)-(z_motor_a-motor_a_len)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Motor A (bought)",
+    "name": "Motor A (bought) new 74"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "motor_a_t/2",
+     "-tube_od",
+     "z_motor_a-motor_a_len-1 mm"
+    ],
+    "length": "(tube_od)-(motor_a_t/2)",
+    "width": "(tube_od)-(-tube_od)",
+    "height": "(z_motor_a+1 mm)-(z_motor_a-motor_a_len-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Motor A (bought)"
+    ],
+    "name": "Motor A (bought) cut 75"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-tube_od",
+     "-tube_od",
+     "z_motor_a-motor_a_len-1 mm"
+    ],
+    "length": "(-motor_a_t/2)-(-tube_od)",
+    "width": "(tube_od)-(-tube_od)",
+    "height": "(z_motor_a+1 mm)-(z_motor_a-motor_a_len-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Motor A (bought)"
+    ],
+    "name": "Motor A (bought) cut 76"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "motor_boss_d",
+    "base": [
+     0,
+     0,
+     "z_motor_a-0.5 mm"
+    ],
+    "height": "(z_motor_a+motor_boss_l)-(z_motor_a-0.5 mm)",
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Motor A (bought)"
+    ],
+    "name": "Motor A (bought) join 77"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "motor_boss_d",
+    "base": [
+     0,
+     0,
+     "z_motor_a-motor_a_len-1.6 mm"
+    ],
+    "height": "(z_motor_a-motor_a_len+0.5 mm)-(z_motor_a-motor_a_len-1.6 mm)",
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Motor A (bought)"
+    ],
+    "name": "Motor A (bought) join 78"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "motor_shaft_a_d",
+    "base": [
+     0,
+     0,
+     "z_motor_a-0.5 mm"
+    ],
+    "height": "(z_crank+crank_grip-0.2 mm)-(z_motor_a-0.5 mm)",
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Motor A (bought)"
+    ],
+    "name": "Motor A (bought) join 79"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-3 mm",
+     "-9.2 mm",
+     "z_motor_a-motor_a_len-motor_tag_l"
+    ],
+    "length": "(3 mm)-(-3 mm)",
+    "width": "(-6.6 mm)-(-9.2 mm)",
+    "height": "(z_motor_a-motor_a_len+0.5 mm)-(z_motor_a-motor_a_len-motor_tag_l)",
+    "operation": "join",
+    "targets": [
+     "Motor A (bought)"
+    ],
+    "name": "Motor A (bought) join 80"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-3 mm",
+     "6.6 mm",
+     "z_motor_a-motor_a_len-motor_tag_l"
+    ],
+    "length": "(3 mm)-(-3 mm)",
+    "width": "(9.2 mm)-(6.6 mm)",
+    "height": "(z_motor_a-motor_a_len+0.5 mm)-(z_motor_a-motor_a_len-motor_tag_l)",
+    "operation": "join",
+    "targets": [
+     "Motor A (bought)"
+    ],
+    "name": "Motor A (bought) join 81"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "rod_a_d",
+    "base": [
+     0,
+     "ob_y",
+     "z_rocker"
+    ],
+    "height": "(z_neck)-(z_rocker)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Shaft A",
+    "name": "Shaft A new 82"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "ob_shaft_d",
+    "base": [
+     0,
+     "ob_y",
+     "z_neck-0.5 mm"
+    ],
+    "height": "(z_neck+ob_shaft_len)-(z_neck-0.5 mm)",
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Shaft A"
+    ],
+    "name": "Shaft A join 83"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-rod_a_d",
+     "ob_y+ob_flat_t-ob_shaft_d/2",
+     "z_neck+ob_shaft_len-ob_flat_len"
+    ],
+    "length": "(rod_a_d)-(-rod_a_d)",
+    "width": "(ob_y+rod_a_d)-(ob_y+ob_flat_t-ob_shaft_d/2)",
+    "height": "(z_neck+ob_shaft_len+1 mm)-(z_neck+ob_shaft_len-ob_flat_len)",
+    "operation": "cut",
+    "targets": [
+     "Shaft A"
+    ],
+    "name": "Shaft A cut 84"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "cross_pin_d",
+    "base": [
+     0,
+     "ob_y-5 mm",
+     "z_rocker+rocker_t/2"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "height": "10 mm",
+    "operation": "cut",
+    "targets": [
+     "Shaft A"
+    ],
+    "name": "Shaft A cut 85"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "6 mm",
+    "base": [
+     0,
+     "ob_y",
+     "ob_face+0.1 mm"
+    ],
+    "height": "(ob_face+0.8 mm)-(ob_face+0.1 mm)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "clip tool",
+    "name": "clip tool new 86"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.3 mm",
+    "base": [
+     0,
+     "ob_y",
+     "ob_face-1 mm"
+    ],
+    "height": "(ob_face+2 mm)-(ob_face-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "clip tool"
+    ],
+    "name": "clip tool cut 87"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Shaft A",
+    "tools": [
+     "clip tool"
+    ],
+    "operation": "cut",
+    "name": "E-clip groove"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "bush_od",
+    "base": [
+     0,
+     "ob_y",
+     "ob_face-3 mm-bush_l"
+    ],
+    "height": "(ob_face-3 mm-bush_l+bush_l)-(ob_face-3 mm-bush_l)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Bearings front",
+    "name": "Bearings front new 88"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "rod_a_d",
+    "base": [
+     0,
+     "ob_y",
+     "ob_face-3 mm-bush_l-1 mm"
+    ],
+    "height": "(ob_face-3 mm-bush_l+bush_l+1 mm)-(ob_face-3 mm-bush_l-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Bearings front"
+    ],
+    "name": "Bearings front cut 89"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "bush_od",
+    "base": [
+     0,
+     "ob_y",
+     "z_plug_a"
+    ],
+    "height": "(z_plug_a+bush_l)-(z_plug_a)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Bearings rear",
+    "name": "Bearings rear new 90"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "rod_a_d",
+    "base": [
+     0,
+     "ob_y",
+     "z_plug_a-1 mm"
+    ],
+    "height": "(z_plug_a+bush_l+1 mm)-(z_plug_a-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Bearings rear"
+    ],
+    "name": "Bearings rear cut 91"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "bush_od-0.2 mm",
+    "base": [
+     0,
+     "ob_y",
+     "z_plug_a+bush_l"
+    ],
+    "height": "(ob_face-3 mm-bush_l)-(z_plug_a+bush_l)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Bearing spacer",
+    "name": "Bearing spacer new 92"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "4.7 mm",
+    "base": [
+     0,
+     "ob_y",
+     "z_plug_a"
+    ],
+    "height": "(ob_face)-(z_plug_a)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Bearing spacer"
+    ],
+    "name": "Bearing spacer cut 93"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "chassis_d",
+    "base": [
+     0,
+     0,
+     "z_rear"
+    ],
+    "height": "(z_sleeve-0.2 mm)-(z_rear)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Chassis",
+    "name": "Chassis new 94"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "motor_d+motor_gap-0.2 mm",
+    "base": [
+     0,
+     0,
+     "z_sleeve-1 mm"
+    ],
+    "height": "(z_sleeve+cap_len-0.1 mm)-(z_sleeve-1 mm)",
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Chassis"
+    ],
+    "name": "Chassis join 95"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "cell_d+0.3 mm",
+    "base": [
+     0,
+     "cell_y",
+     "z_bay_r"
+    ],
+    "height": "(z_bay_f)-(z_bay_r)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Chassis"
+    ],
+    "name": "Chassis cut 96"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-tube_od/2",
+     "-tube_od/2",
+     "z_bay_r"
+    ],
+    "length": "(tube_od/2)-(-tube_od/2)",
+    "width": "(-5.5 mm)-(-tube_od/2)",
+    "height": "(z_bay_f)-(z_bay_r)",
+    "operation": "cut",
+    "targets": [
+     "Chassis"
+    ],
+    "name": "Chassis cut 97"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-cell_d/2-0.15 mm",
+     "-6 mm",
+     "z_bay_r"
+    ],
+    "length": "(cell_d/2+0.15 mm)-(-cell_d/2-0.15 mm)",
+    "width": "(cell_y)-(-6 mm)",
+    "height": "(z_bay_f)-(z_bay_r)",
+    "operation": "cut",
+    "targets": [
+     "Chassis"
+    ],
+    "name": "Chassis cut 98"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-pcb_w/2-0.1 mm",
+     "pcb_y-pcb_t-0.1 mm",
+     "z_rear-1 mm"
+    ],
+    "length": "(pcb_w/2+0.1 mm)-(-pcb_w/2-0.1 mm)",
+    "width": "(pcb_y+0.1 mm)-(pcb_y-pcb_t-0.1 mm)",
+    "height": "(z_pcb)-(z_rear-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Chassis"
+    ],
+    "name": "Chassis cut 99"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-pcb_w/2+0.8 mm",
+     "pcb_y-0.1 mm",
+     "z_rear-1 mm"
+    ],
+    "length": "(pcb_w/2-0.8 mm)-(-pcb_w/2+0.8 mm)",
+    "width": "(tube_od)-(pcb_y-0.1 mm)",
+    "height": "(z_pcb+4 mm)-(z_rear-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Chassis"
+    ],
+    "name": "Chassis cut 100"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-4 mm",
+     "-3 mm",
+     "z_sleeve-2 mm"
+    ],
+    "length": "(4 mm)-(-4 mm)",
+    "width": "(tube_od)-(-3 mm)",
+    "height": "(z_sleeve)-(z_sleeve-2 mm)",
+    "operation": "cut",
+    "targets": [
+     "Chassis"
+    ],
+    "name": "Chassis cut 101"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-4 mm",
+     "-3 mm",
+     "z_sleeve-1 mm"
+    ],
+    "length": "(4 mm)-(-4 mm)",
+    "width": "(4.2 mm)-(-3 mm)",
+    "height": "(z_sleeve+cap_len)-(z_sleeve-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Chassis"
+    ],
+    "name": "Chassis cut 102"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-4 mm",
+     "pcb_y-pcb_t-0.1 mm",
+     "z_pcb"
+    ],
+    "length": "(4 mm)-(-4 mm)",
+    "width": "(tube_od)-(pcb_y-pcb_t-0.1 mm)",
+    "height": "(z_sleeve-1 mm)-(z_pcb)",
+    "operation": "cut",
+    "targets": [
+     "Chassis"
+    ],
+    "name": "Chassis cut 103"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "offset": "z_bay_r",
+    "name": "Chassis outline 104"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-6.5 mm",
+      "pcb_y"
+     ],
+     [
+      "-6.5 mm",
+      "pcb_y-pcb_t-0.1 mm"
+     ],
+     [
+      "-4 mm",
+      "pcb_y-pcb_t-2.6 mm"
+     ],
+     [
+      "4 mm",
+      "pcb_y-pcb_t-2.6 mm"
+     ],
+     [
+      "6.5 mm",
+      "pcb_y-pcb_t-0.1 mm"
+     ],
+     [
+      "6.5 mm",
+      "pcb_y"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Chassis outline 104",
+    "distance": "(z_bay_f)-(z_bay_r)",
+    "operation": "cut",
+    "targets": [
+     "Chassis"
+    ],
+    "name": "Chassis cut 105"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-tube_od/2",
+     "pcb_y+chassis_lip",
+     "z_rear-1 mm"
+    ],
+    "length": "(tube_od/2)-(-tube_od/2)",
+    "width": "(tube_od)-(pcb_y+chassis_lip)",
+    "height": "(z_sleeve+cap_len+1 mm)-(z_rear-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Chassis"
+    ],
+    "name": "Chassis cut 106"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-1.5 mm",
+     "-chassis_d/2-1 mm",
+     "z_bay_f+1.6 mm"
+    ],
+    "length": "(1.5 mm)-(-1.5 mm)",
+    "width": "(-chassis_d/2+0.6 mm)-(-chassis_d/2-1 mm)",
+    "height": "(z_bay_f+2.4 mm)-(z_bay_f+1.6 mm)",
+    "operation": "cut",
+    "targets": [
+     "Chassis"
+    ],
+    "name": "Chassis cut 107"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-0.4 mm",
+     "-chassis_d/2-1 mm",
+     "z_bay_f+0.5 mm"
+    ],
+    "length": "(0.4 mm)-(-0.4 mm)",
+    "width": "(-chassis_d/2+0.6 mm)-(-chassis_d/2-1 mm)",
+    "height": "(z_bay_f+3.5 mm)-(z_bay_f+0.5 mm)",
+    "operation": "cut",
+    "targets": [
+     "Chassis"
+    ],
+    "name": "Chassis cut 108"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "12 mm",
+    "base": [
+     0,
+     "cell_y",
+     "z_bay_f-guard_h"
+    ],
+    "axis": "Z",
+    "height": "guard_h+0.5 mm",
+    "operation": "join",
+    "targets": [
+     "Chassis"
+    ],
+    "name": "Chassis join 109"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "7 mm",
+    "base": [
+     0,
+     "cell_y",
+     "z_bay_f-guard_h-1 mm"
+    ],
+    "axis": "Z",
+    "height": "guard_h+1 mm",
+    "operation": "cut",
+    "targets": [
+     "Chassis"
+    ],
+    "name": "Chassis cut 110"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pin_d+0.15 mm",
+    "base": [
+     "-tube_od/2",
+     "1*pin_y",
+     "z_pin"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "height": "tube_od",
+    "operation": "cut",
+    "targets": [
+     "Chassis"
+    ],
+    "name": "Chassis cut 111"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pin_d+0.15 mm",
+    "base": [
+     "-tube_od/2",
+     "-1*pin_y",
+     "z_pin"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "height": "tube_od",
+    "operation": "cut",
+    "targets": [
+     "Chassis"
+    ],
+    "name": "Chassis cut 112"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "plug_d",
+    "base": [
+     0,
+     0,
+     "-tube_len"
+    ],
+    "height": "(-tube_len+tail_len)-(-tube_len)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Tail plug",
+    "name": "Tail plug new 113"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "tube_od",
+    "base": [
+     0,
+     0,
+     "-tube_len-tail_cap"
+    ],
+    "height": "(-tube_len)-(-tube_len-tail_cap)",
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Tail plug"
+    ],
+    "name": "Tail plug join 114"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "coil_rx_d+0.2 mm",
+    "base": [
+     0,
+     0,
+     "-tube_len-tail_cap+floor_t"
+    ],
+    "height": "(-tube_len+tail_len+1 mm)-(-tube_len-tail_cap+floor_t)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Tail plug"
+    ],
+    "name": "Tail plug cut 115"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "plug_d+2 mm",
+    "base": [
+     0,
+     0,
+     "(z_ring3)-groove_w/2"
+    ],
+    "height": "((z_ring3)+groove_w/2)-((z_ring3)-groove_w/2)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Tail plug groove 116",
+    "name": "Tail plug groove 116 new 117"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "groove_d",
+    "base": [
+     0,
+     0,
+     "(z_ring3)-5 mm"
+    ],
+    "height": "((z_ring3)+5 mm)-((z_ring3)-5 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Tail plug groove 116"
+    ],
+    "name": "Tail plug groove 116 cut 118"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Tail plug",
+    "tools": [
+     "Tail plug groove 116"
+    ],
+    "operation": "cut",
+    "name": "Tail plug groove 116"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "plug_d+2 mm",
+    "base": [
+     0,
+     0,
+     "(z_ring3)+(1)*groove_w/2"
+    ],
+    "height": "((z_ring3)+(1)*groove_w/2+groove_ch)-((z_ring3)+(1)*groove_w/2)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Tail plug groove 116 cone",
+    "name": "Tail plug groove 116 cone new 119"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "plug_d-2*groove_ch",
+    "top_diameter": "plug_d",
+    "base": [
+     0,
+     0,
+     "(z_ring3)+(1)*groove_w/2"
+    ],
+    "height": "groove_ch",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Tail plug groove 116 cone"
+    ],
+    "name": "Tail plug groove 116 cone cut 120"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Tail plug",
+    "tools": [
+     "Tail plug groove 116 cone"
+    ],
+    "operation": "cut",
+    "name": "Tail plug groove 116 cone"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "plug_d+2 mm",
+    "base": [
+     0,
+     0,
+     "(z_ring4)-groove_w/2"
+    ],
+    "height": "((z_ring4)+groove_w/2)-((z_ring4)-groove_w/2)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Tail plug groove 121",
+    "name": "Tail plug groove 121 new 122"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "groove_d",
+    "base": [
+     0,
+     0,
+     "(z_ring4)-5 mm"
+    ],
+    "height": "((z_ring4)+5 mm)-((z_ring4)-5 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Tail plug groove 121"
+    ],
+    "name": "Tail plug groove 121 cut 123"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Tail plug",
+    "tools": [
+     "Tail plug groove 121"
+    ],
+    "operation": "cut",
+    "name": "Tail plug groove 121"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "plug_d+2 mm",
+    "base": [
+     0,
+     0,
+     "(z_ring4)+(1)*groove_w/2"
+    ],
+    "height": "((z_ring4)+(1)*groove_w/2+groove_ch)-((z_ring4)+(1)*groove_w/2)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Tail plug groove 121 cone",
+    "name": "Tail plug groove 121 cone new 124"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "plug_d-2*groove_ch",
+    "top_diameter": "plug_d",
+    "base": [
+     0,
+     0,
+     "(z_ring4)+(1)*groove_w/2"
+    ],
+    "height": "groove_ch",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Tail plug groove 121 cone"
+    ],
+    "name": "Tail plug groove 121 cone cut 125"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Tail plug",
+    "tools": [
+     "Tail plug groove 121 cone"
+    ],
+    "operation": "cut",
+    "name": "Tail plug groove 121 cone"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.2 mm",
+    "base": [
+     "(plug_d/2+1 mm)*1",
+     "(plug_d/2+1 mm)*0",
+     "z_screw_r"
+    ],
+    "axis": [
+     "-1",
+     "-0",
+     "0"
+    ],
+    "height": "dimple+1 mm",
+    "operation": "cut",
+    "targets": [
+     "Tail plug"
+    ],
+    "name": "Tail plug cut 126"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.2 mm",
+    "base": [
+     "(plug_d/2+1 mm)*cos(120 deg)",
+     "(plug_d/2+1 mm)*sin(120 deg)",
+     "z_screw_r"
+    ],
+    "axis": [
+     "-cos(120 deg)",
+     "-sin(120 deg)",
+     "0"
+    ],
+    "height": "dimple+1 mm",
+    "operation": "cut",
+    "targets": [
+     "Tail plug"
+    ],
+    "name": "Tail plug cut 127"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.2 mm",
+    "base": [
+     "(plug_d/2+1 mm)*cos(240 deg)",
+     "(plug_d/2+1 mm)*sin(240 deg)",
+     "z_screw_r"
+    ],
+    "axis": [
+     "-cos(240 deg)",
+     "-sin(240 deg)",
+     "0"
+    ],
+    "height": "dimple+1 mm",
+    "operation": "cut",
+    "targets": [
+     "Tail plug"
+    ],
+    "name": "Tail plug cut 128"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "vent_patch_d",
+    "base": [
+     0,
+     "-tube_od/2+vent_recess",
+     "z_vent"
+    ],
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "height": "vent_recess+1 mm",
+    "operation": "cut",
+    "targets": [
+     "Tail plug"
+    ],
+    "name": "Tail plug cut 129"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "vent_hole_d",
+    "base": [
+     0,
+     "-tube_od/2-1 mm",
+     "z_vent"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "height": "tube_od/2-coil_rx_d/2+2 mm",
+    "operation": "cut",
+    "targets": [
+     "Tail plug"
+    ],
+    "name": "Tail plug cut 130"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "tube_od",
+    "base": [
+     0,
+     0,
+     "-tube_len"
+    ],
+    "height": "(0 mm)-(-tube_len)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "tool131",
+    "name": "tool131 new 132"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "tube_id",
+    "base": [
+     0,
+     0,
+     "(-tube_len)-1 mm"
+    ],
+    "height": "((0 mm)+1 mm)-((-tube_len)-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "tool131"
+    ],
+    "name": "tool131 cut 133"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "tool131",
+    "name": "Tube (bought)"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.2 mm",
+    "base": [
+     "-tube_od",
+     0,
+     "z_screw_f"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "height": "2*tube_od",
+    "operation": "cut",
+    "targets": [
+     "Tube (bought)"
+    ],
+    "name": "Tube (bought) cut 134"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_pilot",
+    "base": [
+     "0 mm",
+     "0 mm",
+     "z_screw_r"
+    ],
+    "axis": [
+     "1",
+     "0",
+     "0"
+    ],
+    "height": "tube_od",
+    "operation": "cut",
+    "targets": [
+     "Tube (bought)"
+    ],
+    "name": "Tube (bought) cut 135"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_pilot",
+    "base": [
+     "0 mm",
+     "0 mm",
+     "z_screw_r"
+    ],
+    "axis": [
+     "cos(120 deg)",
+     "sin(120 deg)",
+     "0"
+    ],
+    "height": "tube_od",
+    "operation": "cut",
+    "targets": [
+     "Tube (bought)"
+    ],
+    "name": "Tube (bought) cut 136"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "screw_pilot",
+    "base": [
+     "0 mm",
+     "0 mm",
+     "z_screw_r"
+    ],
+    "axis": [
+     "cos(240 deg)",
+     "sin(240 deg)",
+     "0"
+    ],
+    "height": "tube_od",
+    "operation": "cut",
+    "targets": [
+     "Tube (bought)"
+    ],
+    "name": "Tube (bought) cut 137"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "grip_od",
+    "base": [
+     0,
+     0,
+     "z_grip"
+    ],
+    "height": "(0 mm)-(z_grip)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Grip",
+    "name": "Grip new 138"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-7.5 mm",
+     "5 mm",
+     "z_grip"
+    ],
+    "length": "(7.5 mm)-(-7.5 mm)",
+    "width": "(btn_y+btn_t+0.4 mm)-(5 mm)",
+    "height": "(z_hall+12 mm)-(z_grip)",
+    "operation": "join",
+    "targets": [
+     "Grip"
+    ],
+    "name": "Grip join 139"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "tube_od+0.3 mm",
+    "base": [
+     0,
+     0,
+     "z_grip-1 mm"
+    ],
+    "height": "(1 mm)-(z_grip-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Grip"
+    ],
+    "name": "Grip cut 140"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-5.5 mm",
+     "8 mm",
+     "z_grip+hinge"
+    ],
+    "length": "(5.5 mm)-(-5.5 mm)",
+    "width": "(btn_y)-(8 mm)",
+    "height": "(z_hall+8.5 mm)-(z_grip+hinge)",
+    "operation": "cut",
+    "targets": [
+     "Grip"
+    ],
+    "name": "Grip cut 141"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-5.5 mm",
+     "btn_y+btn_t",
+     "z_grip+hinge"
+    ],
+    "length": "(5.5 mm)-(-5.5 mm)",
+    "width": "(grip_od)-(btn_y+btn_t)",
+    "height": "(z_hall+8.5 mm)-(z_grip+hinge)",
+    "operation": "cut",
+    "targets": [
+     "Grip"
+    ],
+    "name": "Grip cut 142"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-5.5 mm",
+     "btn_y-0.5 mm",
+     "z_grip+hinge"
+    ],
+    "length": "(-4.7 mm)-(-5.5 mm)",
+    "width": "(grip_od)-(btn_y-0.5 mm)",
+    "height": "(z_hall+8.5 mm)-(z_grip+hinge)",
+    "operation": "cut",
+    "targets": [
+     "Grip"
+    ],
+    "name": "Grip cut 143"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "4.7 mm",
+     "btn_y-0.5 mm",
+     "z_grip+hinge"
+    ],
+    "length": "(5.5 mm)-(4.7 mm)",
+    "width": "(grip_od)-(btn_y-0.5 mm)",
+    "height": "(z_hall+8.5 mm)-(z_grip+hinge)",
+    "operation": "cut",
+    "targets": [
+     "Grip"
+    ],
+    "name": "Grip cut 144"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-5.5 mm",
+     "btn_y-0.5 mm",
+     "z_hall+7.5 mm"
+    ],
+    "length": "(5.5 mm)-(-5.5 mm)",
+    "width": "(grip_od)-(btn_y-0.5 mm)",
+    "height": "(z_hall+8.5 mm)-(z_hall+7.5 mm)",
+    "operation": "cut",
+    "targets": [
+     "Grip"
+    ],
+    "name": "Grip cut 145"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "8 mm",
+    "base": [
+     0,
+     "btn_y+0.2 mm",
+     "z_hall"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "height": "magnet_t+magnet_pot+0.8 mm",
+    "operation": "join",
+    "targets": [
+     "Grip"
+    ],
+    "name": "Grip join 146"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "magnet_d+0.1 mm",
+    "base": [
+     0,
+     "btn_y-1 mm",
+     "z_hall"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "height": "magnet_t+magnet_pot+1 mm",
+    "operation": "cut",
+    "targets": [
+     "Grip"
+    ],
+    "name": "Grip cut 147"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.2 mm",
+    "base": [
+     "1*tube_od/4",
+     0,
+     "z_screw_f"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "height": "tube_od",
+    "operation": "cut",
+    "targets": [
+     "Grip"
+    ],
+    "name": "Grip cut 148"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "4.2 mm",
+    "base": [
+     "1*(tube_od/2+0.15 mm+0.8 mm)",
+     0,
+     "z_screw_f"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "height": "tube_od",
+    "operation": "cut",
+    "targets": [
+     "Grip"
+    ],
+    "name": "Grip cut 149"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.2 mm",
+    "base": [
+     "-1*tube_od/4",
+     0,
+     "z_screw_f"
+    ],
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "height": "tube_od",
+    "operation": "cut",
+    "targets": [
+     "Grip"
+    ],
+    "name": "Grip cut 150"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "4.2 mm",
+    "base": [
+     "-1*(tube_od/2+0.15 mm+0.8 mm)",
+     0,
+     "z_screw_f"
+    ],
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "height": "tube_od",
+    "operation": "cut",
+    "targets": [
+     "Grip"
+    ],
+    "name": "Grip cut 151"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "cell_d",
+    "base": [
+     0,
+     "cell_y",
+     "z_cell-cell_len+1 mm"
+    ],
+    "height": "(z_cell-1 mm)-(z_cell-cell_len+1 mm)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Cell 14500 (bought)",
+    "name": "Cell 14500 (bought) new 152"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "5.5 mm",
+    "base": [
+     0,
+     "cell_y",
+     "z_cell-1.5 mm"
+    ],
+    "height": "(z_cell)-(z_cell-1.5 mm)",
+    "axis": "Z",
+    "operation": "join",
+    "targets": [
+     "Cell 14500 (bought)"
+    ],
+    "name": "Cell 14500 (bought) join 153"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-pcb_w/2",
+     "pcb_y-pcb_t",
+     "z_pcb-pcb_len"
+    ],
+    "length": "(pcb_w/2)-(-pcb_w/2)",
+    "width": "(pcb_y)-(pcb_y-pcb_t)",
+    "height": "(z_pcb)-(z_pcb-pcb_len)",
+    "operation": "new",
+    "body_name": "Handle board",
+    "name": "Handle board new 154"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "coil_rx_d",
+    "base": [
+     0,
+     0,
+     "-tube_len-tail_cap+floor_t"
+    ],
+    "height": "(-tube_len-tail_cap+floor_t+coil_rx_t)-(-tube_len-tail_cap+floor_t)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Receiver coil (bought)",
+    "name": "Receiver coil (bought) new 155"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "plus_pcb_len",
+    "expression": "56 mm",
+    "comment": "Longer handle board; uses 6 mm of free space in front of the tail plug"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "oled_l",
+    "expression": "26.3 mm",
+    "comment": "0.69 inch 96 x 16 OLED panel, length (DM-OLED069-642 drawing)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "oled_w",
+    "expression": "8 mm",
+    "comment": "OLED panel, width"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "oled_t",
+    "expression": "1.3 mm",
+    "comment": "OLED panel, thickness with polariser, upper tolerance"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "oled_y",
+    "expression": "8.25 mm",
+    "comment": "Back of the OLED panel; the tube bore limits its front corners"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_oled",
+    "expression": "z_pcb-10 mm",
+    "comment": "Cable end of the OLED panel, clear of the cartridge connector"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_oled_r",
+    "expression": "z_oled-oled_l",
+    "comment": "Far end of the OLED panel"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_stick",
+    "expression": "z_pcb-45 mm",
+    "comment": "Joystick centre and 3-axis magnetic sensor"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_grip_p",
+    "expression": "z_stick-11 mm",
+    "comment": "Rear end of the grip"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "stick_y",
+    "expression": "14 mm",
+    "comment": "Underside of the joystick; tube surface is at 12.5"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "stick_t",
+    "expression": "1.6 mm",
+    "comment": "Thickness of the joystick's spring arms and flange"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "stick_travel",
+    "expression": "1.2 mm",
+    "comment": "Slide in every direction"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "stick_od",
+    "expression": "17 mm",
+    "comment": "Joystick flange, diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "stick_id",
+    "expression": "14.4 mm",
+    "comment": "Joystick flange, inside"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hub_d",
+    "expression": "7.6 mm",
+    "comment": "Joystick stem; holds the magnet"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mag6_d",
+    "expression": "6 mm",
+    "comment": "Joystick magnet diameter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mag6_t",
+    "expression": "2 mm",
+    "comment": "Joystick magnet thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "mag6_y",
+    "expression": "stick_y+0.4 mm",
+    "comment": "Inner face of the joystick magnet, behind 0.4 mm of epoxy"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip_y",
+    "expression": "stick_y+stick_t+0.2 mm",
+    "comment": "Underside of the lip that holds the joystick"
+   }
+  },
+  {
+   "command": "solid.remove",
+   "params": {
+    "bodies": [
+     "Grip",
+     "Handle board"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-pcb_w/2",
+     "pcb_y-pcb_t",
+     "z_pcb-plus_pcb_len"
+    ],
+    "length": "(pcb_w/2)-(-pcb_w/2)",
+    "width": "(pcb_y)-(pcb_y-pcb_t)",
+    "height": "(z_pcb)-(z_pcb-plus_pcb_len)",
+    "operation": "new",
+    "body_name": "Handle board plus",
+    "name": "Handle board plus new 156"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-oled_w/2",
+     "oled_y",
+     "z_oled_r"
+    ],
+    "length": "(oled_w/2)-(-oled_w/2)",
+    "width": "(oled_y+oled_t)-(oled_y)",
+    "height": "(z_oled)-(z_oled_r)",
+    "operation": "new",
+    "body_name": "Display (bought)",
+    "name": "Display (bought) new 157"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "tube_id-0.4 mm",
+    "base": [
+     0,
+     0,
+     "z_oled_r-1.2 mm"
+    ],
+    "height": "(z_oled)-(z_oled_r-1.2 mm)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Display frame",
+    "name": "Display frame new 158"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-tube_od",
+     "-tube_od",
+     "z_oled_r-1.2 mm-1 mm"
+    ],
+    "length": "(tube_od)-(-tube_od)",
+    "width": "(pcb_y+chassis_lip+0.1 mm)-(-tube_od)",
+    "height": "(z_oled+1 mm)-(z_oled_r-1.2 mm-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Display frame"
+    ],
+    "name": "Display frame cut 159"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-6.4 mm",
+     "0 mm",
+     "z_oled_r-1.2 mm-1 mm"
+    ],
+    "length": "(6.4 mm)-(-6.4 mm)",
+    "width": "(7.3 mm)-(0 mm)",
+    "height": "(z_oled+1 mm)-(z_oled_r-1.2 mm-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Display frame"
+    ],
+    "name": "Display frame cut 160"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-oled_w/2-0.1 mm",
+     "oled_y-0.05 mm",
+     "z_oled_r-0.1 mm"
+    ],
+    "length": "(oled_w/2+0.1 mm)-(-oled_w/2-0.1 mm)",
+    "width": "(tube_od)-(oled_y-0.05 mm)",
+    "height": "(z_oled+1 mm)-(z_oled_r-0.1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Display frame"
+    ],
+    "name": "Display frame cut 161"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-2.9 mm",
+     "0 mm",
+     "z_oled_r+2.5 mm"
+    ],
+    "length": "(2.9 mm)-(-2.9 mm)",
+    "width": "(tube_od)-(0 mm)",
+    "height": "(z_oled+1 mm)-(z_oled_r+2.5 mm)",
+    "operation": "cut",
+    "targets": [
+     "Display frame"
+    ],
+    "name": "Display frame cut 162"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-tube_od",
+     "0 mm",
+     "z_oled_r+2.5 mm"
+    ],
+    "length": "(tube_od)-(-tube_od)",
+    "width": "(7.3 mm)-(0 mm)",
+    "height": "(z_oled-3 mm)-(z_oled_r+2.5 mm)",
+    "operation": "cut",
+    "targets": [
+     "Display frame"
+    ],
+    "name": "Display frame cut 163"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-tube_od",
+     "0 mm",
+     "z_oled_r+2.5 mm"
+    ],
+    "length": "(-5.8 mm)-(-tube_od)",
+    "width": "(tube_od)-(0 mm)",
+    "height": "(z_oled-3 mm)-(z_oled_r+2.5 mm)",
+    "operation": "cut",
+    "targets": [
+     "Display frame"
+    ],
+    "name": "Display frame cut 164"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "5.8 mm",
+     "0 mm",
+     "z_oled_r+2.5 mm"
+    ],
+    "length": "(tube_od)-(5.8 mm)",
+    "width": "(tube_od)-(0 mm)",
+    "height": "(z_oled-3 mm)-(z_oled_r+2.5 mm)",
+    "operation": "cut",
+    "targets": [
+     "Display frame"
+    ],
+    "name": "Display frame cut 165"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "grip_od",
+    "base": [
+     0,
+     0,
+     "z_grip_p"
+    ],
+    "height": "(0 mm)-(z_grip_p)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Grip plus",
+    "name": "Grip plus new 166"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "20 mm",
+    "base": [
+     0,
+     "5 mm",
+     "z_stick"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "height": "lip_y+1.2 mm-5 mm",
+    "operation": "join",
+    "targets": [
+     "Grip plus"
+    ],
+    "name": "Grip plus join 167"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "5 mm",
+    "name": "Grip plus outline 168"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-10 mm",
+      "-(z_stick)"
+     ],
+     [
+      "-7.5 mm",
+      "-(z_grip_p)"
+     ],
+     [
+      "7.5 mm",
+      "-(z_grip_p)"
+     ],
+     [
+      "10 mm",
+      "-(z_stick)"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Grip plus outline 168",
+    "distance": "(lip_y+1.2 mm)-(5 mm)",
+    "operation": "join",
+    "targets": [
+     "Grip plus"
+    ],
+    "name": "Grip plus join 169"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "tube_od+0.3 mm",
+    "base": [
+     0,
+     0,
+     "z_grip_p-1 mm"
+    ],
+    "height": "(1 mm)-(z_grip_p-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Grip plus"
+    ],
+    "name": "Grip plus cut 170"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "stick_od+0.4 mm",
+    "base": [
+     0,
+     "5 mm",
+     "z_stick"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "height": "lip_y-5 mm",
+    "operation": "cut",
+    "targets": [
+     "Grip plus"
+    ],
+    "name": "Grip plus cut 171"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hub_d+2*stick_travel",
+    "base": [
+     0,
+     "5 mm",
+     "z_stick"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "height": "tube_od",
+    "operation": "cut",
+    "targets": [
+     "Grip plus"
+    ],
+    "name": "Grip plus cut 172"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-3.4 mm",
+     "5 mm",
+     "z_oled_r+1.6 mm"
+    ],
+    "length": "(3.4 mm)-(-3.4 mm)",
+    "width": "(tube_od)-(5 mm)",
+    "height": "(z_oled_r+20.2 mm)-(z_oled_r+1.6 mm)",
+    "operation": "cut",
+    "targets": [
+     "Grip plus"
+    ],
+    "name": "Grip plus cut 173"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "3 mm",
+    "base": [
+     "5.3 mm",
+     "5 mm",
+     "z_pcb-5 mm"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "height": "tube_od",
+    "operation": "cut",
+    "targets": [
+     "Grip plus"
+    ],
+    "name": "Grip plus cut 174"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.2 mm",
+    "base": [
+     "1*tube_od/4",
+     0,
+     "z_screw_f"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "height": "tube_od",
+    "operation": "cut",
+    "targets": [
+     "Grip plus"
+    ],
+    "name": "Grip plus cut 175"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "4.2 mm",
+    "base": [
+     "1*(tube_od/2+0.15 mm+0.8 mm)",
+     0,
+     "z_screw_f"
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "height": "tube_od",
+    "operation": "cut",
+    "targets": [
+     "Grip plus"
+    ],
+    "name": "Grip plus cut 176"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.2 mm",
+    "base": [
+     "-1*tube_od/4",
+     0,
+     "z_screw_f"
+    ],
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "height": "tube_od",
+    "operation": "cut",
+    "targets": [
+     "Grip plus"
+    ],
+    "name": "Grip plus cut 177"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "4.2 mm",
+    "base": [
+     "-1*(tube_od/2+0.15 mm+0.8 mm)",
+     0,
+     "z_screw_f"
+    ],
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "height": "tube_od",
+    "operation": "cut",
+    "targets": [
+     "Grip plus"
+    ],
+    "name": "Grip plus cut 178"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hub_d",
+    "base": [
+     0,
+     "stick_y",
+     "z_stick"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "height": "4.4 mm",
+    "operation": "new",
+    "body_name": "Joystick",
+    "name": "Joystick new 179"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "stick_y",
+    "name": "Joystick outline 180"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "3.000 mm",
+      "-(z_stick+(0.000 mm))"
+     ],
+     [
+      "4.872 mm",
+      "-(z_stick+(1.125 mm))"
+     ],
+     [
+      "4.594 mm",
+      "-(z_stick+(1.974 mm))"
+     ],
+     [
+      "4.169 mm",
+      "-(z_stick+(2.760 mm))"
+     ],
+     [
+      "3.612 mm",
+      "-(z_stick+(3.458 mm))"
+     ],
+     [
+      "2.939 mm",
+      "-(z_stick+(4.045 mm))"
+     ],
+     [
+      "2.172 mm",
+      "-(z_stick+(4.503 mm))"
+     ],
+     [
+      "1.336 mm",
+      "-(z_stick+(4.818 mm))"
+     ],
+     [
+      "0.458 mm",
+      "-(z_stick+(4.979 mm))"
+     ],
+     [
+      "-0.436 mm",
+      "-(z_stick+(4.981 mm))"
+     ],
+     [
+      "-0.654 mm",
+      "-(z_stick+(7.471 mm))"
+     ],
+     [
+      "0.784 mm",
+      "-(z_stick+(7.459 mm))"
+     ],
+     [
+      "0.835 mm",
+      "-(z_stick+(5.942 mm))"
+     ],
+     [
+      "1.879 mm",
+      "-(z_stick+(5.698 mm))"
+     ],
+     [
+      "2.863 mm",
+      "-(z_stick+(5.273 mm))"
+     ],
+     [
+      "3.756 mm",
+      "-(z_stick+(4.679 mm))"
+     ],
+     [
+      "4.528 mm",
+      "-(z_stick+(3.936 mm))"
+     ],
+     [
+      "5.156 mm",
+      "-(z_stick+(3.068 mm))"
+     ],
+     [
+      "5.620 mm",
+      "-(z_stick+(2.101 mm))"
+     ],
+     [
+      "5.904 mm",
+      "-(z_stick+(1.068 mm))"
+     ],
+     [
+      "6.000 mm",
+      "-(z_stick+(0.000 mm))"
+     ],
+     [
+      "5.992 mm",
+      "-(z_stick+(-0.314 mm))"
+     ],
+     [
+      "2.819 mm",
+      "-(z_stick+(-1.026 mm))"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Joystick outline 180",
+    "distance": "(stick_y+stick_t)-(stick_y)",
+    "operation": "join",
+    "targets": [
+     "Joystick"
+    ],
+    "name": "Joystick join 181"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "stick_y",
+    "name": "Joystick outline 182"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-1.500 mm",
+      "-(z_stick+(2.598 mm))"
+     ],
+     [
+      "-3.410 mm",
+      "-(z_stick+(3.657 mm))"
+     ],
+     [
+      "-4.006 mm",
+      "-(z_stick+(2.992 mm))"
+     ],
+     [
+      "-4.475 mm",
+      "-(z_stick+(2.231 mm))"
+     ],
+     [
+      "-4.800 mm",
+      "-(z_stick+(1.399 mm))"
+     ],
+     [
+      "-4.973 mm",
+      "-(z_stick+(0.523 mm))"
+     ],
+     [
+      "-4.986 mm",
+      "-(z_stick+(-0.371 mm))"
+     ],
+     [
+      "-4.841 mm",
+      "-(z_stick+(-1.252 mm))"
+     ],
+     [
+      "-4.541 mm",
+      "-(z_stick+(-2.093 mm))"
+     ],
+     [
+      "-4.096 mm",
+      "-(z_stick+(-2.868 mm))"
+     ],
+     [
+      "-6.144 mm",
+      "-(z_stick+(-4.302 mm))"
+     ],
+     [
+      "-6.852 mm",
+      "-(z_stick+(-3.051 mm))"
+     ],
+     [
+      "-5.563 mm",
+      "-(z_stick+(-2.248 mm))"
+     ],
+     [
+      "-5.874 mm",
+      "-(z_stick+(-1.222 mm))"
+     ],
+     [
+      "-5.998 mm",
+      "-(z_stick+(-0.157 mm))"
+     ],
+     [
+      "-5.930 mm",
+      "-(z_stick+(0.913 mm))"
+     ],
+     [
+      "-5.673 mm",
+      "-(z_stick+(1.953 mm))"
+     ],
+     [
+      "-5.235 mm",
+      "-(z_stick+(2.932 mm))"
+     ],
+     [
+      "-4.630 mm",
+      "-(z_stick+(3.816 mm))"
+     ],
+     [
+      "-3.877 mm",
+      "-(z_stick+(4.579 mm))"
+     ],
+     [
+      "-3.000 mm",
+      "-(z_stick+(5.196 mm))"
+     ],
+     [
+      "-2.724 mm",
+      "-(z_stick+(5.346 mm))"
+     ],
+     [
+      "-0.521 mm",
+      "-(z_stick+(2.954 mm))"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Joystick outline 182",
+    "distance": "(stick_y+stick_t)-(stick_y)",
+    "operation": "join",
+    "targets": [
+     "Joystick"
+    ],
+    "name": "Joystick join 183"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XZ",
+    "offset": "stick_y",
+    "name": "Joystick outline 184"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "-1.500 mm",
+      "-(z_stick+(-2.598 mm))"
+     ],
+     [
+      "-1.462 mm",
+      "-(z_stick+(-4.782 mm))"
+     ],
+     [
+      "-0.588 mm",
+      "-(z_stick+(-4.965 mm))"
+     ],
+     [
+      "0.305 mm",
+      "-(z_stick+(-4.991 mm))"
+     ],
+     [
+      "1.188 mm",
+      "-(z_stick+(-4.857 mm))"
+     ],
+     [
+      "2.034 mm",
+      "-(z_stick+(-4.568 mm))"
+     ],
+     [
+      "2.814 mm",
+      "-(z_stick+(-4.133 mm))"
+     ],
+     [
+      "3.505 mm",
+      "-(z_stick+(-3.566 mm))"
+     ],
+     [
+      "4.083 mm",
+      "-(z_stick+(-2.886 mm))"
+     ],
+     [
+      "4.532 mm",
+      "-(z_stick+(-2.113 mm))"
+     ],
+     [
+      "6.797 mm",
+      "-(z_stick+(-3.170 mm))"
+     ],
+     [
+      "6.068 mm",
+      "-(z_stick+(-4.408 mm))"
+     ],
+     [
+      "4.728 mm",
+      "-(z_stick+(-3.694 mm))"
+     ],
+     [
+      "3.995 mm",
+      "-(z_stick+(-4.476 mm))"
+     ],
+     [
+      "3.135 mm",
+      "-(z_stick+(-5.116 mm))"
+     ],
+     [
+      "2.175 mm",
+      "-(z_stick+(-5.592 mm))"
+     ],
+     [
+      "1.145 mm",
+      "-(z_stick+(-5.890 mm))"
+     ],
+     [
+      "0.079 mm",
+      "-(z_stick+(-5.999 mm))"
+     ],
+     [
+      "-0.990 mm",
+      "-(z_stick+(-5.918 mm))"
+     ],
+     [
+      "-2.028 mm",
+      "-(z_stick+(-5.647 mm))"
+     ],
+     [
+      "-3.000 mm",
+      "-(z_stick+(-5.196 mm))"
+     ],
+     [
+      "-3.268 mm",
+      "-(z_stick+(-5.032 mm))"
+     ],
+     [
+      "-2.298 mm",
+      "-(z_stick+(-1.928 mm))"
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "sketch": "Joystick outline 184",
+    "distance": "(stick_y+stick_t)-(stick_y)",
+    "operation": "join",
+    "targets": [
+     "Joystick"
+    ],
+    "name": "Joystick join 185"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "stick_od",
+    "base": [
+     0,
+     "stick_y",
+     "z_stick"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "height": "stick_t",
+    "operation": "new",
+    "body_name": "Joystick flange",
+    "name": "Joystick flange new 186"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "stick_id",
+    "base": [
+     0,
+     "stick_y-1 mm",
+     "z_stick"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "height": "stick_t+2 mm",
+    "operation": "cut",
+    "targets": [
+     "Joystick flange"
+    ],
+    "name": "Joystick flange cut 187"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "target": "Joystick",
+    "tools": [
+     "Joystick flange"
+    ],
+    "operation": "join",
+    "name": "Joystick flange"
+   }
+  },
+  {
+   "command": "solid.cone",
+   "params": {
+    "diameter": "hub_d",
+    "top_diameter": "hub_d+2 mm",
+    "base": [
+     0,
+     "stick_y+3.4 mm",
+     "z_stick"
+    ],
+    "height": "1 mm",
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "operation": "join",
+    "targets": [
+     "Joystick"
+    ],
+    "name": "Joystick join 188"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "hub_d+2 mm",
+    "base": [
+     0,
+     "stick_y+4.4 mm",
+     "z_stick"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "height": "0.8 mm",
+    "operation": "join",
+    "targets": [
+     "Joystick"
+    ],
+    "name": "Joystick join 189"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "mag6_d+0.1 mm",
+    "base": [
+     0,
+     "stick_y-1 mm",
+     "z_stick"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "height": "mag6_y+mag6_t-stick_y+1 mm",
+    "operation": "cut",
+    "targets": [
+     "Joystick"
+    ],
+    "name": "Joystick cut 190"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "mag6_d",
+    "base": [
+     0,
+     "mag6_y",
+     "z_stick"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "height": "mag6_t",
+    "operation": "new",
+    "body_name": "Joystick magnet (bought)",
+    "name": "Joystick magnet (bought) new 191"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "stick_od",
+    "base": [
+     0,
+     "8 mm",
+     "z_stick"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "height": "stick_y-0.05 mm-8 mm",
+    "operation": "new",
+    "body_name": "Joystick seat",
+    "name": "Joystick seat new 192"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "stick_id",
+    "base": [
+     0,
+     "7 mm",
+     "z_stick"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "height": "tube_od",
+    "operation": "cut",
+    "targets": [
+     "Joystick seat"
+    ],
+    "name": "Joystick seat cut 193"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "tube_od+0.1 mm",
+    "base": [
+     0,
+     0,
+     "z_stick-10 mm"
+    ],
+    "height": "(z_stick+10 mm)-(z_stick-10 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Joystick seat"
+    ],
+    "name": "Joystick seat cut 194"
+   }
+  }
+ ]
+}

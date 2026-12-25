@@ -1,0 +1,21 @@
+{
+  "plus_pcb_len": ["56 mm", "Longer handle board; uses 6 mm of free space in front of the tail plug"],
+  "oled_l": ["26.3 mm", "0.69 inch 96 x 16 OLED panel, length (DM-OLED069-642 drawing)"],
+  "oled_w": ["8 mm", "OLED panel, width"],
+  "oled_t": ["1.3 mm", "OLED panel, thickness with polariser, upper tolerance"],
+  "oled_y": ["8.25 mm", "Back of the OLED panel; the tube bore limits its front corners"],
+  "z_oled": ["z_pcb-10 mm", "Cable end of the OLED panel, clear of the cartridge connector"],
+  "z_oled_r": ["z_oled-oled_l", "Far end of the OLED panel"],
+  "z_stick": ["z_pcb-45 mm", "Joystick centre and 3-axis magnetic sensor"],
+  "z_grip_p": ["z_stick-11 mm", "Rear end of the grip"],
+  "stick_y": ["14 mm", "Underside of the joystick; tube surface is at 12.5"],
+  "stick_t": ["1.6 mm", "Thickness of the joystick's spring arms and flange"],
+  "stick_travel": ["1.2 mm", "Slide in every direction"],
+  "stick_od": ["17 mm", "Joystick flange, diameter"],
+  "stick_id": ["14.4 mm", "Joystick flange, inside"],
+  "hub_d": ["7.6 mm", "Joystick stem; holds the magnet"],
+  "mag6_d": ["6 mm", "Joystick magnet diameter"],
+  "mag6_t": ["2 mm", "Joystick magnet thickness"],
+  "mag6_y": ["stick_y+0.4 mm", "Inner face of the joystick magnet, behind 0.4 mm of epoxy"],
+  "lip_y": ["stick_y+stick_t+0.2 mm", "Underside of the lip that holds the joystick"]
+}

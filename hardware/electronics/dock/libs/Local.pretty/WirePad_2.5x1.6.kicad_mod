@@ -1,0 +1,50 @@
+(footprint "WirePad_2.5x1.6"
+	(version 20241229)
+	(generator "script")
+	(layer "F.Cu")
+	(descr "Bare solder pad for a wire, 2.5 x 1.6 mm")
+	(tags "wire pad")
+	(property "Reference" "REF**"
+		(at 0 -2.05 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "0974cb81-f85f-416a-95f8-82e6f3532c3b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "WirePad_2.5x1.6"
+		(at 0 2.05 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f527b339-d048-4617-8b43-795d967ad072")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr exclude_from_pos_files exclude_from_bom)
+	(fp_rect
+		(start -1.5 -1.05)
+		(end 1.5 1.05)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "e50afed2-ba62-4134-8d88-5e9d799d4946")
+	)
+	(pad "1" smd roundrect
+		(at 0 0)
+		(size 2.5 1.6)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.15)
+		(uuid "77841deb-1e2a-4980-bdbc-b4b7ab105ecf")
+	)
+)

@@ -1,0 +1,102 @@
+[
+ {
+  "drive": "slot",
+  "load": "150 g, normal",
+  "cell": 3.2,
+  "positions": 12,
+  "starts": 12,
+  "starts_if_1_5_amps_allowed": 12,
+  "peak_amps": 0.7258165149516863,
+  "longest_over_limit_ms": 0
+ },
+ {
+  "drive": "slot",
+  "load": "200 g",
+  "cell": 3.2,
+  "positions": 12,
+  "starts": 12,
+  "starts_if_1_5_amps_allowed": 12,
+  "peak_amps": 0.9634786116614518,
+  "longest_over_limit_ms": 0
+ },
+ {
+  "drive": "slot",
+  "load": "250 g, slippery",
+  "cell": 3.2,
+  "positions": 12,
+  "starts": 12,
+  "starts_if_1_5_amps_allowed": 12,
+  "peak_amps": 0.9267213312417608,
+  "longest_over_limit_ms": 0
+ },
+ {
+  "drive": "slot",
+  "load": "250 g, draggy",
+  "cell": 3.2,
+  "positions": 12,
+  "starts": 1,
+  "starts_if_1_5_amps_allowed": 12,
+  "peak_amps": 1.298671063138831,
+  "longest_over_limit_ms": 61
+ },
+ {
+  "drive": "slot",
+  "load": "250 g, draggy",
+  "cell": 2.9,
+  "positions": 12,
+  "starts": 1,
+  "starts_if_1_5_amps_allowed": 12,
+  "peak_amps": 1.2889466685169466,
+  "longest_over_limit_ms": 60
+ },
+ {
+  "drive": "link",
+  "load": "150 g, normal",
+  "cell": 3.2,
+  "positions": 12,
+  "starts": 12,
+  "starts_if_1_5_amps_allowed": 12,
+  "peak_amps": 0.594675109923207,
+  "longest_over_limit_ms": 0
+ },
+ {
+  "drive": "link",
+  "load": "200 g",
+  "cell": 3.2,
+  "positions": 12,
+  "starts": 12,
+  "starts_if_1_5_amps_allowed": 12,
+  "peak_amps": 0.7894643043051248,
+  "longest_over_limit_ms": 0
+ },
+ {
+  "drive": "link",
+  "load": "250 g, slippery",
+  "cell": 3.2,
+  "positions": 12,
+  "starts": 12,
+  "starts_if_1_5_amps_allowed": 12,
+  "peak_amps": 0.7639031564156431,
+  "longest_over_limit_ms": 0
+ },
+ {
+  "drive": "link",
+  "load": "250 g, draggy",
+  "cell": 3.2,
+  "positions": 12,
+  "starts": 12,
+  "starts_if_1_5_amps_allowed": 12,
+  "peak_amps": 1.0346239573707163,
+  "longest_over_limit_ms": 0
+ },
+ {
+  "drive": "link",
+  "load": "250 g, draggy",
+  "cell": 2.9,
+  "positions": 12,
+  "starts": 12,
+  "starts_if_1_5_amps_allowed": 12,
+  "peak_amps": 1.0268024920256766,
+  "longest_over_limit_ms": 0
+ }
+]
