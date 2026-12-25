@@ -2,7 +2,7 @@
 
 Status: proposal for the first prototype. Nothing has been built or tested.
 
-**Changed in v0.3:** Arnau dropped the simple version on 2026-12-25. Every brush now has a display, a joystick and Bluetooth, with the screen above the thumb and the joystick mid-handle. **Changed again the same day:** the housing will be printed in resin, and [five buttons under a rubber pad](11-display-version-parts.md#button-pad) replace the joystick. The joystick notes below describe the older handle. The circuit and pins are in the [display version](../hardware/plus.md), which wins where this page differs. The case and board for this layout are drawn, but not built. The board [cannot be ordered yet](05-bill-of-materials.md#before-ordering-the-board).
+**Changed in v0.3:** Arnau dropped the simple version on 2026-12-25. Every brush now has a display, a joystick and Bluetooth, with the screen above the thumb and the joystick mid-handle. **Changed again the same day:** the housing will be printed in resin, and [touch controls](11-display-version-parts.md#touch-controls) replace the joystick. There are no buttons. The joystick notes below describe the older handle. The circuit and pins are in the [display version](../hardware/plus.md), which wins where this page differs. The case and board for this layout are drawn, but not built. The board [cannot be ordered yet](05-bill-of-materials.md#before-ordering-the-board).
 
 **Being changed now:** on 2026-12-25 Arnau picked a thicker handle, 161 mm long, with the board beside the motor, a 0.91 inch screen, and a ring that lights up to show [whether you press right](11-display-version-parts.md#pressure-light-and-strain-gauge). Its case and board are being drawn. The sizes on this page are still those of the 25 mm handle.
 
@@ -12,7 +12,7 @@ Evidence is in the [research summary](01-research-summary.md). Shaft dimensions 
 
 ## The product in one paragraph
 
-A repairable electric toothbrush handle with a housing printed in resin and a printed chassis. The motor, shaft and seal form a **cartridge** that can be swapped. The first cartridge drives Oral-B classic round heads. A second one drives Sonicare-type heads in the same handle with the same electronics, and more can follow. It charges wirelessly on a bought Qi pad, so the handle has no charging port and no button hole. The goal is $25 in parts. The [priced list](05-bill-of-materials.md) currently comes to about $67 without VAT.
+A repairable electric toothbrush handle with a housing printed in resin and a printed chassis. The motor, shaft and seal form a **cartridge** that can be swapped. The first cartridge drives Oral-B classic round heads. A second one drives Sonicare-type heads in the same handle with the same electronics, and more can follow. It charges wirelessly on a bought Qi pad, so the handle has no charging port and no button hole. The goal is $25 in parts. The [priced list](05-bill-of-materials.md) currently comes to about $61 without VAT.
 
 ## Goals and how we will judge them
 
@@ -176,7 +176,7 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 
 The priced list, with shops that deliver to Spain, is the [bill of materials](05-bill-of-materials.md). It is the only place prices are kept.
 
-Parts for one brush come to €67.83 with VAT, or about $60 without. **That misses the $25 goal.** The list shows [options](05-bill-of-materials.md#ways-to-lower-the-cost) that could bring it to about $55. A first build costs much more, because many parts come in packs.
+Parts for one brush come to €69.15 with VAT, or about $61 without. **That misses the $25 goal.** The list shows [options](05-bill-of-materials.md#ways-to-lower-the-cost) that could bring it to about $56. A first build costs much more, because many parts come in packs.
 
 ## Main risks
 

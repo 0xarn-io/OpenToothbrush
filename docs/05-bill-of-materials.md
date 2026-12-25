@@ -1,6 +1,6 @@
 # Bill of materials
 
-The one priced parts list for OpenToothbrush. Other documents point here. It covers one handle with the **display, joystick and Bluetooth**, **cartridge A (Oral-B classic)** and a bought charger. There is no simpler version any more: Arnau dropped it on 2026-12-25. **Our own dock is no longer needed.** Arnau dropped it on 2026-12-25, so the brush charges on a [bought Qi pad](#qi-pads-and-the-receiver-coil).
+The one priced parts list for OpenToothbrush. Other documents point here. It covers one handle with the **display, touch controls and Bluetooth**, **cartridge A (Oral-B classic)** and a bought charger. There is no simpler version any more: Arnau dropped it on 2026-12-25. **Our own dock is no longer needed.** Arnau dropped it on 2026-12-25, so the brush charges on a [bought Qi pad](#qi-pads-and-the-receiver-coil).
 
 Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built from this list.** Prices are in euros with 21% VAT, before shipping and import charges. We used the European Central Bank rate of €1 = $1.0695.
 
@@ -8,7 +8,7 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 - **Search:** the price came from a search summary, not the page.
 - **Estimate:** our guess. Check before ordering.
 
-**The case is being redrawn, with a housing printed in resin.** On 2026-12-25 Arnau dropped the bought tube. The [pressure light and strain gauge](11-display-version-parts.md#pressure-light-and-strain-gauge) are in this list. Arnau also replaced the joystick with [five buttons under a rubber pad](11-display-version-parts.md#button-pad). **Provisional: Arnau has not approved the new shape yet.** The screen, window, pad frame and buttons are the planned ones. The O-ring size, the bare board and the amounts of resin will still change, so do not buy O-rings, boards or resin yet.
+**The case is being redrawn, with a housing printed in resin.** On 2026-12-25 Arnau dropped the bought tube. The [pressure light and strain gauge](11-display-version-parts.md#pressure-light-and-strain-gauge) are in this list. Arnau also chose [touch controls only](11-display-version-parts.md#touch-controls): no buttons, no rubber pad and no hole. **Provisional: Arnau has not approved the new shape yet.** The board with the touch chip is not drawn yet. The O-ring size, the bare board and the amounts of resin will still change, so do not buy O-rings, boards or resin yet.
 
 ## Parts for one brush
 
@@ -25,32 +25,32 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 | 7 | Ball bearing **MR63ZZ**, 3 x 6 x 2.5 mm | 4 | 7.80 | 11.52 | Share: [Tormodel, Spain](https://www.tormodel.com/rodamientos/2945-rodamiento-3x6x25-mr63zz.html), €1.95. You pay: [123Rodamiento](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/mr63-zz), €2.88, in the same parcel as the O-rings. Stainless [SMR63ZZ](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/smr63-zz-inox), €6.52, is better for a brush in use | Listed |
 | 8 | For the crank: one MR52ZZ ball bearing, 2 x 5 x 2.5 mm, and one steel dowel pin, 2 x 8 mm | 1 set | 2.34 | 5.93 | Bearing: [NoSoloRodamientos](https://nosolorodamientos.com/1-hilera-de-bolas/570-rodamiento-dep-mr52-zz-2x5x25-.html), €1.99, or [123Rodamiento](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/mr52-zz), €3.93. Pin: [about €0.35](10-first-order.md#3-a-hardware-or-metal-shop), smallest order not checked | Bearing listed, pin estimate |
 | 9 | Charging: [IKEA LIVBOJ charger](https://www.ikea.com/es/es/p/livboj-cargador-inalambrico-blanco-50457488/) 4.99, [15 mm receiver coil](https://www.digikey.fi/en/products/detail/wurth-electronics-inc/760308101219/732-9675-ND/5870482) 7.99. **Not yet tried together**, see the [review](08-design-review-3.md#charger-for-the-first-prototype) | 1 set | 12.98 | 12.98 | IKEA Spain and DigiKey | Listed; receiver coil from search |
-| 10 | Handle board parts, with one 10k B3950 1% thermistor, two RGB LEDs, the gauge amplifier and five push buttons: see [below](#board-parts) | 1 set | 10.85 | 29.42 | LCSC. Small parts come in packs of 20 to 100 | Listed |
+| 10 | Handle board parts, with one 10k B3950 1% thermistor, two RGB LEDs and the gauge amplifier: see [below](#board-parts). The touch chip is in row 21 | 1 set | 8.26 | 26.83 | LCSC. Small parts come in packs of 20 to 100 | Listed |
 | 11 | Short wires for the display, motor, coil, cell and force sensor. All are soldered | 1 set | 0.50 | 5.00 | LCSC | Estimate |
 | 12 | Bare handle board, 15 x 71.5 mm, 1 mm thick, 2 layers. **Not ready to order:** [two things are missing](#before-ordering-the-board) | 1 | 1.00 | 5.00 | JLCPCB, five boards | Estimate |
 | 13 | Platinum silicone, food grade, 20 Shore A, 2 kg kit | 10 g | 0.60 | 58.08 | [Feroca, Spain](https://feroca.com/es/92-siliconas-de-platino-adicion), Easyl 925-FDA | Listed |
 | 14 | Adhesive ePTFE vent patch, **10 mm**, IP67 or better | 1 | 0.60 | 10.00 | **No small pack found.** The case work found a [pack of 100](https://www.aliexpress.us/item/3256808954606325.html) listed as IP67 | Estimate |
 | 15 | Insulating film between board and cell | 1 | 0.10 | 2.00 | Any | Estimate |
-| 16 | M2 screws, including one M2 x 4 for the pad frame, and cell contacts | 1 set | 0.40 | 5.00 | Any hardware shop | Estimate |
+| 16 | M2 screws and cell contacts | 1 set | 0.40 | 5.00 | Any hardware shop | Estimate |
 | 17 | PETG or ASA filament, about 72 g for the brush and 30 g for the stand on the Qi pad, by the slicer | 100 g | 2.00 | 20.00 | Any | Estimate |
 | 18 | Silicone grease | 1 g | 0.10 | 5.00 | Any | Estimate |
 | 19 | Slow epoxy and fine sandpaper, for the [printed crank](../hardware/first-print.md#make-the-crank) and glued joints. An M2 x 3 mm set screw is only a spare | 1 set | 0.30 | 8.00 | Any hardware shop | Estimate |
 | 20 | Display: complete [Waveshare 0.91 inch OLED module](https://www.waveshare.com/0.91inch-oled-module.htm), 128 x 32, white on black. Its plug is unsoldered and four wires go in the holes at the other end. **No seller states its thickness: measure it** | 1 | 5.90 | 5.90 | [Welectron, Germany](https://www.welectron.com/Waveshare-14657-091inch-OLED-Module_1), about 3 months for delivery when we looked | Listed |
-| 21 | Resin for the [button pad](11-display-version-parts.md#button-pad), Formlabs Flexible 80A V2, black. The pad is 0.5 ml, so about 3 ml with supports and waste. **Buttons not settled yet.** It is sold as a Form 4 bottle: ask Formlabs that it fits the Form Studio 1 | 3 ml | 0.72 | 240.79 | [Formlabs, 1 L](https://formlabs.com/eu/products/flexible-80a-resin/) | Price listed, amount estimated |
+| 21 | Touch sensor: Microchip [MTCH2120-V/REB](11-display-version-parts.md#touch-controls), €3.58, on a small bare board with a few resistors and capacitors. **Provisional, not drawn or tested yet** | 1 set | 4.63 | 9.58 | [LCSC](https://www.lcsc.com/product-detail/C45606479.html), 128 in stock. DigiKey may have it for about $1 | Chip listed, the rest estimated |
 | 22 | TPU filament, for the [grip sleeve](11-display-version-parts.md#soft-grip), 11.8 ml, and the thermistor's plug. **Choose a brand whose maker shows skin-contact tests,** such as Siraya Tech Flex TPU 85A | 17 g | 0.76 | 44.99 | [3DPrima, 1 kg](https://www.3dprima.com/filament-resin/filaments/flex/others/siraya-tech-flex-tpu-85a_32556_17081), out of stock when we looked | Price listed, amount estimated |
 | 24 | Strain gauge, full bridge, 350 ohm, [BF350-3EB](11-display-version-parts.md#pressure-light-and-strain-gauge) | 1 | 1.61 | 8.06 | [AliExpress](https://es.aliexpress.com/item/1005010445048863.html), pack of 5 | Listed |
 | 25 | Aluminium flat bar, 10 x 2 mm, 1 m. A 21 mm piece carries the gauge. The shop does not state the alloy, so [check it](11-display-version-parts.md#gauge-and-strip) | 1 | 0.10 | 2.19 | [Leroy Merlin](https://www.leroymerlin.es/productos/plano-de-aluminio-gris-alt-0-2-x-an-1-x-l-100-cm-80109372.html) | Listed |
 | 26 | Thin superglue for the strain gauge | 1 drop | 0.05 | 3.00 | Any hardware shop | Estimate |
-| 27 | Clear resin, Alpha Clear, about 10 ml, for two parts: the window, 15.5 x 35.9 x 2 mm, and the pad frame, 15.5 x 19.8 mm outside and 1.5 mm wide. **Not agreed yet.** The backup for the window is a [glued clear sheet](#resin-for-the-housing) | 10 ml | 0.44 | 43.56 | [Formlabs, 1 L](https://formlabs.com/eu/products/materials/form-studio-1/) | Price listed, amount estimated |
-| | **Total** | | **67.83** | **634.39** | | |
+| 27 | Clear resin, Alpha Clear, about 10 ml, for the window. The last drawn size was 15.5 x 35.9 x 2 mm, and it may change with the touch area. **Not agreed yet.** The backup for the window is a [glued clear sheet](#resin-for-the-housing) | 10 ml | 0.44 | 43.56 | [Formlabs, 1 L](https://formlabs.com/eu/products/materials/form-studio-1/) | Price listed, amount estimated |
+| | **Total** | | **69.15** | **400.59** | | |
 
 ## What this means for the $25 goal
 
-**We miss it.** One brush costs **€67.83 with VAT**. That is €56.06, or about $60, without VAT, so more than twice the goal. The light and gauge add about €4.20 of it. Five buttons cost €1.24 less than the joystick sensor they replace. The complete screen module costs €3.83 more than the bare panel before it. The total counts the slotted drive that is [being tested on the bench rig](../hardware/home-build.md), not the metal crank still drawn in the handle. The ball bearings added €5.60. The printed TPU grip took off about €6 compared with a Flexible 80A one, because it needs far less of that resin. Four stainless bearings from the same shop as the O-rings would cost €26.08, so €14.56 more than steel ones from there. You print the crank and rocker yourself. The dropped version without a display came to €48.76. Dropping our own dock does not change the total, because the list already counted a bought charger.
+**We miss it.** One brush costs **€69.15 with VAT**. That is €57.15, or about $61, without VAT, so more than twice the goal. The light and gauge add about €4.20 of it. The touch sensor costs about €0.80 more than the joystick sensor it replaces. The complete screen module costs €3.83 more than the bare panel before it. The total counts the slotted drive that is [being tested on the bench rig](../hardware/home-build.md), not the metal crank still drawn in the handle. The ball bearings added €5.60. Four stainless bearings from the same shop as the O-rings would cost €26.08, so €14.56 more than steel ones from there. You print the crank and rocker yourself. The dropped version without a display came to €48.76. Dropping our own dock does not change the total, because the list already counted a bought charger.
 
-[Ways to lower the cost](#ways-to-lower-the-cost) could bring it to about €62, or $55 without VAT.
+[Ways to lower the cost](#ways-to-lower-the-cost) could bring it to about €64, or $56 without VAT.
 
-**A first build costs far more than the share.** You pay about €634, and €380 of that is three full litres of resin. The rest is high because silicone, filament, boards and small electronic parts come in packs. Shipping from six or more shops comes on top.
+**A first build costs far more than the share.** You pay about €401, and €139 of that is two full litres of resin. Arnau already has the Tough 1500, €95.59. The rest is high because silicone, filament, boards and small electronic parts come in packs. Shipping from six or more shops comes on top.
 
 ## Ways to lower the cost
 
@@ -62,18 +62,18 @@ Value of the parts in one brush, with VAT, before shipping, import charges and a
 
 | Version | 1 brush | Without VAT |
 |---|---:|---:|
-| First prototype, as listed | €67.83 | $59.95 |
-| With the cheaper cell and coil in the [cost recommendation](10-first-order.md#our-cost-recommendation) | about €62 | about $55 |
+| First prototype, as listed | €69.15 | $61.12 |
+| With the cheaper cell and coil in the [cost recommendation](10-first-order.md#our-cost-recommendation) | about €64 | about $56 |
 
 Making ten saves little on parts, because we found few volume discounts at this size. It mainly spreads the packs, parcels and assembly fees:
 
 | Extra cost per brush | 1 brush | 10 brushes |
 |---|---:|---:|
-| Left-over packs, as listed | about €567 | small |
+| Left-over packs, as listed | about €331 | small |
 | Shipping, our estimate of €40 in total | €40 | €4 |
 | Factory assembly of the handle board, current parts | about €94 | about €9 |
 
-Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price): $8.18 setup, $1.53 stencil and $3.07 per special part type. **24 part types on the new board count as special.** We checked them on 2026-12-25. Our earlier figure of €46 assumed ten. Hand assembly avoids it, but the board has chips with hidden pads, so it needs a hot plate or hot air. **A realistic figure for ten brushes with those two changes and one assembled board each is about €75 with VAT, plus import charges.** Factory assembly also avoids most left-over electronic parts. **The plan is to buy boards assembled** once five hand-built ones have passed their tests, because the hidden pads are hard to solder at home. For a single brush that adds about €94. The display is soldered on by hand afterwards.
+Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price): $8.18 setup, $1.53 stencil and $3.07 per special part type. **24 part types on the new board count as special.** We checked them on 2026-12-25. Our earlier figure of €46 assumed ten. Hand assembly avoids it, but the board has chips with hidden pads, so it needs a hot plate or hot air. **A realistic figure for ten brushes with those two changes and one assembled board each is about €76 with VAT, plus import charges.** Factory assembly also avoids most left-over electronic parts. **The plan is to buy boards assembled** once five hand-built ones have passed their tests, because the hidden pads are hard to solder at home. For a single brush that adds about €94. The display is soldered on by hand afterwards.
 
 ### Step 1: small changes
 
@@ -168,11 +168,11 @@ For prototypes we suggest the sheet. For anything used in water every day, use a
 
 ## Board parts
 
-Counted from the new board's parts list in [the draft with the button version's board](https://github.com/0xarn-io/OpenToothbrush/pull/11): 111 parts of 52 types. **It is a draft, and nobody has built it.** Prices are for the smallest pack at LCSC on 2026-12-25, in dollars without VAT.
+Counted from the new board's parts list in [the draft with the button version's board](https://github.com/0xarn-io/OpenToothbrush/pull/11): 111 parts of 52 types. **It is a draft, and nobody has built it.** The figures below leave out its five buttons, because Arnau has since chosen touch. Prices are for the smallest pack at LCSC on 2026-12-25, in dollars without VAT.
 
 | Group | Per brush | If bought in the listed packs |
 |---|---:|---:|
-| Handle board, 52 part types, with the buttons, lights and gauge amplifier | $9.54 | $25.48 |
+| Handle board without the buttons, with the lights and gauge amplifier | $7.25 | $23.19 |
 | One thermistor for the cell, [C13879](https://www.lcsc.com/product-detail/C13879.html) | $0.05 | $0.52 |
 
 Three parts were short that day. LCSC had 56 of the main chip, and JLCPCB had 215. LCSC also had 40 of the 10 µF capacitor C19702 and none of the 22 µF capacitor C45783. JLCPCB had millions of both.
@@ -195,7 +195,7 @@ The parts that matter most:
 
 | Part | Code | $ |
 |---|---|---:|
-| EVPAA102K push button, five per brush. The OK button gets a 10k pull-up resistor | C2915163 | 0.458 |
+| MTCH2120-V/REB touch chip, on its own small board | C45606479 | 3.168 |
 | ESP8684H4X controller with Bluetooth. **Only 56 in stock at LCSC** | C48929155 | 1.408 |
 | TPS63900 3.3 V supply | C1518762 | 1.003 |
 | IP6831 receiver | C42411074 | 0.591 |
@@ -226,10 +226,10 @@ Checked 2026-12-25. Prices include 21% VAT, without delivery. We assume a Formla
 | Maker on skin contact | Long-term, once washed and cured | Passed ISO 10993-5 and 10993-10 |
 | Data sheet | [Formlabs](https://formlabs.com/materials/tds/alpha-clear-resin/) | [Formlabs](https://formlabs-media.formlabs.com/datasheets/25011041-TDS-ENUS-0.pdf), tested on a Form 4 |
 
-- **The plan:** a grey body in Tough 1500, because it survives knocks far better. Arnau has this resin. Two clear parts, printed in Alpha Clear, are the screen window and the frame that holds down the button pad. The frame is not glued: a hook and one M2 x 4 screw under the grip hold it, so the pad can be replaced.
+- **The plan:** a grey body in Tough 1500, because it survives knocks far better. Arnau has this resin. The screen window is the one clear part, printed in Alpha Clear.
 - **Joining the window,** Arnau's idea: wash and dry the window and the body, brush a little liquid clear resin on the ledge, press the window in, and cure them together. Light reaches the joint through the window. **We found no test of this joint,** so print a small test cup and leave it under water first.
 - **The two resins cure differently.** [Formlabs lists](https://formlabs.com/support/form-studio-wash-cure-time-settings/) 5 minutes for Alpha Clear and 25 for Tough 1500. Our suggestion, not tried: cure both for 5 to 10 minutes, cover the window with foil, then finish.
-- **Backup without clear resin:** a window cut from 2 mm clear acrylic, glued with slow epoxy. [Planchas de Plástico](https://planchasdeplastico.es/producto/metacrilato-XT-transparente-2-mm/) lists it from €9.06, from search. The size is the same as the printed window. The pad frame could be printed in Tough 1500 instead, so this way needs no clear resin at all.
+- **Backup without clear resin:** a window cut from 2 mm clear acrylic, glued with slow epoxy. [Planchas de Plástico](https://planchasdeplastico.es/producto/metacrilato-XT-transparente-2-mm/) lists it from €9.06, from search. The size is the same as the printed window. This way needs no clear resin at all.
 - **Round every inside corner.** A notch takes away most of the tough resin's advantage.
 - **Neither resin is rated by its maker for contact with the mouth,** as far as we found. See the [safety plan](04-safety-and-waterproofing.md#mouth-skin-and-moving-parts).
 - **The window.** [Formlabs](https://formlabs.com/blog/3d-printing-transparent-parts-techniques-for-finishing-clear-resin/) wet-sands from 400 grit up to 3000 for gloss, or 12000 for a mirror. Flat windows can also get a thin, cured coat of the same resin. Full clarity by hand is very hard. A clear coat slows yellowing.
@@ -264,6 +264,6 @@ Use the main list, but leave out items 1, 5, 7, 8 and 19. Keep the rod, item 6. 
 | M2 x 8 screws, which hold the front | 3 | 0.10 | Any hardware shop | Estimate |
 | ID resistor on the main board, 3.3 kohm 1%, instead of 10 kohm | 1 | under 0.01 | LCSC | Estimate |
 
-A brush with only cartridge B comes to about **€61**, against about €68 with cartridge A. That assumes the same strain gauge, but its place in cartridge B has not been drawn.
+A brush with only cartridge B comes to about **€62**, against about €69 with cartridge A. That assumes the same strain gauge, but its place in cartridge B has not been drawn.
 
 The front of cartridge B now comes off its [motor bay](../hardware/interface.md#cartridge-space). Another sonic brand would need only a new front, shaft end and boot. The extra joint is one more place to leak, so include it in the leak test.

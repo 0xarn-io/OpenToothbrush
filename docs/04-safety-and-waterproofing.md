@@ -87,7 +87,7 @@ Do the loose thermistor test in [stage 4](#stage-4-real-cell). Until it has pass
 | O-rings | Scratches from a rough bore or a sharp edge | Chamfer the housing; grease |
 | Warm to cold | A handle closed at 40 °C and cooled to 15 °C pulls about 8 kPa of suction, like 0.8 m more water [C] | The vent equalises it; the cycle test below checks it |
 | Vent membrane | Toothpaste clogs it or lifts its edge | Recess it; rinse; include it in the soak test |
-| Button pad, planned | The body has a hole under the pad. The ribs on the pad's sides can lose their squeeze or tear | A frame with a hook and one screw holds the pad, and it can be replaced. Repeat the leak test after a few thousand presses, and after every time the pad is taken out |
+| Touch controls, planned | None. The thumb works through the closed wall | The wall stays unbroken, so there is no pad seal to test or replace |
 | Joystick, older handle | None through the wall. The nub moves outside the housing, and a sensor reads its magnet through it | Water gets behind the nub, so rinse it. Look for mould and rust |
 | Display | None through the wall. It sits inside the clear housing | Damp or fog under the window means a leak: stop using it |
 | Longer handle, about 12 mm more than the first design | More length to bend or crack when dropped | Repeat the drop test on the final length |
@@ -102,9 +102,9 @@ At 1 m depth, water pushes on a plug with only about 3.4 N, or 6.2 N with the co
 |---|---|
 | Head comes off | 20 N pull test on every head type [J]. The neck key and shaft fit are unmeasured, so expect to iterate |
 | Shaft pulls out of the handle | **Add a shoulder or cross-pin.** Friction alone is not enough. Glue alone is not either, unless the joint survives a pull test after soaking and after the jam test |
-| **Skin contact with the button pad and the grip** | The hand holds both wet every day. **The pad's resin, Flexible 80A, [has not been tested for skin safety](https://formlabs.com/support/Using-Flexible-Resin/).** Formlabs leaves long-term skin use to the user's own risk, or asks for a medical-grade coating. We found no advice that washing or curing changes this. Arnau chose the resin. Wash and cure it fully, and never use a part that feels sticky. Anyone with a known acrylate allergy, for example from nail gel, should not use it. **Print the grip in a TPU whose maker shows [skin-contact tests](11-display-version-parts.md#soft-grip).** Stop using either part if the skin gets red or itchy |
+| **Skin contact with the grip** | The hand holds it wet every day. **Print it in a TPU whose maker shows [skin-contact tests](11-display-version-parts.md#soft-grip).** Stop using it if the skin gets red or itchy |
 | Water stays under the soft grip | Mould can grow there. Make the grip removable, and take it off to rinse and dry |
-| A button sticks, or water bridges it | Holding OK must never start the motor again, and the 3 min limit must stay. Test with a button held down |
+| Water or foam looks like a touch, or hides one | **A wet touch panel may miss a stop command.** So any touch should stop the motor, and the 3 min limit must stay. A touch that is held must never start the motor again. Ignore opposite pads touched together. [Test it](11-display-version-parts.md#touch-controls) dry, wet, under running water and with foam, with the motor running |
 | Joystick magnet, 6 x 2 mm, comes loose (older handle) | **Seal it completely inside the flexible nub with epoxy.** Pull and bend the nub before use, and stop using it if the TPU tears. A swallowed magnet is dangerous, and two are far worse |
 | Screw or spring comes loose | Screws sit below the surface |
 | Joystick pressed by accident, or by another magnet | The motor is off on the charger by hardware, and stops after 3 min at most. A failed sensor stops it too |

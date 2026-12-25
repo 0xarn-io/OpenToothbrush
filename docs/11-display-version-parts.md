@@ -1,8 +1,8 @@
 # Parts for the display version
 
-Display, joystick and main chips for the [handle](../hardware/plus.md). This is now the only version. Prices and stock were read on 25 December 2026 and change daily. Nothing has been bought or tested.
+Display, touch controls and main chips for the [handle](../hardware/plus.md). This is now the only version. Prices and stock were read on 25 December 2026 and change daily. Nothing has been bought or tested.
 
-**The case is being redrawn.** It is a new handle printed in resin, with a [button pad](#button-pad) instead of the joystick. **The table below still lists the older handle's screen, joystick sensor and magnet.** The new one takes a [0.91 inch screen](#display), and the plan is now the ready-made Waveshare module, if the new resin housing has room for it. The [pressure light and strain gauge](#pressure-light-and-strain-gauge) are new.
+**The case is being redrawn.** It is a new handle printed in resin, with [touch controls](#touch-controls) instead of the joystick. **The table below still lists the older handle's screen, joystick sensor and magnet.** The new one takes a [0.91 inch screen](#display), and the plan is now the ready-made Waveshare module, if the new resin housing has room for it. The [pressure light and strain gauge](#pressure-light-and-strain-gauge) are new.
 
 ## Picks
 
@@ -48,33 +48,39 @@ Arnau chose the layout with the **screen above the thumb and the joystick mid-ha
 
 The [Waveshare 0.91 inch module](https://www.waveshare.com/0.91inch-oled-module.htm) does not fit in the older handle. It is planned for the new one, with its plug removed. It is 36 x 12.5 mm. It costs $6.99 from Waveshare and [€5.90 at Welectron](https://www.welectron.com/Waveshare-14657-091inch-OLED-Module_1) in Germany, before delivery. It has the same number of dots, so it shows how the menus look, but its controller is an SSD1306.
 
-## Button pad
+## Touch controls
 
-**Provisional:** Arnau has not approved the shape yet.
+On 2026-12-25 Arnau chose **touch only**: no buttons, no rubber pad and no hole in the wall. The thumb swipes in four directions or taps. **Nothing here is tested, and the board is not drawn yet.** Arnau has not approved the shape either.
 
-On 2026-12-25 Arnau replaced the joystick with five small push buttons, up, down, left, right and OK, under a rubber pad. The pad is printed in [Formlabs Flexible 80A](https://formlabs.com/eu/products/flexible-80a-resin/). Five EVPAA102K buttons sit on the main board. The pad seals with ribs on its sides. A frame, held by a hook and one M2 x 4 screw under the grip, keeps it in place, so the pad can be replaced. Nothing is tested.
+**The chip: Microchip MTCH2120-V/REB,** [C45606479](https://www.lcsc.com/product-detail/C45606479.html), $3.17 for one, 128 at LCSC. A search showed about 3,600 at DigiKey for about $1. The facts below are from its [datasheet](https://datasheet.lcsc.com/datasheet/pdf/ba73ee23bc7d27512874526285c92c58.pdf?productCode=C45606479).
 
-| | Panasonic EVPAA102K, planned | E-Switch TL3315NF100Q | Omron B3U-1000P |
+| | MTCH2120, planned | AT42QT2120, fallback | CY8CMBR3108, rejected |
 |---|---|---|---|
-| LCSC | [C2915163](https://www.lcsc.com/product-detail/C2915163.html), 2,515 in stock | [C173769](https://www.lcsc.com/product-detail/C173769.html), about 2,400 | [C231329](https://www.lcsc.com/product-detail/C231329.html), 53,290 |
-| Price, without VAT | $0.46, or $0.36 from 10 | $0.29 | $0.16 |
-| Size | 3.5 x 2.9 x 1.7 mm | 4.5 x 4.5 x 0.55 mm | 3 x 2.5 x 1.6 mm |
-| Force | 1.0 N | 1.0 N | 1.5 N |
-| Travel | 0.15 mm | 0.2 mm | 0.15 mm |
-| Rated presses | 1,000,000 | 1,000,000 | 200,000 |
+| Water | Drives a shield ring and the idle pads with the same signal, so a drop across two pads should not count as a touch | Guard key only. We found no driven shield in its datasheet | Locks its controls in streaming water |
+| Raw value of each pad | Yes | Not checked | Not checked |
+| Supply | 3.0 to 5.5 V | 1.8 to 5.5 V | 1.71 to 5.5 V |
+| Price for one, stock | $3.17, 128 at LCSC | $1.93, 955 at JLCPCB | $0.73, 1,381 at JLCPCB |
 
-- **Not tested for skin.** [Formlabs says](https://formlabs.com/support/Using-Flexible-Resin/) this resin has not been tested for skin safety. Arnau chose it knowing that. See the [safety plan](04-safety-and-waterproofing.md#mouth-skin-and-moving-parts).
-- **The pad is the seal.** None of these buttons is waterproof. The body has a hole under the pad, so the ribs on the pad's sides must stay tight. This resin keeps about a third of a long squeeze, so the ribs may loosen with time.
-- **Curing.** [Formlabs' times](https://formlabs.com/support/form-studio-wash-cure-time-settings/) are 5 minutes under water, then 30 minutes in air. The resin is black, so light cannot cure a joint behind it.
-- **Bottle.** Formlabs lists settings for the Form Studio 1, but its shop sells the litre as a Form 4 bottle. Ask before buying.
+- **Swipes:** the chip reports each pad, and the firmware reads the order.
+- **Asleep:** the datasheet gives about 14 uA for two joined pads, checked five times a second. That is about 10 mAh a month. Five pads may take more.
+- **Watch the supply.** The chip needs at least 3.0 V, so our 3.3 V must not dip much when the motor starts.
+- **Bridged water can still fool it.** Microchip says a large spill that reaches a grounded part may look like a touch.
 
-### Touch keys instead?
+**Pads and wall,** our own layout from [Microchip's design guide](https://ww1.microchip.com/downloads/en/Appnotes/Capacitive-Touch-Sensor-Design-Guide-DS00002934-B.pdf):
 
-Arnau asked about touch keys on 2026-12-25. **Our advice is to keep real buttons.** Arnau has not decided.
+- Five pads in a 15 x 20 mm area with 0.5 mm gaps. Up and down are 15 x 6 mm. Left and right are 4.5 x 7 mm, and the centre is 5 x 7 mm.
+- A shield ring around them with one break, about 21 x 26 mm in total.
+- A flat, rigid board, 0.8 mm thick, glued behind the wall with no air gap.
+- A wall of 1.0 to 1.5 mm. We set 2.0 mm as the limit until a test shows more. Microchip gives no maximum.
+- No metallic or carbon-filled paint over the pads.
 
-- **Running water blocks them.** The [CY8CMBR3108](https://datasheet.lcsc.com/datasheet/pdf/84bf84c5d972f25ef307ff42131728d5.pdf) copes with drops and wet hands, but locks its keys under streaming water. [Infineon says](https://community.infineon.com/t5/PSoC-4/CY8CMBR3108-Streaming-Water-Resistance/m-p/194597) a stream and a finger cannot be told apart. So the brush might not stop while you rinse it.
-- **They need another chip and use power all the time.** The ESP8684 has no touch inputs. That chip costs $0.74 and draws up to 0.1 mA with eight keys, or about 72 mAh a month.
-- **Toothpaste foam:** we found no tests.
+**Test before drawing the final board.** Microchip's EV64Z42A test board, about $31 by a search, takes our own pads.
+
+1. Log every pad with the motor off, starting and running, and nobody touching.
+2. Repeat with a dry thumb, a wet thumb, running water and toothpaste foam, through Tough 1500 pieces 1.0, 1.5 and 2.0 mm thick.
+3. It passes with no false touches, and if it works again within a few seconds after the water stops.
+
+**If it fails,** the version with five push buttons under a rubber pad is kept in [draft PR 11](https://github.com/0xarn-io/OpenToothbrush/pull/11).
 
 ## Soft grip
 

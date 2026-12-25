@@ -1,6 +1,6 @@
 # First order and sourcing check
 
-What to buy first, where, and which parts are hard to find. Checked 2026-12-25 for mainland Spain. **Nothing has been bought.** Prices include 21% VAT unless noted. The full list is in the [bill of materials](05-bill-of-materials.md). There is one version of the brush now, the one with the display and joystick.
+What to buy first, where, and which parts are hard to find. Checked 2026-12-25 for mainland Spain. **Nothing has been bought.** Prices include 21% VAT unless noted. The full list is in the [bill of materials](05-bill-of-materials.md). There is one version of the brush now, the one with the display and touch controls.
 
 **The case is being redrawn, with a housing printed in resin.** On 2026-12-25 Arnau dropped the bought tube. **Do not buy a tube.** The front plug now takes two 23 x 1.5 mm O-rings instead of 18 x 1.5 mm. Wait with those until Arnau approves the shape. The motor, bearings, rod and pin for the bench rig stay the same, about €24 plus delivery. So do the head gauges and the drive parts on the print plate. Do not print the seal plugs or the neck yet.
 
@@ -39,8 +39,7 @@ All were in stock on 2026-12-25.
 | Part | Qty | Total |
 |---|---:|---:|
 | [Tough 1500 V2, 1 L, Form Studio 1 version](https://formlabs.com/eu/products/materials/form-studio-1/), for the body | 1 | €95.59 |
-| [Alpha Clear, 1 L](https://formlabs.com/eu/products/materials/form-studio-1/), for the window and pad frame. Not agreed yet | 1 | €43.56 |
-| [Flexible 80A V2, 1 L](https://formlabs.com/eu/products/flexible-80a-resin/), for the button pad. Buy it only when the buttons are settled. Ask Formlabs first, because it is sold as a Form 4 bottle | 1 | €240.79 |
+| [Alpha Clear, 1 L](https://formlabs.com/eu/products/materials/form-studio-1/), for the window. Not agreed yet | 1 | €43.56 |
 
 Wait until the new body is drawn. **Arnau already has Tough 1500 and Alpha Black,** and Alpha Black is good for test prints. This replaces the clear tube we listed before. [How the resins compare](05-bill-of-materials.md#resin-for-the-housing).
 
@@ -126,7 +125,7 @@ Nobody has tried this on our board, because it does not exist yet.
 |---|---:|---|
 | Buy the cell from [Enerprof](https://enerprof.de/en/products/enerpower-14500-aa-3-2v-600-mah-2c-iec-button-top-nuppel), €1.99 instead of €3.60 | €1.61 | Low, if its datasheet and size match. Delivery to Spain is not checked |
 
-The first build then costs **about €633** before delivery, or **about €576** if the silicone tube replaces the casting kit. That includes €380 for three full litres of resin: tough, clear and flexible. A brush holds about €68 of parts.
+The first build then costs **about €399** before delivery, or **about €342** if the silicone tube replaces the casting kit. That includes €139 for two full litres of resin, tough and clear. Arnau already has the tough one. A brush holds about €69 of parts.
 
 **Do these when making about ten:**
 
@@ -134,7 +133,7 @@ The first build then costs **about €633** before delivery, or **about €576**
 |---|---:|---|
 | TDK receiver coil instead of Würth | €3.85 | Medium. It is thicker and needs different tuning parts. First prove charging with the Würth coil |
 
-**With the cheaper cell and coil, a brush comes to about €62 with VAT, or $55 without.** That still misses the $25 goal. Leaving the €4.99 charger out of the price, for people who already own a suitable Qi pad, would bring it to about $51. We have not proved that any bought pad works with our small coil.
+**With the cheaper cell and coil, a brush comes to about €64 with VAT, or $56 without.** That still misses the $25 goal. Leaving the €4.99 charger out of the price, for people who already own a suitable Qi pad, would bring it to about $52. We have not proved that any bought pad works with our small coil.
 
 **Planned, not proven: a boot cut from [silicone tube](https://serveiestacio.com/es/tubo-de-silicona-alimentaria.html).** It saves €57 on the first build and €0.53 per brush, and nobody has to cast silicone at home. The case work now calculates that it twists about as easily as the cast boot. Earlier we said 5 to 7 times stiffer. It needs a new neck and a test in water.
 
@@ -156,7 +155,6 @@ The first build then costs **about €633** before delivery, or **about €576**
 | Steel dowel pin 2 x 8 mm | Medium | A standard size, but we found no shop with a confirmed price and small order | Ask a local screw or bearing shop |
 | Ball bearing MR52ZZ, 2 x 5 x 2.5 mm | Easy | In stock at 123Rodamiento, and listed at NoSoloRodamientos | None |
 | M2 screws | Easy | Standard | None |
-| Flexible 80A resin for the button pad | Easy, but €240.79 a litre for a 0.5 ml part | [Formlabs](https://formlabs.com/eu/products/flexible-80a-resin/) | Printed TPU, which can leak between layers |
 | TPU filament with skin-contact tests, for the grip | Medium | [Siraya Tech](https://siraya.tech/blogs/news/siraya-tech-flex-tpu-filaments-achieve-iso-biocompatibility-certification) and [Ultrafuse](https://forward-am.com/gain-knowledge/blog/biocompatibility-for-ultrafuse-filaments/) state them. The one EU shop we opened had the Siraya one out of stock | Another TPU whose maker shows the tests |
 | Display, bare 0.87 inch panel | Medium | BuyDisplay and AliExpress. No Spanish shop found | A [0.69 inch panel](11-display-version-parts.md#display) uses the same pads, but shows less |
 | Ball bearing MR63ZZ, 3 x 6 x 2.5 mm | Easy | In stock at 123Rodamiento and Tormodel. Stainless at 123Rodamiento and NoSoloRodamientos | A 3 x 6 x 5 mm bronze bush fits instead of each pair |
@@ -177,7 +175,7 @@ Stock was read from LCSC on 2026-12-25.
 |---|---|---|---|
 | Ordinary resistors, capacitors, LEDs, small transistors | Easy | Standard sizes, mostly in large stock | None |
 | JST-SH connectors and 4-pin cables | Easy | Common, and sold ready-made as STEMMA QT or Qwiic cables | Older board only. The new one is soldered |
-| Small push buttons | Easy | Three types in stock at LCSC | [See the picks](11-display-version-parts.md#button-pad) |
+| Touch chip MTCH2120 | Easy | 128 at LCSC. A search showed about 3,600 at DigiKey, for about $1 | [AT42QT2120](11-display-version-parts.md#touch-controls), a different chip without a driven shield |
 | Würth receiver coil | Easy | DigiKey and RS | None |
 | WS2812B-2020-V6 LED | Easy | 766,255 at LCSC. No Spanish shop found | [WS2812C-2020-V6](11-display-version-parts.md#pressure-light-and-strain-gauge), dimmer |
 | NAU7802 gauge amplifier | Medium | 1,746 at LCSC. One maker | Ready-made boards are sold for bench tests |
