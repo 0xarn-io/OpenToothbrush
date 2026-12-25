@@ -13,7 +13,7 @@ towards negative Z. +Y is the button side.
 | Item | Value |
 |---|---|
 | Outline | 15.0 x 50.0 mm rectangle, 1.0 mm thick, 4 copper layers (the brief said 16 mm; that left too little rail wall) |
-| Position in the handle | Front edge at Z = -71, rear edge at Z = -121, with either cartridge; component face at Y = +5.6, facing +Y |
+| Position in the handle | Front edge at Z = -73.5, rear edge at Z = -123.5, with either cartridge; component face at Y = +5.6, facing +Y |
 | Components | One side only. **No through-hole parts or pins on the back**: the cell is 0.3 mm behind it |
 | Mounting | Slides from the rear into two slots along the long edges, up to a front stop. No screws or holes |
 | Slot keep-out | Outer 1.0 mm of both long edges, component side: no parts, pads or tracks |

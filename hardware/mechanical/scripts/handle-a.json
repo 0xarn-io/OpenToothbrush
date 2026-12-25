@@ -435,6 +435,14 @@
   {
    "command": "parameters.add",
    "params": {
+    "name": "motor_a_slide",
+    "expression": "2.5 mm",
+    "comment": "Room to push the motor back so its crank pin can enter the link; the motor shim then fills it"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
     "name": "crank_r",
     "expression": "1.2 mm",
     "comment": "UNCONFIRMED: throw of the bought crank. Measure it, then set rocker_r"
@@ -628,7 +636,7 @@
    "command": "parameters.add",
    "params": {
     "name": "z_sleeve",
-    "expression": "z_motor_a-motor_a_len-0.4 mm-cap_len",
+    "expression": "z_motor_a-motor_a_len-motor_a_slide-0.4 mm-cap_len",
     "comment": "Rear end of either cartridge; cartridge A is the longer one"
    }
   },
@@ -2165,6 +2173,76 @@
   {
    "command": "solid.cylinder",
    "params": {
+    "diameter": "motor_a_w-0.2 mm",
+    "base": [
+     0,
+     0,
+     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm"
+    ],
+    "height": "(z_motor_a-motor_a_len-0.2 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Motor shim",
+    "name": "Motor shim new 55"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "motor_a_t/2-0.1 mm",
+     "-tube_od",
+     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm"
+    ],
+    "length": "(tube_od)-(motor_a_t/2-0.1 mm)",
+    "width": "(tube_od)-(-tube_od)",
+    "height": "(z_motor_a-motor_a_len-0.2 mm+1 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Motor shim"
+    ],
+    "name": "Motor shim cut 56"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-tube_od",
+     "-tube_od",
+     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm"
+    ],
+    "length": "(-motor_a_t/2+0.1 mm)-(-tube_od)",
+    "width": "(tube_od)-(-tube_od)",
+    "height": "(z_motor_a-motor_a_len-0.2 mm+1 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Motor shim"
+    ],
+    "name": "Motor shim cut 57"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-4.5 mm",
+     "-6 mm",
+     "z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm"
+    ],
+    "length": "(4.5 mm)-(-4.5 mm)",
+    "width": "(tube_od)-(-6 mm)",
+    "height": "(z_motor_a-motor_a_len-0.2 mm+1 mm)-(z_motor_a-motor_a_len-motor_a_slide-0.2 mm-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Motor shim"
+    ],
+    "name": "Motor shim cut 58"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
     "diameter": "motor_a_w",
     "base": [
      0,
@@ -2175,7 +2253,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Motor A (bought)",
-    "name": "Motor A (bought) new 55"
+    "name": "Motor A (bought) new 59"
    }
   },
   {
@@ -2193,7 +2271,7 @@
     "targets": [
      "Motor A (bought)"
     ],
-    "name": "Motor A (bought) cut 56"
+    "name": "Motor A (bought) cut 60"
    }
   },
   {
@@ -2211,7 +2289,7 @@
     "targets": [
      "Motor A (bought)"
     ],
-    "name": "Motor A (bought) cut 57"
+    "name": "Motor A (bought) cut 61"
    }
   },
   {
@@ -2229,7 +2307,7 @@
     "targets": [
      "Motor A (bought)"
     ],
-    "name": "Motor A (bought) join 58"
+    "name": "Motor A (bought) join 62"
    }
   },
   {
@@ -2245,7 +2323,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Crank (bought)",
-    "name": "Crank (bought) new 59"
+    "name": "Crank (bought) new 63"
    }
   },
   {
@@ -2263,7 +2341,7 @@
     "targets": [
      "Crank (bought)"
     ],
-    "name": "Crank (bought) cut 60"
+    "name": "Crank (bought) cut 64"
    }
   },
   {
@@ -2281,7 +2359,7 @@
     "targets": [
      "Crank (bought)"
     ],
-    "name": "Crank (bought) join 61"
+    "name": "Crank (bought) join 65"
    }
   },
   {
@@ -2297,7 +2375,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Shaft A",
-    "name": "Shaft A new 62"
+    "name": "Shaft A new 66"
    }
   },
   {
@@ -2315,7 +2393,7 @@
     "targets": [
      "Shaft A"
     ],
-    "name": "Shaft A join 63"
+    "name": "Shaft A join 67"
    }
   },
   {
@@ -2333,7 +2411,7 @@
     "targets": [
      "Shaft A"
     ],
-    "name": "Shaft A cut 64"
+    "name": "Shaft A cut 68"
    }
   },
   {
@@ -2355,7 +2433,7 @@
     "targets": [
      "Shaft A"
     ],
-    "name": "Shaft A cut 65"
+    "name": "Shaft A cut 69"
    }
   },
   {
@@ -2371,7 +2449,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "clip tool",
-    "name": "clip tool new 66"
+    "name": "clip tool new 70"
    }
   },
   {
@@ -2389,7 +2467,7 @@
     "targets": [
      "clip tool"
     ],
-    "name": "clip tool cut 67"
+    "name": "clip tool cut 71"
    }
   },
   {
@@ -2416,7 +2494,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Bush front",
-    "name": "Bush front new 68"
+    "name": "Bush front new 72"
    }
   },
   {
@@ -2434,7 +2512,7 @@
     "targets": [
      "Bush front"
     ],
-    "name": "Bush front cut 69"
+    "name": "Bush front cut 73"
    }
   },
   {
@@ -2450,7 +2528,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Bush rear",
-    "name": "Bush rear new 70"
+    "name": "Bush rear new 74"
    }
   },
   {
@@ -2468,7 +2546,7 @@
     "targets": [
      "Bush rear"
     ],
-    "name": "Bush rear cut 71"
+    "name": "Bush rear cut 75"
    }
   },
   {
@@ -2484,7 +2562,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Chassis",
-    "name": "Chassis new 72"
+    "name": "Chassis new 76"
    }
   },
   {
@@ -2502,7 +2580,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis join 73"
+    "name": "Chassis join 77"
    }
   },
   {
@@ -2520,7 +2598,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 74"
+    "name": "Chassis cut 78"
    }
   },
   {
@@ -2538,7 +2616,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 75"
+    "name": "Chassis cut 79"
    }
   },
   {
@@ -2556,7 +2634,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 76"
+    "name": "Chassis cut 80"
    }
   },
   {
@@ -2574,7 +2652,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 77"
+    "name": "Chassis cut 81"
    }
   },
   {
@@ -2592,7 +2670,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 78"
+    "name": "Chassis cut 82"
    }
   },
   {
@@ -2610,7 +2688,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 79"
+    "name": "Chassis cut 83"
    }
   },
   {
@@ -2628,7 +2706,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 80"
+    "name": "Chassis cut 84"
    }
   },
   {
@@ -2646,7 +2724,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 81"
+    "name": "Chassis cut 85"
    }
   },
   {
@@ -2664,7 +2742,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 82"
+    "name": "Chassis cut 86"
    }
   },
   {
@@ -2682,7 +2760,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 83"
+    "name": "Chassis cut 87"
    }
   },
   {
@@ -2700,7 +2778,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 84"
+    "name": "Chassis cut 88"
    }
   },
   {
@@ -2718,7 +2796,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis join 85"
+    "name": "Chassis join 89"
    }
   },
   {
@@ -2736,7 +2814,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 86"
+    "name": "Chassis cut 90"
    }
   },
   {
@@ -2758,7 +2836,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 87"
+    "name": "Chassis cut 91"
    }
   },
   {
@@ -2780,7 +2858,7 @@
     "targets": [
      "Chassis"
     ],
-    "name": "Chassis cut 88"
+    "name": "Chassis cut 92"
    }
   },
   {
@@ -2796,7 +2874,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Tail plug",
-    "name": "Tail plug new 89"
+    "name": "Tail plug new 93"
    }
   },
   {
@@ -2814,7 +2892,7 @@
     "targets": [
      "Tail plug"
     ],
-    "name": "Tail plug join 90"
+    "name": "Tail plug join 94"
    }
   },
   {
@@ -2832,7 +2910,7 @@
     "targets": [
      "Tail plug"
     ],
-    "name": "Tail plug cut 91"
+    "name": "Tail plug cut 95"
    }
   },
   {
@@ -2847,8 +2925,8 @@
     "height": "(z_ring3+groove_w/2)-(z_ring3-groove_w/2)",
     "axis": "Z",
     "operation": "new",
-    "body_name": "tool92",
-    "name": "tool92 new 93"
+    "body_name": "tool96",
+    "name": "tool96 new 97"
    }
   },
   {
@@ -2864,9 +2942,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "tool92"
+     "tool96"
     ],
-    "name": "tool92 cut 94"
+    "name": "tool96 cut 98"
    }
   },
   {
@@ -2874,10 +2952,10 @@
    "params": {
     "target": "Tail plug",
     "tools": [
-     "tool92"
+     "tool96"
     ],
     "operation": "cut",
-    "name": "Tail plug ring 94"
+    "name": "Tail plug ring 98"
    }
   },
   {
@@ -2892,8 +2970,8 @@
     "height": "(z_ring4+groove_w/2)-(z_ring4-groove_w/2)",
     "axis": "Z",
     "operation": "new",
-    "body_name": "tool95",
-    "name": "tool95 new 96"
+    "body_name": "tool99",
+    "name": "tool99 new 100"
    }
   },
   {
@@ -2909,9 +2987,9 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "tool95"
+     "tool99"
     ],
-    "name": "tool95 cut 97"
+    "name": "tool99 cut 101"
    }
   },
   {
@@ -2919,10 +2997,10 @@
    "params": {
     "target": "Tail plug",
     "tools": [
-     "tool95"
+     "tool99"
     ],
     "operation": "cut",
-    "name": "Tail plug ring 97"
+    "name": "Tail plug ring 101"
    }
   },
   {
@@ -2944,7 +3022,7 @@
     "targets": [
      "Tail plug"
     ],
-    "name": "Tail plug cut 98"
+    "name": "Tail plug cut 102"
    }
   },
   {
@@ -2966,7 +3044,7 @@
     "targets": [
      "Tail plug"
     ],
-    "name": "Tail plug cut 99"
+    "name": "Tail plug cut 103"
    }
   },
   {
@@ -2988,7 +3066,7 @@
     "targets": [
      "Tail plug"
     ],
-    "name": "Tail plug cut 100"
+    "name": "Tail plug cut 104"
    }
   },
   {
@@ -3010,7 +3088,7 @@
     "targets": [
      "Tail plug"
     ],
-    "name": "Tail plug cut 101"
+    "name": "Tail plug cut 105"
    }
   },
   {
@@ -3032,7 +3110,7 @@
     "targets": [
      "Tail plug"
     ],
-    "name": "Tail plug cut 102"
+    "name": "Tail plug cut 106"
    }
   },
   {
@@ -3047,8 +3125,8 @@
     "height": "(0 mm)-(-tube_len)",
     "axis": "Z",
     "operation": "new",
-    "body_name": "tool103",
-    "name": "tool103 new 104"
+    "body_name": "tool107",
+    "name": "tool107 new 108"
    }
   },
   {
@@ -3064,15 +3142,15 @@
     "axis": "Z",
     "operation": "cut",
     "targets": [
-     "tool103"
+     "tool107"
     ],
-    "name": "tool103 cut 105"
+    "name": "tool107 cut 109"
    }
   },
   {
    "command": "body.rename",
    "params": {
-    "body": "tool103",
+    "body": "tool107",
     "name": "Tube (bought)"
    }
   },
@@ -3095,7 +3173,7 @@
     "targets": [
      "Tube (bought)"
     ],
-    "name": "Tube (bought) cut 106"
+    "name": "Tube (bought) cut 110"
    }
   },
   {
@@ -3117,7 +3195,7 @@
     "targets": [
      "Tube (bought)"
     ],
-    "name": "Tube (bought) cut 107"
+    "name": "Tube (bought) cut 111"
    }
   },
   {
@@ -3139,7 +3217,7 @@
     "targets": [
      "Tube (bought)"
     ],
-    "name": "Tube (bought) cut 108"
+    "name": "Tube (bought) cut 112"
    }
   },
   {
@@ -3161,7 +3239,7 @@
     "targets": [
      "Tube (bought)"
     ],
-    "name": "Tube (bought) cut 109"
+    "name": "Tube (bought) cut 113"
    }
   },
   {
@@ -3177,7 +3255,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Grip",
-    "name": "Grip new 110"
+    "name": "Grip new 114"
    }
   },
   {
@@ -3195,7 +3273,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip join 111"
+    "name": "Grip join 115"
    }
   },
   {
@@ -3213,7 +3291,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 112"
+    "name": "Grip cut 116"
    }
   },
   {
@@ -3231,7 +3309,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 113"
+    "name": "Grip cut 117"
    }
   },
   {
@@ -3249,7 +3327,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 114"
+    "name": "Grip cut 118"
    }
   },
   {
@@ -3267,7 +3345,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 115"
+    "name": "Grip cut 119"
    }
   },
   {
@@ -3285,7 +3363,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 116"
+    "name": "Grip cut 120"
    }
   },
   {
@@ -3303,7 +3381,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 117"
+    "name": "Grip cut 121"
    }
   },
   {
@@ -3325,7 +3403,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip join 118"
+    "name": "Grip join 122"
    }
   },
   {
@@ -3347,7 +3425,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 119"
+    "name": "Grip cut 123"
    }
   },
   {
@@ -3369,7 +3447,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 120"
+    "name": "Grip cut 124"
    }
   },
   {
@@ -3391,7 +3469,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 121"
+    "name": "Grip cut 125"
    }
   },
   {
@@ -3413,7 +3491,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 122"
+    "name": "Grip cut 126"
    }
   },
   {
@@ -3435,7 +3513,7 @@
     "targets": [
      "Grip"
     ],
-    "name": "Grip cut 123"
+    "name": "Grip cut 127"
    }
   },
   {
@@ -3451,7 +3529,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Cell 14500 (bought)",
-    "name": "Cell 14500 (bought) new 124"
+    "name": "Cell 14500 (bought) new 128"
    }
   },
   {
@@ -3469,7 +3547,7 @@
     "targets": [
      "Cell 14500 (bought)"
     ],
-    "name": "Cell 14500 (bought) join 125"
+    "name": "Cell 14500 (bought) join 129"
    }
   },
   {
@@ -3485,7 +3563,7 @@
     "height": "(z_pcb)-(z_pcb-pcb_len)",
     "operation": "new",
     "body_name": "Handle board",
-    "name": "Handle board new 126"
+    "name": "Handle board new 130"
    }
   },
   {
@@ -3501,7 +3579,7 @@
     "axis": "Z",
     "operation": "new",
     "body_name": "Receiver coil (bought)",
-    "name": "Receiver coil (bought) new 127"
+    "name": "Receiver coil (bought) new 131"
    }
   }
  ]

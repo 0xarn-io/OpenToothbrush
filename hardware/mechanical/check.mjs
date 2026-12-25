@@ -13,7 +13,7 @@ const run = async (file, commands) => {
 };
 let failed = 0;
 const check = (ok, what) => { if (!ok) failed++; console.log(`${ok ? "pass" : "FAIL"}  ${what}`); };
-const bodiesWanted = { "handle-a": 18, "handle-b": 14, dock: 5, "charger-ring": 1, "mould-a": 2, "mould-b": 2, "gauge-a": 5, "gauge-b": 9 };
+const bodiesWanted = { "handle-a": 19, "handle-b": 14, dock: 5, "charger-ring": 1, "bench-rig": 11, "fit-tests": 3, "mould-a": 2, "mould-b": 2, "gauge-a": 5, "gauge-b": 9 };
 // Silicone is modelled unstretched, so it overlaps what it grips.
 const meant = new Set(["Boot B (silicone)|Cartridge B", "Boot B (silicone)|Shaft end", "Boot A (silicone)|Neck A", "Boot A (silicone)|Shaft A"]);
 const box = {}, tubes = {};
@@ -61,14 +61,23 @@ if (!process.argv.includes("--no-sizes")) {
   if (!process.argv.includes("--no-sizes")) check(near(v, 13 * 20.6, 0.5), `dock closed above its board (${v.toFixed(1)} of ${(13 * 20.6).toFixed(1)} mm3)`);
 }
 
-// Turn cartridge A's crank through a full circle. Nothing may touch, and the swing must match
+// Assembly: with the shim out, the motor and crank must slide back far enough to free the link.
+for (const file of ["handle-a", "bench-rig"]) {
+  const moved = ["Motor A (bought)", "Crank (bought)"];
+  const [, , i, m] = await run(file, [{ command: "solid.remove", params: { bodies: ["Motor shim"] } }, { command: "solid.move", params: { bodies: moved, translate: [0, 0, -2.5] } },
+    { command: "inspect.interference", params: { bodies: moved, against: "*" } }, { command: "inspect.measure", params: { bodies: ["Crank (bought)", "Link"] } }]);
+  const [c, l] = ["Crank (bought)", "Link"].map((n) => m.bodies.find((b) => b.name === n).bbox);
+  check(!i.interferences.length && c.max[2] < l.min[2], `${file}: motor slides back and its crank pin clears the link by ${(l.min[2] - c.max[2]).toFixed(1)} mm`);
+}
+// Turn the crank of cartridge A and of the bench rig through a full circle. Nothing may touch, and the swing must match
 // the linkage worked out here on its own.
 const angles = Array.from({ length: 24 }, (_, i) => i * 15);
 const moving = ["Rocker", "Link", "Rocker pin", "Crank (bought)"];
+for (const [file, what] of [["handle-a", "cartridge A"], ["bench-rig", "bench rig"]]) {
 const pairs = await Promise.all([0, 1, 2, 3].map(async (part) => {
   const found = [];
   for (const a of angles.filter((_, i) => i % 4 === part)) {
-    const [, i, m] = await run("handle-a", [{ command: "parameters.change", params: { name: "crank_a", expression: `${a} deg` } },
+    const [, i, m] = await run(file, [{ command: "parameters.change", params: { name: "crank_a", expression: `${a} deg` } },
       { command: "inspect.interference", params: { bodies: moving, against: "*" } }, { command: "inspect.measure", params: { bodies: ["Rocker pin"] } }]);
     const c = m.bodies[0].bbox;
     found.push({ a, clash: i.interferences.map((x) => [x.a, x.b].sort().join("|")).filter((p) => p !== "Rocker|Rocker pin" && p !== "Link|Rocker pin"), complete: !(i.unchecked ?? []).length,
@@ -78,7 +87,7 @@ const pairs = await Promise.all([0, 1, 2, 3].map(async (part) => {
 }));
 const turn = pairs.flat();
 const hits = turn.filter((t) => t.clash.length || !t.complete);
-check(!hits.length, `cartridge A linkage clear at ${turn.length} crank angles ${hits.map((t) => `${t.a}: ${t.clash}`).join("; ")}`);
+check(!hits.length, `${what} linkage clear at ${turn.length} crank angles ${hits.map((t) => `${t.a}: ${t.clash}`).join("; ")}`);
 const span = Math.max(...turn.map((t) => t.swing)) - Math.min(...turn.map((t) => t.swing));
 if (!process.argv.includes("--no-sizes")) {
   const own = Array.from({ length: 3600 }, (_, k) => {
@@ -86,7 +95,8 @@ if (!process.argv.includes("--no-sizes")) {
     return Math.atan2(px, py) + Math.acos((9 + D * D - 30.25) / (6 * D));
   });
   const want = (Math.max(...own) - Math.min(...own)) * 180 / Math.PI;
-  check(near(span, want, 1), `swing ${span.toFixed(1)} degrees in CAD, ${want.toFixed(1)} calculated`);
+  check(near(span, want, 1), `${what} swing ${span.toFixed(1)} degrees in CAD, ${want.toFixed(1)} calculated`);
+}
 }
 console.log(failed ? `${failed} FAILED` : "all passed");
 process.exitCode = failed ? 1 : 0;

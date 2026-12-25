@@ -20,6 +20,9 @@ One path from an empty table to a sealed, tested handle with cartridge A
 
 ![All handle parts, named](img/exploded.png)
 
+**Start with the [first print](first-print.md)**: one plate that covers step 1, tests the
+seals and runs the Oral-B drive on the bench, with no electronics.
+
 ## Order of work
 
 | Step | What | Needs boards? | Stop if |
@@ -89,7 +92,7 @@ measured from the head end.
 | Groove for a 2.3 mm E-clip | 51.2 to 51.9 mm |
 | 1 mm cross-pin hole | 71.5 mm |
 
-**Tube.** 25 x 21 mm. Cut to 143.0 mm.
+**Tube.** 25 x 21 mm. Cut to 145.5 mm.
 
 | Holes | Position |
 |---|---|
@@ -107,11 +110,13 @@ because some plastics stop it curing. Make several and look for bubbles.
 
 1. Press one bush into each end of the shaft bore. Put a greased 3 x 1 mm O-ring in
    front of the front bush.
-2. Clip on the E-clip. Push the shaft in from the front until the clip meets the
-   face. Fit the rocker behind it and drive in the 1 mm cross-pin. Clip and pinned
-   rocker hold the shaft both ways.
-3. Fit the crank to the motor. Slide the motor in from the open side. Join crank,
-   link and rocker with 2 mm steel pins. Keep the motor wires clear of the linkage.
+2. Use a **metal link and rocker** for a brush you will use. Printed ones wear
+   ([why](mechanical/drive-check.md)). Press the 2 mm pin into the rocker and put the link on it.
+3. Lay the motor with its crank in from the open side, pushed fully back. Hold rocker and
+   link in the gap. Clip on the E-clip and push the shaft in from the front, through the
+   rocker, until the clip meets the face. Drive in the 1 mm cross-pin.
+   Grease the pins, lead the crank pin into the link while sliding the motor forward, and
+   put the motor shim in behind it. Keep the motor wires clear of the linkage.
 4. Turn the crank by hand. It must go right round without touching, and the shaft
    should swing about 49 degrees.
 5. Find both ends of the swing. File the head flat so it faces the way your head

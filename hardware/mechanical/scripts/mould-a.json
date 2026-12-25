@@ -435,6 +435,14 @@
   {
    "command": "parameters.add",
    "params": {
+    "name": "motor_a_slide",
+    "expression": "2.5 mm",
+    "comment": "Room to push the motor back so its crank pin can enter the link; the motor shim then fills it"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
     "name": "crank_r",
     "expression": "1.2 mm",
     "comment": "UNCONFIRMED: throw of the bought crank. Measure it, then set rocker_r"
@@ -628,7 +636,7 @@
    "command": "parameters.add",
    "params": {
     "name": "z_sleeve",
-    "expression": "z_motor_a-motor_a_len-0.4 mm-cap_len",
+    "expression": "z_motor_a-motor_a_len-motor_a_slide-0.4 mm-cap_len",
     "comment": "Rear end of either cartridge; cartridge A is the longer one"
    }
   },

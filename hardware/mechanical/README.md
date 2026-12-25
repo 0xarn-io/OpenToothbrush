@@ -28,7 +28,8 @@ with cell and board (green), tail plug (orange). The grip is grey.
 | `params.json` | Every size, with a note on where it comes from. Edit this |
 | `build.mjs` | Builds everything with SolidCraft |
 | `check.mjs` | Checks fits, sizes, overhangs, and cartridge A through a full motor turn |
-| `pictures.mjs` | Draws the pictures in `hardware/img` |
+| `drive-check.mjs` | Calculates the crank drive's forces, current and wear. Results in [drive-check.md](drive-check.md) |
+| `pictures.mjs` | Draws the pictures in `hardware/img` and the sections above |
 | `design/*.sc` | SolidCraft designs, parameters included |
 | `step/*.step` | Assemblies, with stand-ins for the bought parts |
 | `stl/*.stl` | Printed parts, already turned to their print direction |
@@ -53,7 +54,9 @@ for a Bambu X1 Carbon, strength profile, generic PETG:
 
 | Part | Time | Filament |
 |---|---:|---:|
-| Cartridge A, with support | 1 h 12 | 13.7 g |
+| **[First print](../first-print.md)**: gauges, fit tests and bench rig on one plate | 2 h 15 | 49.7 g |
+| Cartridge A, with support | 1 h 14 | 14.1 g |
+| Motor shim | 3 min | 0.7 g |
 | Neck A | 8 min | 2.1 g |
 | Rocker and link | 3 min | 0.9 g |
 | Cartridge B | 1 h 17 | 14.4 g |
@@ -71,8 +74,8 @@ for a Bambu X1 Carbon, strength profile, generic PETG:
 
 - Cartridge A needs support under its rear ring, inside the motor window. No
   sealing face on either cartridge needs support.
-- The rocker and link carry the whole load and are small. Print them solid. Nylon
-  is a better choice than PETG if you have it.
+- Print the rocker and link solid, and only for testing. A brush you use needs
+  [metal ones](drive-check.md).
 - Coat or smooth the O-ring grooves and the whole outside of the tail plug. Its
   1.2 mm floor is the only wall in front of the coil.
 - Round the tube ends and deburr its screw holes, because the O-rings slide past
@@ -89,8 +92,10 @@ for a Bambu X1 Carbon, strength profile, generic PETG:
   a 1.0 mm crank, and a 3.0 mm Oral-B tip.
 - Every printed part is a closed mesh and slices.
 - O-rings: 1.5 mm section in a 1.2 mm gap, 20% squeeze.
-- Tube with both ends is 155 mm. The brief estimated 130 mm. Cartridge A's neck
-  adds 13 mm. The tube is 143 mm for both cartridges.
+- With the shim out, cartridge A's motor slides back far enough to free the link, by
+  0.5 mm. Before this change it could not be assembled with a crank whose pin is fixed.
+- Tube with both ends is 157.5 mm. The brief estimated 130 mm. Cartridge A's neck
+  adds 13 mm. The tube is 145.5 mm for both cartridges.
 
 ## Assumed or unresolved
 
@@ -101,7 +106,7 @@ for a Bambu X1 Carbon, strength profile, generic PETG:
 | Crank throw, disc and pin sizes | Unconfirmed; measure the bought part |
 | Boot A | An 8 mm silicone sleeve twists about 24 degrees each way on every stroke. Fatigue life is unknown |
 | Motor A bearing | The crank loads it sideways, which it may not like. Life is unknown |
-| Linkage wear, noise and strength | Not analysed. The rocker arm is only 3 mm |
+| Linkage wear and strength | [Calculated](drive-check.md) with assumed wear rates. The link and rocker should be metal. Noise is not analysed |
 | Sonicare shaft: 3.0 mm, 2.2 mm flats, 22 mm long | Draft, low confidence |
 | Head locking on B | **No detent is modelled**, because none is documented. A head may pull off |
 | Motor B: 16 x 40 mm, 4 mm shaft | Listed body size; shaft is from a similar motor. It needs tape or adhesive so it cannot turn |

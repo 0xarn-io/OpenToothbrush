@@ -14,7 +14,7 @@ for (const d of [img, tmp]) mkdirSync(d, { recursive: true });
 
 const colors = {
   "Cartridge A": "#e8833a", "Neck A": "#f4b27a", "Boot A (silicone)": "#d64541", Rocker: "#f2d16b", Link: "#c9a227",
-  "Rocker pin": "#dfe6ea", "Motor A (bought)": "#9aa5ad", "Crank (bought)": "#c9a227", "Shaft A": "#dfe6ea",
+  "Rocker pin": "#dfe6ea", "Motor A (bought)": "#9aa5ad", "Motor shim": "#8e6bbf", "Crank (bought)": "#c9a227", "Shaft A": "#dfe6ea",
   "Bush front": "#8a6d3b", "Bush rear": "#8a6d3b", Chassis: "#4a90d9", "Tail plug": "#e8833a", "Tube (bought)": "#b9d9ea",
   Grip: "#5b6770", "Cell 14500 (bought)": "#6bbf59", "Handle board": "#1e7f4f", "Receiver coil (bought)": "#b5651d",
 };
@@ -24,11 +24,11 @@ const step = (path, matrix) => cmd("file.insert_step", { path: join(here, path),
 // Lays the handle on its side, head to the left when seen from the button side.
 const layDown = (bodies) => cmd("solid.move", { bodies, axis: [0, 1, 0], origin: [0, 0, 0], angle: 90 });
 // Where the real boards sit in the handle (laid down) and in the dock.
-const handleBoard = step("../electronics/handle/handle.step", [[0, 1, 0, -71], [0, 0, 1, 4.69], [1, 0, 0, -7.5], [0, 0, 0, 1]]);
+const handleBoard = step("../electronics/handle/handle.step", [[0, 1, 0, -73.5], [0, 0, 1, 4.69], [1, 0, 0, -7.5], [0, 0, 0, 1]]);
 const dockBoard = step("../electronics/dock/dock.step", [[1, 0, 0, -129.5], [0, -1, 0, -110], [0, 0, -1, 8.4], [0, 0, 0, 1]]);
 
 async function shoot(name, design, commands, looks, args) {
-  const script = join(tmp, `${name}.json`);
+  const script = join(tmp, `${name.split("/").pop()}.json`);
   writeFileSync(script, JSON.stringify({ commands }));
   const body = Object.entries(looks).flatMap(([b, l]) => ["--body", `${b}:${l}`]);
   await promisify(execFile)(cli, ["snapshot", script, "--in", join(here, "design", `${design}.sc`), "--out", join(img, `${name}.png`),
@@ -49,22 +49,30 @@ function standing(name, up, stand, looks, middle) {
   ], { ...painted, Head: "color=#f4f6f8", "Head disc": "color=#f4f6f8", Bristles: "color=#7fb8e6", ...looks },
   ["--width", "1000", "--height", "1500", "--camera", '{"target":[0,0,'+middle+'],"yaw":2.3,"pitch":0.35,"distance":420}']];
 }
+const rig = ["Bench rig", "Neck A", "Rocker", "Link", "Rocker pin", "Motor A (bought)", "Motor shim", "Crank (bought)", "Shaft A", "Bush front", "Bush rear"];
+// Cut along the middle, head to the left, button side up.
+const colorsB = { "Cartridge B": "#e8833a", "Boot B (silicone)": "#d64541", "Motor B (bought)": "#9aa5ad", "Shaft end": "#dfe6ea", "Metal collar": "#c9a227", "Seal retainer": "#f2d16b", "Motor spacer": "#8e6bbf",
+  ...Object.fromEntries(["Chassis", "Tail plug", "Tube (bought)", "Grip", "Cell 14500 (bought)", "Handle board", "Receiver coil (bought)"].map((b) => [b, colors[b]])) };
+const section = (letter, looks, middle) => [`../mechanical/img/section-${letter}`, `handle-${letter}`, [cmd("solid.move", { bodies: Object.keys(looks), axis: [1, 0, 0], origin: [0, 0, 0], angle: 90 })],
+  Object.fromEntries(Object.entries(looks).map(([b, c]) => [b, `color=${c}`])), ["--width", "2000", "--height", "640", "--section", "x=0", "--camera", JSON.stringify({ target: [0, middle, 0], yaw: -Math.PI / 2, pitch: 0, distance: 105 })]];
 const shots = {
-  "on-dock": () => standing("on-dock", 166.4, [step("step/dock.step")], { Dock: "color=#39434b" }, 122),
-  "on-charger": () => standing("on-charger", 163, [step("step/charger-ring.step"),
+  "section-a": () => section("a", colors, 48),
+  "section-b": () => section("b", colorsB, 60),
+  "on-dock": () => standing("on-dock", 168.9, [step("step/dock.step")], { Dock: "color=#39434b" }, 122),
+  "on-charger": () => standing("on-charger", 165.5, [step("step/charger-ring.step"),
     cmd("solid.cylinder", { diameter: 91, base: [0, 0, 0], axis: "Z", height: 10, operation: "new", body_name: "Charger" })],
   { "Charger ring": "color=#e8833a", Charger: "color=#f4f6f8" }, 122),
   // Lying on its side, head to the left. Each part: [distance from the left, row height].
   exploded: () => {
     const front = { // position of each part's head end in the assembly
-      "Neck A": 15, "Boot A (silicone)": 14.5, "Cartridge A": 2, "Motor A (bought)": -23.9, Chassis: -59.3, "Tail plug": -129.5,
-      "Receiver coil (bought)": -149.8, "Shaft A": 54, "Bush front": -1, "Bush rear": -12.5, Rocker: -15.8, Link: -19.6, "Rocker pin": -15.8,
-      "Crank (bought)": -19.6, "Handle board": -71, "Cell 14500 (bought)": -70, Grip: 0, "Tube (bought)": 0,
+      "Neck A": 15, "Boot A (silicone)": 14.5, "Cartridge A": 2, "Motor A (bought)": -23.9, Chassis: -61.8, "Tail plug": -132,
+      "Receiver coil (bought)": -152.3, "Shaft A": 54, "Bush front": -1, "Bush rear": -12.5, Rocker: -15.8, Link: -19.6, "Rocker pin": -15.8,
+      "Crank (bought)": -19.6, "Motor shim": -58.7, "Handle board": -73.5, "Cell 14500 (bought)": -72.5, Grip: 0, "Tube (bought)": 0,
     };
     const to = {
       "Neck A": [0, 0], "Boot A (silicone)": [27, 0], "Cartridge A": [54, 0], "Motor A (bought)": [136, 0], Chassis: [186, 0],
       "Tail plug": [270, 0], "Receiver coil (bought)": [304, 0], "Shaft A": [0, 40], "Bush front": [84, 40], "Bush rear": [98, 40],
-      Rocker: [116, 40], "Rocker pin": [133, 40], Link: [151, 40], "Crank (bought)": [166, 40], "Handle board": [198, 34], "Cell 14500 (bought)": [198, -34],
+      Rocker: [116, 40], "Rocker pin": [133, 40], Link: [151, 40], "Crank (bought)": [166, 40], "Motor shim": [180, 40], "Handle board": [198, 34], "Cell 14500 (bought)": [198, -34],
       Grip: [0, -42], "Tube (bought)": [110, -72],
     };
     return ["exploded", "handle-a", [
@@ -76,7 +84,9 @@ const shots = {
   "handle-board-in-case": () => ["handle-board-in-case", "handle-a", [
     cmd("solid.remove", { bodies: ["Tube (bought)", "Grip", "Handle board"] }), layDown(Object.keys(colors).filter((b) => !["Tube (bought)", "Grip", "Handle board"].includes(b))), handleBoard,
   ], Object.fromEntries(Object.entries(painted).filter(([b]) => !["Tube (bought)", "Grip", "Handle board"].includes(b))),
-  ["--width", "2000", "--height", "760", "--camera", '{"target":[-78,0,0],"yaw":3.0,"pitch":0.45,"distance":128}']],
+  ["--width", "2000", "--height", "760", "--camera", '{"target":[-80,0,0],"yaw":3.0,"pitch":0.45,"distance":128}']],
+  "bench-rig": () => ["bench-rig", "bench-rig", [cmd("solid.move", { bodies: rig, axis: [1, 0, 0], origin: [0, 0, 0], angle: 90 })], { "Bench rig": "color=#4a90d9", ...Object.fromEntries(rig.slice(1).map((b) => [b, painted[b]])) },
+    ["--width", "1600", "--height", "1000", "--camera", '{"target":[0,18,0],"yaw":0.95,"pitch":1.0,"distance":120}']],
   "dock-board-in-case": () => ["dock-board-in-case", "dock", [cmd("solid.remove", { bodies: ["Dock board", "Dock lid"] }), dockBoard],
     { Dock: "color=#5b6770", "Transmitter coil (bought)": "color=#b5651d", "Thermal switch (bought)": "color=#d64541" },
     ["--width", "1400", "--height", "1000", "--camera", '{"target":[0,0,5],"yaw":2.6,"pitch":-0.9,"distance":120}']],

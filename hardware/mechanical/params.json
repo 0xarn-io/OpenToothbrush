@@ -60,6 +60,7 @@
   "motor_a_w": ["20.2 mm", "FF-180SH motor, wide side"],
   "motor_a_t": ["15.3 mm", "FF-180SH motor, across its flats"],
   "motor_a_len": ["31.6 mm", "FF-180SH motor body length"],
+  "motor_a_slide": ["2.5 mm", "Room to push the motor back so its crank pin can enter the link; the motor shim then fills it"],
   "crank_r": ["1.2 mm", "UNCONFIRMED: throw of the bought crank. Measure it, then set rocker_r"],
   "rocker_r": ["3 mm", "Rocker arm; shorter swings further"],
   "link_l": ["5.5 mm", "Link, pin to pin"],
@@ -85,7 +86,7 @@
   "rk_y": ["ob_y+((cp_y-ob_y)*lk_a-cp_x*lk_h)/lk_d", "Rocker pin position"],
 
   "z_motor": ["-nose_in", "Motor front face"],
-  "z_sleeve": ["z_motor_a-motor_a_len-0.4 mm-cap_len", "Rear end of either cartridge; cartridge A is the longer one"],
+  "z_sleeve": ["z_motor_a-motor_a_len-motor_a_slide-0.4 mm-cap_len", "Rear end of either cartridge; cartridge A is the longer one"],
   "z_coupler": ["z_motor+1 mm", "Rear of the metal collar"],
   "z_seal": ["z_coupler+coupler_len+0.5 mm+retainer_t", "Rear of the inner shaft O-ring seat"],
   "z_boss": ["4.8 mm", "Boot seat"],

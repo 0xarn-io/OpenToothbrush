@@ -146,9 +146,16 @@ function cartridgeA(d) {
   for (const z of ["z_ring1", "z_ring2"]) d.ring(C, "cut", "plug_d+2 mm", "groove_d", `${z}-groove_w/2`, `${z}+groove_w/2`);
   for (const s of [1, -1]) d.rod(C, "cut", "screw_pilot", [`${s}*(plug_d/2+1 mm)`, 0, "z_screw_f"], [-s, 0, 0], "screw_grip+1 mm");
   for (const s of [1, -1]) d.rod(C, "cut", "pin_d+0.15 mm", ["-tube_od/2", `${s}*pin_y`, "z_pin"], [1, 0, 0], "tube_od");
-  const neckScrews = [["0 mm", "-8.6 mm*ob_y/abs(ob_y)"], ["8.2 mm", "3 mm*ob_y/abs(ob_y)"], ["-8.2 mm", "3 mm*ob_y/abs(ob_y)"]];
   for (const [x, yy] of neckScrews) d.cyl(C, "cut", "screw_pilot", "ob_face-7 mm", "ob_face+1 mm", x, yy);
 
+  neckA(d);
+  bootA(d, "Boot A (silicone)");
+  return driveA(d);
+}
+
+const neckScrews = [["0 mm", "-8.6 mm*ob_y/abs(ob_y)"], ["8.2 mm", "3 mm*ob_y/abs(ob_y)"], ["-8.2 mm", "3 mm*ob_y/abs(ob_y)"]];
+function neckA(d) {
+  const y = "ob_y";
   // Fixed neck: separate, because its real shape and key are unknown.
   const K = "Neck A";
   d.cyl(K, "new", "tube_od", "ob_face", "ob_face+neck_base")
@@ -159,9 +166,11 @@ function cartridgeA(d) {
   // Drain slots at the foot of the neck, so water does not stay around the boot.
   d.box(K, "cut", "-1 mm", "1 mm", "-tube_od", "ob_y", "ob_face+neck_base-0.6 mm", "ob_face+neck_base+3 mm")
     .box(K, "cut", "-ob_neck_d", "ob_neck_d", "ob_y-1 mm", "ob_y+1 mm", "ob_face+neck_base", "ob_face+neck_base+3 mm");
-  bootA(d, "Boot A (silicone)");
+}
 
-  // Linkage, drawn at crank angle crank_a.
+// Linkage, motor, shaft and bushes, drawn at crank angle crank_a. The bench rig uses the same ones.
+function driveA(d, frontBush = "ob_face-3 mm-bush_l") {
+  const y = "ob_y";
   const O = "Rocker";
   d.cyl(O, "new", "rocker_hub", "z_rocker", "z_rocker+rocker_t", 0, y)
     .cyl(O, "join", "4.6 mm", "z_rocker", "z_rocker+rocker_t", "rk_x", "rk_y")
@@ -176,6 +185,13 @@ function cartridgeA(d) {
     .cyl(I, "cut", "link_pin_d+0.1 mm", "z_link-1 mm", "z_link+link_t+1 mm", "cp_x", "cp_y")
     .cyl(I, "cut", "link_pin_d+0.1 mm", "z_link-1 mm", "z_link+link_t+1 mm", "rk_x", "rk_y");
   d.cyl("Rocker pin", "new", "link_pin_d", "z_link", "z_rocker+rocker_t", "rk_x", "rk_y");
+
+  // Goes in behind the motor once the crank pin is in the link.
+  const W = "Motor shim", w0 = "z_motor_a-motor_a_len-motor_a_slide-0.2 mm", w1 = "z_motor_a-motor_a_len-0.2 mm";
+  d.cyl(W, "new", "motor_a_w-0.2 mm", w0, w1)
+    .box(W, "cut", "motor_a_t/2-0.1 mm", "tube_od", "-tube_od", "tube_od", `${w0}-1 mm`, `${w1}+1 mm`)
+    .box(W, "cut", "-tube_od", "-motor_a_t/2+0.1 mm", "-tube_od", "tube_od", `${w0}-1 mm`, `${w1}+1 mm`)
+    .box(W, "cut", "-4.5 mm", "4.5 mm", "-6 mm", "tube_od", `${w0}-1 mm`, `${w1}+1 mm`);
 
   // Stand-ins for bought and metal parts.
   const M = "Motor A (bought)";
@@ -193,7 +209,7 @@ function cartridgeA(d) {
   // Groove for a 2.3 mm E-clip against the front face: with the cross-pin it holds the shaft both ways.
   d.cyl("clip tool", "new", "6 mm", "ob_face+0.1 mm", "ob_face+0.8 mm", 0, y).cyl("clip tool", "cut", "2.3 mm", "ob_face-1 mm", "ob_face+2 mm", 0, y)
     .add("solid.combine", { target: R, tools: ["clip tool"], operation: "cut", name: "E-clip groove" });
-  for (const [n, z] of [["Bush front", "ob_face-3 mm-bush_l"], ["Bush rear", "z_plug_a"]])
+  for (const [n, z] of [["Bush front", frontBush], ["Bush rear", "z_plug_a"]])
     d.cyl(n, "new", "bush_od", z, `${z}+bush_l`, 0, y).cyl(n, "cut", "rod_a_d", `${z}-1 mm`, `${z}+bush_l+1 mm`, 0, y);
   return d;
 }
@@ -221,6 +237,59 @@ export function mouldA() {
     .cyl(Q, "cut", "rod_a_d+0.6 mm+2*boot_a_wall", "ob_face", "z_cuff+boot_a_cuff")
     .cyl(Q, "cut", "rod_a_d-boot_stretch+0.2 mm", "z_cuff", "z_cuff+boot_a_cuff+4 mm");
   for (const s of [1, -1]) d.cyl(Q, "cut", "1.4 mm", "z_cuff+boot_a_cuff-1 mm", "z_cuff+boot_a_cuff+4 mm", `${s}*(rod_a_d/2+0.2 mm)`, 0);
+  return d;
+}
+
+// Cartridge A's drive in the open: same motor, linkage and shaft positions, no seals.
+// It lies on its base, open side up. Neck A can be screwed to its front.
+export function benchRig() {
+  const d = new Design(), B = "Bench rig", y = "ob_y", back = "z_motor_a-motor_a_len-motor_a_slide-0.1 mm";
+  d.box(B, "new", "-16 mm", "16 mm", "-15 mm", "-11.5 mm", `${back}-4 mm`, "ob_face")
+    // Motor cradle: the same front plate and slot as the cartridge.
+    .box(B, "join", "-motor_a_t/2-3 mm", "motor_a_t/2+3 mm", "-12 mm", "2 mm", `${back}-4 mm`, "z_motor_a+2 mm")
+    .box(B, "cut", "-motor_a_t/2-0.1 mm", "motor_a_t/2+0.1 mm", "-motor_a_w/2-0.1 mm", "tube_od", `${back}-0.3 mm`, "z_motor_a")
+    .cyl(B, "cut", "crank_od+1 mm", "z_motor_a-1 mm", "z_motor_a+3 mm")
+    .box(B, "cut", "-crank_od/2-0.5 mm", "crank_od/2+0.5 mm", "0 mm", "tube_od", "z_motor_a-1 mm", "z_motor_a+3 mm")
+    .box(B, "cut", "-6 mm", "6 mm", "-8 mm", "tube_od", `${back}-5 mm`, `${back}+1 mm`)
+    // Groove under the base for a cable tie over the motor.
+    .box(B, "cut", "-17 mm", "17 mm", "-16 mm", "-13 mm", "z_motor_a-motor_a_len/2-3 mm", "z_motor_a-motor_a_len/2+3 mm")
+    // Shaft block, with the cartridge's front face for the neck.
+    .box(B, "join", "-9 mm", "9 mm", "-12 mm", "0 mm", "z_plug_a", "ob_face")
+    .cyl(B, "join", "tube_od", "ob_face-8 mm", "ob_face")
+    .box(B, "join", "-9 mm", "9 mm", "-13 mm", "-8 mm", "ob_face-8 mm", "ob_face")
+    .cyl(B, "cut", "rod_a_d+0.4 mm", "z_plug_a-1 mm", "ob_face+1 mm", 0, y)
+    .cyl(B, "cut", "bush_od+0.05 mm", "z_plug_a-1 mm", "z_plug_a+bush_l", 0, y)
+    .cyl(B, "cut", "bush_od+0.05 mm", "ob_face-bush_l", "ob_face+1 mm", 0, y);
+  for (const [x, yy] of neckScrews) d.cyl(B, "cut", "screw_pilot", "ob_face-7 mm", "ob_face+1 mm", x, yy);
+  for (const s of [1, -1]) d.rod(B, "cut", "4 mm", [`${s}*12.8 mm`, "-16 mm", "z_plug_a+4 mm"], [0, 1, 0], "6 mm");
+  neckA(d);
+  return driveA(d, "ob_face-bush_l");
+}
+
+// Try the seals and tight holes before printing a whole cartridge. Printed like the real ones.
+export function fitTests() {
+  const d = new Design(), b = "8 mm";
+  // Two short plugs with the real O-ring grooves: they close both ends of a tube offcut.
+  ["Seal plug 1", "Seal plug 2"].forEach((P, k) => {
+    d.add("solid.cylinder", { diameter: "plug_d", base: [`${30 * k} mm`, 0, "3 mm"], height: "10.5 mm", axis: "Z", ...d.how(P, "new") })
+      .cyl(P, "join", "tube_od+4 mm", "0 mm", "3 mm", `${30 * k} mm`, 0);
+    for (const z of ["6 mm", "9.5 mm"]) {
+      const t = `groove ${k} ${z}`;
+      d.cyl(t, "new", "plug_d+2 mm", `${z}-groove_w/2`, `${z}+groove_w/2`, `${30 * k} mm`, 0).cyl(t, "cut", "groove_d", "0 mm", "20 mm", `${30 * k} mm`, 0)
+        .add("solid.combine", { target: P, tools: [t], operation: "cut", name: t });
+    }
+  });
+  // Holes, face down: one to three dots, smallest to largest.
+  const F = "Fit block";
+  d.box(F, "new", "0 mm", "50 mm", "20 mm", "42 mm", "0 mm", b);
+  // Shaft seat as in cartridge A: hole, O-ring seat, bush.
+  d.cyl(F, "cut", "rod_a_d+0.4 mm", "-1 mm", "9 mm", "6 mm", "31 mm").cyl(F, "cut", "seal_a_bore", "1.5 mm", "3 mm", "6 mm", "31 mm").cyl(F, "cut", "bush_od+0.05 mm", "3 mm", "9 mm", "6 mm", "31 mm");
+  for (let k = 0; k < 3; k++) {
+    const x = `${17 + 12 * k} mm`;
+    d.cyl(F, "cut", `bush_od+${[0.05, 0.15, 0.25][k]} mm`, "-1 mm", "9 mm", x, "36 mm") // bush
+      .cyl(F, "cut", `screw_pilot+${[-0.1, 0, 0.1][k]} mm`, "-1 mm", "9 mm", x, "28 mm"); // M2 screw
+    for (let n = 0; n <= k; n++) d.cyl(F, "cut", "1.2 mm", "7 mm", "9 mm", `${17 + 12 * k + (n - k / 2) * 2.4} mm`, "23 mm");
+  }
   return d;
 }
 
@@ -404,18 +473,42 @@ export function chargerRing() {
 }
 
 // ---------- printing ----------
+// Joins finished STL files side by side on one plate.
+const plate = { name: "first-print", bed: 170, gap: 5, parts: ["gauge-a", "gauge-b", "bench-rig", "neck-a", "seal-plug-1", "seal-plug-2", "fit-block", "motor-shim", "rocker", "link", "rocker", "link"] };
+function writePlate() {
+  let x = 0, y = 0, row = 0;
+  const all = plate.parts.map((part) => {
+    const t = readFileSync(join(out, "stl", `${part}.stl`)).subarray(80), n = t.readUInt32LE(0), tri = Buffer.from(t.subarray(4, 4 + n * 50));
+    const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity], spots = [];
+    for (let i = 0; i < n; i++) for (let v = 1; v < 4; v++) for (let a = 0; a < 3; a++) {
+      const o = i * 50 + v * 12 + a * 4, c = tri.readFloatLE(o);
+      lo[a] = Math.min(lo[a], c); hi[a] = Math.max(hi[a], c); spots.push([o, a, c]);
+    }
+    if (x && x + hi[0] - lo[0] > plate.bed) { x = 0; y += row + plate.gap; row = 0; }
+    for (const [o, a, c] of spots) tri.writeFloatLE(c - lo[a] + [x, y, 0][a], o);
+    x += hi[0] - lo[0] + plate.gap; row = Math.max(row, hi[1] - lo[1]);
+    return tri;
+  });
+  const head = Buffer.alloc(84), body = Buffer.concat(all);
+  head.write("OpenToothbrush first print, millimetres"); head.writeUInt32LE(body.length / 50, 80);
+  writeFileSync(join(out, "stl", `${plate.name}.stl`), Buffer.concat([head, body]));
+  console.log(`built ${plate.name} plate, ${plate.bed} x ${Math.ceil(y + row)} mm`);
+}
+
 // Print orientation per part: the world direction that points up on the printer.
 const up = [0, 0, 1], down = [0, 0, -1];
 const shared = { Chassis: up, "Tail plug": up, Grip: up };
 export const designs = {
-  "handle-a": handleA, "handle-b": handleB, dock, "charger-ring": chargerRing,
+  "handle-a": handleA, "handle-b": handleB, dock, "charger-ring": chargerRing, "bench-rig": benchRig, "fit-tests": fitTests,
   "mould-a": mouldA, "mould-b": mouldB, "gauge-a": gaugeA, "gauge-b": gaugeB,
 };
 export const prints = {
-  "handle-a": { "Cartridge A": down, "Neck A": up, Rocker: up, Link: up, ...shared },
+  "handle-a": { "Cartridge A": down, "Neck A": up, Rocker: up, Link: up, "Motor shim": up, ...shared },
   "handle-b": { "Cartridge B": down, "Seal retainer": up, "Motor spacer": up },
   dock: { Dock: up, "Dock lid": up },
   "charger-ring": { "Charger ring": up },
+  "bench-rig": { "Bench rig": [0, 1, 0] },
+  "fit-tests": { "Seal plug 1": up, "Seal plug 2": up, "Fit block": up },
   "mould-a": { "Mould A core": up, "Mould A cup": down },
   "mould-b": { "Mould B core": up, "Mould B cup": down },
   "gauge-a": Object.fromEntries(gaugeANames.map(([n]) => [n, up])),
@@ -435,9 +528,11 @@ if (isMain) {
     if (file.startsWith("gauge")) steps.push({ command: "file.export", params: { path: join(out, "stl", `${file}.stl`), ...mesh } });
     else for (const [body, dir] of Object.entries(prints[file])) {
       if (dir[2] < 0) steps.push({ command: "solid.move", params: { bodies: [body], axis: [1, 0, 0], angle: 180, name: `Turn ${body}` } });
+      if (dir[1] > 0) steps.push({ command: "solid.move", params: { bodies: [body], axis: [1, 0, 0], angle: 90, name: `Turn ${body}` } });
       steps.push({ command: "file.export", params: { path: join(out, "stl", `${slug(body)}.stl`), bodies: [body], ...mesh } });
     }
     await solidcraft(["run", "-", "--in", design, "--quiet"], JSON.stringify({ commands: steps }));
     console.log("built", file);
   }));
+  writePlate();
 }
