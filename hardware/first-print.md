@@ -48,7 +48,7 @@ here can be made with a saw, a file, a hand drill and epoxy.
 | Plain FF-180SH motor, round 2 mm shaft, **about 6,200 rpm at 3 V** | |
 | Four **MR63ZZ ball bearings, 3 x 6 x 2.5 mm** (or two 3 x 6 x 5 mm bronze bushes) | Brush shaft |
 | One **MR52ZZ ball bearing, 2 x 5 x 2.5 mm** | Crank pin |
-| One **2 x 8 mm steel dowel pin** (DIN 7 or ISO 2338) | Crank pin |
+| One **2 x 8 mm steel dowel pin** (DIN 7 or ISO 2338), **tolerance h8** if you can choose | Crank pin |
 | 3 mm stainless rod, 78 mm | Brush shaft |
 | Slow epoxy, fine sandpaper, a cable tie, grease | |
 | **Bench supply with an adjustable current limit** | Do not run it from a lithium cell |
@@ -61,7 +61,9 @@ the flat face. It needs no cutting.
 
 1. Turn a 2 mm drill by hand through both holes in the crank's faces, and a 1.6 mm drill through the small
    side hole. The two larger holes meet inside. That is intended.
-2. Roughen the dowel pin and glue it into the off-centre hole in the front, so that **2.8 mm sticks out** of
+2. Try the MR52ZZ bearing on one end of the dowel pin. It should slide on by hand. Pins sold as m6 are a few
+   thousandths of a millimetre too thick: sand that end lightly until it does, and never hammer the bearing on.
+   Roughen the other end and glue it into the off-centre hole in the front, so that **2.8 mm sticks out** of
    the flat face. Keep glue out of the centre hole. Let it set.
 3. Roughen the motor shaft with sandpaper and wipe it with alcohol. Cover the motor's opening around the
    shaft so that no dust gets in.

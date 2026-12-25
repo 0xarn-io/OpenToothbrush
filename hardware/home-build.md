@@ -27,7 +27,11 @@ bushes, O-rings, gluing the coil, magnet and vent, and wiring.
 ## What we do not know yet
 
 - **Slot:** it may knock or wear. The bench rig decides, and its parts are ready to print.
-- **Shaft stop:** pushing a head on presses the shaft backwards. Push-on washers for a 3 mm shaft need
+- **Shaft stop:** the shaft must not pull out or push in. Glue alone does not count in a handle, unless the joint
+  passes the [safety plan's](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/04-safety-and-waterproofing.md)
+  pull test: 50 N for a minute, after soaking and after a jam. Against pulling out, the first idea to draw is a
+  1 mm steel pin through the printed hub, **beside** the shaft's centre, that sits in a notch filed across the shaft.
+  It locks without drilling steel. Pushing a head on presses the shaft backwards. Push-on washers for a 3 mm shaft need
   no groove, but are [9 to 9.7 mm wide](https://www.efc-intl.com/compare/shaft---bolt-retainers/starlock-round-uncapped-metric-push-on-fasteners),
   so the neck must grow. The other way is a glued ring between the two bearings, with an opening in
   the motor plate so that the shaft can go in from behind.
