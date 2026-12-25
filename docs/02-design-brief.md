@@ -2,7 +2,9 @@
 
 Status: proposal for the first prototype. Nothing has been built or tested.
 
-**Changed in v0.3:** Arnau dropped the simple version on 2026-12-25. Every brush now has a display, a joystick and Bluetooth, with the screen above the thumb and the joystick mid-handle. The circuit and pins are in the [display version](../hardware/plus.md), which wins where this page differs. The case and board for this layout are being drawn.
+**Changed in v0.3:** Arnau dropped the simple version on 2026-12-25. Every brush now has a display, a joystick and Bluetooth, with the screen above the thumb and the joystick mid-handle. **Changed again the same day:** the housing will be printed in resin, and [touch controls](11-display-version-parts.md#touch-controls) replace the joystick. There are no buttons. The joystick notes below describe the older handle. The circuit and pins are in the [display version](../hardware/plus.md), which wins where this page differs. The case and board for this layout are drawn, but not built. The board [cannot be ordered yet](05-bill-of-materials.md#before-ordering-the-boards).
+
+**Being changed now:** on 2026-12-25 Arnau picked a thicker handle, 161 mm long, with the board beside the motor, a 0.91 inch screen, and a ring that lights up to show [whether you press right](11-display-version-parts.md#pressure-light-and-strain-gauge). Its case and board are being drawn. The sizes on this page are still those of the 25 mm handle.
 
 **Changed in v0.2:** the Oral-B classic round head is now the main head and the first cartridge. Other brands follow through further cartridges. The cartridge letters have swapped: **A is now Oral-B classic, B is Sonicare-type.**
 
@@ -10,7 +12,7 @@ Evidence is in the [research summary](01-research-summary.md). Shaft dimensions 
 
 ## The product in one paragraph
 
-A repairable electric toothbrush handle made from a plastic tube, two printed plugs and a printed chassis. The motor, shaft and seal form a **cartridge** that can be swapped. The first cartridge drives Oral-B classic round heads. A second one drives Sonicare-type heads in the same handle with the same electronics, and more can follow. It charges wirelessly from a 5 V USB dock, so the handle has no charging port and no button hole. The goal is $25 in parts. The [priced list](05-bill-of-materials.md) currently comes to about $50 without VAT.
+A repairable electric toothbrush handle with a housing printed in resin and a printed chassis. The motor, shaft and seal form a **cartridge** that can be swapped. The first cartridge drives Oral-B classic round heads. A second one drives Sonicare-type heads in the same handle with the same electronics, and more can follow. It charges wirelessly on a bought Qi pad, so the handle has no charging port and no button hole. The goal is $25 in parts. The [priced list](05-bill-of-materials.md) currently comes to about $61 without VAT.
 
 ## Goals and how we will judge them
 
@@ -33,10 +35,10 @@ Out of scope for v1: building cartridge B, Oral-B iO, a phone app, certification
   head | boot | TOP PLUG + CARTRIDGE | chassis: PCB beside cell | BOTTOM PLUG
        |      | motor, shaft, seal   | 14500 LiFePO4            | charging coil
        |<--------- plastic tube, 25 mm outside, 21 mm inside ---------->|
-                                                                 [ USB dock ]
+                                                                 [ Qi pad ]  
 ```
 
-The CAD gives 163.3 mm for the tube with both ends. With cartridge A it is 176.3 mm to the top of the neck and about 215 mm to the tip of the shaft. **These are for the dropped version.** With the display, the closed handle is about 175 mm instead of 163.3 mm, by a layout model.
+The CAD gives 163.3 mm for the tube with both ends. With cartridge A it is 176.3 mm to the top of the neck and about 215 mm to the tip of the shaft. **These are for the dropped version.** With the display, the closed handle is 172.8 mm, or 187.8 mm with the neck.
 
 ## Decisions
 
@@ -49,7 +51,7 @@ The CAD gives 163.3 mm for the tube with both ends. With cartridge A it is 176.3
 | C and later | Oral-B iO, other sonic brands | iO needs a straight-line drive. The others need their shafts measured | Not designed |
 
 - **Why cartridges:** the groups need different motion, not only a different shape. The cartridge swaps both together, with the seal.
-- **Cartridge interface:** same plug diameter, same O-rings, two motor contacts and one ID resistor so the firmware picks the right drive and refuses an unknown cartridge. The motor of cartridge A hangs below the plug, so reserve the space under it.
+- **Cartridge interface:** same plug diameter, same O-rings, two motor contacts and one ID resistor so the firmware picks the right drive and refuses an unknown cartridge. **On the new board the resistor sits on the board and the motor is soldered,** so the firmware can no longer tell which cartridge is fitted. Whoever changes the drive must change the resistor too. The motor of cartridge A hangs below the plug, so reserve the space under it.
 - **Head seat:** an Oral-B classic head needs two things from the handle: a D-shaped shaft that oscillates, and a **fixed, keyed neck** that stops the head's sleeve from turning. Neither has been measured. See [head interface](03-head-interface.md#oral-b-classic-values-for-cad).
 - **Rejected:** one shaft with printed adapters for everything. It would let a head attach but not move properly, and adds a part that could detach in the mouth.
 
@@ -100,17 +102,19 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 - **Runtime, cartridge B:** about 80 minutes at 370 mA. Its drive fundamental is a calculated 91% of the motor's rated 3.7 V condition.
 - **Rejected:** Li-ion 14500 (easier to buy, more power, less tolerant; the fallback if D2 is too weak); NiMH AA (very safe, but needs a boost converter); built-in pouch cell (not replaceable).
 
-### D4. Charging: wireless, 5 V dock
+### D4. Charging: wireless, on a bought Qi pad
 
 - **Why:** nothing passes through the wall, and no exposed metal corrodes or shorts.
 - Handle: receiver coil, then a CN3058E LiFePO4 charger set to about 200 mA. Expect three to four hours.
-- Dock: USB-C input and a potted transmitter, run from any certified USB supply. **We do not design anything connected to mains.**
+- **No dock of our own.** Arnau dropped it on 2026-12-25. A bought Qi pad with a small printed stand replaces it. Any pad is the aim, but [none has been tried yet](05-bill-of-materials.md#qi-pads-and-the-receiver-coil). Run it from a certified USB supply. **We do not design anything connected to mains.**
 - The motor is locked out while charging. A thermistor on the cell stops charging outside about 3 to 41 °C.
 - The charger's limits should keep the cell below 45 °C without the controller, by calculation. In the cold they can be about 1 °C too low, so the firmware should refuse to charge below 5 °C. There is only [one thermistor on the cell](04-safety-and-waterproofing.md#one-thermistor-on-the-cell). The controller must also be able to switch off the charger's input, and does so after 5 hours. It must never stop charging by pulling the charger's TEMP pin low.
-- The receiver output must stay below the charger's 6.5 V absolute limit. The dock needs a thermal cut-out.
+- The receiver output must stay below the charger's 6.5 V absolute limit.
 - **Rejected:** USB-C port under a flap (depends on the user closing it, and may be plugged in wet); pogo contacts (cheaper and the fallback, but corrode); Oral-B or Sonicare chargers (undocumented and mains-powered).
 
 ### D5. Sealing: smooth tube, printed plugs, rubber boot
+
+**Changed on 2026-12-25:** Arnau chose a housing printed in resin instead of the bought tube. The new body is being drawn. The wall, plug and O-ring notes below still describe the tube. In the new body, the front plug takes two 23 x 1.5 mm O-rings, squeezed 20%. Every printed body must pass the [immersion test](04-safety-and-waterproofing.md#stage-1-parts-alone-no-cell) before any electronics go in.
 
 | Leak path | Solution |
 |---|---|
@@ -124,7 +128,7 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 - The boot now twists four times further than in v0.1. Its fatigue life is unknown, so test the boot alone first: at 70 Hz, one year of use is about 6 million cycles.
 - Print plugs upright so the grooves are round, then coat or smooth the sealing faces. PETG or ASA; not PLA.
 - If 25 x 21 mm tube is hard to find, change the tube parameter in the CAD. A fully printed and coated tube is the fallback and must pass the same immersion test.
-- The dock has a drain and does not hold water around the shaft.
+- The charging stand has a drain and does not hold water around the brush.
 - **Gas release:** a waterproof membrane vent in the tail is required. It equalises pressure, but it is not proven to relieve a failing cell, so **no prototype is charged unattended**.
 - The shaft needs a shoulder or cross-pin so it cannot be pulled out of the plug. The glued collar on the bench rig is not enough by itself. See the [safety plan](04-safety-and-waterproofing.md).
 
@@ -135,6 +139,8 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 | Controller | ESP8684H4X (ESP32-C2) | $1.41; Bluetooth, and enough memory for the display |
 | 3.3 V supply | TPS63900 | $1.00; draws 75 nA by itself |
 | Display | 0.87 inch OLED, 128 x 32 | [Why this one](11-display-version-parts.md#display) |
+| Pressure light, planned | Two WS2812B-2020-V6 LEDs | [Runs from 3.3 V](11-display-version-parts.md#led), $0.09 each |
+| Force, planned | NAU7802 with a glued strain gauge | $1.95; it measures how hard you press |
 | Motor driver | HR8833, both halves in parallel | $0.36; limits the current at 1.3 to 2.0 A by itself. Cartridge A's calculated stall current is about 2 A, so ramp up slowly and stop quickly on a stall |
 | Charger | CN3058E | $0.24; made for LiFePO4, 3.6 V |
 | Cell protection | HY2112 family with FS8205A | About $0.18; **use suffix BB, or CB; never HB**, which can trip below the charger's maximum. [Why](04-safety-and-waterproofing.md#cell-and-charging) |
@@ -142,7 +148,7 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 | Joystick | TMAG5273A1 magnetic sensor, read through the wall | $3.39. It also gives the board's temperature |
 | Temperature | 10k NTC on the cell | $0.02 |
 
-- Board: 15 mm wide and about 72 mm long on 2 layers, an estimate until it is laid out, parts on one side, 2 mm maximum height. Beside a 14.5 mm cell in a 21 mm bore, the space is 17.4 mm wide at the board's top face and 13.8 mm wide 2 mm above it, so keep tall parts near the centre line.
+- Board: 15 x 71.5 mm on 2 layers, parts on one side. Most parts stay under 2 mm. The two cable plugs are 2.95 mm high, and J6 has only about 0.3 mm to the tube wall. Beside a 14.5 mm cell in a 21 mm bore, the space is 17.4 mm wide at the board's top face and 13.8 mm wide 2 mm above it, so keep tall parts near the centre line.
 - Put insulating film between the cell and the board.
 - Fit a 100 nF capacitor across cartridge A's motor terminals, inside the cartridge. Brushed motors are electrically noisy.
 - Add test pads for programming, a cartridge ID input and a motor current shunt.
@@ -170,7 +176,7 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 
 The priced list, with shops that deliver to Spain, is the [bill of materials](05-bill-of-materials.md). It is the only place prices are kept.
 
-Parts for one brush come to €56.63 with VAT, or about $50 without. **That misses the $25 goal.** The list shows [options](05-bill-of-materials.md#ways-to-lower-the-cost) that could bring it to about $42. A first build costs much more, because many parts come in packs.
+Parts for one brush come to €66.04 with VAT, or about $58 without. **That misses the $25 goal.** The list shows [options](05-bill-of-materials.md#ways-to-lower-the-cost) that could bring it to about $57. A first build costs much more, because many parts come in packs.
 
 ## Main risks
 
@@ -187,9 +193,9 @@ Parts for one brush come to €56.63 with VAT, or about $50 without. **That miss
 
 ## Next stages
 
-**CAD (SolidCraft):** make tube, O-ring, motor, cell and shaft sizes named parameters. Start with the top plug, boot and shaft, then chassis, bottom plug and dock. Build cartridge A to the D2 table, with the provisional Oral-B values in [head interface](03-head-interface.md) as parameters. Print the shaft tip and neck as gauges first; cut no metal to those values. The motor no longer fits inside the plug, so it needs its own cradle below it.
+**CAD (SolidCraft):** make tube, O-ring, motor, cell and shaft sizes named parameters. Start with the top plug, boot and shaft, then chassis, bottom plug and the stand for the Qi pad. Build cartridge A to the D2 table, with the provisional Oral-B values in [head interface](03-head-interface.md) as parameters. Print the shaft tip and neck as gauges first; cut no metal to those values. The motor no longer fits inside the plug, so it needs its own cradle below it.
 
-**PCB (KiCad or Kelvin):** handle board first, to the outline in D6, then the dock. Starting resistor values and the protection suffix are in the [safety plan](04-safety-and-waterproofing.md#cell-and-charging).
+**PCB (KiCad or Kelvin):** handle board first, to the outline in D6. There is no dock board any more. Starting resistor values and the protection suffix are in the [safety plan](04-safety-and-waterproofing.md#cell-and-charging).
 
 **Bench, once parts exist:** head fit, then crank mechanism, then boot and immersion, then drive strength, then charging temperature. The [test plan](04-safety-and-waterproofing.md#test-plan) gives methods and pass limits.
 
