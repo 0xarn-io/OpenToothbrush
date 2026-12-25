@@ -31,7 +31,7 @@ bushes, O-rings, gluing the coil, magnet and vent, and wiring.
   no groove, but are [9 to 9.7 mm wide](https://www.efc-intl.com/compare/shaft---bolt-retainers/starlock-round-uncapped-metric-push-on-fasteners),
   so the neck must grow. The other way is a glued ring between the two bearings, with an opening in
   the motor plate so that the shaft can go in from behind.
-- **Silicone tube as boot:** by calculation it takes 0.3 to 1.6 N mm to twist, close to the cast boot's 1.1,
+- **Silicone tube as boot:** by calculation it takes 0.4 to 2.0 N mm to twist, close to the cast boot's 1.1,
   and it fits inside the neck. Its life, and the seal at the nipple, need a test in water. The O-ring
   behind it stays.
 - **Printed crank and rocker in daily use:** heat, creep and a sudden jam. By calculation a jam loads the
