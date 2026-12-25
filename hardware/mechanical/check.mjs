@@ -51,6 +51,16 @@ if (!process.argv.includes("--no-sizes")) {
   console.log(`info  tube with both ends ${length.toFixed(1)} mm, neck A adds ${(box["Neck A"].max[2] - box["Cartridge A"].max[2]).toFixed(1)} mm`);
   check(files.every((f) => Object.keys(prints[f]).every((n) => [0, 1, 2].every((a) => size(n, a) < 180))), "every print fits a 180 mm bed");
 }
+// The dock must be closed above the board pocket, outside the coil opening.
+{
+  const [, , m] = await run("dock", [
+    { command: "solid.box", params: { corner: ["-dock_d/2+3.3 mm", "-dock_pcb_w/2-0.3 mm", "dock_pcb_z+dock_pcb_t+0.1 mm"], length: 13, width: "dock_pcb_w+0.6 mm", height: 1, operation: "new", body_name: "Probe" } },
+    { command: "solid.combine", params: { target: "Probe", tools: ["Dock"], operation: "intersect", keep_tools: true } },
+    { command: "inspect.measure", params: { bodies: ["Probe"] } }]);
+  const v = m.bodies[0].volume_mm3 ?? m.bodies[0].volume;
+  if (!process.argv.includes("--no-sizes")) check(near(v, 13 * 20.6, 0.5), `dock closed above its board (${v.toFixed(1)} of ${(13 * 20.6).toFixed(1)} mm3)`);
+}
+
 // Turn cartridge A's crank through a full circle. Nothing may touch, and the swing must match
 // the linkage worked out here on its own.
 const angles = Array.from({ length: 24 }, (_, i) => i * 15);

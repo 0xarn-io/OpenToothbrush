@@ -1129,7 +1129,7 @@
      0,
      "0 mm"
     ],
-    "height": "(6 mm)-(0 mm)",
+    "height": "(dock_pcb_z+dock_pcb_t+1.6 mm)-(0 mm)",
     "axis": "Z",
     "operation": "new",
     "body_name": "Dock",
@@ -1144,9 +1144,9 @@
     "base": [
      0,
      0,
-     "6 mm"
+     "dock_pcb_z+dock_pcb_t+1.6 mm"
     ],
-    "height": "(dock_h)-(6 mm)",
+    "height": "(dock_h)-(dock_pcb_z+dock_pcb_t+1.6 mm)",
     "axis": "Z",
     "operation": "join",
     "targets": [

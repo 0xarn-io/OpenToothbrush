@@ -1,7 +1,10 @@
 # Mechanical design, v0.1
 
 One handle, two swappable cartridges, and a dock. Nothing has been printed,
-assembled or tested.
+assembled or tested. **Do not order the boards yet**; see the
+[build guide](../build-guide.md).
+
+![The brush on its dock, with a plain stand-in for the head](../img/on-dock.png)
 
 | Cartridge | Heads | How it moves |
 |---|---|---|
@@ -25,6 +28,7 @@ with cell and board (green), tail plug (orange). The grip is grey.
 | `params.json` | Every size, with a note on where it comes from. Edit this |
 | `build.mjs` | Builds everything with SolidCraft |
 | `check.mjs` | Checks fits, sizes, overhangs, and cartridge A through a full motor turn |
+| `pictures.mjs` | Draws the pictures in `hardware/img` |
 | `design/*.sc` | SolidCraft designs, parameters included |
 | `step/*.step` | Assemblies, with stand-ins for the bought parts |
 | `stl/*.stl` | Printed parts, already turned to their print direction |
@@ -38,64 +42,9 @@ node build.mjs --out /some/folder --param "tube_id=22 mm" --param "groove_d=19.6
 The board outline and positions shared with the electronics are in
 [interface.md](../interface.md).
 
-## First step: measure the tube
+## Assembly
 
-Measure the bore in two directions at both ends. Put the result in `tube_id`, set
-`groove_d` to 2.4 mm less, and rebuild. A bore 0.3 mm larger than modelled halves
-the O-ring squeeze, and one 0.3 mm smaller leaves the plugs no clearance.
-
-## Cartridge A assembly, Oral-B classic
-
-1. Cut a 3 mm stainless shaft. File the tip to the measured head. Cut the groove
-   for a 2.3 mm E-clip and drill the 1 mm cross-pin hole.
-2. Press a 3 x 4.5 x 3 mm plain bush into each end of the shaft bore. Put a greased
-   3 x 1 mm O-ring in front of the front bush.
-3. Push the shaft in from the front until the E-clip meets the face. Fit the
-   rocker behind it and drive in the 1 mm steel cross-pin. The clip and the pinned
-   rocker hold the shaft both ways without relying on friction.
-4. **Measure the throw of the bought crank.** The model assumes 1.2 mm. If it
-   differs, change `crank_r` and `rocker_r`, then run the checks.
-5. Fit crank, link and 2 mm steel pins. Slide the motor in from the open side.
-   The motor's wires must not reach the linkage.
-6. Pull the cast boot over the shaft and clamp its flange under the neck with
-   three M2 screws. Drain slots at the neck's foot let you rinse around the boot.
-7. Solder a **10 kohm 1%** resistor between ID and GND in the cartridge's plug.
-
-## Cartridge B assembly, Sonicare-type
-
-1. Shorten the motor shaft to 6 mm. Join the 3 mm steel shaft end to it with the
-   8 mm metal collar.
-2. Put a 3 x 1.5 mm O-ring and the seal retainer in the cartridge. Slide the motor
-   in from behind, then the motor spacer.
-3. Stretch the cast boot over the nose and the shaft.
-4. Solder a **3.3 kohm 1%** resistor between ID and GND in the cartridge's plug.
-
-## Handle assembly, same for both
-
-1. Push the chassis into the back of the cartridge and pin it with two pieces of
-   1.75 mm filament. The tube keeps the pins in.
-2. Tape the two thermistors to the middle of the cell. Fit the cell and board. **Put insulating film between them.** Use a button-top
-   14500 cell with its button at the + mark. A guard ring keeps a reversed cell off
-   the front contact. A flat-top cell will not make contact either.
-3. Fit the O-rings and slide everything into the tube from the front.
-4. Glue the button magnet into the grip, **north pole facing the board**, and cover it with epoxy to the rim, so it
-   cannot come loose. Slide the grip on from the rear. Two M2 x 6 screws go through
-   grip and tube into the cartridge, outside its O-rings.
-5. Connect the coil and push in the tail plug. Lock it with three M2 x 3 grub
-   screws. They thread into the tube and press into blind dimples in the plug.
-   Glue behind the coil must stay under 0.5 mm, or it blocks the vent hole.
-6. Stick the membrane vent into the recess in the tail cap.
-
-## Dock assembly
-
-1. Trim the USB socket tabs flush with the back of the board. The pocket has no
-   room for them.
-2. Glue the coil against the floor of the cup, ferrite side down, and solder it to
-   the two pads.
-3. Lay the board in its pocket with the parts facing down and the socket in its
-   opening. Test it, then cover the board with potting compound, keeping it out of
-   the socket.
-4. Screw on the lid with three M2 screws.
+Follow the [build guide](../build-guide.md).
 
 ## Printing
 
@@ -112,7 +61,7 @@ for a Bambu X1 Carbon, strength profile, generic PETG:
 | Chassis | 1 h 05 | 8.4 g |
 | Tail plug | 25 min | 5.7 g |
 | Grip | 1 h 42 | 21.5 g |
-| Dock, with support | 1 h 10 | 28.3 g |
+| Dock, with support | 1 h 13 | 30.3 g |
 | Dock lid | 10 min | 6.2 g |
 | Mould A core and cup, once | 27 min | 10.0 g |
 | Mould B core and cup, once | 33 min | 13.2 g |
@@ -130,7 +79,9 @@ for a Bambu X1 Carbon, strength profile, generic PETG:
 
 ## Checked in CAD
 
-- No unintended overlap in either handle, the dock, moulds or gauges.
+- No unintended overlap in either handle, the dock, moulds or gauges. The real
+  boards, with their parts, do not touch the case or the cell. The USB socket has no
+  3D model, so it was checked by its listed height.
 - Cartridge A's linkage is clear at 24 crank positions, every 15 degrees. Its
   swing is 48.7 degrees in CAD and 48.8 by separate calculation.
 - The same checks pass with a 22 mm bore tube, a 3.2 mm shaft with a 45 mm motor,

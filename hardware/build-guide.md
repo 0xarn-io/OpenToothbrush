@@ -1,0 +1,183 @@
+# Build guide, v0.1
+
+One path from an empty table to a sealed, tested handle with cartridge A
+(Oral-B classic). Nobody has followed it yet. Expect to correct it as you go.
+
+> ## Do not order the circuit boards yet
+> They are drawn but not independently reviewed, and some chip details are
+> unconfirmed. You can do steps 1 to 6 without them.
+
+> **Do not put this in your mouth, and never charge it unattended.** The
+> [safety plan](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/04-safety-and-waterproofing.md)
+> has the stop rules and every test. This guide says when to run each stage.
+
+![The brush on its dock, with a plain stand-in for the head](img/on-dock.png)
+
+![All handle parts, named](img/exploded.png)
+
+## Order of work
+
+| Step | What | Needs boards? | Stop if |
+|---|---|---|---|
+| 1 | Measure a real head | No | No gauge pin fits |
+| 2 | Buy the parts | No | |
+| 3 | Measure the parts and rebuild the model | No | `check.mjs` fails |
+| 4 | Print | No | |
+| 5 | Cut the shaft and tube, cast the boot | No | The boot has a bubble or tear |
+| 6 | Build the cartridge; **test stages 1 and 2** with a dummy cell | No | Water gets in |
+| 7 | Boards; **test stage 3** on a bench supply | **Yes** | Any fault test fails |
+| 8 | Final assembly; **test stages 4 and 5** | Yes | Anything gets hot, wet or loose |
+
+## 1. Measure a real head
+
+1. Print `stl/gauge-a.stl`. It holds five pins from 2.4 to 3.2 mm in 0.2 mm steps.
+   One hole is the smallest and five holes the largest.
+2. Measure each pin with a caliper, then find the largest that slides into an
+   Oral-B classic head without force.
+3. Put the measured size in `ob_shaft_d` in `mechanical/params.json`. Look at how
+   the head keys onto the original handle's neck. **That key is not modelled**, so
+   `Neck A` will probably need redrawing.
+
+## 2. Buy
+
+- Everything except the boards' parts: [parts list](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/05-bill-of-materials.md).
+- Boards' parts and coils: [electronics/bom.csv](electronics/bom.csv). Wait until the
+  boards are reviewed.
+- The cell must be a **button-top 14500 LiFePO4, 3.2 V**. Not an ordinary 3.7 V one.
+
+## 3. Measure, then rebuild
+
+| Measure | Set in `params.json` |
+|---|---|
+| Tube bore, two directions at both ends | `tube_id`, and `groove_d` to 2.4 mm less |
+| Crank throw: centre of the motor shaft to centre of the pin | `crank_r`, then `rocker_r` to 2.5 times it |
+| Crank disc diameter and thickness | `crank_od`, `crank_t` |
+| Motor body width, thickness, length | `motor_a_w`, `motor_a_t`, `motor_a_len` |
+| Bush outside diameter and length | `bush_od`, `bush_l` |
+
+A bore 0.3 mm larger than modelled halves the O-ring squeeze. One 0.3 mm smaller
+leaves the plugs no clearance.
+
+```bash
+cd hardware/mechanical
+node build.mjs && node check.mjs
+```
+
+## 4. Print
+
+Print the parts in the [print table](mechanical/README.md#printing), in PETG or ASA.
+Only cartridge A and the dock need support.
+
+Smooth or coat the O-ring grooves, the whole tail plug, and the neck. The plug's
+1.2 mm floor is the only wall in front of the charging coil.
+
+## 5. Make the shaft, tube and boot
+
+**Shaft.** 3 mm stainless rod. The lengths below are for the unchanged model and
+measured from the head end.
+
+| Feature | Position |
+|---|---|
+| Cut length | 73.3 mm |
+| Head flat | First 12 mm. **File it last**, in step 6 |
+| Groove for a 2.3 mm E-clip | 51.2 to 51.9 mm |
+| 1 mm cross-pin hole | 71.5 mm |
+
+**Tube.** 25 x 21 mm. Cut to 143.0 mm.
+
+| Holes | Position |
+|---|---|
+| Two, 2.2 mm, opposite each other | 3.5 mm from the front end |
+| Three, 1.6 mm, 120 degrees apart. Cut an M2 thread | 3.5 mm from the rear end |
+
+Round both ends inside and deburr every hole, because the O-rings slide past them.
+Do not use threadlocker on the tube. It can crack plastic.
+
+**Boot.** Mix food- or skin-grade platinum silicone. Fill `mould-a-cup`, press in
+`mould-a-core`, and let it cure. Test a drop on a scrap of the same print first,
+because some plastics stop it curing. Make several and look for bubbles.
+
+## 6. Build the cartridge
+
+1. Press one bush into each end of the shaft bore. Put a greased 3 x 1 mm O-ring in
+   front of the front bush.
+2. Clip on the E-clip. Push the shaft in from the front until the clip meets the
+   face. Fit the rocker behind it and drive in the 1 mm cross-pin. Clip and pinned
+   rocker hold the shaft both ways.
+3. Fit the crank to the motor. Slide the motor in from the open side. Join crank,
+   link and rocker with 2 mm steel pins. Keep the motor wires clear of the linkage.
+4. Turn the crank by hand. It must go right round without touching, and the shaft
+   should swing about 49 degrees.
+5. Find both ends of the swing. File the head flat so it faces the way your head
+   needs **at the middle of the swing**.
+6. Pull the boot over the shaft. Clamp its flange under the neck with three M2
+   screws. Check that the drain slots are open.
+7. Wire the motor to the 4-pin plug: pin 1 M+, pin 2 M-, pin 3 ID, pin 4 GND.
+   Solder a **10 kohm 1%** resistor between pins 3 and 4.
+
+**Now run [test stage 1](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/04-safety-and-waterproofing.md#stage-1-parts-alone-no-cell).**
+Then close a handle with a dummy cell weight, following step 8 without the
+electronics, and run
+**[test stage 2](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/04-safety-and-waterproofing.md#stage-2-sealed-handle-dummy-cell-no-electronics).**
+
+### Cartridge B instead, for Sonicare-type heads
+
+1. Shorten the motor shaft to 6 mm. Join the 3 mm steel shaft end to it with the
+   8 mm metal collar.
+2. Put a 3 x 1.5 mm O-ring and the seal retainer in the cartridge. Slide the motor
+   in from behind, then the motor spacer. Tape or glue the motor so it cannot turn.
+3. Stretch boot B over the nose and the shaft.
+4. Wire the plug as above, but with a **3.3 kohm 1%** resistor.
+
+## 7. Boards
+
+**Order them only after the review.**
+
+![The real handle board on the carrier, tube and grip removed](img/handle-board-in-case.png)
+
+1. Follow [first power-up](electronics/README.md#first-power-up): a current-limited
+   supply, **no cell**.
+2. Load the firmware through test pads TP1 to TP4. It is in
+   [PR 3](https://github.com/0xarn-io/OpenToothbrush/pull/3).
+3. Build the dock:
+   - Trim the USB socket tabs flush with the back of the board. The pocket has no
+     room for them.
+   - Glue the coil to the floor of the cup, ferrite side away from the handle.
+     Solder it to the two pads.
+   - Lay the board in with its parts facing down. Test it. Then cover it with potting
+     compound, keeping the USB socket clear.
+   - Fit the lid with three M2 screws.
+
+![The real dock board in its pocket, seen from below](img/dock-board-in-case.png)
+
+The USB socket is missing from this picture because its 3D model is not available.
+
+**Now run [test stage 3](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/04-safety-and-waterproofing.md#stage-3-electronics-on-the-bench-supply-instead-of-a-cell).**
+Do not fit a cell until it passes.
+
+## 8. Close the handle
+
+1. Push the carrier into the back of the cartridge. Pin it with two pieces of
+   1.75 mm filament. The tube keeps them in.
+2. Fit the cell contacts, the spring at the rear. Solder the front one to CELL+ and
+   the rear one to CELL-.
+3. Glue the receiver coil to the floor of the tail plug, ferrite side away from the
+   dock. The glue must stay under 0.5 mm or it blocks the vent hole.
+4. Tape the two thermistors to the middle of the cell and solder each to its own pads.
+5. Slide in the board. **Put insulating film between it and the cell.**
+6. Fit the cell with its button at the + mark. Plug in the cartridge.
+7. Grease and fit the O-rings. Slide everything into the tube from the front.
+8. Glue the 4 x 2 mm magnet into the grip, **north pole facing the board**. Cover it
+   with epoxy to the rim. Slide on the grip from the rear and fit two M2 x 6 screws
+   through grip and tube into the cartridge.
+9. Plug in the coil. Push in the tail plug and lock it with three M2 x 3 grub screws.
+10. Stick the vent patch into its recess.
+
+![Section through the closed handle](mechanical/img/section-a.png)
+
+**Now run [test stage 4](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/04-safety-and-waterproofing.md#stage-4-real-cell),
+then [stage 5](https://github.com/0xarn-io/OpenToothbrush/blob/claude/project-thread-35dtca/docs/04-safety-and-waterproofing.md#stage-5-before-first-mouth-use).**
+Stay with it whenever it charges.
+
+If every stage passes on this same handle, it is a tested prototype. It is not a
+certified product.

@@ -1,5 +1,8 @@
 # Electronics, v0.1
 
+> **Do not order these boards yet.** They still need an independent review, and some
+> datasheet points below are unconfirmed.
+
 Two boards, designed for KiCad 10. **Nothing here has been built, powered or
 measured.** The checks below prove that the drawings agree with themselves and with
 the datasheets we read. They do not prove that the toothbrush is safe.

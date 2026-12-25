@@ -1,0 +1,81 @@
+// Draws the pictures in hardware/img from the built designs and boards.
+//   node pictures.mjs [only-this-one]
+import { execFile } from "node:child_process";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const img = join(here, "..", "img"), tmp = join(tmpdir(), "opentoothbrush-pictures");
+const cli = process.env.SOLIDCRAFT_CLI ?? "C:/Program Files/SolidCraft/solidcraft-cli.exe";
+for (const d of [img, tmp]) mkdirSync(d, { recursive: true });
+
+const colors = {
+  "Cartridge A": "#e8833a", "Neck A": "#f4b27a", "Boot A (silicone)": "#d64541", Rocker: "#f2d16b", Link: "#c9a227",
+  "Rocker pin": "#dfe6ea", "Motor A (bought)": "#9aa5ad", "Crank (bought)": "#c9a227", "Shaft A": "#dfe6ea",
+  "Bush front": "#8a6d3b", "Bush rear": "#8a6d3b", Chassis: "#4a90d9", "Tail plug": "#e8833a", "Tube (bought)": "#b9d9ea",
+  Grip: "#5b6770", "Cell 14500 (bought)": "#6bbf59", "Handle board": "#1e7f4f", "Receiver coil (bought)": "#b5651d",
+};
+const cmd = (command, params) => ({ command, params });
+const move = (bodies, translate) => cmd("solid.move", { bodies, translate });
+const step = (path, matrix) => cmd("file.insert_step", { path: join(here, path), ...(matrix && { matrix }) });
+// Lays the handle on its side, head to the left when seen from the button side.
+const layDown = (bodies) => cmd("solid.move", { bodies, axis: [0, 1, 0], origin: [0, 0, 0], angle: 90 });
+// Where the real boards sit in the handle (laid down) and in the dock.
+const handleBoard = step("../electronics/handle/handle.step", [[0, 1, 0, -71], [0, 0, 1, 4.69], [1, 0, 0, -7.5], [0, 0, 0, 1]]);
+const dockBoard = step("../electronics/dock/dock.step", [[1, 0, 0, -129.5], [0, -1, 0, -110], [0, 0, -1, 8.4], [0, 0, 0, 1]]);
+
+async function shoot(name, design, commands, looks, args) {
+  const script = join(tmp, `${name}.json`);
+  writeFileSync(script, JSON.stringify({ commands }));
+  const body = Object.entries(looks).flatMap(([b, l]) => ["--body", `${b}:${l}`]);
+  await promisify(execFile)(cli, ["snapshot", script, "--in", join(here, "design", `${design}.sc`), "--out", join(img, `${name}.png`),
+    "--no-grid", "--no-axes", ...body, ...args], { maxBuffer: 1 << 28 });
+  console.log("drew", name);
+}
+const painted = Object.fromEntries(Object.entries(colors).map(([b, c]) => [b, `color=${c}`]));
+
+const short = (b) => b.replace(/ \(.*| 14500.*/, "").replace("Motor A", "Motor").replace("Shaft A", "Shaft").replace("Boot A", "Boot").replace("Neck A", "Neck").replace("Receiver coil", "Coil");
+const shots = {
+  // A plain stand-in for the bought head, so the picture reads as a toothbrush.
+  "on-dock": () => {
+    const all = Object.keys(colors), up = 166.4;
+    return ["on-dock", "handle-a", [
+      cmd("solid.cylinder", { diameter: 9, base: [0, -5.5, 15.4], axis: "Z", height: 56, operation: "new", body_name: "Head" }),
+      cmd("solid.cylinder", { diameter: 13, base: [0, -8.5, 76], axis: [0, 1, 0], height: 6, operation: "new", body_name: "Head disc" }),
+      cmd("solid.cylinder", { diameter: 11, base: [0, -2.5, 76], axis: [0, 1, 0], height: 8, operation: "new", body_name: "Bristles" }),
+      move([...all, "Head", "Head disc", "Bristles"], [0, 0, up]), step("step/dock.step"),
+    ], { ...painted, Head: "color=#f4f6f8", "Head disc": "color=#f4f6f8", Bristles: "color=#7fb8e6", Dock: "color=#39434b" },
+    ["--width", "1000", "--height", "1500", "--camera", '{"target":[0,0,122],"yaw":2.3,"pitch":0.35,"distance":420}']];
+  },
+  // Lying on its side, head to the left. Each part: [distance from the left, row height].
+  exploded: () => {
+    const front = { // position of each part's head end in the assembly
+      "Neck A": 15, "Boot A (silicone)": 14.5, "Cartridge A": 2, "Motor A (bought)": -23.9, Chassis: -59.3, "Tail plug": -129.5,
+      "Receiver coil (bought)": -149.8, "Shaft A": 54, "Bush front": -1, "Bush rear": -12.5, Rocker: -15.8, Link: -19.6, "Rocker pin": -15.8,
+      "Crank (bought)": -19.6, "Handle board": -71, "Cell 14500 (bought)": -70, Grip: 0, "Tube (bought)": 0,
+    };
+    const to = {
+      "Neck A": [0, 0], "Boot A (silicone)": [27, 0], "Cartridge A": [54, 0], "Motor A (bought)": [136, 0], Chassis: [186, 0],
+      "Tail plug": [270, 0], "Receiver coil (bought)": [304, 0], "Shaft A": [0, 40], "Bush front": [84, 40], "Bush rear": [98, 40],
+      Rocker: [116, 40], "Rocker pin": [133, 40], Link: [151, 40], "Crank (bought)": [166, 40], "Handle board": [198, 34], "Cell 14500 (bought)": [198, -34],
+      Grip: [0, -42], "Tube (bought)": [110, -72],
+    };
+    return ["exploded", "handle-a", [
+      ...Object.entries(to).map(([b, [right, row]]) => move([b], [-row, 0, -right - front[b]])),
+      layDown(Object.keys(to)),
+      ...Object.keys(to).filter((b) => short(b) !== b).map((b) => cmd("body.rename", { body: b, name: short(b) })),
+    ], Object.fromEntries(Object.entries(painted).map(([b, l]) => [short(b), l])), ["--width", "2000", "--height", "1000", "--labels", "bodies", "--camera", '{"target":[-155,0,-16],"yaw":3.14159,"pitch":0.3,"distance":272}']];
+  },
+  "handle-board-in-case": () => ["handle-board-in-case", "handle-a", [
+    cmd("solid.remove", { bodies: ["Tube (bought)", "Grip", "Handle board"] }), layDown(Object.keys(colors).filter((b) => !["Tube (bought)", "Grip", "Handle board"].includes(b))), handleBoard,
+  ], Object.fromEntries(Object.entries(painted).filter(([b]) => !["Tube (bought)", "Grip", "Handle board"].includes(b))),
+  ["--width", "2000", "--height", "760", "--camera", '{"target":[-78,0,0],"yaw":3.0,"pitch":0.45,"distance":128}']],
+  "dock-board-in-case": () => ["dock-board-in-case", "dock", [cmd("solid.remove", { bodies: ["Dock board", "Dock lid"] }), dockBoard],
+    { Dock: "color=#5b6770", "Transmitter coil (bought)": "color=#b5651d" },
+    ["--width", "1400", "--height", "1000", "--camera", '{"target":[0,0,5],"yaw":2.6,"pitch":-0.9,"distance":120}']],
+};
+const only = process.argv[2];
+await Promise.all(Object.entries(shots).filter(([n]) => !only || n === only).map(([, f]) => shoot(...f())));

@@ -342,8 +342,9 @@ export function mouldB() {
 export function dock() {
   const d = new Design();
   const D = "Dock";
-  d.cyl(D, "new", "dock_d", "0 mm", "6 mm")
-    .cone(D, "join", "dock_d", "40 mm", "6 mm", "dock_h")
+  // The rim stays upright until it has covered the corners of the board pocket.
+  d.cyl(D, "new", "dock_d", "0 mm", "dock_pcb_z+dock_pcb_t+1.6 mm")
+    .cone(D, "join", "dock_d", "40 mm", "dock_pcb_z+dock_pcb_t+1.6 mm", "dock_h")
     .cyl(D, "join", "tube_od+0.8 mm+2*dock_wall", "dock_h-1 mm", "dock_h+dock_cup")
     .cyl(D, "cut", "tube_od+0.8 mm", "dock_h", "dock_h+dock_cup+1 mm")
     .cyl(D, "cut", "coil_tx_d+0.4 mm", "-1 mm", "dock_h-floor_t")
