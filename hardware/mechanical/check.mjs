@@ -13,7 +13,7 @@ const run = async (file, commands) => {
 };
 let failed = 0;
 const check = (ok, what) => { if (!ok) failed++; console.log(`${ok ? "pass" : "FAIL"}  ${what}`); };
-const bodiesWanted = { "handle-a": 22, "handle-b": 15, "handle-plus": 31, "test-cup": 3, dock: 5, "charger-ring": 1, "bench-rig": 15, "bench-rig-slot": 14, "crank-gauge": 1, "metal-parts": 3, "fit-tests": 3, "mould-a": 2, "mould-b": 2, "gauge-a": 5, "gauge-b": 9 };
+const bodiesWanted = { "handle-a": 22, "handle-b": 15, "handle-plus": 29, "test-cup": 3, dock: 5, "charger-ring": 1, "bench-rig": 15, "bench-rig-slot": 14, "crank-gauge": 1, "metal-parts": 3, "fit-tests": 3, "mould-a": 2, "mould-b": 2, "gauge-a": 5, "gauge-b": 9 };
 // Silicone is modelled unstretched, so it overlaps what it grips.
 const meant = new Set(["Boot B (silicone)|Front B", "Boot B (silicone)|Shaft end", "Boot A (silicone)|Neck A", "Boot A (silicone)|Shaft A", "Boot A (silicone)|Neck plus",
   // The body presses on the thermistor's plug.
@@ -55,10 +55,10 @@ if (!process.argv.includes("--no-sizes")) {
   check(near(box["Shaft A"].min[1] + 1.5, -5.5), "cartridge A: shaft 5.5 mm off the motor axis");
   // The display handle: body, neck and grip printed, no bought tube.
   check(near(size("Handle board plus", 0), 17) && near(size("Handle board plus", 2), 105.5), "display handle: board 17 x 105.5 mm");
-  check(near(box["Display module (bought)"].max[1], 12.25) && near(box["Window"].min[1], 13.4), "display handle: 1.15 mm between display and window");
+  check(near(box["Display module (bought)"].max[1], 12.85) && near(box["Window"].min[1], 14), "display handle: 1.15 mm between display and window");
   check(near(box["Shaft A"].max[2] - box["Neck A"].max[2], 39) && near(box["Neck plus"].max[2], box["Neck A"].max[2]), "display handle: same shaft beyond the neck");
-  check(near(box["Window"].max[1], 15.4) && near(box["Body"].max[1], 15.5), "display handle: the window lies just below the face, so nothing sticks out");
-  check(box["Touch board"].max[1] < 15.4 - 2, "display handle: the touch sensor is behind the window");
+  check(near(box["Window"].max[1], 16) && near(box["Body"].max[1], 16.1), "display handle: the window lies just below the face, so nothing sticks out");
+  check(box["Touch board"].max[1] < 16 - 2, "display handle: the touch sensor is behind the window");
   console.log(`info  display handle ${(-box["Grip plus"].min[2]).toFixed(1)} mm without the neck, ${size("Grip plus", 0).toFixed(1)} mm wide, ${size("Grip plus", 1).toFixed(1)} mm thick at the grip`);
   const length = box["Cartridge A"].max[2] - box["Tail plug"].min[2];
   console.log(`info  tube with both ends ${length.toFixed(1)} mm, neck A adds ${(box["Neck A"].max[2] - box["Cartridge A"].max[2]).toFixed(1)} mm`);

@@ -11,9 +11,9 @@ the shape can still change.
 
 | Item | Choice |
 |---|---|
-| Size | 143 mm long without the neck, 28.8 mm wide, 31.7 mm thick |
+| Size | 143 mm long without the neck, 29.4 mm wide, 32.3 mm thick |
 | Body and neck | Printed in resin. The colour in the pictures is Formlabs Tough 1500 |
-| Window | One clear resin part, 15.5 x 57.6 x 2 mm, over display and touch surface. Black from behind, except over the display and the light |
+| Window | One clear resin part, 21.6 x 61.2 x 2 mm, over display and touch surface. Black from behind, except over the display |
 | Grip | Printed in TPU and pushed on from the rear. Choose one whose maker shows skin contact tests |
 | Inside parts | Motor holder ("cartridge") and chassis in PETG |
 | Main seal | Two 23 x 1.5 mm O-rings between body and motor holder |
@@ -28,6 +28,7 @@ and that hole are glued shut.
 - The body is a deep cup, so check in the slicer that it does not trap resin or stick by suction.
 - Tough 1500 and the clear resin have maker's tests for skin, not for the mouth. The neck needs its own check.
 - The Sonicare-type cartridge does not fit this handle yet.
+- **The motor will change** to a common 130 toy motor with one pair of gears, so that it is easy to replace. The drawings still show the FF-180SH. Do not buy a motor yet.
 - Our print check still finds thin spots: 0.4 to 0.5 mm in two small places of the motor holder, and 0.7 mm at the lips that hold the board in the chassis. The motor holder may also need support.
 
 ## Charging
@@ -40,16 +41,24 @@ temperature on the first charges and stay with them.
 
 ## Display
 
-A ready-made [Waveshare 0.91 inch module](https://www.waveshare.com/wiki/0.91inch_OLED_Module), 128 x 32 dots, white on black, 36 x 12.5 mm. Text stands
-upright when the head points up.
+A ready-made 1.3 inch OLED module, 64 x 128 dots, white on black, with four wires (I2C). Text stands upright when the head points up. The likely
+one is the [Senzooe module on Amazon.es](https://www.amazon.es/dp/B0C745GDFD) with an SH1107 chip.
 
-- Take off its plug. It lies on the board over the motor, on thin tape. Four wires, about 60 mm long, join it to the pads of J9, so that it can go in through the window's opening.
-- **Parts on its back may be only about 1.1 mm high**, because the main chip lies below. Check a real module before ordering boards.
-- **Its thickness is a guess:** 4.8 mm, one setting (`oled_t`). The maker's drawing does not give it. Measure yours before printing the body. The
-  space behind the module's rear end is not final until then.
-- Board parts below it must stay under 0.9 mm high.
-- **Supply.** It gets the board's steady 3.3 V, but its own small regulator sits in between and loses some of it. The display may be dimmer. **To
-  test:** measure the voltage behind the regulator (U2 on the module) with every dot lit. If it is too low, bridge the regulator's input and output.
+**Its size is not confirmed.** The listing gives no drawing. The case is drawn after a [similar module](https://goldenmorninglcd.com/wp-content/uploads/2025/08/Drawing-GME64128-02.webp): 19 mm wide, 42 to
+43.5 mm long, lit area 14.7 x 29.4 mm. **Measure a real one before you print the body or order boards.**
+
+| Measure | The case has room for | Setting |
+|---|---|---|
+| Width | 19 mm, with 0.2 mm to spare at each side | `oled_w`, `win_x` |
+| Length of its board | 43.5 mm, plus 1.5 mm for the film behind it | `oled_l` |
+| Thickness of glass and board | 2.8 mm, with about 0.3 mm to spare below the touch board | `oled_t` |
+| Parts on its back | 1.5 mm, which leaves about 0.4 mm over the main chip | `oled_t` |
+
+- Take off its pins. They point to the head. Four wires, about 80 mm long, join them to the pads of J9, so that the module can go in through the window's opening.
+- It lies over the main board on thin insulating tape. Board parts below it must stay under 0.9 mm high.
+- Keep its metal parts behind the antenna. In the drawing its board ends 0.2 mm behind the antenna's free area.
+- **Supply.** It gets the board's steady 3.3 V. If the module has its own small regulator, the display may be dimmer. **To
+  test:** measure the voltage behind that regulator with every dot lit. If it is too low, bridge the regulator's input and output.
 
 ## Touch surface
 
@@ -74,11 +83,10 @@ each touch does.
 **Nothing about touch has been tested.** Try it before printing a whole handle: behind a 1.25 and a 2 mm piece of clear resin, wet, with foam, and next to
 the running motor.
 
-## Force and light
+## Force
 
 An aluminium strip inside the sealed front bends a little when you press the brush on your teeth. A strain gauge on it measures the force, and the
-NAU7802 amplifier on the board reads it. Two WS2812B-2020 lights shine through a bar above the display. The light only judges the force, and it stays dark when the gauge is
-missing or not calibrated.
+NAU7802 amplifier on the board reads it. The display can show when you press too hard. There is no separate light.
 
 Motor current alone would not do: in the [simulation](../simulation/drive) the same 2.4 N reads 0.32, 0.56 or 0.80 A, depending
 on how slippery the bristles are (figures for the earlier linkage).
@@ -113,7 +121,6 @@ track crosses below them on the back.
 | Antenna | Chip antenna AN3216-245 (C2916136) at the head end of the handle. Three spots for tuning parts |
 | Motor bridge | HR8833MTE |
 | Force amplifier | NAU7802SGI (C2614351) |
-| Lights | Two WS2812B-2020-V6 (C52917434) |
 | Touch board | Six wires to the pads of J11 |
 | Plugs | **None.** Motor, cell, charging coil, display, touch board and force gauge are soldered on, because plugs are too tall |
 
@@ -125,7 +132,7 @@ track crosses below them on the back.
 | GPIO3 | Cell voltage, halved by two 1 Mohm resistors | GPIO10 | Awake, see below |
 | GPIO4 | Charging power present, low = on the pad (DOCK_N) | GPIO18 | Charger off, high = off |
 | GPIO5 | Touch chip signal, low = something changed | GPIO19 | Serial in, RXD pad |
-| GPIO6 | Motor bridge IN1 | GPIO20 | Serial out, TXD pad, and the lights |
+| GPIO6 | Motor bridge IN1 | GPIO20 | Serial out, TXD pad |
 
 No pin is left over.
 
@@ -164,10 +171,9 @@ and charging coil will shift the antenna, so range must be measured in a closed 
 3. Motor current at the start and jammed, and how warm the bridge and its tracks get.
 4. Charging current and cell temperature. Do not leave a cell charging alone.
 5. Bluetooth range, first open on the bench and then in the closed handle.
-6. The two lights at 3.3 V, the lowest voltage they are rated for: every colour, with the motor starting and with the cell nearly empty.
-7. The charging coil's capacitors C16, C17 and C19. Their values are calculated, not measured.
-8. The 3.3 V supply when the motor starts, with a nearly empty cell. **Below 3.0 V the touch chip restarts.**
-9. Touch, dry, wet and with foam, with the motor off and running.
+6. The charging coil's capacitors C16, C17 and C19. Their values are calculated, not measured.
+7. The 3.3 V supply when the motor starts, with a nearly empty cell. **Below 3.0 V the touch chip restarts.**
+8. Touch, dry, wet and with foam, with the motor off and running.
 
 ## Printing
 
@@ -177,7 +183,7 @@ Files are in [`mechanical/stl`](mechanical/stl). Nobody has printed them yet, so
 |---|---|---|
 | `test-cup`, `test-window-0.1`, `test-window-0.2` | Same resins as body and window | The real window joint with two gaps. Glue it, fill the cup with water and look for leaks |
 | `body`, `neck-plus`, `seal-bush` | Tough resin | |
-| `window`, `light-bar` | Clear resin | |
+| `window` | Clear resin | |
 | `cartridge-plus`, `chassis-plus`, `bearing-block`, `shaft-stop`, `slotted-rocker`, `slot-crank-plus`, `motor-shim`, `motor-shim-2` | PETG | The crank is 1.5 mm shorter than the one for the bench rig |
 | `grip-plus`, `thermistor-plug` | TPU | |
 

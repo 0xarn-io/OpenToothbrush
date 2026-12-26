@@ -1452,7 +1452,7 @@
    "command": "parameters.add",
    "params": {
     "name": "oled_t",
-    "expression": "4.8 mm",
+    "expression": "5.4 mm",
     "comment": "OLED module, thickness without its plug. ESTIMATE: measure yours"
    }
   },
@@ -1612,23 +1612,23 @@
    "command": "parameters.add",
    "params": {
     "name": "oled_l",
-    "expression": "36 mm",
-    "comment": "Waveshare 0.91 inch OLED module, length (maker's size drawing)"
+    "expression": "43.5 mm",
+    "comment": "1.3 inch OLED module, length of its board. Similar modules are 42 to 43.5 mm, so this is the longer one. The film behind it needs 1.5 mm more"
    }
   },
   {
    "command": "parameters.add",
    "params": {
     "name": "oled_w",
-    "expression": "12.5 mm",
-    "comment": "OLED module, width (maker's size drawing)"
+    "expression": "19 mm",
+    "comment": "OLED module, width (drawing of a similar module). Measure yours"
    }
   },
   {
    "command": "parameters.add",
    "params": {
     "name": "z_oled",
-    "expression": "-28 mm",
+    "expression": "-27.5 mm",
     "comment": "Head end of the OLED module"
    }
   },
@@ -1684,23 +1684,15 @@
    "command": "parameters.add",
    "params": {
     "name": "flat_y",
-    "expression": "15.5 mm",
+    "expression": "16.1 mm",
     "comment": "Flat face of the body, with window and pad"
    }
   },
   {
    "command": "parameters.add",
    "params": {
-    "name": "z_led",
-    "expression": "-26.9 mm",
-    "comment": "The two LEDs, beside the antenna"
-   }
-  },
-  {
-   "command": "parameters.add",
-   "params": {
     "name": "win_x",
-    "expression": "7.85 mm",
+    "expression": "10.9 mm",
     "comment": "Window pocket, half width"
    }
   },
@@ -1724,15 +1716,15 @@
    "command": "parameters.add",
    "params": {
     "name": "win_ledge",
-    "expression": "1.4 mm",
-    "comment": "Ledge the window is glued to. Narrow enough that the display module (12.5 mm wide) goes in through the opening"
+    "expression": "1.2 mm",
+    "comment": "Ledge the window is glued to. Narrow enough that the display module goes in through the opening, with 0.2 mm to spare at each side"
    }
   },
   {
    "command": "parameters.add",
    "params": {
     "name": "z_win_f",
-    "expression": "-24.4 mm",
+    "expression": "-25 mm",
     "comment": "Window pocket, head end"
    }
   },
@@ -1740,7 +1732,7 @@
    "command": "parameters.add",
    "params": {
     "name": "z_win_r",
-    "expression": "-82.2 mm",
+    "expression": "-86.4 mm",
     "comment": "Window pocket, rear end: the window also covers the touch area"
    }
   },
@@ -1748,7 +1740,7 @@
    "command": "parameters.add",
    "params": {
     "name": "z_ok",
-    "expression": "-69.55 mm",
+    "expression": "-73.75 mm",
     "comment": "Middle of the touch area"
    }
   },
@@ -1796,7 +1788,7 @@
    "command": "parameters.add",
    "params": {
     "name": "z_seam",
-    "expression": "-84.4 mm",
+    "expression": "-88.6 mm",
     "comment": "Joint between body and grip"
    }
   },
@@ -1844,7 +1836,7 @@
    "command": "parameters.add",
    "params": {
     "name": "z_coil",
-    "expression": "-98 mm",
+    "expression": "-102.3 mm",
     "comment": "Middle of the charging coil: under the cell, as far forward as the grip allows, so that the brush lies still on a pad"
    }
   },
@@ -1916,11 +1908,11 @@
    "command": "solid.box",
    "params": {
     "corner": [
-     "-12 mm",
+     "-13 mm",
      "-14.5 mm",
      "z_win_r-4 mm"
     ],
-    "length": "(12 mm)-(-12 mm)",
+    "length": "(13 mm)-(-13 mm)",
     "width": "(flat_y)-(-14.5 mm)",
     "height": "(z_win_f+4 mm)-(z_win_r-4 mm)",
     "operation": "new",
@@ -1952,11 +1944,11 @@
     "corner": [
      "-10 mm",
      "0 mm",
-     "z_oled-33.4 mm"
+     "z_oled-40.7 mm"
     ],
     "length": "(10 mm)-(-10 mm)",
     "width": "(in_a_top)-(0 mm)",
-    "height": "(z_win_f+4 mm-2 mm)-(z_oled-33.4 mm)",
+    "height": "(z_win_f+4 mm-2 mm)-(z_oled-40.7 mm)",
     "operation": "cut",
     "targets": [
      "Test cup"
@@ -2004,7 +1996,7 @@
    "command": "sketch.create",
    "params": {
     "plane": "XZ",
-    "offset": "in_a_top-1 mm",
+    "offset": "in_a_top-3.4 mm",
     "name": "Window pocket face 6"
    }
   },
@@ -2019,7 +2011,7 @@
      "win_x-win_ledge",
      "-(z_ok)"
     ],
-    "radius": "win_r-win_ledge+0.5 mm"
+    "radius": "2 mm"
    }
   },
   {
@@ -2030,7 +2022,7 @@
    "command": "solid.extrude",
    "params": {
     "sketch": "Window pocket face 6",
-    "distance": "(flat_y-win_t)-(in_a_top-1 mm)",
+    "distance": "(flat_y-win_t)-(in_a_top-3.4 mm)",
     "operation": "join",
     "targets": [
      "Window pocket"

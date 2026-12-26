@@ -53,8 +53,9 @@ One path from an empty table to a sealed, tested handle for Oral-B classic heads
 | Measure | Set in `params.json`, unless another file is named |
 |---|---|
 | Motor body width, thickness, length | `motor_a_w`, `motor_a_t`, `motor_a_len` |
-| Display thickness, and thermistor bead | `oled_t` and `ntc_t` in `params-plus.json`. **The display has only 0.2 to 0.3 mm to spare** |
-| Parts on the back of the display module, height | **At most about 1.1 mm**, because the main chip lies below. Check this on a real module before ordering boards |
+| Display module: width, length of its board, thickness | `oled_w`, `oled_l`, `oled_t` in `params-plus.json`. **It has only 0.2 to 0.3 mm to spare.** For more than 19 mm width, `win_x` and the shape must grow too |
+| Thermistor bead | `ntc_t` in `params-plus.json` |
+| Parts on the back of the display module, height | At most about 1.5 mm. Check this on a real module before ordering boards |
 | Motor's raised ring around the shaft, height | At most 1.6 mm, or raise `crank_gap` |
 | Bearing outside diameter, and the length of two together | `bush_od`, `bush_l` |
 
@@ -95,7 +96,7 @@ This follows the drawing. Nobody has tried the order yet, so first put everythin
 8. Find both ends of the swing. File the head flat so that it faces the way your head needs **at the middle of the swing**.
 9. Stick the vent patch on the front face. Pull the boot over the shaft and clamp its flange under the neck with four M2 screws. Check that the
    drain slots are open.
-10. Glue the light bar and the window into the body. For this test, also close the hole for the coil's wires with epoxy, and let it cure.
+10. Glue the window into the body. For this test, also close the hole for the coil's wires with epoxy, and let it cure.
 
 **Now run [test stage 1](../docs/04-safety-and-waterproofing.md#stage-1-parts-alone-no-cell).**
 Then grease the two 23 x 1.5 mm O-rings, close a body with a dummy cell weight and no electronics, and run
@@ -135,8 +136,8 @@ little room to spare. **Try them first with an unglued body and no cell.**
 3. Join chassis and motor holder with one M2 x 5 screw from below.
 4. Slide in the board. **The insulating film between it and the cell is mandatory**, at least 0.1 mm thick. The cell's metal can is its
    negative side.
-5. Solder the motor and the force gauge. Solder two 60 mm wires to J6 for the coil, and four 60 mm wires to J9 for the display.
-6. Glue the light bar into the body. Fit the cell with its button at the + mark.
+5. Solder the motor and the force gauge. Solder two 60 mm wires to J6 for the coil, and four 80 mm wires to J9 for the display.
+6. Fit the cell with its button at the + mark.
 7. Check that the tape covers all parts of the touch board. Keep every wire away from U9 and U5: there is only about 0.65 mm above them.
    Lay the touch board flat on the main board, pads up and about 5 mm further forward than its final place. Grease the O-rings. Slide everything into the body together. Guide the
    coil's wires out through the hole at the tail, and the display's wires out through the window's opening. Do not use force.

@@ -20,7 +20,7 @@ Upload [`fab/handle-plus-gerbers.zip`](fab/handle-plus-gerbers.zip) and choose:
 
 ## Assembly by the factory
 
-Upload [`fab/bom.csv`](fab/bom.csv) and [`fab/cpl.csv`](fab/cpl.csv). There are 100 parts of 47 kinds, all on the top
+Upload [`fab/bom.csv`](fab/bom.csv) and [`fab/cpl.csv`](fab/cpl.csv). There are 94 parts of 45 kinds, all on the top
 side. The board has no fiducial marks.
 
 **Check every direction in the factory's preview** against [`fab/assembly.png`](fab/assembly.png), where pin 1 is red. `cpl.csv` holds KiCad's
@@ -29,7 +29,6 @@ angles, and factories often count from another start position. A
 
 | Parts | What the table suggests |
 |---|---|
-| **D10, D11** (lights) | Turn by 90 degrees. **If they are wrong, their power pins are swapped** |
 | Q1, Q5 (SOT-23), Q2, U1 (SOT-23-6), U5, U9 (SOIC), U2 (HTSSOP), U6, U7 (QFN) | Need turning. Compare pin 1 |
 | Q4, Q6 | Turn by 180 degrees. These two do no harm if they stay |
 | **U8** | Not in the table. Check it by eye |
@@ -55,5 +54,5 @@ with 10k. The drive is soldered in, so the board cannot notice a change by itsel
 
 ## Checked
 
-On 2026-12-25: KiCad's electrical and board checks find no errors, no open connections and no difference between
-circuit and board. The parts list and the placement list name the same 100 parts, and each has an LCSC code.
+On 2026-12-26: KiCad's electrical and board checks find no errors, no open connections and no difference between
+circuit and board. The parts list and the placement list name the same 94 parts, and each has an LCSC code.

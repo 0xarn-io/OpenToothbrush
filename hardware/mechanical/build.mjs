@@ -547,7 +547,7 @@ function common(d) {
 export const handleA = () => common(cartridgeA(new Design()));
 export const handleB = () => common(cartridgeB(new Design()));
 
-// ---------- the handle with display, joystick, light and force strip ----------
+// ---------- the handle with display, touch surface and force strip ----------
 // The body is one resin print, closed at the tail. Everything else slides in from the head end on the
 // cartridge, and one pair of O-rings on its plug seals the body. Sizes are here and in params-plus.json.
 const plusSizes = {
@@ -673,9 +673,10 @@ function plusChassis(d) {
   d.box("Handle board plus", "new", "-pcb_w/2", "pcb_w/2", "pcb_y-pcb_t", "pcb_y", "z_board-plus_pcb_len", "z_board");
   // The bought display module, its plug taken off. Its small parts face the board, on foam tape.
   const O = "Display module (bought)", face = "oled_y+oled_t";
-  d.box(O, "new", "-oled_w/2", "oled_w/2", `${face}-2.9 mm`, `${face}-1.65 mm`, "z_oled-oled_l", "z_oled")
-    .box(O, "join", "-5.75 mm", "5.75 mm", `${face}-1.7 mm`, face, "z_oled-33.2 mm", "z_oled-3.2 mm")
-    .box(O, "join", "-5 mm", "5 mm", "oled_y", `${face}-2.85 mm`, "z_oled-20 mm", "z_oled-4 mm");
+  d.box(O, "new", "-oled_w/2", "oled_w/2", `${face}-2.78 mm`, `${face}-1.43 mm`, "z_oled-oled_l", "z_oled")
+    .box(O, "join", "-8.55 mm", "8.55 mm", `${face}-1.45 mm`, face, "z_oled-40.3 mm", "z_oled-4.5 mm")
+    .box(O, "join", "-4.65 mm", "4.65 mm", `${face}-2.78 mm`, `${face}-0.7 mm`, "z_oled-oled_l-1.5 mm", "z_oled-41.5 mm")
+    .box(O, "join", "-7 mm", "7 mm", `${face}-4.28 mm`, `${face}-2.7 mm`, "z_oled-38 mm", "z_oled-4 mm");
 }
 
 // What the outside carries: the room inside the body, and the clear window over display and touch sensor.
@@ -702,7 +703,7 @@ function windowPocket(d) {
   d.face("Window pocket", "new", inWindow("0 mm"), "flat_y-0.1 mm-win_t", "flat_y+4 mm")
     // An opening for the display, and a recess for the touch board. That board is wider than the window: it is glued
     // under the edge of the body, and the window is glued on it.
-    .face("Window pocket", "join", ["win_x-win_ledge", "z_ok", "z_win_f-win_ledge", "win_r-win_ledge+0.5 mm"], "in_a_top-1 mm", "flat_y-win_t")
+    .face("Window pocket", "join", ["win_x-win_ledge", "z_ok", "z_win_f-win_ledge", "2 mm"], "in_a_top-3.4 mm", "flat_y-win_t")
     .face("Window pocket", "join", ["touch_w/2+0.2 mm", "z_ok+touch_up-touch_l-0.2 mm", "z_ok+touch_up+0.2 mm", "0.4 mm"], "in_b_top-4 mm", "flat_y-0.1 mm-win_t");
 }
 function windowParts(d) { clearWindow(d, "Window", "0.1 mm"); windowPocket(d); }
@@ -710,8 +711,8 @@ function windowParts(d) { clearWindow(d, "Window", "0.1 mm"); windowPocket(d); }
 // Open cup with the real window joint, to find leaks before a whole body is printed.
 export function testCup() {
   const d = new Design(plusSizes, plusParams), C = "Test cup", f = "z_win_f+4 mm", r = "z_win_r-4 mm";
-  d.box(C, "new", "-12 mm", "12 mm", "-14.5 mm", "flat_y", r, f)
-    .box(C, "cut", "-10 mm", "10 mm", "-15 mm", "in_b_top", `${r}+2 mm`, `${f}-2 mm`).box(C, "cut", "-10 mm", "10 mm", "0 mm", "in_a_top", "z_oled-33.4 mm", `${f}-2 mm`);
+  d.box(C, "new", "-13 mm", "13 mm", "-14.5 mm", "flat_y", r, f)
+    .box(C, "cut", "-10 mm", "10 mm", "-15 mm", "in_b_top", `${r}+2 mm`, `${f}-2 mm`).box(C, "cut", "-10 mm", "10 mm", "0 mm", "in_a_top", "z_oled-40.7 mm", `${f}-2 mm`);
   windowPocket(d);
   d.add("solid.combine", { target: C, tools: ["Window pocket"], operation: "cut", name: "Pocket" });
   clearWindow(d, "Test window 0.1", "0.1 mm"); clearWindow(d, "Test window 0.2", "0.2 mm");
@@ -721,8 +722,8 @@ export function testCup() {
 function plusBody(d) {
   // Room inside the body: high over the display's glass, lower over the rear end of its board, lowest under the pad.
   const V = "Room";
-  d.rrect(V, "new", outline("a"), "z_oled-33.4 mm", "1 mm");
-  for (const [top, z0, z1] of [["in_c_top", "z_oled-oled_l-2.3 mm", "z_oled-33.4 mm"], ["in_b_top", "z_bay_f-0.3 mm", "z_oled-oled_l-2.3 mm"]]) {
+  d.rrect(V, "new", outline("a"), "z_oled-40.7 mm", "1 mm");
+  for (const [top, z0, z1] of [["in_c_top", "z_oled-oled_l-2.3 mm", "z_oled-40.7 mm"], ["in_b_top", "z_bay_f-0.3 mm", "z_oled-oled_l-2.3 mm"]]) {
     const T = `Room up to ${top}`;
     d.rrect(T, "new", outline("a"), z0, z1).box(T, "cut", "-tube_od", "tube_od", top, "tube_od", `${z0}-1 mm`, `${z1}+1 mm`)
       .add("solid.combine", { target: V, tools: [T], operation: "join", name: T });
@@ -731,17 +732,13 @@ function plusBody(d) {
   // Charging coil in a shallow pocket in the back of the body, under the grip. The brush charges lying down.
   d.rod("Receiver coil (bought)", "new", "coil_d", [0, "core_bot+coil_pocket-0.05 mm-coil_t", "z_coil"], [0, 1, 0], "coil_t");
   windowParts(d);
-  // Light bar: spreads the light of the two LEDs beside the display.
-  d.face("Light bar", "new", ["5 mm", "z_led-3.1 mm", "z_led-0.5 mm", "1.29 mm"], "in_a_top-0.9 mm", "flat_y-0.15 mm-win_t");
-  d.box("Light bar", "join", "-7.4 mm", "7.4 mm", "in_a_top-1.8 mm", "in_a_top-0.8 mm", "z_led-3.1 mm", "z_led+1 mm");
-  for (const s of [1, -1]) d.box("LEDs (bought)", s > 0 ? "new" : "join", `${s}*6.9 mm-1 mm`, `${s}*6.9 mm+1 mm`, "pcb_y", "pcb_y+0.85 mm", "z_led-1 mm", "z_led+1 mm");
   // Touch board, with its chip on the back.
   d.box("Touch board", "new", "-touch_w/2", "touch_w/2", "flat_y-0.15 mm-win_t-touch_t", "flat_y-0.15 mm-win_t", "z_ok+touch_up-touch_l", "z_ok+touch_up");
 
   // Body: one closed resin part, open only at the head end, and under the window.
   const B = "Body", G = "Grip plus", core = (by) => [`core_x+(${by})`, `core_bot-(${by})`, `core_top+(${by})`, `core_r+(${by})`],
     back = (by) => [`core_x+(${by})`, `core_bot-(${by})`, `core_bot+7 mm+(${by})`, `core_rb+(${by})`];
-  d.outside(B, "new", [-84.3, -76, -66, -56, -45, -34, -24, -15, -9, -4.5, -2, -0.05]).rrect(B, "join", core("0 mm"), "z_tail", "z_seam+2 mm")
+  d.outside(B, "new", [-88.5, -80, -70, -58, -45, -34, -24, -15, -9, -4.5, -2, -0.05]).rrect(B, "join", core("0 mm"), "z_tail", "z_seam+2 mm")
     .rrect(B, "join", back("0 mm"), "z_tail", "z_seam+1 mm") // squarer at the back, so that the coil's pocket fits
     .rrect(B, "join", core("0.3 mm"), "z_tail+6 mm", "z_tail+8 mm") // low ridge that keeps the grip on
     .add("solid.combine", { target: B, tools: ["Room", "Window pocket"], operation: "cut", name: "Hollow the body" });
@@ -752,7 +749,7 @@ function plusBody(d) {
     .rod(B, "cut", "1.6 mm", [0, "core_bot-1 mm", "z_wires"], [0, 1, 0], "in_b_bot-core_bot+2 mm");
   for (const s of [1, -1]) d.rod(B, "cut", "2.2 mm", [`${s}*8 mm`, "2.5 mm", "z_screw_f"], [s, 0, 0], "12 mm").rod(B, "cut", "4.2 mm", [`${s}*(in_a_x+1.3 mm)`, "2.5 mm", "z_screw_f"], [s, 0, 0], "12 mm");
   // Soft grip, printed in TPU and pushed on from the rear.
-  d.outside(G, "new", [-143.2, -140, -137, -131, -124, -114, -103, -94, -88, -84.5]).rrect(G, "cut", core("0.05 mm"), "z_tail-2 mm", "z_seam+1 mm").rrect(G, "cut", back("0.05 mm"), "z_tail-2 mm", "z_seam+1 mm")
+  d.outside(G, "new", [-143.2, -140, -137, -131, -124, -114, -105, -97, -91.5, -88.7]).rrect(G, "cut", core("0.05 mm"), "z_tail-2 mm", "z_seam+1 mm").rrect(G, "cut", back("0.05 mm"), "z_tail-2 mm", "z_seam+1 mm")
     .rrect(G, "cut", core("0.35 mm"), "z_tail+5.8 mm", "z_tail+8.2 mm");
   d.add("solid.fillet", { body: G, edges: [[...section(-143.2)[0], -143.2]], radius: "0.8 mm", name: "Soft edge at the tail" });
 }
@@ -891,7 +888,7 @@ export const prints = {
   "crank-gauge": { "Crank gauge": up },
   "bench-rig-slot": { "Slotted rocker": up, "Slot crank": up },
   "metal-parts": {},
-  "handle-plus": { Body: up, "Neck plus": up, "Cartridge plus": down, "Chassis plus": up, "Seal bush": up, "Bearing block": up, "Shaft stop": up, "Slot crank": up, "Grip plus": up, Window: [0, 1, 0], "Light bar": [0, 1, 0], "Thermistor plug": up },
+  "handle-plus": { Body: up, "Neck plus": up, "Cartridge plus": down, "Chassis plus": up, "Seal bush": up, "Bearing block": up, "Shaft stop": up, "Slot crank": up, "Grip plus": up, Window: [0, 1, 0], "Thermistor plug": up },
   "test-cup": Object.fromEntries(["Test cup", "Test window 0.1", "Test window 0.2"].map((n) => [n, [0, 1, 0]])),
   "fit-tests": { "Seal plug 1": up, "Seal plug 2": up, "Fit block": up },
   "mould-a": { "Mould A core": up, "Mould A cup": down },
