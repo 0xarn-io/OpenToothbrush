@@ -2084,7 +2084,7 @@
    "command": "parameters.add",
    "params": {
     "name": "pinion_back",
-    "expression": "2 mm",
+    "expression": "4.4 mm",
     "comment": "From the end of the motor's shaft to the pinion"
    }
   },
@@ -2092,7 +2092,7 @@
    "command": "parameters.add",
    "params": {
     "name": "hub_d",
-    "expression": "4 mm",
+    "expression": "3.9 mm",
     "comment": "Hub inside the ring gear. The motor's shaft passes beside it"
    }
   },
@@ -4010,7 +4010,7 @@
      0,
      "0 mm"
     ],
-    "height": "(7.4 mm)-(0 mm)",
+    "height": "(5.4 mm)-(0 mm)",
     "axis": "Z",
     "operation": "new",
     "body_name": "Gear cup 1",
@@ -4024,9 +4024,9 @@
     "base": [
      "-24 mm",
      0,
-     "4.2 mm"
+     "2.2 mm"
     ],
-    "height": "(8 mm)-(4.2 mm)",
+    "height": "(8 mm)-(2.2 mm)",
     "axis": "Z",
     "operation": "cut",
     "targets": [
@@ -4080,7 +4080,7 @@
      0,
      "0 mm"
     ],
-    "height": "(7.4 mm)-(0 mm)",
+    "height": "(5.4 mm)-(0 mm)",
     "axis": "Z",
     "operation": "new",
     "body_name": "Gear cup 2",
@@ -4094,9 +4094,9 @@
     "base": [
      "0 mm",
      0,
-     "4.2 mm"
+     "2.2 mm"
     ],
-    "height": "(8 mm)-(4.2 mm)",
+    "height": "(8 mm)-(2.2 mm)",
     "axis": "Z",
     "operation": "cut",
     "targets": [
@@ -4168,7 +4168,7 @@
      0,
      "0 mm"
     ],
-    "height": "(7.4 mm)-(0 mm)",
+    "height": "(5.4 mm)-(0 mm)",
     "axis": "Z",
     "operation": "new",
     "body_name": "Gear cup 3",
@@ -4182,9 +4182,9 @@
     "base": [
      "24 mm",
      0,
-     "4.2 mm"
+     "2.2 mm"
     ],
-    "height": "(8 mm)-(4.2 mm)",
+    "height": "(8 mm)-(2.2 mm)",
     "axis": "Z",
     "operation": "cut",
     "targets": [
@@ -4263,6 +4263,156 @@
      "Gear cup 3"
     ],
     "name": "Gear cup 3 cut 18"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "11 mm",
+    "base": [
+     -25,
+     20,
+     "0 mm"
+    ],
+    "height": "(2.8 mm)-(0 mm)",
+    "axis": "Z",
+    "operation": "new",
+    "body_name": "Slip arm",
+    "name": "Slip arm new 19"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-25 mm",
+     "17 mm",
+     "0 mm"
+    ],
+    "length": "(28 mm)-(-25 mm)",
+    "width": "(23 mm)-(17 mm)",
+    "height": "(2.8 mm)-(0 mm)",
+    "operation": "join",
+    "targets": [
+     "Slip arm"
+    ],
+    "name": "Slip arm join 20"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-29.5 mm",
+     "24 mm",
+     "0 mm"
+    ],
+    "length": "(-20.5 mm)-(-29.5 mm)",
+    "width": "(31 mm)-(24 mm)",
+    "height": "(5.6 mm)-(0 mm)",
+    "operation": "join",
+    "targets": [
+     "Slip arm"
+    ],
+    "name": "Slip arm join 21"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "5.5 mm",
+    "base": [
+     -25,
+     20,
+     "-1 mm"
+    ],
+    "height": "(4 mm)-(-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Slip arm"
+    ],
+    "name": "Slip arm cut 22"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "corner": [
+     "-25.6 mm",
+     "20 mm",
+     "-1 mm"
+    ],
+    "length": "(-24.4 mm)-(-25.6 mm)",
+    "width": "(32 mm)-(20 mm)",
+    "height": "(6 mm)-(-1 mm)",
+    "operation": "cut",
+    "targets": [
+     "Slip arm"
+    ],
+    "name": "Slip arm cut 23"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "1.6 mm",
+    "base": [
+     -30,
+     28,
+     2.8
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "height": "5 mm",
+    "operation": "cut",
+    "targets": [
+     "Slip arm"
+    ],
+    "name": "Slip arm cut 24"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "2.2 mm",
+    "base": [
+     -25,
+     28,
+     2.8
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "height": "6 mm",
+    "operation": "cut",
+    "targets": [
+     "Slip arm"
+    ],
+    "name": "Slip arm cut 25"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "1.5 mm",
+    "base": [
+     25,
+     20,
+     "-1 mm"
+    ],
+    "height": "(4 mm)-(-1 mm)",
+    "axis": "Z",
+    "operation": "cut",
+    "targets": [
+     "Slip arm"
+    ],
+    "name": "Slip arm cut 26"
    }
   }
  ]

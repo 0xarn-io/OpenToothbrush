@@ -29,7 +29,7 @@ and that hole are glued shut.
 - The body is a deep cup, so check in the slicer that it does not trap resin or stick by suction.
 - Tough 1500 and the clear resin have maker's tests for skin, not for the mouth. The neck needs its own check.
 - The Sonicare-type cartridge does not fit this handle yet.
-- **A hard jam can damage the gear drive.** See [Motor and gears](#motor-and-gears).
+- **A hard jam can dent a small bearing in the gear drive.** See [Motor and gears](#motor-and-gears).
 - Our print check still finds thin spots: 0.4 to 0.5 mm in small places of the motor holder, crank and rocker, 0.4 mm at the tips of the ring gear's teeth, and 0.7 mm at the lips that hold the board in the chassis. The motor holder may also need support.
 
 ## Charging
@@ -101,19 +101,20 @@ directly, so a gear pair slows it down 2.44 times.
 
 | Part | What |
 |---|---|
-| Pinion, on the motor | Bought: 9 teeth, module 0.5, 2 mm hole. Cut to 3 mm long |
+| Pinion, on the motor | Bought: 9 teeth, module 0.5, 2 mm hole. Cut to 3 mm long, pressed on and **never glued**, so that it slips when the drive jams |
 | Ring gear | Printed in resin, 22 teeth on the inside, 14.25 mm outside. Its tooth shape is calculated for this small pinion, so a standard ring gear does not fit |
-| Gear shaft | 2 x 12 mm steel dowel pin in two MR52ZZ ball bearings, 2 x 5 x 2.5 mm. The crank uses a third one |
+| Gear shaft | 2 x 14 mm hardened steel dowel pin in two MR52ZZ ball bearings, 2 x 5 x 2.5 mm. The crank uses a third one |
 
 **To change the motor:** undo the two side screws, pull the holder out of the head end, unsolder the two motor wires, bend the holder's arm down about 1.5 mm and
-lift the motor out. The neck, boot and gears stay in place. In the model all of this slides out without touching anything. The pinion comes with the motor, so fit a new one.
+lift the motor out. The neck, boot and gears stay in place. In the model all of this slides out without touching anything. The pinion comes with the motor, so fit a new one and do its [slip test](build-guide.md#try-the-gears-first).
 
 Copies of this motor differ. The holder's arm bends to take small differences. **You can buy the motor and the pinion now to measure them.** Print the
 ring gear only after the [gear test](build-guide.md#try-the-gears-first) turns freely.
 
-**Not tested, and weak on paper:** if the brush shaft is stopped hard at full speed, we expect 100 to 200 N on the crank pin. This is a rough estimate. It would put
-several times more on the small gear bearings than they are rated for, and enough on the glue of ring gear and crank to break it. In normal brushing the pin sees
-2 to 3 N, which they can take. So use a **hardened** dowel pin, and jam the drive on purpose on the bench before trusting it.
+**If the brush shaft is stopped hard,** the pinion slips on the motor's shaft and protects the rest. It should slip at 10 to 25 N mm. Normal brushing needs at most
+about 3.6. In our simulation this cuts the force on the crank pin from about 110 to 185 N down to about 60 to 70 N. That can still dent the small bearing next to the crank,
+so keep **spare MR52ZZ bearings**. All of this is calculated with assumed friction and stiffness, and nothing has been tested. The [bench rig](first-print.md#3-bench-rig)
+has a slip test and a jam on purpose.
 
 ## Motor speed
 
@@ -208,8 +209,8 @@ Files are in [`mechanical/stl`](mechanical/stl). Nobody has printed them yet, so
 | `test-cup`, `test-window-0.1`, `test-window-0.2` | Same resins as body and window | The real window joint with two gaps. Glue it, fill the cup with water and look for leaks |
 | `body`, `neck-plus`, `seal-bush` | Tough resin | |
 | `window` | Clear resin | |
-| `cartridge-plus`, `chassis-plus`, `bearing-block`, `shaft-stop`, `slotted-rocker-plus`, `slot-crank-plus` | PETG | The crank and rocker differ from the ones for the bench rig |
-| `test-ring`, `gear-cup-1`, `gear-cup-2`, `gear-cup-3` | Tough 1500 | [Gear test](build-guide.md#try-the-gears-first). Print these before the ring gear |
+| `cartridge-plus`, `chassis-plus`, `bearing-block`, `shaft-stop`, `slotted-rocker-plus`, `slot-crank-plus` | PETG | The [bench rig](first-print.md#3-bench-rig) uses the same parts |
+| `test-ring`, `gear-cup-1`, `gear-cup-2`, `gear-cup-3`, `slip-arm` | Tough 1500 | [Gear test](build-guide.md#try-the-gears-first). Print these before the ring gear |
 | `ring-gear` | Tough 1500 | Too fine for a normal 0.4 mm nozzle |
 | `grip-plus`, `thermistor-plug` | TPU | |
 

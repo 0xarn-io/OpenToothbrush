@@ -2084,7 +2084,7 @@
    "command": "parameters.add",
    "params": {
     "name": "pinion_back",
-    "expression": "2 mm",
+    "expression": "4.4 mm",
     "comment": "From the end of the motor's shaft to the pinion"
    }
   },
@@ -2092,7 +2092,7 @@
    "command": "parameters.add",
    "params": {
     "name": "hub_d",
-    "expression": "4 mm",
+    "expression": "3.9 mm",
     "comment": "Hub inside the ring gear. The motor's shaft passes beside it"
    }
   },
@@ -4304,9 +4304,9 @@
     "base": [
      "gear_x",
      "gear_y",
-     "z_face-12 mm"
+     "z_face-14 mm"
     ],
-    "height": "(z_face)-(z_face-12 mm)",
+    "height": "(z_face)-(z_face-14 mm)",
     "axis": "Z",
     "operation": "new",
     "body_name": "Gear shaft",
@@ -5664,11 +5664,11 @@
     "corner": [
      "-side_in",
      "gear_y-7.3 mm",
-     "z_motor_a+2.5 mm"
+     "z_motor_a+1.5 mm"
     ],
     "length": "(side_in)-(-side_in)",
     "width": "(tube_od)-(gear_y-7.3 mm)",
-    "height": "(z_plate_r)-(z_motor_a+2.5 mm)",
+    "height": "(z_plate_r)-(z_motor_a+1.5 mm)",
     "operation": "cut",
     "targets": [
      "Cartridge plus"
@@ -5683,9 +5683,9 @@
     "base": [
      "gear_x",
      "gear_y",
-     "z_motor_a+2.5 mm"
+     "z_motor_a+1.5 mm"
     ],
-    "height": "(z_plate_r)-(z_motor_a+2.5 mm)",
+    "height": "(z_plate_r)-(z_motor_a+1.5 mm)",
     "axis": "Z",
     "operation": "cut",
     "targets": [

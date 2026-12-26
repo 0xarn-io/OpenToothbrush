@@ -73,14 +73,18 @@ node build.mjs && node check.mjs
 
 ### Try the gears first
 
-Print `test-ring` and the three `gear-cup` parts in Tough 1500.
+Print `test-ring`, the three `gear-cup` parts and `slip-arm` in Tough 1500.
 
-1. Push the pinion onto the motor's shaft. Its far end sits 2 mm behind the end of the shaft.
+1. Cut the pinion to 3 mm and push it onto the motor's shaft, until 0.3 mm is left between it and the raised ring around the shaft. **Do not glue it.**
 2. Put a cup on the motor's front, over the raised ring, and lay the test ring in it, around the pinion.
 3. Turn it by hand, then run the motor slowly at about 1 V. Start with **two notches**, the planned distance. One notch is 0.1 mm closer, three notches 0.1 mm wider.
 
 If it turns freely in cup two, print `ring-gear`. If it runs only in another cup, or binds, stop and tell us: the tooth shape or the distance must change. The cup rubs on
 the ring, so use a little grease and keep it short.
+
+**Slip test.** The pinion must slip when the drive jams, and hold in normal use. Clamp `slip-arm` on the pinion with an M2 screw, and hold the end of the motor's shaft with pliers.
+Hang a weight on a thread from the small hole, 50 mm from the shaft, with the arm level. **It should hold 20 g and slip before 50 g.** If it grips harder, open the
+pinion's hole a little with a 2.0 mm drill turned by hand. If it slips too early, use another pinion.
 
 ## 5. Make the shaft, the force strip and the boot
 
@@ -99,20 +103,20 @@ because some plastics stop it curing. Make several and look for bubbles.
 This follows the drawing. Nobody has tried the order yet, so first put everything together **without glue**.
 
 1. Glue a 2 x 6 mm dowel pin into the off-centre hole of `slot-crank-plus`, so that 2.8 mm sticks out of its flat face. Let it set, then slide an MR52ZZ ball bearing onto it.
-   Push two more MR52ZZ into the plate in the middle of the motor holder.
+   Push two more MR52ZZ into the plate in the middle of the motor holder. Then lay the ring gear in the rear pocket, open side to the motor, and push the **hardened** 2 x 14 mm dowel
+   pin from the front through both bearings and about 4 mm further back than its final place. **It only goes in before the force strip and the bearing block.**
 2. Push two **MR63ZZ ball bearings** into the bearing block. Push the force strip into the block's slot and glue it.
 3. Glue the front 5.5 mm of the strip into the motor holder, from behind. The rest must move freely.
-4. Push two more bearings into the motor holder from the front. Slide the shaft in from the front, through these bearings, the shaft stop and the
-   bearing block. Glue the rocker on behind the block, flat against flat, and the stop in front of it. Keep glue out of the bearings.
-5. Put a greased 3 x 1 mm O-ring into the seal bush, and glue the bush into the front.
-6. **Gears.** Do this after the brush shaft's bearings but before the shaft itself, first without glue:
-   - Lay the ring gear in the rear pocket, open side to the motor.
-   - Push the 2 x 12 mm **hardened** dowel pin from the front pocket through the two small bearings and into the ring gear, further than it will stay.
+4. **Gears and crank,** first without glue:
    - Lay the crank, with its bearing already in the rocker's slot, into the front pocket. Push the pin forward again, until it is level with the crank's face.
-   - Slide the brush shaft in from the front, into the rocker, as in point 4.
-   - Turn it by hand. If it runs well, take it apart and repeat it with very little epoxy in ring gear, crank and rocker. **Keep glue out of the bearings.** The ring gear must
+   - Slide the brush shaft in as in the next point.
+   - Turn it by hand. If it runs well, repeat both points with very little epoxy in ring gear, crank and rocker. **Keep glue out of the bearings.** The ring gear must
      run true, so turn it and watch its edge while the glue sets.
-7. **Motor.** Cut the pinion to 3 mm and push it onto the shaft, 2 mm back from the end. Solder two wires of about 50 mm. Bend the holder's arm down about 1.5 mm, lower the motor in,
+5. Push two more bearings into the motor holder from the front. Slide the shaft in from the front, through these bearings, the shaft stop and the
+   bearing block. Glue the rocker on behind the block, flat against flat, and the stop in front of it. Keep glue out of the bearings.
+6. Put a greased 3 x 1 mm O-ring into the seal bush, and glue the bush into the front.
+7. **Motor.** Use the pinion that passed the [slip test](#try-the-gears-first), 0.3 mm from the raised ring. **Do not glue it.** Solder a 100 nF ceramic capacitor across the
+   motor's two terminals, and two wires of about 50 mm. Bend the holder's arm down about 1.5 mm, lower the motor in,
    and let the arm close. The raised ring on its front centres it. Turn the pinion by hand. The drive must go right round.
 8. Turn an M2 screw into the hole above the bearing block until it touches, then back an eighth of a turn. It stops the strip when someone presses too hard.
 9. Find both ends of the swing. File the head flat so that it faces the way your head needs **at the middle of the swing**.
@@ -159,7 +163,8 @@ little room to spare. **Try them first with an unglued body and no cell.**
 4. Slide in the board. **The insulating film between it and the cell is mandatory**, at least 0.1 mm thick. The cell's metal can is its
    negative side.
 5. Solder the motor's two wires and the gauge's four thin wires to the pads at the board's head end. Leave the gauge's wires about 90 mm long and fold them beside the
-   board, so that the holder can come out later. Solder two 60 mm wires to J6 for the coil, and four 80 mm wires to J9 for the display.
+   board, so that the holder can come out later. Twist the motor's wires together, and the gauge's wires together as a second bundle. Lead both away from the antenna, at least
+   5 mm from it, and never fold spare wire over it. Solder two 60 mm wires to J6 for the coil, and four 80 mm wires to J9 for the display.
 6. Fit the cell with its button at the + mark.
 7. Check that the tape covers all parts of the touch board. Keep every wire away from U9 and U5: there is only about 0.65 mm above them.
    Lay the touch board flat on the main board, pads up and about 5 mm further forward than its final place. Grease the O-rings. Slide everything into the body together. Guide the

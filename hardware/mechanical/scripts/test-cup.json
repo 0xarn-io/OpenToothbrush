@@ -644,7 +644,7 @@
    "command": "parameters.add",
    "params": {
     "name": "crank_t",
-    "expression": "8.9 mm",
+    "expression": "6.5 mm",
     "comment": "Crank length: grip on the motor shaft, then the pin hole"
    }
   },
@@ -652,7 +652,7 @@
    "command": "parameters.add",
    "params": {
     "name": "crank_grip",
-    "expression": "6.75 mm",
+    "expression": "4 mm",
     "comment": "Depth of the motor shaft hole in the crank"
    }
   },
@@ -716,7 +716,7 @@
    "command": "parameters.add",
    "params": {
     "name": "rocker_t",
-    "expression": "8 mm",
+    "expression": "4.6 mm",
     "comment": "Rocker thickness"
    }
   },
@@ -763,8 +763,56 @@
   {
    "command": "parameters.add",
    "params": {
+    "name": "z_foot",
+    "expression": "z_rocker-slot_floor-slot_t",
+    "comment": "Open side of the rocker"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_face",
+    "expression": "z_foot-0.5 mm",
+    "comment": "Front face of the crank"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_plate_f",
+    "expression": "z_face-3.8 mm",
+    "comment": "Plate with the gear's bearings, front"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_plate_r",
+    "expression": "z_plate_f-5 mm",
+    "comment": "Plate with the gear's bearings, rear"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_tip",
+    "expression": "z_plate_r-1.9 mm",
+    "comment": "Shaft tip"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m130_shaft",
+    "expression": "9.4 mm",
+    "comment": "130 motor, end of the shaft from the front face. File a longer one shorter"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
     "name": "z_motor_a",
-    "expression": "z_crank-crank_gap",
+    "expression": "z_tip-m130_shaft",
     "comment": "Motor A front face"
    }
   },
@@ -835,8 +883,32 @@
   {
    "command": "parameters.add",
    "params": {
+    "name": "m130_len",
+    "expression": "25 mm",
+    "comment": "130 motor, body length"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_motor_r",
+    "expression": "z_motor_a-m130_len",
+    "comment": "Motor's rear face"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m130_rear",
+    "expression": "3.6 mm",
+    "comment": "130 motor, rear bump and shaft end behind the body"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
     "name": "z_sleeve",
-    "expression": "z_motor_a-motor_a_len-motor_a_slide-0.3 mm",
+    "expression": "z_motor_r-m130_rear-0.6 mm",
     "comment": "Rear end of either cartridge; cartridge A is the longer one"
    }
   },
@@ -878,14 +950,6 @@
     "name": "z_boot",
     "expression": "z_nose+boot_cone+skirt_h",
     "comment": "Front of the boot, where the head seats"
-   }
-  },
-  {
-   "command": "parameters.add",
-   "params": {
-    "name": "z_tip",
-    "expression": "z_boot+rod_head_len",
-    "comment": "Shaft tip"
    }
   },
   {
@@ -948,7 +1012,7 @@
    "command": "parameters.add",
    "params": {
     "name": "z_pin",
-    "expression": "z_sleeve-1.7 mm",
+    "expression": "z_sleeve+cap_len/2",
     "comment": "Pin position"
    }
   },
@@ -988,7 +1052,7 @@
    "command": "parameters.add",
    "params": {
     "name": "z_bay_f",
-    "expression": "z_sleeve-3.4 mm",
+    "expression": "z_sleeve-2.9 mm",
     "comment": "Front wall of the cell bay"
    }
   },
@@ -1043,16 +1107,8 @@
   {
    "command": "parameters.add",
    "params": {
-    "name": "axis_y",
-    "expression": "-1.8 mm",
-    "comment": "Motor axis below the middle, so that the board fits over the motor's flat side"
-   }
-  },
-  {
-   "command": "parameters.add",
-   "params": {
     "name": "pcb_y",
-    "expression": "axis_y+motor_a_t/2+1.3 mm",
+    "expression": "6.25 mm+1 mm",
     "comment": "Component face of the handle board"
    }
   },
@@ -1395,6 +1451,14 @@
   {
    "command": "parameters.add",
    "params": {
+    "name": "axis_y",
+    "expression": "-1.8 mm",
+    "comment": "Motor axis below the middle, so that the board fits over the motor's flat side"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
     "name": "shaft_y",
     "expression": "ob_y+axis_y",
     "comment": "Brush shaft"
@@ -1579,8 +1643,24 @@
   {
    "command": "parameters.add",
    "params": {
+    "name": "motor_y",
+    "expression": "-1.6 mm",
+    "comment": "Motor axis, height"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m130_t",
+    "expression": "15.1 mm",
+    "comment": "130 motor, thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
     "name": "under_y",
-    "expression": "axis_y-motor_a_t/2-0.1 mm",
+    "expression": "motor_y-m130_t/2-0.3 mm",
     "comment": "Top of the arm under the motor"
    }
   },
@@ -1902,6 +1982,118 @@
     "name": "touch_up",
     "expression": "10.75 mm",
     "comment": "Touch board: from the middle of its pads to its edge at the head end"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m130_w",
+    "expression": "20.1 mm",
+    "comment": "130 motor, width (Mabuchi FA-130RA drawing). Copies vary"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "m130_front_d",
+    "expression": "6.15 mm",
+    "comment": "130 motor, bump around the shaft. It centres the motor"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gear_m",
+    "expression": "0.5 mm",
+    "comment": "Gears, module"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pinion_z",
+    "expression": "9",
+    "comment": "Pinion on the motor, teeth"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ring_z",
+    "expression": "22",
+    "comment": "Ring gear, teeth on the inside. 9 to 22 is 2.44 to 1. Another number needs another outline in ring-22t.json"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "ring_od",
+    "expression": "14.25 mm",
+    "comment": "Ring gear, outside. More does not fit"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gear_c",
+    "expression": "gear_m*(ring_z-pinion_z)/(2 mm)",
+    "comment": "Distance between motor shaft and gear shaft"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gear_h",
+    "expression": "motor_y-shaft_y",
+    "comment": "Motor axis above the brush shaft"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gear_u",
+    "expression": "(5.5 mm*5.5 mm-gear_c*gear_c+gear_h*gear_h)/(2*gear_h)",
+    "comment": "Gear shaft above the brush shaft"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gear_x",
+    "expression": "sqrt(5.5 mm*5.5 mm-gear_u*gear_u)",
+    "comment": "Gear shaft, sideways. Keeps the rocker's 5.5 mm to the brush shaft"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "gear_y",
+    "expression": "shaft_y+gear_u",
+    "comment": "Gear shaft, height"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pinion_t",
+    "expression": "3 mm",
+    "comment": "Pinion, cut to this length"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pinion_back",
+    "expression": "4.4 mm",
+    "comment": "From the end of the motor's shaft to the pinion"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hub_d",
+    "expression": "3.9 mm",
+    "comment": "Hub inside the ring gear. The motor's shaft passes beside it"
    }
   },
   {

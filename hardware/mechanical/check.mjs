@@ -13,7 +13,7 @@ const run = async (file, commands) => {
 };
 let failed = 0;
 const check = (ok, what) => { if (!ok) failed++; console.log(`${ok ? "pass" : "FAIL"}  ${what}`); };
-const bodiesWanted = { "handle-a": 22, "handle-b": 15, "handle-plus": 31, "test-cup": 3, "gear-test": 4, dock: 5, "charger-ring": 1, "bench-rig": 15, "bench-rig-slot": 14, "crank-gauge": 1, "metal-parts": 3, "fit-tests": 3, "mould-a": 2, "mould-b": 2, "gauge-a": 5, "gauge-b": 9 };
+const bodiesWanted = { "handle-a": 22, "handle-b": 15, "handle-plus": 31, "test-cup": 3, "gear-test": 5, "rig-plus": 21, dock: 5, "charger-ring": 1, "bench-rig": 15, "bench-rig-slot": 14, "crank-gauge": 1, "metal-parts": 3, "fit-tests": 3, "mould-a": 2, "mould-b": 2, "gauge-a": 5, "gauge-b": 9 };
 // Silicone is modelled unstretched, so it overlaps what it grips.
 const meant = new Set(["Boot B (silicone)|Front B", "Boot B (silicone)|Shaft end", "Boot A (silicone)|Neck A", "Boot A (silicone)|Shaft A", "Boot A (silicone)|Neck plus",
   // The body presses on the thermistor's plug.
@@ -94,19 +94,21 @@ for (const file of ["handle-a", "bench-rig", "bench-rig-slot"]) {
   check(!out.flat().length, `handle-plus: holder, motor and drive slide out of the head end ${out.flat()}`);
 }
 // Turn the crank of cartridge A and of the bench rig through a full circle. Nothing may touch, and the swing must match
-// the linkage worked out here on its own.
+// the linkage worked out here on its own. The new handle's drive is turned in its open rig, which has the same room as
+// the body, and at four angles in the whole handle, because every angle there takes long.
 const angles = Array.from({ length: 24 }, (_, i) => i * 15);
 const moving = ["Rocker", "Link", "Rocker pin", "Crank", "Crank pin"];
-for (const [file, what] of [["handle-a", "cartridge A"], ["bench-rig", "bench rig"], ["bench-rig-slot", "slotted bench rig"], ["handle-plus", "display handle"]]) {
-const slot = file === "bench-rig-slot" || file === "handle-plus", parts = slot ? ["Slotted rocker", "Slot crank", "Slot crank pin", "Crank bearing (bought)", ...(file === "handle-plus" ? ["Ring gear", "Gear shaft"] : [])] : file === "bench-rig" ? moving.map((n) => n === "Rocker" || n === "Crank" ? `Glued ${n.toLowerCase()}` : n) : moving, turning = slot ? "Slot crank pin" : "Rocker pin";
+for (const [file, what] of [["handle-a", "cartridge A"], ["bench-rig", "bench rig"], ["bench-rig-slot", "slotted bench rig"], ["rig-plus", "new handle's drive"], ["handle-plus", "whole new handle"]]) {
+const plus = file.endsWith("-plus");
+const slot = file === "bench-rig-slot" || plus, parts = slot ? ["Slotted rocker", "Slot crank", "Slot crank pin", "Crank bearing (bought)", ...(plus ? ["Ring gear", "Gear shaft"] : [])] : file === "bench-rig" ? moving.map((n) => n === "Rocker" || n === "Crank" ? `Glued ${n.toLowerCase()}` : n) : moving, turning = slot ? "Slot crank pin" : "Rocker pin";
 const pairs = await Promise.all([0, 1, 2, 3].map(async (part) => {
   const found = [];
-  for (const a of angles.filter((_, i) => i % 4 === part)) {
+  for (const a of (file === "handle-plus" ? [45, 135, 225, 315] : angles).filter((_, i) => i % 4 === part)) {
     const [, i, m] = await run(file, [{ command: "parameters.change", params: { name: "crank_a", expression: `${a} deg` } },
       { command: "inspect.interference", params: { bodies: parts, against: "*" } }, { command: "inspect.measure", params: { bodies: [turning] } }]);
     const c = m.bodies[0].bbox;
     found.push({ a, clash: i.interferences.map((x) => [x.a, x.b].sort().join("|")).filter((p) => !/^(Glued rocker|Rocker)\|Rocker pin$/.test(p) && p !== "Link|Rocker pin"), complete: !(i.unchecked ?? []).length,
-      swing: Math.atan2((c.min[0] + c.max[0]) / 2, (c.min[1] + c.max[1]) / 2 + (file === "handle-plus" ? 7.3 : 5.5)) * 180 / Math.PI });
+      swing: Math.atan2((c.min[0] + c.max[0]) / 2, (c.min[1] + c.max[1]) / 2 + (plus ? 7.3 : 5.5)) * 180 / Math.PI });
   }
   return found;
 }));
@@ -114,7 +116,7 @@ const turn = pairs.flat();
 const hits = turn.filter((t) => t.clash.length || !t.complete);
 check(!hits.length, `${what} linkage clear at ${turn.length} crank angles ${hits.map((t) => `${t.a}: ${t.clash}`).join("; ")}`);
 const span = Math.max(...turn.map((t) => t.swing)) - Math.min(...turn.map((t) => t.swing));
-if (!process.argv.includes("--no-sizes")) {
+if (file !== "handle-plus" && !process.argv.includes("--no-sizes")) {
   const own = Array.from({ length: 3600 }, (_, k) => {
     const t = k * Math.PI / 1800, r = slot ? 2.27 : 1.6, px = r * Math.cos(t), py = r * Math.sin(t) + 5.5, D = Math.hypot(px, py);
     return Math.atan2(px, py) + (slot ? 0 : Math.acos((3.93 ** 2 + D * D - 4.8 ** 2) / (2 * 3.93 * D)));

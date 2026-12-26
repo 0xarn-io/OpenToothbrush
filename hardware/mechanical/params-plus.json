@@ -348,11 +348,11 @@
     "Pinion, cut to this length"
   ],
   "pinion_back": [
-    "2 mm",
+    "4.4 mm",
     "From the end of the motor's shaft to the pinion"
   ],
   "hub_d": [
-    "4 mm",
+    "3.9 mm",
     "Hub inside the ring gear. The motor's shaft passes beside it"
   ]
 }

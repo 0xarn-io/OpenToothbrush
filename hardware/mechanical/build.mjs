@@ -582,8 +582,8 @@ function plusCartridge(d) {
     // Two pockets between two side arms: one for rocker and crank, one for the ring gear. The plate between them holds
     // the gear's bearings, and the last plate holds the motor by the bump around its shaft.
     .box(C, "cut", "-side_in", "side_in", `-${R}`, R, "z_plate_f", "z_plug_r")
-    .box(C, "cut", "-side_in", "side_in", "gear_y-7.3 mm", R, "z_motor_a+2.5 mm", "z_plate_r")
-    .cyl(C, "cut", "ring_od+0.6 mm", "z_motor_a+2.5 mm", "z_plate_r", "gear_x", "gear_y")
+    .box(C, "cut", "-side_in", "side_in", "gear_y-7.3 mm", R, "z_motor_a+1.5 mm", "z_plate_r")
+    .cyl(C, "cut", "ring_od+0.6 mm", "z_motor_a+1.5 mm", "z_plate_r", "gear_x", "gear_y")
     .box(C, "cut", "side_in-0.1 mm", R, "shaft_y-0.1 mm", "shaft_y+9 mm", "z_foot-0.6 mm", "z_rocker+0.5 mm") // the rocker leans to this side
     .cyl(C, "cut", "slot_brg_d+0.05 mm", "z_plate_r-1 mm", "z_plate_f+1 mm", "gear_x", "gear_y")
     .cyl(C, "cut", "m130_front_d+0.15 mm", "z_motor_a-1 mm", "z_motor_a+3 mm", 0, "motor_y")
@@ -669,11 +669,17 @@ export function gearTest() {
     .add("solid.combine", { target: "Test ring", tools: ["Test teeth"], operation: "cut", name: "Teeth" });
   [-0.1, 0, 0.1].forEach((off, k) => {
     const C = `Gear cup ${k + 1}`, x = `${(k - 1) * 24} mm`;
-    d.cyl(C, "new", "18 mm", "0 mm", "7.4 mm", x, 0)
-      .cyl(C, "cut", "ring_od+0.3 mm", "4.2 mm", "8 mm", x, 0) // the ring turns in here
+    d.cyl(C, "new", "18 mm", "0 mm", "5.4 mm", x, 0)
+      .cyl(C, "cut", "ring_od+0.3 mm", "2.2 mm", "8 mm", x, 0) // the ring turns in here
       .cyl(C, "cut", "m130_front_d+0.15 mm", "-1 mm", "5 mm", `${x}+gear_c+(${off} mm)`, 0); // the motor's front bump
     for (let i = 0; i <= k; i++) d.box(C, "cut", `${x}-10 mm`, `${x}-8.2 mm`, `${(i - k / 2) * 3} mm-0.5 mm`, `${(i - k / 2) * 3} mm+0.5 mm`, "-1 mm", "8 mm");
   });
+  // Arm to measure when the pinion slips on the motor's shaft: clamped on the pinion, with a weight on a thread at 50 mm.
+  const A = "Slip arm";
+  d.cyl(A, "new", "11 mm", "0 mm", "2.8 mm", -25, 20).box(A, "join", "-25 mm", "28 mm", "17 mm", "23 mm", "0 mm", "2.8 mm").box(A, "join", "-29.5 mm", "-20.5 mm", "24 mm", "31 mm", "0 mm", "5.6 mm")
+    .cyl(A, "cut", "5.5 mm", "-1 mm", "4 mm", -25, 20).box(A, "cut", "-25.6 mm", "-24.4 mm", "20 mm", "32 mm", "-1 mm", "6 mm")
+    .rod(A, "cut", "1.6 mm", [-30, 28, 2.8], [1, 0, 0], "5 mm").rod(A, "cut", "2.2 mm", [-25, 28, 2.8], [1, 0, 0], "6 mm")
+    .cyl(A, "cut", "1.5 mm", "-1 mm", "4 mm", 25, 20);
   return d;
 }
 
@@ -686,7 +692,8 @@ function plusDrive(d) {
     .cyl(M, "join", "motor_shaft_a_d", "z_motor_a-0.5 mm", "z_tip", 0, "motor_y").cyl(M, "join", "motor_shaft_a_d", "z_motor_r-m130_rear", "z_motor_r", 0, "motor_y")
     .box(M, "join", "-4.25 mm", "4.25 mm", "motor_y-m130_t/2-1.4 mm", "motor_y", "z_motor_r", "z_motor_r+5.1 mm")
     .box(M, "join", "-8 mm", "8 mm", "motor_y-m130_t/2-1.2 mm", "motor_y-m130_t/2-1 mm", "z_motor_r+2.4 mm", "z_motor_r+4.4 mm");
-  // The pinion, cut to 3 mm, sits 2 mm back from the shaft's end. It is drawn as a plain disc as wide as the ring's
+  // The pinion, cut to 3 mm, is only pressed on, and slips when the drive jams. The motor's bump and the hub in the
+  // ring gear, 0.3 mm away on either side, keep it in place. It is drawn as a plain disc as wide as the ring's
   // teeth leave free, because its teeth are not measured.
   d.cyl("Pinion (bought)", "new", "3.6 mm", "z_tip-pinion_back-pinion_t", "z_tip-pinion_back", 0, "motor_y").cyl("Pinion (bought)", "cut", "motor_shaft_a_d", "z_tip-9 mm", "z_tip+1 mm", 0, "motor_y");
   // Ring gear, open to the rear. A hub around its shaft reaches in beside the motor's shaft, for a longer glue joint.
@@ -694,7 +701,7 @@ function plusDrive(d) {
   d.cyl("Ring gear", "join", "3 mm", "z_plate_r-0.4 mm", "z_plate_r", "gear_x", "gear_y"); // touches only the inner ring of the bearing
   d.cyl("Ring gear", "join", "hub_d", "z_tip-pinion_back+0.3 mm", "z_plate_r-0.4 mm", "gear_x", "gear_y").cyl("Ring gear", "cut", "link_pin_d", "z_tip-pinion_back", "z_plate_r+1 mm", "gear_x", "gear_y");
   d.cyl("Gear bearings (bought)", "new", "slot_brg_d", "z_plate_r", "z_plate_f", "gear_x", "gear_y").cyl("Gear bearings (bought)", "cut", "link_pin_d", "z_plate_r-1 mm", "z_plate_f+1 mm", "gear_x", "gear_y");
-  d.cyl("Gear shaft", "new", "link_pin_d", "z_face-12 mm", "z_face", "gear_x", "gear_y"); // dowel pin 2 x 12 mm
+  d.cyl("Gear shaft", "new", "link_pin_d", "z_face-14 mm", "z_face", "gear_x", "gear_y"); // dowel pin 2 x 14 mm
 
   // Crank with a bought 2 x 6 mm dowel pin and a small bearing on it. The two holes are joined and filled with epoxy.
   const K = "Slot crank", B = "Crank bearing (bought)", px = "gear_x+slot_r*cos(crank_a)", py = "gear_y+slot_r*sin(crank_a)", top = "z_foot+slot_t-0.3 mm";
@@ -722,6 +729,20 @@ function plusDrive(d) {
 }
 
 // Carries the cell and the board, with the display module on the board.
+// Bench rig for the handle's own motor holder: an open stand with the same room as inside the body. The holder is fixed
+// with the same two side screws, so the real parts are tested, and the motor is changed as in the handle.
+export function plusRig() {
+  const d = new Design(plusSizes, plusParams), T = "Rig stand", W = "in_a_x+3 mm", z0 = "z_motor_r-6 mm", z1 = "-0.05 mm";
+  plusCartridge(d);
+  d.box(T, "new", `-(${W})`, W, "in_a_bot-4 mm", "5 mm", z0, z1).box(T, "join", "-24 mm", "24 mm", "in_a_bot-4 mm", "in_a_bot-0.8 mm", z0, z1)
+    .rrect("Rig room", "new", outline("a"), "z_motor_r-7 mm", "1 mm").add("solid.combine", { target: T, tools: ["Rig room"], operation: "cut", name: "Room" });
+  for (const s of [1, -1]) {
+    d.rod(T, "cut", "2.2 mm", [`${s}*8 mm`, "2.5 mm", "z_screw_f"], [s, 0, 0], "12 mm");
+    for (const z of ["-14 mm", "z_motor_r+8 mm"]) d.rod(T, "cut", "4.2 mm", [`${s}*19.5 mm`, "in_a_bot-5 mm", z], [0, 1, 0], "6 mm"); // to screw it to a plank
+  }
+  return d;
+}
+
 function plusChassis(d) {
   const H = "Chassis plus", bay = (z0, z1) => d.cyl(H, "cut", "cell_d+0.3 mm", z0, z1, 0, "cell_y")
     .box(H, "cut", "-cell_d/2-0.15 mm", "cell_d/2+0.15 mm", "-tube_od", "cell_y", z0, z1);
@@ -927,7 +948,7 @@ export function chargerRing(G = "Charger ring", own = {}) {
 
 // ---------- printing ----------
 // Joins finished STL files side by side on one plate.
-const plate = { name: "first-print", bed: 170, gap: 5, parts: ["gauge-a", "gauge-b", "bench-rig", "neck-a", "seal-plug-1", "seal-plug-2", "fit-block", "motor-shim", "motor-shim-2", "slotted-rocker", "slot-crank", "slotted-rocker", "slot-crank", "crank-gauge", "shaft-collar", "shaft-collar", "bearing-spacer", "bearing-spacer", "glued-rocker", "link", "glued-crank"] };
+const plate = { name: "first-print", bed: 170, gap: 5, parts: ["gauge-a", "gauge-b", "rig-stand", "cartridge-plus", "neck-plus", "fit-block", "bearing-block", "shaft-stop", "shaft-stop", "slotted-rocker-plus", "slotted-rocker-plus", "slot-crank-plus", "slot-crank-plus"] };
 function writePlate() {
   let x = 0, y = 0, row = 0;
   const all = plate.parts.map((part) => {
@@ -952,7 +973,7 @@ function writePlate() {
 const up = [0, 0, 1], down = [0, 0, -1];
 const shared = { Chassis: [0, -1, 0], "Tail plug": up, Grip: up };
 export const designs = {
-  "handle-a": handleA, "handle-b": handleB, "handle-plus": handlePlus, "test-cup": testCup, "gear-test": gearTest, dock, "charger-ring": () => chargerRing(), "bench-rig": () => benchRig(), "bench-rig-slot": benchRigSlot, "crank-gauge": crankGauge, "metal-parts": metalParts, "fit-tests": fitTests,
+  "handle-a": handleA, "handle-b": handleB, "handle-plus": handlePlus, "test-cup": testCup, "gear-test": gearTest, "rig-plus": plusRig, dock, "charger-ring": () => chargerRing(), "bench-rig": () => benchRig(), "bench-rig-slot": benchRigSlot, "crank-gauge": crankGauge, "metal-parts": metalParts, "fit-tests": fitTests,
   "mould-a": mouldA, "mould-b": mouldB, "gauge-a": gaugeA, "gauge-b": gaugeB,
 };
 export const prints = {
@@ -966,7 +987,8 @@ export const prints = {
   "metal-parts": {},
   "handle-plus": { Body: up, "Neck plus": up, "Cartridge plus": down, "Chassis plus": up, "Seal bush": up, "Bearing block": up, "Shaft stop": up, "Slotted rocker": up, "Slot crank": up, "Ring gear": up, "Grip plus": up, Window: [0, 1, 0], "Thermistor plug": up },
   "test-cup": Object.fromEntries(["Test cup", "Test window 0.1", "Test window 0.2"].map((n) => [n, [0, 1, 0]])),
-  "gear-test": { "Test ring": up, "Gear cup 1": up, "Gear cup 2": up, "Gear cup 3": up },
+  "rig-plus": { "Rig stand": [0, 1, 0] },
+  "gear-test": { "Test ring": up, "Gear cup 1": up, "Gear cup 2": up, "Gear cup 3": up, "Slip arm": up },
   "fit-tests": { "Seal plug 1": up, "Seal plug 2": up, "Fit block": up },
   "mould-a": { "Mould A core": up, "Mould A cup": down },
   "mould-b": { "Mould B core": up, "Mould B cup": down },
