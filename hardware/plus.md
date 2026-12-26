@@ -1,130 +1,174 @@
-# The handle with a display and a joystick
+# The handle with a display and a touch surface
 
-This is the version we are building. Arnau chose it on 2026-12-25: the display sits above the thumb and the
-joystick in the middle of the handle, both behind one dark strip. **It exists as drawings only.** Nothing has
-been printed, built or tested.
+This is the version we are building. **It exists as drawings only.** Nothing has been printed, built or tested, and
+the shape can still change.
 
-![The handle from the front](img/plus-front.png)
+![The handle](img/plus-angle.png)
 
-The head is a plain stand-in for the one you buy.
+![Cut open, with the names of the parts](img/plus-section.png)
 
-![Cut open: display over the motor, joystick magnet over its sensor](img/plus-section.png)
+## Case
 
-| | Value |
+| Item | Choice |
 |---|---|
-| Length without the head and shaft | 187.8 mm: 172.8 mm closed handle and 15 mm neck |
-| Thickness | 29.5 mm round, 31 mm over the flat face |
-| Holes in the sealed tube for display and joystick | **None** |
-| Tube | Clear acrylic, 25 x 21 mm, 160.8 mm long |
+| Size | 144.8 mm long without the neck, 29.4 mm wide, 32.3 mm thick |
+| Body and neck | Printed in resin. The colour in the pictures is Formlabs Tough 1500 |
+| Window | One clear resin part, 21.6 x 61.2 x 2 mm, over display and touch surface. Black from behind, except over the display |
+| Grip | Printed in TPU and pushed on from the rear. Choose one whose maker shows skin contact tests |
+| Inside parts | Motor holder ("cartridge") and chassis in PETG |
+| Motor and gears | Common 130 toy motor, a bought 9-tooth pinion and a printed ring gear with 22 teeth on the inside |
+| Main seal | Two 23 x 1.5 mm O-rings between body and motor holder |
 
-The motor is turned by 90 degrees, so the display lies over its flat side. The motor holder therefore has one
-arm under the motor instead of two beside it, and one M2 screw joins it to the chassis. The grip covers the
-whole tube.
+The body is one closed cup. It is open at the head end, under the window, and at one small hole for the charging coil's wires. The window
+and that hole are glued shut.
+
+**Not solved or not tested**
+
+- Water can stay between grip and body. Pull the grip off to dry it.
+- Four neck screws and two side screws can be seen from outside.
+- The body is a deep cup, so check in the slicer that it does not trap resin or stick by suction.
+- Tough 1500 and the clear resin have maker's tests for skin, not for the mouth. The neck needs its own check.
+- The Sonicare-type cartridge does not fit this handle yet.
+- **A hard jam can dent a small bearing in the gear drive.** See [Motor and gears](#motor-and-gears).
+- Our print check still finds thin spots: 0.4 to 0.5 mm in small places of the motor holder, crank and rocker, 0.4 mm at the tips of the ring gear's teeth, and 0.7 mm at the lips that hold the board in the chassis. The motor holder may also need support.
+
+## Charging
+
+The brush lies on its back on a **bought Qi charging pad**. There is no dock to build. The coil, a round 22 mm TDK
+WR222230-26M8-G, sits in a pocket in the back of the body under the grip. This place is a proposal and can still change.
+
+**Unproven:** we do not know which pads work. Charging will be slow, and the coil, cell and pad may get warm. Fill the pocket and the wire hole with epoxy. Measure the cell's
+temperature on the first charges and stay with them.
 
 ## Display
 
-ER-OLED0.87-1W, 0.87 inch, 128 x 32 dots, white, 29.0 x 8.7 mm, SSD1316
-([datasheet](https://www.buydisplay.com/download/manual/ER-OLED0.87-1_Datasheet.pdf)). Text stands upright
-when the head points up.
+A ready-made 1.3 inch OLED module, 64 x 128 dots, white on black, with four wires (I2C). Text stands upright when the head points up. The likely
+one is the [Senzooe module on Amazon.es](https://www.amazon.es/dp/B0C745GDFD) with an SH1107 chip.
 
-- It is taped to the motor's flat side. Its tail, 14 pads 0.62 mm apart, slopes down to the board and is
-  soldered there. No connector.
-- **There is little room:** 0.3 mm to the tube on paper, and 0.2 mm if every part is at its worst size. Measure
-  your motor and tube first. The 0.91 inch display does not fit.
-- It runs from the board's steady 3.3 V. The panel's datasheet asks for 3.5 V, its
-  [controller](https://www.buydisplay.com/download/ic/SSD1316.pdf) for 3.0 V. It may be dimmer. **To test.**
-- **Open:** how readable it is through the dark strip and the curved tube, and how it lasts in a warm, damp
-  bathroom beside a warm motor.
+**Its size is not confirmed.** The listing gives no drawing. The case is drawn after a [similar module](https://goldenmorninglcd.com/wp-content/uploads/2025/08/Drawing-GME64128-02.webp): 19 mm wide, 42 to
+43.5 mm long, lit area 14.7 x 29.4 mm. **Measure a real one before you print the body or order boards.**
 
-## Joystick
+| Measure | The case has room for | Setting |
+|---|---|---|
+| Width | 19 mm, with 0.2 mm to spare at each side | `oled_w`, `win_x` |
+| Length of its board | 43.5 mm, plus 1.5 mm for the film behind it | `oled_l` |
+| Thickness of glass and board | 2.8 mm, with about 0.3 mm to spare below the touch board | `oled_t` |
+| Parts on its back | 1.5 mm, which leaves about 0.4 mm over the main chip | `oled_t` |
 
-A flexible printed nub (TPU) carries a 6 x 2 mm magnet. It slides 0.8 mm up, down, left or right, or presses
-in by 1.2 mm. One 3-axis magnetic sensor on the board (TI TMAG5273A1) reads it **through the tube wall**.
-Water can reach the nub and drains out at the rear, but there is nothing electrical there and no seal to fail.
+- Take off its pins. They point to the head. Four wires, about 80 mm long, join them to the pads of J9, so that the module can go in through the window's opening.
+- It lies over the main board on thin insulating tape. Board parts below it must stay under 0.9 mm high.
+- Keep its metal parts behind the antenna. In the drawing its board ends 0.2 mm behind the antenna's free area.
+- **Supply.** It gets the board's steady 3.3 V. If the module has its own small regulator, the display may be dimmer. **To
+  test:** measure the voltage behind that regulator with every dot lit. If it is too low, bridge the regulator's input and output.
 
-| Calculated at the sensor, without the cell's steel can | Sideways field | Field towards the board |
-|---|---:|---:|
-| At rest | 0 mT | 13 mT |
-| Slid 0.8 mm | 1.8 mT | 13 mT |
-| Pressed 1.2 mm | 0 mT | 20 mT |
+## Touch surface
 
-The steel can may raise these by about a third. The sensor resolves about 0.001 mT and the earth gives about
-0.05 mT, so the signal is large enough. **To test:** the feel and life of the three printed spring arms, the
-field of the motor, and accidental presses while brushing.
+![Front of the window with the hollow for the thumb](img/plus-front.png)
 
-Suggested use: press for on and off, up and down for speed, left and right for the mode.
+There are no buttons and no holes. A small board with five touch pads (up, down, left, right, middle) is glued behind the window, below the
+display. A shallow hollow with raised marks lets the thumb find them. The [firmware notes](../firmware/plus/README.md) say what
+each touch does.
+
+![The touch board, front and back](img/plus-touch-board.png)
+
+- **Chip:** Microchip MTCH2120, I2C address 0x20. Files: [`electronics/touch`](electronics/touch).
+- **Resin over the pads:** 1.25 mm in the hollow, 1.6 mm at the middle mark, 2 mm at the edges. Use thin tape or clear glue between board and window, without air bubbles.
+- A ring and a mesh around and behind the pads work as a shield against water and against the motor.
+
+| Channel | Pad | | Channel | Pad |
+|---|---|---|---|---|
+| 0 | Up | | 4 | Right |
+| 2 | Down | | 5 | Middle |
+| 3 | Left | | 11 | Shield |
+
+**Nothing about touch has been tested.** Try it before printing a whole handle: behind a 1.25 and a 2 mm piece of clear resin, wet, with foam, and next to
+the running motor.
+
+## Force
+
+An aluminium strip inside the sealed front bends a little when you press the brush on your teeth. A strain gauge on it measures the force, and the
+NAU7802 amplifier on the board reads it. The display can show when you press too hard. There is no separate light.
+
+Motor current alone would not do: in the [simulation](../simulation/drive) the same 2.4 N reads 0.32, 0.56 or 0.80 A, depending
+on how slippery the bristles are (figures for the earlier linkage).
+
+## Motor and gears
+
+The motor is a common **130 toy motor**, 20 x 15 x 25 mm with a 2 mm shaft, so that it is easy to replace. It runs too fast to turn the crank
+directly, so a gear pair slows it down 2.44 times.
+
+![The gears, seen from the motor's side](img/plus-gears.png)
+
+| Part | What |
+|---|---|
+| Pinion, on the motor | Bought: 9 teeth, module 0.5, 2 mm hole. Cut to 3 mm long, pressed on and **never glued**, so that it slips when the drive jams |
+| Ring gear | Printed in resin, 22 teeth on the inside, 14.25 mm outside. Its tooth shape is calculated for this small pinion, so a standard ring gear does not fit |
+| Gear shaft | 2 x 14 mm hardened steel dowel pin in two MR52ZZ ball bearings, 2 x 5 x 2.5 mm. The crank uses a third one |
+
+**To change the motor:** undo the two side screws, pull the holder out of the head end, unsolder the two motor wires, bend the holder's arm down about 1.5 mm and
+lift the motor out. The neck, boot and gears stay in place. In the model all of this slides out without touching anything. The pinion comes with the motor, so fit a new one and do its [slip test](build-guide.md#try-the-gears-first).
+
+Copies of this motor differ. The holder's arm bends to take small differences. **You can buy the motor and the pinion now to measure them.** Print the
+ring gear only after the [gear test](build-guide.md#try-the-gears-first) turns freely.
+
+**If the brush shaft is stopped hard,** the pinion slips on the motor's shaft and protects the rest. It should slip at 10 to 25 N mm. Normal brushing needs at most
+about 3.6. In our simulation this cuts the force on the crank pin from about 110 to 185 N down to about 60 to 70 N. That can still dent the small bearing next to the crank,
+so keep **spare MR52ZZ bearings**. All of this is calculated with assumed friction and stiffness, and nothing has been tested. The [bench rig](first-print.md#3-bench-rig)
+has a slip test and a jam on purpose.
 
 ## Motor speed
 
-No new parts. The bridge already controls the motor by PWM.
+The bridge controls the motor by PWM.
 
 - **Oral-B classic:** three steps, about 50, 60 and 70 swings a second. 70 is close to the most the
   motor gives when the cell is low, so the steps go down from there.
 - **Sonicare-type:** these run at their own resonance, so the steps change strength, not speed.
 
-## Brushing force
-
-**Motor current is a weak answer.** The board already measures it, but it shows drag, not force. In
-the [simulation](../simulation/drive) the same 2.4 N, where Oral-B warns, reads
-0.32, 0.56 or 0.80 A depending on how slippery the bristles are (figures for the earlier linkage). It can catch a very hard press.
-A dependable "too hard" warning needs a sensor. The [bench rig](first-print.md#measure) will show how
-much the current really varies. For Sonicare-type heads current has not been studied.
-
-**A strain gauge** measures force itself, but the cartridge has to change:
-
-- It must sit on something that bends inside the sealed part. Today the neck is bolted to a solid
-  plug, so a thin bending section has to be designed. **Not drawn yet.**
-- Its signal is tiny, so the amplifier (such as the NAU7802) should sit in the cartridge beside it.
-- The cartridge plug then needs three more wires: 3 V, clock and data. That makes 7 pins instead of 4.
-- It needs careful gluing, and calibration in each brush.
-
-The board plan therefore reserves room for a **7-pin cartridge plug**. A cartridge without a gauge
-leaves those three pins open.
-
 ## Board
 
-One chip runs everything: an **ESP8684H4X** (ESP32-C2) with Bluetooth and Wi-Fi. The circuit is in
-[`electronics/handle-plus`](electronics/handle-plus). KiCad's electrical check finds no errors.
-The board is laid out on **2 layers**. KiCad's rule check finds no errors, no open connections and no difference from
-the circuit, and the board with its parts does not touch the case.
+One chip runs everything: an **ESP8684H4X** (ESP32-C2) with Bluetooth and Wi-Fi. The files are in
+[`electronics/handle-plus`](electronics/handle-plus). KiCad's checks find no errors, no open connections and no difference from the circuit.
 
-**Do not order it yet.** Nobody has reviewed the layout, built it or tested it. The parts are listed in
-[`bom.csv`](electronics/handle-plus/bom.csv).
+**Do not order it yet.** Nobody has reviewed the layout, built it or tested it. The [order notes](electronics/handle-plus/ORDER.md) are
+ready for that review.
 
-![The board, front](img/plus-board-front.png)
+![The main board, front and back](img/plus-board.png)
 
-![The board in the handle, grip and tube removed](img/plus-inside.png)
-
-**For the reviewer:** the layout was made by a script, not by a person. Look first at the motor and cell copper
-(0.3 mm wide at its narrowest places, 1 oz), the supply around U8 and L1, the ground under the crystal and radio, and the antenna, which has
-not been tuned.
+**For the reviewer:** the layout was made by scripts, not by a person. Look first at the radio trace from U7 to AE1 and the ground below it, the wire pads on both sides of the antenna, the motor and cell copper, the
+supply around U8 and L1, and the charging part around U5 and U6. The antenna has not been tuned. The clock lines run on the front, and one short 3.3 V
+track crosses below them on the back.
 
 | Item | Choice |
 |---|---|
-| Size | 15 x 71.5 mm, 1 mm thick, **2 layers**, parts on one side |
-| Controller | ESP8684H4X (LCSC C48929155, 215 in stock, $1.40), 4 x 4 mm, 4 MB flash inside, 40 MHz crystal (C7302016, 18,421 in stock) |
-| 3.3 V supply, always on | TPS63900 (C1518762, $0.99). It raises or lowers the cell's voltage and draws [75 nA](https://www.ti.com/lit/ds/symlink/tps63900.pdf) by itself |
-| Antenna | Chip antenna AN3216-245 (C2916136, 538 in stock) at the rear end of the board. Three spots for tuning parts |
-| Joystick sensor | TMAG5273A1QDBVR (C3716049) |
-| Cartridge plug | 7 pins, 1 mm apart: motor +, motor -, ID, ground, 3.3 V, data, clock. The last three are for a strain gauge amplifier. R45 and R46 join its two signal wires and stay unfitted until there is a gauge, so a wet plug cannot block the joystick or display |
+| Size | 17 x 105.5 mm, 1 mm thick, **2 layers**, parts on one side |
+| Controller | ESP8684H4X (LCSC C48929155), 4 x 4 mm, 4 MB flash inside, 40 MHz crystal (C7302016) |
+| 3.3 V supply, always on | TPS63900 (C1518762). It raises or lowers the cell's voltage and draws [75 nA](https://www.ti.com/lit/ds/symlink/tps63900.pdf) by itself |
+| Antenna | Chip antenna AN3216-245 (C2916136) at the head end of the handle. Three spots for tuning parts |
+| Motor bridge | HR8833MTE |
+| Force amplifier | NAU7802SGI (C2614351) |
+| Touch board | Six wires to the pads of J11 |
+| Plugs | **None.** Motor, cell, charging coil, display, touch board and force gauge are soldered on, because plugs are too tall |
 
 | Pin | Signal | Pin | Signal |
 |---|---|---|---|
 | GPIO0 | Motor current | GPIO7 | Motor bridge IN2 |
-| GPIO1 | Display reset, low = reset | GPIO8 | I2C data |
-| GPIO2 | Cartridge ID | GPIO9 | I2C clock, and BOOT pad |
+| GPIO1 | Touch chip reset, low = reset | GPIO8 | I2C data |
+| GPIO2 | Drive ID | GPIO9 | I2C clock, and BOOT pad |
 | GPIO3 | Cell voltage, halved by two 1 Mohm resistors | GPIO10 | Awake, see below |
-| GPIO4 | Dock present, low = on the dock | GPIO18 | Charger off, high = off |
-| GPIO5 | Joystick interrupt, low = moved or pressed | GPIO19 | Serial in, RXD pad |
+| GPIO4 | Charging power present, low = on the pad (DOCK_N) | GPIO18 | Charger off, high = off |
+| GPIO5 | Touch chip signal, low = something changed | GPIO19 | Serial in, RXD pad |
 | GPIO6 | Motor bridge IN1 | GPIO20 | Serial out, TXD pad |
 
 No pin is left over.
 
-- **GPIO10, awake.** High wakes the motor bridge and feeds the cartridge ID resistor. A resistor holds it low while the chip starts, so the motor is
-  off. The dock also forces the bridge off in hardware.
-- **GPIO8 and GPIO9 must be high at a normal start.** The I2C pull-ups do that. Nothing in a cartridge may hold them low.
-- **The button always works.** There is no deep sleep. The 3.3 V supply and joystick sensor never turn
-  off, and the sensor looks every 20 ms and holds its signal until the chip reads it.
+- **GPIO1 and GPIO5** each have 10k to 3.3 V on the main board. The touch chip shares the I2C lines with the force amplifier and the display.
+- **R51 names the drive:** 10k is drive A (Oral-B classic), 3.3k is drive B (Sonicare-type). The drive is soldered in, so the board cannot notice a
+  change by itself. **Swap R51 when you swap the drive.** The value is printed on the board.
+- **GPIO10, awake.** High wakes the motor bridge and feeds the drive ID resistor. A resistor holds it low while the chip starts, so the motor is
+  off. Charging power also forces the bridge off in hardware.
+- **GPIO8 and GPIO9 must be high at a normal start.** The I2C pull-ups do that.
+- **The touch surface stays awake.** The main chip normally rests in light sleep, and the touch chip wakes it through GPIO5. By default it goes into deep sleep only when the cell is
+  nearly empty, and you can [change that](../firmware/plus/README.md#settings) to never or always.
 - **Flashing.** A 3.3 V serial adapter goes on the pads. Hold BOOT to ground, touch RESET to ground,
   then release BOOT. Later updates can go over Bluetooth if the firmware supports it.
 
@@ -134,65 +178,43 @@ stop and its temperature input work without firmware. The chip can only turn the
 **Temperature.** The charger has its own thermistor on the cell and stops by itself when the cell reaches about
 41 C, 45 C at the very worst. It also waits below about 3 C. These limits only hold with the named part,
 **MF52A103F3950, 10k 1 %, LCSC C13879**. A soft printed plug presses it on the middle of the cell, and the
-tube holds the plug in place. **Not settled:** what the charger does when the thermistor's wires touch each other.
+body holds the plug in place. **Not settled:** what the charger does when the thermistor's wires touch each other.
 Test that on the bench before fitting a cell.
 
-The chip has no thermistor. For the 50 C motor stop it reads the board temperature from the joystick sensor
-over I2C. The heat of a jammed motor comes from the motor and its bridge, not the cell, so the board shows it
-sooner. The sensor's datasheet gives no accuracy limit for temperature, so check the stop against a thermometer.
+For the 50 C motor stop the firmware reads the main chip's own
+temperature. The chip sits at the head end, far from the motor bridge, so check the stop against a thermometer.
 
-**Left out compared with the simple board:** the small controller, status light, charger state signal,
-switched sensor supply, second cell thermistor and the Hall switch.
+**Standby, estimated:** about 0.2 mA, nearly all of it the ESP in light sleep (140 uA typical). The touch chip adds to this. To be measured.
 
-**Standby, estimated:** about 0.2 mA, nearly all of it the ESP in light sleep (140 uA typical). The
-sensor needs about 13 uA and the voltage divider under 2 uA. The larger
-display needs 3 uA typical and 15 uA at most asleep. Firmware must turn the panel off before sleeping. To be measured.
-
-**The motor pins of the plug are rated [1 A](https://www.jst-mfg.com/product/pdf/eng/eSH.pdf)**, the
-same as on the simple board. Starts and jams pass it for under a second. More than 0.9 A
-for longer must stop the motor. JST gives no short-time rating, so check the plug's warmth on the bench rig.
-
-**Radio.** Keep Bluetooth off while the motor starts, because both load the cell. The plastic case, cell
+**Radio.** Keep Bluetooth off while the motor starts, because both load the cell. The case, display, cell
 and charging coil will shift the antenna, so range must be measured in a closed handle.
+
+### To measure on the first board
+
+1. The display's voltage and brightness, as described above.
+2. Current asleep, with nothing touched and with a finger resting on the pads.
+3. Motor current at the start and jammed, and how warm the bridge and its tracks get.
+4. Charging current and cell temperature. Do not leave a cell charging alone.
+5. Bluetooth range, first open on the bench and then in the closed handle.
+6. The charging coil's capacitors C16, C17 and C19. Their values are calculated, not measured.
+7. The 3.3 V supply when the motor starts, with a nearly empty cell. **Below 3.0 V the touch chip restarts.**
+8. Touch, dry, wet and with foam, with the motor off and running.
 
 ## Printing
 
-No support. Joystick and thermistor plug in **TPU**, the rest in PETG. Sliced in OrcaSlicer for a Bambu X1
-Carbon, 0.20 mm strength profile. Each time includes about 8 minutes of warming up.
+Files are in [`mechanical/stl`](mechanical/stl). Nobody has printed them yet, so start with the test cup.
 
-| Part | Time | Filament |
-|---|---:|---:|
-| Grip plus | 3 h 04 | 41.8 g |
-| Cartridge plus, the motor holder | 52 min | 8.2 g |
-| Chassis plus, lying on its flat side | 35 min | 9.8 g |
-| Joystick | 10 min | 0.6 g |
-| Joystick seat | 10 min | 0.5 g |
-| Thermistor plug | 8 min | 0.4 g |
+| Part | Material | Note |
+|---|---|---|
+| `test-cup`, `test-window-0.1`, `test-window-0.2` | Same resins as body and window | The real window joint with two gaps. Glue it, fill the cup with water and look for leaks |
+| `body`, `neck-plus`, `seal-bush` | Tough resin | |
+| `window` | Clear resin | |
+| `cartridge-plus`, `chassis-plus`, `bearing-block`, `shaft-stop`, `slotted-rocker-plus`, `slot-crank-plus` | PETG | The [bench rig](first-print.md#3-bench-rig) uses the same parts |
+| `test-ring`, `gear-cup-1`, `gear-cup-2`, `gear-cup-3`, `slip-arm` | Tough 1500 | [Gear test](build-guide.md#try-the-gears-first). Print these before the ring gear |
+| `ring-gear` | Tough 1500 | Too fine for a normal 0.4 mm nozzle |
+| `grip-plus`, `thermistor-plug` | TPU | |
 
-Neck, tail plug, shims, bearing spacer and the drive parts are the ones in the
-[print table](mechanical/README.md#printing). The dark strip is cut from 1 mm smoked acrylic or
-polycarbonate: 12.6 mm wide, 55.5 mm long, round ends, one 9 mm hole 8 mm from its rear end.
+**Idea for the window, untested:** wash and dry both parts, join them with a little liquid clear resin and cure them together. The black colour behind it goes on last, because it stops the
+curing light. The backup is epoxy.
 
-`node build.mjs --only handle-plus` in `mechanical` rebuilds the case. Its extra sizes are in
-`params-plus.json`.
-
-## Assembly
-
-The [build guide](build-guide.md) has the full order. This is what differs for the parts above:
-
-1. Slide the motor into its holder from the rear, flat side up, and put in the shims.
-2. Tape the display to the motor's flat side with 0.2 mm tape, tail to the rear.
-3. Lay the thermistor in its pocket with its wires forward, and the soft plug behind it. Print the plug 0.4 mm
-   longer than drawn (`ntc_plug`), so that the tube presses it in.
-4. Screw the chassis to the motor holder with one M2 x 5 screw from below. Slide the board in from the rear.
-5. **Solder the display's tail** to the board and check that the display lights up before closing the tube.
-6. Glue the magnet into the joystick with epoxy, **either pole down**, and tell the firmware which one.
-7. Put the joystick and its seat into the grip from the inside, glue in the dark strip, and slide the grip over
-   the tube from the rear.
-
-## Next
-
-1. Print the grip, seat and joystick and try the feel. This needs no electronics.
-2. Run the [bench rig](first-print.md) and measure the motor current.
-3. Measure a real motor, tube and display before you print the motor holder.
-4. Fit the [home-made drive](home-build.md) into this handle. The metal crank is still drawn here.
+Assembly is in the [build guide](build-guide.md).

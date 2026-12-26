@@ -531,8 +531,8 @@
     "meta": {
       "version": 5
     },
-    "net_colors": null,
-    "netclass_assignments": null,
+    "net_colors": {},
+    "netclass_assignments": {},
     "netclass_patterns": [
       {
         "netclass": "Power",
@@ -756,8 +756,8 @@
     "subpart_id_separator": 0,
     "top_level_sheets": [
       {
-        "filename": "dock.kicad_sch",
-        "name": "dock",
+        "filename": "handle-plus.kicad_sch",
+        "name": "handle-plus",
         "uuid": "00000000-0000-0000-0000-000000000000"
       }
     ],

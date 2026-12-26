@@ -1,11 +1,9 @@
 # Electronics, v0.1
 
-> **The handle we are building uses the [display board](handle-plus/)**, described in [plus.md](../plus.md#board).
-> Do not order it before someone has reviewed it. The one-button handle board on this page is an earlier design that we
-> no longer work on.
+> **The handle we are building uses the [main board](handle-plus/) and the [touch board](touch/)**, described in [plus.md](../plus.md#board).
+> Do not order them before someone has reviewed them.
 >
-> **Dock board: do not order.** Its main chip has no confirmed source. Use a bought
-> charger first, as the [build guide](../build-guide.md) describes.
+> **The two boards on this page are an earlier design that we no longer work on.** The brush is now meant to charge on a bought Qi pad, so there is no dock to build.
 
 Two boards, designed for KiCad 10. **Nothing here has been built, powered or
 measured.** The checks below prove that the drawings agree with themselves and with

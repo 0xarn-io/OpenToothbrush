@@ -1,8 +1,8 @@
 # Mechanical design, v0.1
 
-> **We are building the [handle with a display and a joystick](../plus.md)**, `handle-plus` in the files here. It has its own
-> motor holder, chassis, tube length and grip. The pictures and the A and B handles below are the earlier one-button
-> version. Neck, drive, seals, tail plug, charger ring and dock are shared.
+> **We are building the [handle with a display and a touch surface](../plus.md)**, `handle-plus` in the files here. It has its own resin body,
+> window, grip, motor holder and chassis, and its own [print list](../plus.md#printing). The pictures and the A and B handles below are the
+> earlier one-button version, with a bought tube and a dock. We no longer work on those.
 
 One handle, two swappable cartridges, and a dock. Nothing has been printed,
 assembled or tested. Read the [build guide](../build-guide.md) before
@@ -36,7 +36,9 @@ space every cartridge must fit is in [interface.md](../interface.md#cartridge-sp
 | `build.mjs` | Builds everything with SolidCraft |
 | `dfm.mjs` | Checks each printed part for overhangs, bridges and thin walls |
 | `check.mjs` | Checks fits, sizes, overhangs, and cartridge A through a full motor turn |
-| `params-plus.json` | Extra sizes for the [handle with a display and joystick](../plus.md) |
+| `params-plus.json` | Extra sizes for the [handle we are building](../plus.md) |
+| `shape.json` | Its outside, as a row of cross-sections |
+| `ring-22t.json` | Tooth outline of its ring gear, for a bought 9-tooth pinion. Calculated, not measured |
 | `drive-check.mjs` | Calculates the crank drive's forces, current and wear. Results in [drive-check.md](drive-check.md) |
 | `pictures.mjs` | Draws the pictures in `hardware/img` and the sections above |
 | `design/*.sc` | SolidCraft designs, parameters included |
@@ -63,7 +65,7 @@ for a Bambu X1 Carbon, strength profile, generic PETG:
 
 | Part | Time | Filament |
 |---|---:|---:|
-| **[First print](../first-print.md)**: gauges, fit tests and bench rig on one plate | 2 h 33 | 55.5 g |
+| **[First print](../first-print.md)**: gauges, fit block and bench rig on one plate | Not worked out yet | |
 | Cartridge A | 57 min | 9.1 g |
 | Two motor shims | 4 min | 1.1 g |
 | Crank, for tests | 4 min | 0.7 g |
@@ -124,7 +126,7 @@ What remains, and why it is acceptable:
 |---|---|
 | Shaft bearings | Four **MR63ZZ ball bearings, 3 x 6 x 2.5 mm**, a common size, also stainless as SMR63ZZ. A 3 x 6 x 5 mm bronze bush fits instead of a pair |
 | Vent patch | **10 mm** instead of 8 mm. The tail is 2 mm longer for it. One [100-piece pack](https://www.aliexpress.us/item/3256808954606325.html) of this size was listed as IP67; ePTFE sheet cut to size also fits |
-| Motor | **Plain FF-180SH, 2 mm shaft, about 6,200 rpm at 3 V**, instead of one sold with a crank. The [bench rig's crank](../first-print.md#make-the-crank) is printed and glued on |
+| Motor | **Plain FF-180SH, 2 mm shaft, about 6,200 rpm at 3 V**, instead of one sold with a crank, with a printed crank. The handle we are building uses a [130 motor](../plus.md#motor-and-gears) instead |
 | Tube, O-rings, rod, E-clip, screws, magnet, cell | Already common sizes |
 
 **Still hard:** this will change, see [Can it be built at home?](../home-build.md) As drawn, the metal crank, link and rocker must be made. `step/crank.step`, `link.step`
