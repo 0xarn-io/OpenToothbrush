@@ -239,6 +239,8 @@ static void brush_hard(double g, int ms)
         bool now = s.app.dip_pm >= CFG_DIP_PM / 2;
         if (now && !low && dips_seen < 200) dip_at[dips_seen++] = s.app.t;
         low = now;
+        if (s.app.dip_pm == CFG_DIP_PM) CHECK(s.out.drive.duty_pm * 10 < full * 6);
+        if (s.app.dip_pm) CHECK(labs((long)coach_grams(&c) - (long)g) < 15); /* the last good reading */
         /* Slower, but never off, except in the pause every 30 s. */
         if (s.app.t % CFG_QUADRANT_MS > CFG_PAUSE_MS + CFG_RAMP_MS) CHECK(s.out.drive.duty_pm * 3 > full);
         CHECK(!s.guard.tripped);
@@ -279,6 +281,18 @@ static void pressing_too_hard_dips_the_motor(void)
         wait(2000);
         brush_hard(quiet[i].g, 10000);
         CHECK_EQ(dips_seen, 0);
+    }
+    /* None just before the pause, where the two would blur into one. */
+    for (uint32_t from = 27500; from < 30000; from += 100) {
+        begin(&k);
+        start();
+        on_teeth(150);
+        while (s.app.t < from) one(false);
+        brush_hard(400, 4000);
+        CHECK(dips_seen > 0);
+        for (int i = 0; i < dips_seen; i++)
+            CHECK(dip_at[i] % CFG_QUADRANT_MS > CFG_PAUSE_MS + CFG_START_MS && dip_at[i] % CFG_QUADRANT_MS < CFG_QUADRANT_MS - 250);
+        CHECK(dips_seen % 2 == 0 || s.app.t - dip_at[dips_seen - 1] < 400); /* or in the middle of a pair */
     }
     /* Switched off, the screen still tells. */
     begin(&k);
