@@ -109,11 +109,12 @@ At 1 m depth, water pushes on a plug with only about 3.4 N, or 6.2 N with the co
 | Joystick magnet, 6 x 2 mm, comes loose (older handle) | **Seal it completely inside the flexible nub with epoxy.** Pull and bend the nub before use, and stop using it if the TPU tears. A swallowed magnet is dangerous, and two are far worse |
 | Screw or spring comes loose | Screws sit below the surface |
 | Joystick pressed by accident, or by another magnet (older handle) | The motor is off on the charger by hardware, and stops after 3 min at most. A failed sensor stops it too |
-| The pressure light is wrong | It is a hint, not a protection. It stays dark if the gauge is missing, fails or was never calibrated. It must never change a safety limit. The motor's own stall stop works without it |
-| The gauge's metal strip bends for good or breaks | A hard stop limits how far it bends [not drawn in the final case yet]. After a hard drop, check that the light still reads right on a kitchen scale |
+| The warning for pressing too hard is wrong | It is a hint, not a protection. There is no warning if the gauge is missing, fails or was never calibrated. It must never change a safety limit. The two motor dips only lower the speed, never raise it. The motor's own stall stop works without the gauge |
+| The gauge's metal strip bends for good or breaks | A hard stop limits how far it bends [not drawn in the final case yet]. After a hard drop, check the reading on a kitchen scale |
 | Display glass breaks | It is inside the housing. If the housing or glass is cracked, do not use the brush |
 | Bluetooth starts or changes something | It must never start the motor or change a safety limit. Pairing has to be opened by touch. The radio stays off while the motor runs |
 | Head jams or bites | Firmware stops on a stall within about 0.3 s. The output is limited by the motor's small power |
+| Gear teeth break in a jam | The motor then spins freely and the brush stops. All pieces stay inside the sealed body. Not tested |
 | Pinch at the neck | Keep the gap around the shaft covered by the boot |
 | Materials near the mouth | Only commercial heads go in the mouth. Boot: platinum-cure silicone sold for food or skin contact. **Housing resin: the makers' claims we found cover skin, not the mouth,** and only for parts washed and cured as instructed. The neck gets wet with saliva, so its material is still open |
 | Hygiene of printed parts | Layer lines hold water and paste. Coat and smooth the neck, which sits under the head. Remove the head and rinse after use; do not share |
@@ -167,7 +168,7 @@ Write down the date, handle number, print settings and result for each. A failed
 | Coil wire hole leak | The body with the coil's two wires through the hole behind the cell, and the hole, groove and pocket filled with epoxy. Indicator paper inside at the hole, 30 min at 1 m. Then pull each wire gently and repeat | Paper dry; the epoxy has not come loose |
 | Plug leak | Plug in a short printed piece of the housing, indicator paper inside, 30 min at 1 m | Paper dry |
 | Boot leak | Same, with the shaft fitted | Paper dry |
-| Crank life | Run the drive on a bench supply for 10 h with a head on, brush lightly loaded | Under 10% change in speed or current; no metal dust; no new rattle |
+| Crank life | Run the drive on a bench supply for 10 h with a head on, brush lightly loaded | Under 10% change in speed or current; no metal dust; no new rattle; no visible wear on the gear teeth |
 | Boot life | Run 10 h in water with a little toothpaste, then repeat the boot leak test | Paper dry; no tears at 10x magnification |
 | Speed | Phone slow-motion video or audio spectrum | 63 to 73 Hz loaded |
 
@@ -196,14 +197,14 @@ Use a supply with a resistor load across it, so it can absorb charge current. Li
 | Controller's own limits | Cool the controller below 5 °C, then warm it above 45 °C while charging. Warm it above 50 °C with the motor running | Charging pauses; the motor stops and does not start again above 44 °C. In the firmware, but not tested on a board |
 | Timer | Shorten it in a test build | Charging stops |
 | Receiver overvoltage | Put the brush as close to the pad's coil as possible with no load. Repeat with every pad model | Charger input stays below 6 V |
-| Stall | Hold the shaft | Stops within 0.5 s; protection does not trip; supply does not collapse |
+| Stall | Hold the shaft. Also jam it suddenly at full speed, ten times | Stops within 0.5 s; protection does not trip; supply does not collapse; no gear tooth or crank part breaks |
 | Frozen firmware | Halt the main loop in a test build, also with the screen and Bluetooth busy | Motor off by watchdog |
 | Touch signal | Through the real case, log the signal of a finger on each pad, with a small and a large thumb | Every pad gives a clear signal, well above its noise. Set the thresholds from these numbers |
 | Touch, wet | Motor running. Try a resting thumb, toothpaste foam, a wet case, a hollow full of water, and running water | The motor stops as in the [stop rules](#how-touch-stops-the-motor), and never starts by itself. Note every tap that is missed |
 | Touch noise | Nobody touching. Log every pad with the motor off, starting, running and stalled | No false taps or swipes |
 | Touch chip's supply | Watch its 3.3 V supply on an oscilloscope while the motor starts and stalls, with the supply set to the voltage of a nearly empty cell | Stays above 3.0 V, and the chip reports no restart |
 | Touch chip fault | While running, unplug the chip, short its two data lines, then hold it in reset | Motor stops within 0.1 s, and starts again only after a double tap |
-| Strain gauge fault | Unplug the gauge, then short its two signal wires, while running | Light goes dark. Motor, stall stop and time limit work as before |
+| Strain gauge fault | Unplug the gauge, then short its two signal wires, while running | No warning, and the screen never says the pressure is right. Motor, stall stop and time limit work as before |
 | Display fault | Disconnect the display, then short its two data lines | Motor stops, or keeps working normally. Never runs on without control |
 | Coin on the pad | Steel coin, 10 min, watched, on a tile | Coin and pad below 60 °C |
 
@@ -212,7 +213,7 @@ Use a supply with a resistor load across it, so it can absorb charge current. Li
 1. **Open housing, outdoors or on a tile, watched.** Full charge. Log cell temperature and voltage every 5 min. Pass: cell stays under 40 °C, ends at 3.55 to 3.65 V, finishes within 5 h. Stop at 45 °C.
 2. **Closed handle, vent fitted, watched.** Same limits. The outside stays under 40 °C.
 3. **Loose thermistor, open housing, watched.** Only after steps 1 and 2 pass. Lift the thermistor about 2 mm off the cell and charge again with a separate thermometer on the cell. Note the difference between the two. Stop at 45 °C. This shows how much a loose thermistor hides. It does not make one safe.
-4. **Run time.** Full charge, then 2 min on and 2 min off until it stops. Pass: at least 28 minutes of running, or a week at two sessions a day. The estimate is 60 to 100 minutes.
+4. **Run time.** Full charge, then 2 min on and 2 min off until it stops. Pass: at least 28 minutes of running, or a week at two sessions a day. The estimate is a little under 75 minutes.
 5. **Hot run.** Run 10 min without a break in a 25 °C room, with the time limit removed. Outside under 40 °C, motor case under 60 °C.
 
 ### Stage 5. Before first mouth use

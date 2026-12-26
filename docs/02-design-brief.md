@@ -4,7 +4,7 @@ Status: proposal for the first prototype. Nothing has been built or tested.
 
 **Changed in v0.3:** Arnau dropped the simple version on 2026-12-25. Every brush now has a display, a joystick and Bluetooth, with the screen above the thumb and the joystick mid-handle. **Changed again the same day:** the housing will be printed in resin, and [touch controls](11-display-version-parts.md#touch-controls) replace the joystick. There are no buttons. The joystick notes below describe the older handle. The circuit and pins are in the [display version](../hardware/plus.md), which wins where this page differs. The case and board for this layout are drawn, but not built. The board [cannot be ordered yet](05-bill-of-materials.md#before-ordering-the-boards).
 
-**Being changed now:** on 2026-12-25 Arnau picked a thicker handle, 161 mm long, with the board beside the motor, a 0.91 inch screen, and a ring that lights up to show [whether you press right](11-display-version-parts.md#pressure-light-and-strain-gauge). Its case and board are being drawn. The sizes on this page are still those of the 25 mm handle.
+**Being changed now:** on 2026-12-25 Arnau picked a thicker handle, 161 mm long, with the board beside the motor, and a strain gauge that shows [whether you press right](11-display-version-parts.md#strain-gauge). On 2026-12-26 Arnau chose a [1.3 inch screen](11-display-version-parts.md#display) without a light ring, and a [130 toy motor with one pair of gears](#motor-and-gears). The case is now drawn 143 mm long without the neck, still with the older motor. The sizes on this page are still those of the 25 mm handle.
 
 **Changed in v0.2:** the Oral-B classic round head is now the main head and the first cartridge. Other brands follow through further cartridges. The cartridge letters have swapped: **A is now Oral-B classic, B is Sonicare-type.**
 
@@ -12,7 +12,7 @@ Evidence is in the [research summary](01-research-summary.md). Shaft dimensions 
 
 ## The product in one paragraph
 
-A repairable electric toothbrush handle with a housing printed in resin and a printed chassis. The motor, shaft and seal form a **cartridge** that can be swapped. The first cartridge drives Oral-B classic round heads. A second one drives Sonicare-type heads in the same handle with the same electronics, and more can follow. It charges wirelessly on a bought Qi pad, so the handle has no charging port and no button hole. The goal is $25 in parts. The [priced list](05-bill-of-materials.md) currently comes to about $61 without VAT.
+A repairable electric toothbrush handle with a housing printed in resin and a printed chassis. The motor, shaft and seal form a **cartridge** that can be swapped. The first cartridge drives Oral-B classic round heads. A second one drives Sonicare-type heads in the same handle with the same electronics, and more can follow. It charges wirelessly on a bought Qi pad, so the handle has no charging port and no button hole. The goal is $25 in parts. The [priced list](05-bill-of-materials.md) currently comes to about $53 without VAT.
 
 ## Goals and how we will judge them
 
@@ -55,23 +55,52 @@ The CAD gives 163.3 mm for the tube with both ends. With cartridge A it is 176.3
 - **Head seat:** an Oral-B classic head needs two things from the handle: a D-shaped shaft that oscillates, and a **fixed, keyed neck** that stops the head's sleeve from turning. Neither has been measured. See [head interface](03-head-interface.md#oral-b-classic-values-for-cad).
 - **Rejected:** one shaft with printed adapters for everything. It would let a head attach but not move properly, and adds a part that could detach in the mouth.
 
-### D2. Drive for cartridge A: motor, crank and rocker, no gears
+<a name="d2-drive-for-cartridge-a-motor-crank-and-rocker-no-gears"></a>
+
+### D2. Drive for cartridge A: motor, gears, crank and rocker
+
+#### Motor and gears
+
+**Changed on 2026-12-26.** Arnau chose a common **130 toy motor**, because it is easy to find and replace. It turns too fast for the crank, so it gets one pair of gears. **All figures are simulated or calculated. Nothing has been built or measured,** and the case is not redrawn yet.
+
+| Item | Value |
+|---|---|
+| Motor | [About 15,000 rpm at 3 V](10-first-order.md#4-amazones-the-motor-and-its-gear) with no load; 13,000 to 17,000 is usable |
+| Pinion | 9 teeth, module 0.5, bought, pressed on the 2 mm motor shaft |
+| Ring gear | 22 inner teeth, printed in Tough 1500, on its own shaft with the crank |
+| Ratio | 2.44 to 1. The crank still turns 4,200 rpm for 70 swings a second, and the motor about 10,300 |
+| Distance between the two shafts | 3.25 mm |
+
+| Simulated at 70 swings a second | Older FF-180SH-2290, no gears | 130 with gears |
+|---|---:|---:|
+| Motor current: in the air / normal / pressing hard | 0.19 / 0.34 / 0.64 A | 0.30 / 0.46 / 0.75 A |
+| Voltage needed: normal / pressing hard | 2.64 / 3.27 V | 2.61 / 3.06 V |
+| Current from the cell, normal brushing | 0.28 A | 0.38 A |
+| Current when jammed, 3.2 V cell | 1.6 A | about 2.1 A |
+
+- **Without gears it does not work.** A 130 slow enough for the crank is too weak: a 6,200 rpm one falls to about 27 swings a second when you press hard. A faster one takes about 1.3 A.
+- **Teeth.** The ring's tooth spaces are cut to the path of the pinion, plus 0.12 mm on each side. In the calculation they turn freely with the shafts 0.1 mm closer or further apart. That assumes standard pinion teeth, so print a test ring for the real ones.
+- **Motors differ.** With fixed firmware values, a 13,000 rpm motor brushes at about 55 swings a second and a 17,000 rpm one at about 78. A new motor needs a speed check or a calibration.
+- **Sudden jams push about twice as hard** as with the older motor, because the fast rotor stores more energy. The small teeth may strip. Test this on the bench rig.
+- **Still open:** wear and noise of the gears, and how long a cheap motor's brushes last. We found no figures.
+
+#### Crank and rocker
 
 **Changing.** To meet the home-build goal, the bench rig now uses a **slotted rocker**: a small ball bearing on the crank pin runs in a slot in a printed rocker on the brush shaft. The crank throw is 2.27 mm, which gives the same 49 degrees of swing. Crank and rocker are printed and glued on. In [simulation](../simulation/drive#how-this-drive-was-chosen) it needs the least current, 0.55 A under hard pressing, but it may knock.
 
 The handle is still drawn with the linkage described below. If the slotted drive passes the [rig test](../hardware/first-print.md#3-bench-rig), it replaces the linkage, and the handle grows by about 8 mm as drawn.
 
 ```text
-  motor shaft ---- crank pin ---- link ---- rocker arm on the output shaft
+  crank shaft ---- crank pin ---- link ---- rocker arm on the output shaft
   turns 4,200 rpm  throw 1.6 mm   4.8 mm    3.93 mm, swings 49 degrees in total
 ```
 
-One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,400 rpm.
+One turn of the crank gives one full oscillation, so 63 to 73 Hz needs 3,800 to 4,400 rpm there. **The table and notes below were written for the older motor,** which turned the crank directly.
 
 | Item | Starting value | Notes |
 |---|---:|---|
-| Motor | [FF-180SH-2290](10-first-order.md#4-aliexpress-the-motor), plain 2 mm shaft | Body about 20 x 15 x 32 mm, about 6,200 rpm at 3 V by a seller's figures. We [make the crank](../hardware/first-print.md#make-the-crank) |
-| Motor speed, no load | about 6,200 rpm at 3 V | Seller's figure. About 6,600 rpm at 3.2 V by scaling. That is enough for normal brushing. Hard brushing needs 3.0 to 3.1 V on paper, so the brush slows down, more so with a low cell |
+| Motor, older | FF-180SH-2290, plain 2 mm shaft | Replaced by the [130 motor](#motor-and-gears). We still [make the crank](../hardware/first-print.md#make-the-crank) |
+| Crank speed, no load | about 6,100 rpm at 3 V | The 130 motor's 15,000 rpm divided by 2.44. The older motor gave about 6,200 |
 | Motor axis to output shaft axis | 5.5 mm | Puts the shaft off-centre in the nose |
 | Crank throw `crank_r` | 1.6 mm | For the linkage. The slotted rocker uses 2.27 mm |
 | Rocker arm `rocker_r` | 3.93 mm | About 2.5 times the throw gives 49 degrees. Shorter gives more |
@@ -81,12 +110,12 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 
 - **Calculated:** total swing 49 degrees, worst transmission angle 52 degrees, and forward and return strokes within 8% of equal time. The [simulation compared several drives](../simulation/drive#how-this-drive-was-chosen) and recommended these sizes.
 - **Why 50 degrees:** Braun reports 42 to 60 degrees **at the brush**. The angle at the handle shaft of current models is unknown, so the rocker length must stay a named parameter.
-- **Why no gears:** the usual reason for gears is a motor that is too fast. This one is slow enough. An [independent teardown](https://pallavaggarwal.in/2024/01/17/teardown-electric-toothbrush-oral-b/) of a battery Oral-B shows a 180-size motor with a narrow lever mechanism directly in front of it and no gear visible, though the housing hides part of it.
+- **Why the older design had no gears:** its motor was slow enough. An [independent teardown](https://pallavaggarwal.in/2024/01/17/teardown-electric-toothbrush-oral-b/) of a battery Oral-B shows a 180-size motor with a narrow lever mechanism directly in front of it and no gear visible, though the housing hides part of it.
 - **Precedent:** Braun's [US5311633A](https://patents.google.com/patent/US5311633A/en) describes the same crank, link and rocker, with a gear stage before it and the crank supported at both ends.
 - **Print or buy:** the linkage would need its crank, link and rocker in metal, because the link's hole wears and a jam could break the rocker. Few people can make those at home, which is why the slotted rocker is tried first. It has no plastic hole that rubs. Buy the pin, the rod for the shaft and five ball bearings.
-- **Simulated motor current, linkage:** about 0.34 A in normal brushing and 0.65 A when pressing hard. Friction and other inputs are assumed, so [measure it on the rig](../hardware/first-print.md#3-bench-rig). The simple calculation, without seal and bearing friction, is the [drive check](../hardware/mechanical/drive-check.md).
-- **Main weakness:** the crank hangs on the end of the motor shaft, so the motor's own bearing takes the side load. If it wears or rattles, add an outer support for the crank pin.
-- **Fallbacks, in order:** a gear stage of about 2:1 with a separate crank spindle, as in the patent; or, for a first test only, the drive unit from a dead Oral-B handle, as [ArsonBrush](https://github.com/Smartlinuxcoder/arsonbrush) does.
+- **Simulated current, older motor with the linkage:** about 0.34 A in normal brushing and 0.65 A when pressing hard. Friction and other inputs are assumed, so [measure it on the rig](../hardware/first-print.md#3-bench-rig). The simple calculation, without seal and bearing friction, is the [drive check](../hardware/mechanical/drive-check.md).
+- **Better than before:** the crank now has its own shaft and bearings, so the motor's bearing no longer takes its side load.
+- **Fallback, for a first test only:** the drive unit from a dead Oral-B handle, as [ArsonBrush](https://github.com/Smartlinuxcoder/arsonbrush) does.
 - **Rejected:** ready-made N20 gearmotors, because every one we found is far too slow; the 3 V FK-180SH-3240, because it draws 1.5 A at its rated load.
 
 **Cartridge B** keeps the earlier plan: a 16 mm, 3.7 V sonic motor from $5, driven at 220 to 360 Hz, with firmware finding the best frequency from motor current. The same H-bridge runs both.
@@ -95,10 +124,10 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 
 - **Why:** more tolerant chemistry than ordinary Li-ion. It can still vent if abused.
 - **Button-top cells only.** The guard ring that blocks a reversed cell also stops a flat-top cell from making contact.
-- Its voltage suits the motor driver and charger directly. The controller, display and joystick sensor run from a 3.3 V supply.
+- Its voltage suits the motor driver and charger directly. The controller, display and touch chip run from a 3.3 V supply.
 - **Safer mix-up:** if someone fits an ordinary Li-ion 14500, a 3.6 V charger only undercharges it. In the reverse design, a 4.2 V charger would overcharge a LiFePO4 cell. All parts on the battery rail must therefore tolerate 4.2 V.
-- **Enough voltage for cartridge A:** at 70 Hz the motor should need roughly 2.5 V of the 3.2 V available.
-- **Runtime, cartridge A:** about 60 to 100 minutes, or 30 to 50 two-minute sessions. This assumes 0.3 to 0.5 A average and 85% usable capacity. The current is a calculation, not a measurement.
+- **Enough voltage for cartridge A:** at 70 Hz the motor should need about 2.6 V of the 3.2 V available in normal brushing, and 3.1 V when you press hard.
+- **Runtime, cartridge A:** about 75 minutes, or 35 two-minute sessions, from the 480 mAh that the cell guarantees. This counts only the motor, at a simulated 0.38 A from the cell, so expect a little less. The older motor would give about 100 minutes.
 - **Runtime, cartridge B:** about 80 minutes at 370 mA. Its drive fundamental is a calculated 91% of the motor's rated 3.7 V condition.
 - **Rejected:** Li-ion 14500 (easier to buy, more power, less tolerant; the fallback if D2 is too weak); NiMH AA (very safe, but needs a boost converter); built-in pouch cell (not replaceable).
 
@@ -138,10 +167,9 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 |---|---|---|
 | Controller | ESP8684H4X (ESP32-C2) | $1.41; Bluetooth, and enough memory for the display |
 | 3.3 V supply | TPS63900 | $1.00; draws 75 nA by itself |
-| Display | 0.87 inch OLED, 128 x 32 | [Why this one](11-display-version-parts.md#display) |
-| Pressure light, planned | Two WS2812B-2020-V6 LEDs | [Runs from 3.3 V](11-display-version-parts.md#led), $0.09 each |
+| Display | 1.3 inch OLED module, 64 x 128, SH1107 | [Why this one](11-display-version-parts.md#display) |
 | Force, planned | NAU7802 with a glued strain gauge | $1.95; it measures how hard you press |
-| Motor driver | HR8833, both halves in parallel | $0.36; limits the current at 1.3 to 2.0 A by itself. Cartridge A's calculated stall current is about 2 A, so ramp up slowly and stop quickly on a stall |
+| Motor driver | HR8833, both halves in parallel | $0.36; limits the current at 1.3 to 2.0 A by itself. The 130 motor's calculated stall current is about 2.1 A, so ramp up slowly and stop quickly on a stall |
 | Charger | CN3058E | $0.24; made for LiFePO4, 3.6 V |
 | Cell protection | HY2112 family with FS8205A | About $0.18; **use suffix BB, or CB; never HB**, which can trip below the charger's maximum. [Why](04-safety-and-waterproofing.md#cell-and-charging) |
 | Fuse | Resettable, about 1.5 A hold | Beside the cell contact, in case the protection fails |
@@ -161,7 +189,7 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 - Cartridge A: run one way only, 20 to 50 kHz PWM, target 70 Hz. Correct the duty for cell voltage and motor current. No frequency sweep.
 - Cartridge A stall: if current stays near its limit for more than about 0.3 s, stop. The user is pressing too hard or the head is jammed.
 - Cartridge B: sweep 220 to 360 Hz at start and settle on the best frequency. This method is unproven.
-- A rise in motor load may be usable as an "easing off" warning. Oral-B warns above 2.4 N, about 250 g. Treat as an experiment.
+- When you press too hard, [the motor dips twice and the screen blinks](11-display-version-parts.md#strain-gauge). The strain gauge decides this, not the motor load.
 
 ## Safety rules
 
@@ -176,13 +204,14 @@ One motor turn gives one full oscillation, so 63 to 73 Hz needs only 3,800 to 4,
 
 The priced list, with shops that deliver to Spain, is the [bill of materials](05-bill-of-materials.md). It is the only place prices are kept.
 
-Parts for one brush come to €66.04 with VAT, or about $58 without. **That misses the $25 goal.** The list shows [options](05-bill-of-materials.md#ways-to-lower-the-cost) that could bring it to about $57. A first build costs much more, because many parts come in packs.
+Parts for one brush come to €60.45 with VAT, or about $53 without. **That misses the $25 goal.** The list shows [options](05-bill-of-materials.md#ways-to-lower-the-cost) that could bring it to about $52. A first build costs much more, because many parts come in packs.
 
 ## Main risks
 
 | Risk | Effect | Response |
 |---|---|---|
 | Our shaft or neck does not fit Oral-B classic heads (**likely at first**) | v1 loses its main feature | Measure a real handle or head; print gauge pins; file the tip to fit; keep dimensions as CAD parameters |
+| **Gear teeth strip or wear, or the gears whine** | No brushing, or a loud brush | Jam and wear tests on the bench rig first; the pinion is cheap to replace |
 | Crank, link or bearings wear, rust, rattle or get loud | Short life, weak brushing | Bench run of 10 hours before use; metal or acetal parts; outer crank support |
 | The motor barely fits: 20.2 mm in a 21 mm bore | Cannot assemble, or rubs | Measure motor and tube first; no printed wall around its wide side; larger tube if needed |
 | The rocker or shaft comes loose | Weak brushing, or a loose head | Pin or flat on the shaft, not friction alone; a shoulder inside the plug so the shaft cannot pull out |
