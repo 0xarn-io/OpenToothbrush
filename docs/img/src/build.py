@@ -1,4 +1,4 @@
-"""Draws the README pictures: sets the pages in Chrome, renders the bench rig and joins the animation.
+"""Draws the README pictures: sets the pages in Chrome, renders the drive and joins the animation.
 
 main.jpg and cutaway.jpg are renders of the draft handle. Replace them when the design changes.
 
@@ -33,16 +33,16 @@ def page(name):
 
 
 def animation():
-    # The rig on the page's plain background colour, one palette for all frames so nothing flickers.
+    # The drive on the page's plain background colour, one palette for all frames so nothing flickers.
     frames = []
     for f in sorted(TMP.glob("rig-??.png")):
         im = Image.open(f).convert("RGBA").resize((960, 540), Image.Resampling.LANCZOS)
         bg = Image.new("RGBA", im.size, "#e6eef1")
         bg.alpha_composite(im)
         frames.append(bg.convert("RGB"))
-    palette = frames[0].quantize(128)
+    palette = frames[0].quantize(256, Image.Quantize.FASTOCTREE)
     frames = [f.quantize(palette=palette, dither=Image.Dither.NONE) for f in frames]
-    frames[0].save(HERE.parent / "drive.gif", save_all=True, append_images=frames[1:], duration=50, loop=0, optimize=True)
+    frames[0].save(HERE.parent / "drive.gif", save_all=True, append_images=frames[1:], duration=40, loop=0, optimize=True)
 
 
 subprocess.run(["node", str(HERE / "renders.mjs")], check=True)
