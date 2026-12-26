@@ -108,6 +108,15 @@ void coach_cal_push(coach_t *c)
     }
 }
 
+bool coach_set_air(coach_t *c, uint32_t ma)
+{
+    calibration_t new = c->cal;
+    new.air_ma = ma;
+    if (!calibration_valid(&new)) return false;
+    c->cal = new;
+    return true;
+}
+
 static bool calibrate(coach_t *c, const app_t *a, const gauge_t *g, bool moved)
 {
     if (c->step == CAL_OFF || c->step == CAL_DONE || c->step == CAL_FAILED) return false;

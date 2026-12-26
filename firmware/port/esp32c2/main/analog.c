@@ -3,6 +3,7 @@
 #include "esp_adc/adc_cali_scheme.h"
 #include "esp_adc/adc_oneshot.h"
 #include "esp_check.h"
+#include "esp_timer.h"
 
 #define CH_CURRENT ADC_CHANNEL_0
 #define CH_ID      ADC_CHANNEL_2
@@ -15,6 +16,9 @@ static adc_oneshot_unit_handle_t adc;
 static adc_cali_handle_t cal_low, cal_high;
 static int low_full_mv;  /* voltage at full scale in the low range */
 static uint32_t count;
+#define APART_US 250
+#define LATE_US  20
+_Static_assert(sizeof ((readings_t *)0)->fast_uv == SAMPLES * sizeof(uint32_t), "one for each sample");
 
 void analog_init(void)
 {
@@ -40,12 +44,22 @@ void analog_restart(void) { count = 0; }
 
 bool analog_ready(void) { return count >= SETTLE_MS && cal_high && low_full_mv > 0; }
 
-bool analog_read(readings_t *r)
+bool analog_read(readings_t *r, bool spread)
 {
+    static int64_t before;
+    int64_t start = esp_timer_get_time();
+    r->even = spread && start - before > 1000 - LATE_US && start - before < 1000 + LATE_US;
+    before = start;
     if (!cal_high || low_full_mv <= 0) return false;
     int raw, sum = 0, mv;
     for (int i = 0; i < SAMPLES; i++) {
-        if (adc_oneshot_read(adc, CH_CURRENT, &raw) != ESP_OK) return false;
+        if (spread) {
+            int64_t due = start + i * APART_US, now;
+            while ((now = esp_timer_get_time()) < due) {}
+            if (now > due + LATE_US) r->even = false;
+        }
+        if (adc_oneshot_read(adc, CH_CURRENT, &raw) != ESP_OK) { r->even = false; return false; }
+        r->fast_uv[i] = (uint32_t)((uint64_t)raw * (uint32_t)low_full_mv * 1000u / RAW_FULL);
         sum += raw;
     }
     r->shunt_uv = (uint32_t)((uint64_t)sum * (uint32_t)low_full_mv * 1000u / (RAW_FULL * SAMPLES));

@@ -221,10 +221,15 @@ static void calibration_refuses_bad_values(void)
     /* the old calibration stays all the while */
     CHECK_EQ(saves, 0);
     CHECK_EQ(c.cal.span, k.span);
+    /* A new motor changes only the current in the air. */
+    CHECK(coach_set_air(&c, 300) && c.cal.air_ma == 300 && c.cal.span == k.span && c.cal.zero == k.zero);
+    CHECK(!coach_set_air(&c, 5000) && c.cal.air_ma == 300);
+    coach_init(&c, &(calibration_t){ 0 });
+    CHECK(!coach_set_air(&c, 300));
 }
 
 /* Dips are felt as a slower motor. The pressure reading changes with them, which must not matter. */
-static int dips_seen;       /* times the drive went down to about half */
+static int dips_seen;       /* times the drive went down */
 static uint32_t dip_at[200];
 static void brush_hard(double g, int ms)
 {
@@ -239,10 +244,10 @@ static void brush_hard(double g, int ms)
         bool now = s.app.dip_pm >= CFG_DIP_PM / 2;
         if (now && !low && dips_seen < 200) dip_at[dips_seen++] = s.app.t;
         low = now;
-        if (s.app.dip_pm == CFG_DIP_PM) CHECK(s.out.drive.duty_pm * 10 < full * 6);
+        if (s.app.dip_pm == CFG_DIP_PM) CHECK(s.out.drive.duty_pm * 100 < full * 80);
         if (s.app.dip_pm) CHECK(labs((long)coach_grams(&c) - (long)g) < 15); /* the last good reading */
         /* Slower, but never off, except in the pause every 30 s. */
-        if (s.app.t % CFG_QUADRANT_MS > CFG_PAUSE_MS + CFG_RAMP_MS) CHECK(s.out.drive.duty_pm * 3 > full);
+        if (s.app.t % CFG_QUADRANT_MS > CFG_PAUSE_MS + CFG_RAMP_MS) CHECK(s.out.drive.duty_pm * 2 > full);
         CHECK(!s.guard.tripped);
     }
 }
@@ -314,7 +319,7 @@ static void a_dip_hides_no_fault(void)
         on_teeth(400);
         for (int i = 0; i < 6000 && !s.app.dip_pm; i++) one(false);
         CHECK(s.app.dip_pm > 0);
-        if (cut) trouble = MISSING; else s.motor_ma = 6000;
+        if (cut) trouble = MISSING; else s.motor_ma = 3000;
         wait(cut ? 5 : 600);
         if (cut) CHECK_EQ(c.state, COACH_NONE);
         else CHECK_EQ(s.app.fault, FAULT_OVERCURRENT);

@@ -61,6 +61,8 @@ bool coach_gauge_ok(const coach_t *c);
 int32_t coach_grams(const coach_t *c); /* pressure now; needs a valid calibration */
 void coach_cal_push(coach_t *c);       /* the user starts it, or is ready for the next step */
 void coach_cal_cancel(coach_t *c);
+/* A new motor takes another current in the air. True: it should be saved. Does nothing before the gauge is calibrated. */
+bool coach_set_air(coach_t *c, uint32_t ma);
 
 /* Too hard: two short dips in the motor's speed, which the hand feels, again and again while it lasts.
  * True: the speed should be low now. Ask once in every step. */

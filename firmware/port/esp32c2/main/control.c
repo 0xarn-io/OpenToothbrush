@@ -21,6 +21,7 @@
 #include "radio.h"
 #include "readings.h"
 #include "sense.h"
+#include "speed.h"
 #include "store.h"
 #include "temperature.h"
 #include "touchpad.h"
@@ -37,8 +38,9 @@ static const char *TAG = "control";
 static settings_t settings;
 static bool locked; /* travel lock */
 static touch_t touch;
-static bool unsaved, new_calibration;
+static bool unsaved, new_calibration, new_trim;
 static coach_t coach;
+static speed_t speed;
 static link_t phone_link;
 static record_t record;
 static int64_t session_end_us = -1; /* -1: before the last reset */
@@ -176,11 +178,12 @@ static bool run(wake_t *wake, bool *press)
     radio_set_pairing(PAIR_NONE); /* forget how the last try ended */
     app_init(&app, *wake);
     settings_apply(&settings, &app);
+    app_set_trim(&app, speed.trim);
     analog_restart();
     for (;;) {
         ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
 
-        in.adc_ok = in.i_fresh = analog_read(&r);
+        in.adc_ok = in.i_fresh = analog_read(&r, speed_busy(&speed));
         in.adc_ready = analog_ready();
         touch_sample_t t;
         bool is_new = touchpad_read(&t);
@@ -208,13 +211,19 @@ static bool run(wake_t *wake, bool *press)
         gauge_t g;
         gauge_read(&g);
         new_calibration |= coach_step(&coach, &app, &settings, &g, touch.active);
-        app_set_dip(&app, coach_dip(&coach));
+        if (speed_step(&speed, &app, r.fast_uv, r.even)) {
+            new_trim = true;
+            new_calibration |= coach_set_air(&coach, speed.air_ma);
+        }
+        app_set_trim(&app, speed.trim);
+        app_set_dip(&app, coach_dip(&coach) && !speed_busy(&speed));
 
         ui_in_t u = { .dir = touch.dir, .moved = touch.active, .full = in.chg_done };
         u.pair = radio_pairing(&u.code);
         u.gauge = coach_gauge_ok(&coach);
         u.coach = coach.state;
         u.cal = coach.step;
+        u.speed = speed.step;
         u.touch = touch.state;
         unsaved |= ui_step(&ui, &app, &settings, &u);
         if (ui.locked != locked) {
@@ -223,6 +232,8 @@ static bool run(wake_t *wake, bool *press)
         }
         if (ui.end_cal) coach_cal_cancel(&coach);
         if (ui.ask_cal) coach_cal_push(&coach);
+        if (ui.end_speed) speed_cancel(&speed);
+        if (ui.ask_speed) speed_push(&speed);
         phone(&app, &ui);
         display_show(&ui.view);
         if (unsaved && app.state != ST_RUN) {
@@ -232,6 +243,10 @@ static bool run(wake_t *wake, bool *press)
         if (new_calibration && app.state != ST_RUN) {
             store_save_calibration(&coach.cal);
             new_calibration = false;
+        }
+        if (new_trim && app.state != ST_RUN) {
+            store_save_trim(speed.trim);
+            new_trim = false;
         }
         if (!out.sleep) {
             dock_at_sleep = in.dock;
@@ -261,6 +276,7 @@ static void control(void *arg)
     calibration_t c;
     store_load_calibration(&c);
     coach_init(&coach, &c);
+    speed_init(&speed, store_load_trim());
     radio_init();
     analog_init();
     temperature_init();

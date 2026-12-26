@@ -18,6 +18,8 @@ typedef struct {
     uint16_t i_stall_ma;  /* stop after stall_ms */
     uint16_t stall_ms;
     uint16_t i_min_ma;    /* below this the motor is not connected */
+    uint16_t air_hz[LEVELS]; /* swings a second with nothing touching the brush */
+    uint16_t ripple_x100; /* ripples of the motor's current in 100 swings; 0 = unknown */
     uint16_t i_press_ma;  /* red light above this; 0 = off */
 } cartridge_t;
 

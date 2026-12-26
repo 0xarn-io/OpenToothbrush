@@ -139,8 +139,8 @@ The screen and the motor tell how hard you press. There is no separate light.
 | Too light | "Press more" | Steady |
 | In the air, or **not known** | Only the time left | Steady |
 
-- **The dips** last 0.15 s each and take away about half the drive, so the motor slows down but never stops. The pause every 30 seconds is one longer
-  stop, so the two feel different. "Motor dips" in the menu switches them off. The screen still warns then.
+- **The dips** last 0.15 s each and take away a quarter of the drive. In simulation the brush then slows by about a third to a half, but never stops. The pause
+  every 30 seconds is one longer stop, so the two feel different. "Motor dips" in the menu switches them off. The screen still warns then.
 - **During a dip the pressure isn't judged,** because the slower motor changes both the gauge's reading and the motor's load. All motor limits stay active.
 - **The strain gauge decides.** The motor's load only tells brushing from running in the air. In our simulation it shows how slippery the bristles are at least
   as much as how hard you press.
@@ -160,6 +160,24 @@ At each start the zero is corrected by up to 30 g if the brush runs in the air f
 then you are probably pressing already.
 
 **Part:** a NAU7802 amplifier for the strain gauge.
+
+## After changing the motor
+
+The motor is a common 130 size toy motor, so you can replace it yourself. Motors from different sellers run faster or slower at the same voltage. With fixed
+values, a 13,000 rpm motor would brush at about 58 swings a second in our PC model and a 17,000 rpm one at about 75, instead of 67. So let the brush set itself up, once:
+
+1. Choose "Set motor" in the menu and swipe up.
+2. Hold the brush in the air and tap twice. The motor runs, and the brush measures and corrects its speed for about 5 to 10 seconds.
+3. The screen says "Motor is set". In the PC model all three motors then brush at 65 to 68.
+
+- **It needs no extra part.** The motor's current has a small ripple, 6 times in each turn, because the motor's brushes switch between its windings. The firmware looks for
+  that ripple and works out the speed from it. It expects a motor with 3 poles, which is usual for this size.
+- **If it isn't sure, it changes nothing** and says "Motor not set". The brush still works, with the values from before. That also happens with a motor that is more than about 25 % off,
+  or if the brush touches something hard enough.
+- **Never tried on a real motor.** In the PC model the ripple has to be about 3 % of the motor's voltage or more. If real ones are weaker, the simplest other way is a
+  small magnet on the printed ring gear and a Hall sensor. That needs one more part and a free pin, and the chip has none left.
+- If the force gauge is calibrated, the new motor's current in the air is stored as well. So the gauge doesn't have to be calibrated again.
+- Only motors with the 9:22 gears are handled. Another ratio needs other values in `core/cartridge.c`.
 
 ## Bluetooth
 
@@ -184,8 +202,8 @@ A paired phone can **read** the last session, the battery and problems. It can't
 - **"Full":** worked out from the cell voltage, because the charger's own signal isn't wired to the chip. The 5 hour limit stays.
 - **Temperature:** the firmware reads the chip's own sensor, which measures **the chip, not the board or the cell**. After a failed or impossible
   reading the motor doesn't start, and a running motor or a charge stops. The chip sits at the head end, far from the motor bridge, so the 50 °C
-  stop is a check that the whole handle isn't too warm. **It doesn't protect the bridge.** The current limits do that: above 0.9 A for 0.3 seconds, or
-  above 1.2 A at once, the motor stops.
+  stop is a check that the whole handle isn't too warm. **It doesn't protect the bridge.** The current limits do that: above 1.0 A for 0.3 seconds, or
+  above 1.2 A for 5 ms, the motor stops. Just after a start 1.5 A is allowed.
 - **Charging too hot or cold:** the charger's own thermistor sits on the cell and comes first, without the chip. As a second check the firmware pauses
   charging below 5 °C or above 45 °C on the chip. While charging, the chip is usually warmer than the cell. So the upper limit acts early and may pause a
   charge that was fine, and the lower one is only a rough check once the chip has warmed up. To be measured.
@@ -200,7 +218,8 @@ A paired phone can **read** the last session, the battery and problems. It can't
 5. How far the chip's temperature reads above the board and above the cell, right after waking, brushing, charging and with Bluetooth on. Then set
    `CHIP_WARMER_C` in `plus/readings.c`, which is 0 until then: the upper limits act early and the lower ones late.
 6. The cell voltage at the end of a charge, which decides when the screen says "full".
-7. Speed at each level.
+7. Speed at each level, with a phone's slow motion video or a sound spectrum app. How strong the motor's ripple is and whether "Set motor" finds it, with two or three
+   motors from different sellers. Whether one step of the main loop stays below 0.25 ms while it measures: it needs the rest for the samples.
 8. How long the radio takes to switch off when the motor starts, and whether the supply holds up meanwhile.
 9. The dips: whether they can be felt with each drive and at each speed, and whether the motor speeds up again without coming near a current limit. Depth and
    slopes are `CFG_DIP_...` in `core/config.h`, lengths `DIP_...` in `plus/coach.c`.
@@ -218,4 +237,4 @@ A paired phone can **read** the last session, the battery and problems. It can't
     What a resting thumb, toothpaste foam, a wet case and running water do. Noise with the motor running at every speed, and with Bluetooth and charging on.
     Whether both sleep modes end on a touch, whether the chip keeps its settings, whether its unused channels are really outputs (the datasheet contradicts itself), and its standby current (about 26 uA by its datasheet, probably more with the charge delay).
     Whether its supply stays above 3.0 V when the motor starts: below that it restarts, which stops the motor.
-15. How warm the motor bridge, the motor and the cell get: a full session pressed just below the 0.9 A limit, and several jams in a row.
+15. How warm the motor bridge, the motor and the cell get: a full session pressed just below the 1.0 A limit, and several jams in a row.

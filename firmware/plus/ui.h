@@ -10,6 +10,7 @@
 #include "touch.h"
 #include "screen.h"
 #include "settings.h"
+#include "speed.h"
 
 /* Everything on the display, small enough to hand from one task to another. */
 typedef struct {
@@ -36,6 +37,7 @@ typedef struct {
     bool gauge;       /* there is a working strain gauge */
     coach_state_t coach;
     cal_step_t cal;
+    speed_step_t speed;
     touch_state_t touch;
 } ui_in_t;
 
@@ -52,7 +54,8 @@ typedef struct {
     uint8_t item;         /* place in the menu */
     bool menu, finished;
     bool ask_pair;        /* the user wants to pair a phone; true for one step */
-    bool ask_cal, end_cal; /* the same for calibrating: go on, or give up */
+    bool ask_cal, end_cal; /* the same for calibrating the gauge: go on, or give up */
+    bool ask_speed, end_speed; /* and for setting the motor's speed */
     uint8_t items;        /* how many the menu has now */
     uint8_t bars;
     bool locked;          /* travel lock: swipe right, then left, or put it on a charging pad */

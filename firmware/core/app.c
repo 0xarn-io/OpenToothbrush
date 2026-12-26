@@ -15,7 +15,7 @@ static void fail(app_t *a, fault_t f) { a->fault = f; a->start_req = false; ente
 void app_init(app_t *a, wake_t wake)
 {
     *a = (app_t){ .state = ST_BOOT, .wake = wake, .temp_c = TEMP_INVALID,
-                  .level = LEVELS - 1u, .next_session_ms = CFG_SESSION_MS };
+                  .level = LEVELS - 1u, .next_session_ms = CFG_SESSION_MS, .trim_pm = 1000u };
 }
 
 bool app_set_level(app_t *a, uint8_t level)
@@ -29,6 +29,13 @@ bool app_set_session(app_t *a, uint32_t ms)
 {
     if (ms < CFG_SESSION_MIN_MS || ms > CFG_SESSION_MAX_MS) return false;
     a->next_session_ms = ms;
+    return true;
+}
+
+bool app_set_trim(app_t *a, uint16_t per_mille)
+{
+    if (per_mille < CFG_TRIM_MIN || per_mille > CFG_TRIM_MAX) return false;
+    a->trim_pm = per_mille;
     return true;
 }
 
@@ -145,7 +152,9 @@ static void drive(app_t *a, const in_t *in, drive_t *d)
 
     uint32_t boost = a->i_avg / 16u * a->cart->r_comp_mohm / 1000u;
     if (boost > a->cart->boost_max_mv) boost = a->cart->boost_max_mv;
-    uint32_t duty = (a->cart->motor_mv[a->level] + boost) * 1000u / a->batt_mv;
+    uint32_t mv = a->cart->motor_mv[a->level];
+    if (a->cart->mode == DRIVE_DC) mv = mv * a->trim_pm / 1000u;
+    uint32_t duty = (mv + boost) * 1000u / a->batt_mv;
     if (duty > 1000u) duty = 1000u;
     duty = duty * (1000u - a->dip_pm) / 1000u;
     d->mode = a->cart->mode;

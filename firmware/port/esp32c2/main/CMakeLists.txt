@@ -4,7 +4,7 @@ idf_component_register(
        ${FW}/core/app.c ${FW}/core/bridge.c ${FW}/core/cartridge.c ${FW}/core/guard.c
        ${FW}/core/sense.c ${FW}/core/tune.c
        ${FW}/plus/touch.c ${FW}/plus/readings.c ${FW}/plus/settings.c
-       ${FW}/plus/screen.c ${FW}/plus/font.c ${FW}/plus/ui.c ${FW}/plus/link.c ${FW}/plus/coach.c
+       ${FW}/plus/screen.c ${FW}/plus/font.c ${FW}/plus/ui.c ${FW}/plus/link.c ${FW}/plus/coach.c ${FW}/plus/speed.c
   INCLUDE_DIRS . ${FW}/core ${FW}/plus
   REQUIRES bt esp_adc esp_driver_gpio esp_driver_gptimer esp_driver_i2c esp_driver_ledc esp_driver_tsens
            esp_hal_gpio esp_hal_ledc esp_rom esp_system esp_timer nvs_flash

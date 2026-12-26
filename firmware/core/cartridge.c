@@ -15,21 +15,21 @@
  * is too low, so every limit here must be well below that.
  * All voltages, currents and times are MEASURE values: no motor has been tested. */
 static const cartridge_t table[] = {
-    { /* A: FF-180SH-2290 motor with a crank, one motor turn per oscillation. 70 Hz
-         at the head is 4200 rpm. The seller gives 6223 rpm and 80 mA at 3 V with no
-         load, and 1.8 A stalled, so the winding is about 1.7 ohm. The driver, shunt
-         and wires add about 0.4.
-         r_comp must stay below the real resistance, or the motor speeds up under
-         load. The lowest we expect is 1.65: a cold motor at the low end of its
-         tolerance. In simulation these values give 71 Hz with no brush, 67 in
-         normal use and 53 pressed hard, with a full cell. The lower levels aim at 50
-         and 60 Hz.
-         The slotted rocker's quick stroke takes up to 1.3 A for about 60 ms while
+    { /* A: a 130 size toy motor with 9:22 gears and a crank, one crank turn per swing. 70 swings a second
+         are 4200 rpm at the crank and 10,270 at the motor. Taken from sellers' figures: about 15,000 rpm and 0.18 A at
+         3 V with no load, and a winding of about 1.1 ohm. The driver, shunt and wires add about 0.4.
+         Motors differ, see plus/speed.h.
+         r_comp must stay below the real resistance, or the motor speeds up under load, and cheap
+         motors may have less than 1.1. In simulation these values give 70 swings with no brush and 66 in
+         normal use. The lower levels aim at 50 and 60.
+         The slotted rocker's quick stroke takes up to 1.4 A for about 100 ms while
          starting under heavy pressure, hence i_start_ma. The stall limit still
-         applies then, so a jam at the start is stopped as well. */
-      .id_code = 2048, .mode = DRIVE_DC, .motor_mv = { 1510, 1780, 2060 },
-      .r_comp_mohm = 1600, .boost_max_mv = 1100,
-      .i_hard_ma = 1200, .i_start_ma = 1500, .i_stall_ma = 900, .stall_ms = 300, .i_min_ma = 40,
+         applies then, so a jam at the start is stopped as well.
+         The current ripples 6 times in a turn of the motor, so 6 x 22 / 9 times in a swing. */
+      .id_code = 2048, .mode = DRIVE_DC, .motor_mv = { 1550, 1820, 2100 },
+      .r_comp_mohm = 900, .boost_max_mv = 900,
+      .i_hard_ma = 1200, .i_start_ma = 1500, .i_stall_ma = 1000, .stall_ms = 300, .i_min_ma = 40,
+      .air_hz = { 50, 60, 70 }, .ripple_x100 = 1467,
       .i_press_ma = 0 },
     { /* B: sonic motor, reversed at the head's frequency. */
       .id_code = 1016, .mode = DRIVE_AC, .motor_mv = { 2300, 2600, 2900 }, .freq_hz = 260,

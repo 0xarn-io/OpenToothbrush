@@ -9,14 +9,15 @@
 #define BLINK_MS 500u /* a whole blink. Not faster: more than 3 flashes a second can trigger seizures */
 #define CAL_PATIENCE_MS 60000u /* for finding the kitchen scale */
 
-enum { PAIR_PHONE = SET_COUNT, TRAVEL_LOCK, CALIBRATE }; /* actions, not settings */
+enum { PAIR_PHONE = SET_COUNT, TRAVEL_LOCK, SET_MOTOR, CALIBRATE }; /* actions, not settings */
 /* The last ones are only there with a strain gauge. */
-static const uint8_t menu[] = { SET_SPEED, SET_SESSION, SET_SCREEN, SET_BLUETOOTH, PAIR_PHONE, TRAVEL_LOCK, SET_DEEP_SLEEP,
+static const uint8_t menu[] = { SET_SPEED, SET_SESSION, SET_SCREEN, SET_BLUETOOTH, PAIR_PHONE, TRAVEL_LOCK, SET_DEEP_SLEEP, SET_MOTOR,
                                 SET_DIPS, SET_LEAST, SET_MOST, CALIBRATE };
 #define GAUGE_ITEMS 4
 #define PAIR_TITLE "Pair phone"
 #define LOCK_TITLE "Travel lock"
 #define CAL_TITLE "Set gauge"
+#define MOTOR_TITLE "Set motor"
 #define MENU_COUNT ((int)sizeof menu)
 
 static const char *const fault_text[] = {
@@ -68,6 +69,9 @@ static bool user(ui_t *ui, app_t *a, settings_t *s, direction_t dir)
     } else if (vertical && menu[ui->item] == TRAVEL_LOCK) {
         ui->locked = dir == DIR_UP;
         ui->note_ms = LOCKING_MS;
+    } else if (vertical && menu[ui->item] == SET_MOTOR) {
+        ui->ask_speed = dir == DIR_UP;
+        ui->end_speed = dir == DIR_DOWN;
     } else if (vertical && menu[ui->item] == CALIBRATE) {
         ui->ask_cal = dir == DIR_UP;
         ui->end_cal = dir == DIR_DOWN;
@@ -109,12 +113,20 @@ static void show_calibration(view_t *v, const ui_in_t *in)
     }
 }
 
+static void show_motor(view_t *v, speed_step_t step)
+{
+    put(v->title, step == SPEED_AIR ? "Hold in air" : MOTOR_TITLE);
+    put(v->main, step == SPEED_AIR ? "Double tap" : step == SPEED_DONE ? "Done" : step == SPEED_FAILED ? "Failed" : "Swipe up");
+}
+
 /* While brushing. */
 static const char *advice(const ui_t *ui, const app_t *a, const ui_in_t *in)
 {
     if (in->touch == TOUCH_LIFT) return "Lift thumb";
     if (ui->note_ms) return "Speed";
-    if (in->cal == CAL_AIR) return "Hold in air";
+    if (in->cal == CAL_AIR || in->speed == SPEED_AIR || in->speed == SPEED_BUSY) return "Hold in air";
+    if (in->speed == SPEED_DONE) return "Motor is set";
+    if (in->speed == SPEED_FAILED) return "Motor not set";
     if (in->cal == CAL_DONE) return "Gauge is set";
     if (in->cal == CAL_FAILED) return "Gauge failed";
     if (a->pressing || in->coach == COACH_HARD) return "Press softer";
@@ -132,6 +144,7 @@ static void show(ui_t *ui, const app_t *a, const settings_t *s, const ui_in_t *i
     v->item = ui->menu ? ui->item : 0;
     v->items = ui->menu ? ui->items : 0;
     if (ui->menu && menu[ui->item] == PAIR_PHONE) { show_pairing(v, s, in); return; }
+    if (ui->menu && menu[ui->item] == SET_MOTOR) { show_motor(v, in->speed); return; }
     if (ui->menu && menu[ui->item] == CALIBRATE) { show_calibration(v, in); return; }
     if (ui->menu && menu[ui->item] == TRAVEL_LOCK) { put(v->title, LOCK_TITLE); put(v->main, "Swipe up"); return; }
     if (ui->menu) {
@@ -196,7 +209,7 @@ static bool locked(ui_t *ui, const app_t *a, direction_t dir)
 
 bool ui_step(ui_t *ui, app_t *a, settings_t *s, const ui_in_t *in)
 {
-    ui->ask_pair = ui->ask_cal = ui->end_cal = false;
+    ui->ask_pair = ui->ask_cal = ui->end_cal = ui->ask_speed = ui->end_speed = false;
     direction_t dir = in->dir;
     if (ui->locked) {
         if (locked(ui, a, dir)) return false;
@@ -208,6 +221,7 @@ bool ui_step(ui_t *ui, app_t *a, settings_t *s, const ui_in_t *in)
     if (ui->locked) {
         ui->menu = false;
         ui->end_cal = in->cal != CAL_OFF;
+        ui->end_speed = in->speed != SPEED_OFF;
         locked(ui, a, DIR_NONE);
         return changed;
     }
@@ -233,6 +247,7 @@ bool ui_step(ui_t *ui, app_t *a, settings_t *s, const ui_in_t *in)
     bool pairing = ui->menu && (in->pair == PAIR_WAITING || in->pair == PAIR_CODE);
     bool calibrating = ui->menu && menu[ui->item] == CALIBRATE && in->cal > CAL_OFF && in->cal < CAL_DONE;
     if (!calibrating && in->cal != CAL_OFF && !(ui->menu && menu[ui->item] == CALIBRATE) && a->state != ST_RUN) ui->end_cal = true;
+    if (in->speed != SPEED_OFF && !(ui->menu && menu[ui->item] == SET_MOTOR) && a->state != ST_RUN) ui->end_speed = true;
     if (in->dir || in->moved || pairing || (new_state && a->state != ST_SLEEP)) ui->quiet_ms = 0;
     else if (ui->quiet_ms < UINT32_MAX) ui->quiet_ms++;
     if (ui->note_ms) ui->note_ms--;

@@ -15,6 +15,7 @@ static pair_t pair;
 static bool gauge;
 static coach_state_t verdict;
 static cal_step_t cal;
+static speed_step_t speed;
 static touch_state_t touch;
 static link_t lnk;
 static record_t rec;
@@ -32,6 +33,7 @@ static void begin(wake_t wake)
     gauge = false;
     verdict = COACH_NONE;
     cal = CAL_OFF;
+    speed = SPEED_OFF;
     touch = TOUCH_OK;
     memset(&lnk, 0, sizeof lnk);
     memset(&rec, 0, sizeof rec);
@@ -54,7 +56,7 @@ static bool one(direction_t d)
     s.in.hold_off = ui.locked; /* as control.c does */
     sim_step(&s);
     bool changed = ui_step(&ui, &s.app, &set, &(ui_in_t){ .dir = d, .moved = d != DIR_NONE, .full = full, .pair = pair, .code = 1234,
-                                                             .gauge = gauge, .coach = verdict, .cal = cal, .touch = touch });
+                                                             .gauge = gauge, .coach = verdict, .cal = cal, .speed = speed, .touch = touch });
     saves += link_step(&lnk, &s.app, &rec);
     if (ui.ask_pair) link_pair(&lnk);
     if (s.out.drive.mode != DRIVE_OFF) CHECK_EQ(link_radio(&lnk, &s.app, &set), RADIO_OFF);
@@ -217,9 +219,11 @@ static void the_menu(void)
     CHECK(shows("Travel lock", "Swipe up"));
     one(DIR_RIGHT);
     CHECK(shows("Deep sleep", "Nearly empty"));
+    one(DIR_RIGHT);
+    CHECK(shows("Set motor", "Swipe up"));
     one(DIR_RIGHT);                  /* round to the start; the rest needs a strain gauge */
     CHECK(shows("Speed", "Normal"));
-    for (int i = 0; i < 5; i++) one(DIR_LEFT);
+    for (int i = 0; i < 6; i++) one(DIR_LEFT);
     CHECK(shows("Screen stays on", "5 s"));
     wait(4900);
     CHECK(ui.view.on);
@@ -414,6 +418,40 @@ static void coaching(void)
     for (int i = 0; i < 1000; i++) { one(DIR_NONE); CHECK(!ui.view.inverted && !ui.view.alarm); }
 }
 
+static void setting_the_motor(void)
+{
+    begin(WAKE_BUTTON);
+    wait(100);
+    one(DIR_UP); one(DIR_LEFT);
+    CHECK(shows("Set motor", "Swipe up"));
+    one(DIR_UP);
+    CHECK(ui.ask_speed && !ui.end_speed);
+    speed = SPEED_AIR;
+    one(DIR_NONE);
+    CHECK(shows("Hold in air", "Double tap") && !ui.ask_speed && !ui.end_speed);
+    press();
+    until_running();
+    speed = SPEED_BUSY;
+    wait(10);
+    CHECK(!strcmp(ui.view.title, "Hold in air") && !ui.end_speed);
+    speed = SPEED_DONE;
+    one(DIR_NONE);
+    CHECK(!strcmp(ui.view.title, "Motor is set"));
+    speed = SPEED_FAILED;
+    one(DIR_NONE);
+    CHECK(!strcmp(ui.view.title, "Motor not set"));
+    wait(200);
+    press();                         /* over: it goes back to rest */
+    CHECK(ui.end_speed);
+    /* Leaving the page gives up. */
+    begin(WAKE_BUTTON);
+    wait(100);
+    one(DIR_UP); one(DIR_LEFT);
+    speed = SPEED_AIR;
+    one(DIR_LEFT);
+    CHECK(ui.end_speed);
+}
+
 /* Touches must not be able to disturb anything that matters. */
 static void random_touches(void)
 {
@@ -441,6 +479,7 @@ void test_ui(const char *pictures)
     RUN(problems_are_remembered);
     RUN(pairing);
     RUN(coaching);
+    RUN(setting_the_motor);
     RUN(every_text_fits);
     RUN(random_touches);
 }
