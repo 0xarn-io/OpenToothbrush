@@ -20,12 +20,12 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 |---:|---|---:|---:|---:|---|---|
 | 1 | **130 toy motor**, metal can, 2 mm shaft, **about 15,000 rpm at 3 V** with no load | 1 | 0.66 | 6.59 | [JZK, pack of 10, Amazon.es](https://www.amazon.es/JZK-El%C3%A9ctrico-Juguete-Velocidad-Juguetes/dp/B09TRFBSFV). [How to choose and check one](10-first-order.md#4-amazones-the-motor-and-its-gear) | Search |
 | 2 | 14500 LiFePO4 cell, 600 mAh, **button top**. **Never use a 3.7 V cell of the same size:** it is not safe with our charger settings | 1 | 3.60 | 3.60 | [Akkuteile, Germany](https://www.akkuteile.de/en/ifr-14500j-aa-600mah-3-2v-lifepo4-battery-button-top-unprotected_100111_1128) | Listed |
-| 3 | Resin for the housing, [Tough 1500 V2, Form Studio 1 version](#resin-for-the-housing), about 85 ml with supports and waste. The drawn parts are 58 ml: body 37, neck 2, motor holder 12 and chassis 6. The last two can also be PETG. The ring gear for the motor is not drawn yet, and adds very little. It needs the Resin Tank Pro, €95.59, a tool that is not in the total | 85 ml | 8.13 | 95.59 | [Formlabs, 1 L](https://formlabs.com/eu/products/materials/form-studio-1/) | Price listed, amount estimated |
+| 3 | Resin for the housing, [Tough 1500 V2, Form Studio 1 version](#resin-for-the-housing), about 85 ml with supports and waste. The drawn parts are 58 ml: body 37, neck 2, motor holder 12 and chassis 6. The last two can also be PETG. The ring gear for the motor adds very little. It needs the Resin Tank Pro, €95.59, a tool that is not in the total | 85 ml | 8.13 | 95.59 | [Formlabs, 1 L](https://formlabs.com/eu/products/materials/form-studio-1/) | Price listed, amount estimated |
 | 4 | O-ring 23 x 1.5 mm, 70 Shore, for the front plug. **Wait until the new body is approved** | 2 | 2.06 | 2.06 | 123Rodamiento, [NBR](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-23x1.50-nbr70) or [EPDM](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-23x1.50-epdm70) | Listed |
 | 5 | O-ring 3 x 1 mm for the shaft | 1 | 1.03 | 1.03 | [Same shop](https://www.123rodamiento.es/junta-estanqueidad/junta/junta-torica/or-3x1-nbr70) | Listed |
 | 6 | Stainless rod, 3 mm, 1 m | 0.1 | 0.15 | 1.50 | Local shop, or [Leroy Merlin](https://www.leroymerlin.es/productos/varilla-hierro-redondo-acero-inoxidable-3mm-longitud-1-metro-88312428.html). Not Comment Fer: about €37 delivery | Search |
-| 7 | Ball bearing **MR63ZZ**, 3 x 6 x 2.5 mm: four for the brush shaft and two for the ring gear. **The two are our assumption** until the gears are drawn | 6 | 5.21 | 8.69 | [Linel, pack of 10, Amazon.es](https://www.amazon.es/Linel-Rodamientos-Miniatura-3x6x2-5mm-fabricaci%C3%B3n/dp/B08V15YSF9), steel. Without Amazon: [123Rodamiento](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/mr63-zz), €2.88 each. Stainless [SMR63ZZ](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/smr63-zz-inox), €6.52 each, is better for a brush in use | Search |
-| 8 | For the crank: one MR52ZZ ball bearing, 2 x 5 x 2.5 mm, and one steel dowel pin, 2 x 8 mm | 1 set | 2.34 | 5.93 | Bearing: [NoSoloRodamientos](https://nosolorodamientos.com/1-hilera-de-bolas/570-rodamiento-dep-mr52-zz-2x5x25-.html), €1.99, or [123Rodamiento](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/mr52-zz), €3.93. Pin: [about €0.35](10-first-order.md#3-a-hardware-or-metal-shop), smallest order not checked | Bearing listed, pin estimate |
+| 7 | Ball bearing **MR63ZZ**, 3 x 6 x 2.5 mm: for the brush shaft, in two pairs | 4 | 3.48 | 8.69 | [Linel, pack of 10, Amazon.es](https://www.amazon.es/Linel-Rodamientos-Miniatura-3x6x2-5mm-fabricaci%C3%B3n/dp/B08V15YSF9), steel. Without Amazon: [123Rodamiento](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/mr63-zz), €2.88 each. Stainless [SMR63ZZ](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/smr63-zz-inox), €6.52 each, is better for a brush in use | Search |
+| 8 | For the gear shaft and crank: **three MR52ZZ ball bearings**, 2 x 5 x 2.5 mm, one **hardened** steel pin 2 x 12 mm and one steel pin 2 x 6 mm | 1 set | 6.67 | 20.89 | Bearings: [sourcing map, pack of 10, Amazon.es](https://www.amazon.es/sourcing-map-Rodamiento-Rodamientos-Protecci%C3%B3n/dp/B07P2DLKWL), €18.89. Without Amazon: [123Rodamiento](https://www.123rodamiento.es/rodamiento-cojinete/rodamiento-bola/una-hilera/mr52-zz), €3.93 each. Pins: [a local bearing shop](10-first-order.md#3-a-hardware-or-metal-shop) | Bearings search, pins estimated at €0.50 each |
 | 9 | Charging: [IKEA LIVBOJ charger](https://www.ikea.com/es/es/p/livboj-cargador-inalambrico-blanco-50457488/) 4.99, 22 mm receiver coil, [TDK WR222230-26M8-G](https://www.lcsc.com/product-detail/C3606555.html), 4.98. **Its place in the back is a proposal that Arnau has not confirmed.** Coil and pad have **not been tried together**, see the [review](08-design-review-3.md#charger-for-the-first-prototype) | 1 set | 9.97 | 9.97 | IKEA Spain and LCSC, 28 coils in stock | Listed |
 | 10 | Handle board parts, with one 10k B3950 1% thermistor and the gauge amplifier: see [below](#board-parts). The touch chip is in row 21 | 1 set | 7.95 | 26.12 | LCSC. Small parts come in packs of 20 to 100 | Listed |
 | 11 | Short wires for the display, motor, coil, cell and force sensor. All are soldered | 1 set | 0.50 | 5.00 | LCSC | Estimate |
@@ -45,15 +45,15 @@ Checked 2026-12-25, for delivery to mainland Spain. **Nobody has bought or built
 | 25 | Aluminium flat bar, 10 x 2 mm, 1 m. A 21 mm piece carries the gauge. The shop does not state the alloy, so [check it](11-display-version-parts.md#gauge-and-strip) | 1 | 0.10 | 2.19 | [Leroy Merlin](https://www.leroymerlin.es/productos/plano-de-aluminio-gris-alt-0-2-x-an-1-x-l-100-cm-80109372.html) | Listed |
 | 26 | Thin superglue for the strain gauge | 1 drop | 0.05 | 3.00 | Any hardware shop | Estimate |
 | 27 | Clear resin, Alpha Clear, about 10 ml, for the window, 21.6 x 61.2 x 2 mm, drawn as 2.5 ml. **Not agreed yet.** The backup for the window is a [glued clear sheet](#resin-for-the-housing) | 10 ml | 0.44 | 43.56 | [Formlabs, 1 L](https://formlabs.com/eu/products/materials/form-studio-1/) | Price listed, amount estimated |
-| | **Total** | | **60.45** | **401.83** | | |
+| | **Total** | | **63.05** | **416.79** | | |
 
 ## What this means for the $25 goal
 
-**We miss it.** One brush costs **€60.45 with VAT**. That is €49.96, or about $53, without VAT, so more than twice the goal. The strain gauge and its amplifier add about €4 of it. The touch sensor costs about €0.80 more than the joystick sensor it replaces. The motor, pinion and bearings are counted from Amazon packs of ten, so one brush pays for a tenth of a pack. The total counts the slotted drive that is [being tested on the bench rig](../hardware/home-build.md), not the metal crank still drawn in the handle. Six stainless bearings would cost €39.12, so €30 more than the pack of steel ones. You print the crank and rocker yourself. The dropped version without a display came to €48.76. Dropping our own dock does not change the total, because the list already counted a bought charger.
+**We miss it.** One brush costs **€63.05 with VAT**. That is €52.11, or about $56, without VAT, so more than twice the goal. The strain gauge and its amplifier add about €4 of it. The touch sensor costs about €0.80 more than the joystick sensor it replaces. The motor, pinion and bearings are counted from Amazon packs of ten, so one brush pays for a tenth of a pack. The total counts the slotted drive that is [being tested on the bench rig](../hardware/home-build.md), not the metal crank still drawn in the handle. Four stainless MR63ZZ would cost €26.08, so about €17 more than the pack of steel ones. You print the crank and rocker yourself. The dropped version without a display came to €48.76. Dropping our own dock does not change the total, because the list already counted a bought charger.
 
-[Ways to lower the cost](#ways-to-lower-the-cost) could bring it to about €59, or $52 without VAT.
+[Ways to lower the cost](#ways-to-lower-the-cost) could bring it to about €61, or $54 without VAT.
 
-**A first build costs far more than the share.** You pay about €402, and €139 of that is two full litres of resin. Arnau already has the Tough 1500, €95.59. The rest is high because silicone, filament, boards and small electronic parts come in packs. Shipping from six or more shops comes on top.
+**A first build costs far more than the share.** You pay about €417, and €139 of that is two full litres of resin. Arnau already has the Tough 1500, €95.59. The rest is high because silicone, filament, boards and small electronic parts come in packs. Shipping from six or more shops comes on top.
 
 ## Ways to lower the cost
 
@@ -65,19 +65,19 @@ Value of the parts in one brush, with VAT, before shipping, import charges and a
 
 | Version | 1 brush | Without VAT |
 |---|---:|---:|
-| First prototype, as listed | €60.45 | $53.43 |
-| With the cheaper cell in the [cost recommendation](10-first-order.md#our-cost-recommendation) | about €59 | about $52 |
+| First prototype, as listed | €63.05 | $55.73 |
+| With the cheaper cell in the [cost recommendation](10-first-order.md#our-cost-recommendation) | about €61 | about $54 |
 
 Making ten saves little on parts, because we found few volume discounts at this size. It mainly spreads the packs, parcels and assembly fees:
 
 | Extra cost per brush | 1 brush | 10 brushes |
 |---|---:|---:|
-| Left-over packs, as listed | about €340 | small |
+| Left-over packs, as listed | about €350 | small |
 | Shipping, our estimate of €40 in total | €40 | €4 |
 | Factory assembly of the main board, current parts | about €84 | about €8 |
 | Factory assembly of the touch board | about €14 | about €1 |
 
-Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price): $8.18 setup, $1.53 stencil and $3.07 per special part type. **21 part types on the main board and one on the touch board count as special.** We checked them on 2026-12-25, and took off the two that went with the lights. Our earlier figure of €46 assumed ten. Hand assembly avoids it, but the board has chips with hidden pads, so it needs a hot plate or hot air. **A realistic figure for ten brushes with the cheaper cell and both boards assembled is about €73 with VAT, plus import charges.** Factory assembly also avoids most left-over electronic parts. **The plan is to buy boards assembled** once five hand-built ones have passed their tests, because the hidden pads are hard to solder at home. For a single brush the main board adds about €84. The display is soldered on by hand afterwards.
+Assembly uses [JLCPCB's fees](https://jlcpcb.com/help/article/pcb-assembly-price): $8.18 setup, $1.53 stencil and $3.07 per special part type. **21 part types on the main board and one on the touch board count as special.** We checked them on 2026-12-25, and took off the two that went with the lights. Our earlier figure of €46 assumed ten. Hand assembly avoids it, but the board has chips with hidden pads, so it needs a hot plate or hot air. **A realistic figure for ten brushes with the cheaper cell and both boards assembled is about €75 with VAT, plus import charges.** Factory assembly also avoids most left-over electronic parts. **The plan is to buy boards assembled** once five hand-built ones have passed their tests, because the hidden pads are hard to solder at home. For a single brush the main board adds about €84. The display is soldered on by hand afterwards.
 
 ### Step 1: small changes
 
@@ -161,7 +161,7 @@ For prototypes we suggest the sheet. For anything used in water every day, use a
 
 ### Motor: from the FF-180SH to a 130
 
-**Adopted.** On 2026-12-26 Arnau chose a common 130 toy motor, because it is easy to replace. It needs one pair of gears, which the FF-180SH-2290 did not. [How the two compare](02-design-brief.md#motor-and-gears). You still [make the crank](../hardware/first-print.md#make-the-crank) yourself. **The case and the bench rig are still drawn for the FF-180SH.**
+**Adopted.** On 2026-12-26 Arnau chose a common 130 toy motor, because it is easy to replace. It needs one pair of gears, which the FF-180SH-2290 did not. [How the two compare](02-design-brief.md#motor-and-gears). You still [make the crank](../hardware/first-print.md#make-the-crank) yourself. The case is now drawn for it, as a draft in [PR 11](https://github.com/0xarn-io/OpenToothbrush/pull/11). **The bench rig is still drawn for the FF-180SH.**
 
 ### Rejected, because they weaken safety or sealing
 
@@ -246,7 +246,7 @@ Checked 2026-12-25. Prices include 21% VAT, without delivery. We assume a Formla
 
 ## Order in this sequence
 
-1. **Now:** the motors and pinions from the [first order](10-first-order.md#4-amazones-the-motor-and-its-gear), because they are cheap and need checking. **After the rig is redrawn for the new motor:** the rest of the first order, about €30 in all, plus delivery. With the drive parts of the [first print](../hardware/first-print.md), these also allow the head-size test. The leak test waits for the new housing.
+1. **Now:** the motors and pinions from the [first order](10-first-order.md#4-amazones-the-motor-and-its-gear), because they are cheap and need checking. **After the rig is redrawn for the new motor:** the rest of the first order, about €47 in all, plus delivery. With the drive parts of the [first print](../hardware/first-print.md), these also allow the head-size test. The leak test waits for the new housing.
 2. **For the bench rig,** from a local shop: steel pins, grease and a cable tie. You also need a bench supply with an adjustable current limit. Printed links are fine here.
 3. **After the shaft and neck are measured, and the rig has run:** silicone, and metal for the link and rocker.
 4. **After the leak test:** handle board, its parts, the display, receiver coil and charger, once the [board is ready](#before-ordering-the-boards). Test charging before anything else.
@@ -267,6 +267,6 @@ Use the main list, but leave out items 1, 5, 7, 8, 19 and 23. Keep the rod, item
 | M2 x 8 screws, which hold the front | 3 | 0.10 | Any hardware shop | Estimate |
 | ID resistor on the main board, 3.3 kohm 1%, instead of 10 kohm | 1 | under 0.01 | LCSC | Estimate |
 
-A brush with only cartridge B comes to about **€59**, against about €60 with cartridge A. That assumes the same strain gauge, but its place in cartridge B has not been drawn.
+A brush with only cartridge B comes to about **€59**, against about €63 with cartridge A. That assumes the same strain gauge, but its place in cartridge B has not been drawn.
 
 The front of cartridge B now comes off its [motor bay](../hardware/interface.md#cartridge-space). Another sonic brand would need only a new front, shaft end and boot. The extra joint is one more place to leak, so include it in the leak test.

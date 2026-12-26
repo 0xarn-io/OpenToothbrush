@@ -114,7 +114,7 @@ At 1 m depth, water pushes on a plug with only about 3.4 N, or 6.2 N with the co
 | Display glass breaks | It is inside the housing. If the housing or glass is cracked, do not use the brush |
 | Bluetooth starts or changes something | It must never start the motor or change a safety limit. Pairing has to be opened by touch. The radio stays off while the motor runs |
 | Head jams or bites | Firmware stops on a stall within about 0.3 s. The output is limited by the motor's small power |
-| Gear teeth break in a jam | The motor then spins freely and the brush stops. All pieces stay inside the sealed body. Not tested |
+| The pinion slips, or gear teeth break, in a jam | The motor then spins freely and the brush stops. The pinion is meant to slip first. All pieces stay inside the sealed body. Not tested |
 | Pinch at the neck | Keep the gap around the shaft covered by the boot |
 | Materials near the mouth | Only commercial heads go in the mouth. Boot: platinum-cure silicone sold for food or skin contact. **Housing resin: the makers' claims we found cover skin, not the mouth,** and only for parts washed and cured as instructed. The neck gets wet with saliva, so its material is still open |
 | Hygiene of printed parts | Layer lines hold water and paste. Coat and smooth the neck, which sits under the head. Remove the head and rinse after use; do not share |

@@ -4,7 +4,7 @@ Status: proposal for the first prototype. Nothing has been built or tested.
 
 **Changed in v0.3:** Arnau dropped the simple version on 2026-12-25. Every brush now has a display, a joystick and Bluetooth, with the screen above the thumb and the joystick mid-handle. **Changed again the same day:** the housing will be printed in resin, and [touch controls](11-display-version-parts.md#touch-controls) replace the joystick. There are no buttons. The joystick notes below describe the older handle. The circuit and pins are in the [display version](../hardware/plus.md), which wins where this page differs. The case and board for this layout are drawn, but not built. The board [cannot be ordered yet](05-bill-of-materials.md#before-ordering-the-boards).
 
-**Being changed now:** on 2026-12-25 Arnau picked a thicker handle, 161 mm long, with the board beside the motor, and a strain gauge that shows [whether you press right](11-display-version-parts.md#strain-gauge). On 2026-12-26 Arnau chose a [1.3 inch screen](11-display-version-parts.md#display) without a light ring, and a [130 toy motor with one pair of gears](#motor-and-gears). The case is now drawn 143 mm long without the neck, still with the older motor. The sizes on this page are still those of the 25 mm handle.
+**Being changed now:** on 2026-12-25 Arnau picked a thicker handle, 161 mm long, with the board beside the motor, and a strain gauge that shows [whether you press right](11-display-version-parts.md#strain-gauge). On 2026-12-26 Arnau chose a [1.3 inch screen](11-display-version-parts.md#display) without a light ring, and a [130 toy motor with one pair of gears](#motor-and-gears). The case is now drawn 143 mm long without the neck, with the 130 motor, as a draft in [PR 11](https://github.com/0xarn-io/OpenToothbrush/pull/11). The sizes on this page are still those of the 25 mm handle.
 
 **Changed in v0.2:** the Oral-B classic round head is now the main head and the first cartridge. Other brands follow through further cartridges. The cartridge letters have swapped: **A is now Oral-B classic, B is Sonicare-type.**
 
@@ -61,13 +61,14 @@ The CAD gives 163.3 mm for the tube with both ends. With cartridge A it is 176.3
 
 #### Motor and gears
 
-**Changed on 2026-12-26.** Arnau chose a common **130 toy motor**, because it is easy to find and replace. It turns too fast for the crank, so it gets one pair of gears. **All figures are simulated or calculated. Nothing has been built or measured,** and the case is not redrawn yet.
+**Changed on 2026-12-26.** Arnau chose a common **130 toy motor**, because it is easy to find and replace. It turns too fast for the crank, so it gets one pair of gears. **All figures are simulated or calculated. Nothing has been built or measured.** The draft drawing is in [PR 11](https://github.com/0xarn-io/OpenToothbrush/pull/11).
 
 | Item | Value |
 |---|---|
 | Motor | [About 15,000 rpm at 3 V](10-first-order.md#4-amazones-the-motor-and-its-gear) with no load; 13,000 to 17,000 is usable |
 | Pinion | 9 teeth, module 0.5, bought, pressed on the 2 mm motor shaft |
-| Ring gear | 22 inner teeth, printed in Tough 1500, on its own shaft with the crank |
+| Ring gear | 22 inner teeth, printed in Tough 1500 |
+| Gear shaft | Hardened steel pin, 2 x 12 mm, in two MR52ZZ ball bearings. It carries the ring gear and the crank. A third MR52ZZ runs on the crank pin |
 | Ratio | 2.44 to 1. The crank still turns 4,200 rpm for 70 swings a second, and the motor about 10,300 |
 | Distance between the two shafts | 3.25 mm |
 
@@ -81,14 +82,16 @@ The CAD gives 163.3 mm for the tube with both ends. With cartridge A it is 176.3
 - **Without gears it does not work.** A 130 slow enough for the crank is too weak: a 6,200 rpm one falls to about 27 swings a second when you press hard. A faster one takes about 1.3 A.
 - **Teeth.** The ring's tooth spaces are cut to the path of the pinion, plus 0.12 mm on each side. In the calculation they turn freely with the shafts 0.1 mm closer or further apart. That assumes standard pinion teeth, so print a test ring for the real ones.
 - **Motors differ.** With fixed firmware values, a 13,000 rpm motor brushes at about 55 swings a second and a 17,000 rpm one at about 78. A new motor needs a speed check or a calibration.
-- **Sudden jams push about twice as hard** as with the older motor, because the fast rotor stores more energy. The small teeth may strip. Test this on the bench rig.
+- **Sudden jams push about twice as hard** as with the older motor, because the fast rotor stores more energy. If the brush stops dead, we calculate 110 to 200 N on the crank pin. Normal brushing gives 2 to 3 N.
+- **The pinion is the part that gives way.** It is pressed on and never glued, so that it can slip on the motor shaft. It should slip between 10 and 25 N mm. The motor makes about 3.6 N mm at most. That brings a jam down to about 60 to 70 N in most positions, and 135 N in the worst. This is still more than the small bearings are rated for, about 50 N, so a hard jam can dent them.
+- **Test the grip:** clamp a 50 mm arm to the pinion and hold the shaft. It should hold 20 g at the arm's end and slip before 50 g. A new pinion may grip harder, and then its teeth may break first. If so, open the hole a little with a 2.0 mm drill, turned by hand.
 - **Still open:** wear and noise of the gears, and how long a cheap motor's brushes last. We found no figures.
 
 #### Crank and rocker
 
 **Changing.** To meet the home-build goal, the bench rig now uses a **slotted rocker**: a small ball bearing on the crank pin runs in a slot in a printed rocker on the brush shaft. The crank throw is 2.27 mm, which gives the same 49 degrees of swing. Crank and rocker are printed and glued on. In [simulation](../simulation/drive#how-this-drive-was-chosen) it needs the least current, 0.55 A under hard pressing, but it may knock.
 
-The handle is still drawn with the linkage described below. If the slotted drive passes the [rig test](../hardware/first-print.md#3-bench-rig), it replaces the linkage, and the handle grows by about 8 mm as drawn.
+The draft handle in [PR 11](https://github.com/0xarn-io/OpenToothbrush/pull/11) uses the slotted rocker too. It still has to pass the [rig test](../hardware/first-print.md#3-bench-rig). The linkage below is the older design.
 
 ```text
   crank shaft ---- crank pin ---- link ---- rocker arm on the output shaft
@@ -112,7 +115,7 @@ One turn of the crank gives one full oscillation, so 63 to 73 Hz needs 3,800 to 
 - **Why 50 degrees:** Braun reports 42 to 60 degrees **at the brush**. The angle at the handle shaft of current models is unknown, so the rocker length must stay a named parameter.
 - **Why the older design had no gears:** its motor was slow enough. An [independent teardown](https://pallavaggarwal.in/2024/01/17/teardown-electric-toothbrush-oral-b/) of a battery Oral-B shows a 180-size motor with a narrow lever mechanism directly in front of it and no gear visible, though the housing hides part of it.
 - **Precedent:** Braun's [US5311633A](https://patents.google.com/patent/US5311633A/en) describes the same crank, link and rocker, with a gear stage before it and the crank supported at both ends.
-- **Print or buy:** the linkage would need its crank, link and rocker in metal, because the link's hole wears and a jam could break the rocker. Few people can make those at home, which is why the slotted rocker is tried first. It has no plastic hole that rubs. Buy the pin, the rod for the shaft and five ball bearings.
+- **Print or buy:** the linkage would need its crank, link and rocker in metal, because the link's hole wears and a jam could break the rocker. Few people can make those at home, which is why the slotted rocker is tried first. It has no plastic hole that rubs. Buy the pin, the rod for the shaft and the ball bearings.
 - **Simulated current, older motor with the linkage:** about 0.34 A in normal brushing and 0.65 A when pressing hard. Friction and other inputs are assumed, so [measure it on the rig](../hardware/first-print.md#3-bench-rig). The simple calculation, without seal and bearing friction, is the [drive check](../hardware/mechanical/drive-check.md).
 - **Better than before:** the crank now has its own shaft and bearings, so the motor's bearing no longer takes its side load.
 - **Fallback, for a first test only:** the drive unit from a dead Oral-B handle, as [ArsonBrush](https://github.com/Smartlinuxcoder/arsonbrush) does.
@@ -204,14 +207,14 @@ One turn of the crank gives one full oscillation, so 63 to 73 Hz needs 3,800 to 
 
 The priced list, with shops that deliver to Spain, is the [bill of materials](05-bill-of-materials.md). It is the only place prices are kept.
 
-Parts for one brush come to €60.45 with VAT, or about $53 without. **That misses the $25 goal.** The list shows [options](05-bill-of-materials.md#ways-to-lower-the-cost) that could bring it to about $52. A first build costs much more, because many parts come in packs.
+Parts for one brush come to €63.05 with VAT, or about $56 without. **That misses the $25 goal.** The list shows [options](05-bill-of-materials.md#ways-to-lower-the-cost) that could bring it to about $54. A first build costs much more, because many parts come in packs.
 
 ## Main risks
 
 | Risk | Effect | Response |
 |---|---|---|
 | Our shaft or neck does not fit Oral-B classic heads (**likely at first**) | v1 loses its main feature | Measure a real handle or head; print gauge pins; file the tip to fit; keep dimensions as CAD parameters |
-| **Gear teeth strip or wear, or the gears whine** | No brushing, or a loud brush | Jam and wear tests on the bench rig first; the pinion is cheap to replace |
+| **Gear teeth strip or wear, or the gears whine** | No brushing, or a loud brush | The pinion is meant to slip on its shaft in a jam. Jam and wear tests on the bench rig first; the pinion is cheap to replace |
 | Crank, link or bearings wear, rust, rattle or get loud | Short life, weak brushing | Bench run of 10 hours before use; metal or acetal parts; outer crank support |
 | The motor barely fits: 20.2 mm in a 21 mm bore | Cannot assemble, or rubs | Measure motor and tube first; no printed wall around its wide side; larger tube if needed |
 | The rocker or shaft comes loose | Weak brushing, or a loose head | Pin or flat on the shaft, not friction alone; a shoulder inside the plug so the shaft cannot pull out |
