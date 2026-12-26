@@ -66,9 +66,9 @@ The CAD gives 163.3 mm for the tube with both ends. With cartridge A it is 176.3
 | Item | Value |
 |---|---|
 | Motor | [About 15,000 rpm at 3 V](10-first-order.md#4-amazones-the-motor-and-its-gear) with no load; 13,000 to 17,000 is usable |
-| Pinion | 9 teeth, module 0.5, bought, pressed on the 2 mm motor shaft |
+| Pinion | 9 teeth, module 0.5, bought, cut to 3 mm long, pressed on the 2 mm motor shaft |
 | Ring gear | 22 inner teeth, printed in Tough 1500 |
-| Gear shaft | Hardened steel pin, 2 x 12 mm, in two MR52ZZ ball bearings. It carries the ring gear and the crank. A third MR52ZZ runs on the crank pin |
+| Gear shaft | Hardened steel pin, 2 x 14 mm, in two MR52ZZ ball bearings. It carries the ring gear and the crank. A third MR52ZZ runs on the crank pin |
 | Ratio | 2.44 to 1. The crank still turns 4,200 rpm for 70 swings a second, and the motor about 10,300 |
 | Distance between the two shafts | 3.25 mm |
 

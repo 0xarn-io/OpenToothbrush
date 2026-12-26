@@ -47,7 +47,7 @@ Wait until the new body is drawn. **Arnau already has Tough 1500 and Alpha Black
 | Part | Qty | Total |
 |---|---:|---:|
 | Stainless rod, 3 mm. You need 78 mm. [Leroy Merlin](https://www.leroymerlin.es/productos/varilla-hierro-redondo-acero-inoxidable-3mm-longitud-1-metro-88312428.html) lists 1 m, online only | 1 | about €1.50, from search |
-| **Hardened steel pin, 2 x 12 mm** (*pasador cilíndrico templado*, ISO 8734), for the gear shaft. Buy two | 2 | about €1, our estimate |
+| **Hardened steel pin, 2 x 14 mm** (*pasador cilíndrico templado*, ISO 8734), for the gear shaft. Buy two | 2 | about €1, our estimate |
 | **Steel pin, 2 x 6 mm** (*pasador cilíndrico*), for the crank. Soft ones cost [about €0.35 at KIPP](https://www.kipp.es/es/Productos/ELEMENTOS-DE-MANDO/Elementos-de-m%C3%A1quinas-elementos-de-dispositivos/Tornillos-tuercas-arandelas/Pasadores-cil%C3%ADndricos-ISO-2338/p/agid.27670), from search. Buy two | 2 | about €1, our estimate |
 | Slow two-part epoxy, not the 5 minute kind, and fine sandpaper | 1 | not priced |
 | M2 screws, cable tie, silicone grease. One M2 x 3 mm headless set screw is a useful spare, if the crank ever slips | a few | not priced |
@@ -181,7 +181,7 @@ The first build then costs **about €415** before delivery, or **about €360**
 | O-rings 23 x 1.5, 3 x 1, 3 x 1.5 and 10 x 1.5 mm | Easy | Metric sizes, all listed at 123Rodamiento. We checked only that shop | None |
 | Housing resin | Easy with a Form Studio 1 | Formlabs' own shop and Spanish resellers | [Another resin](05-bill-of-materials.md#resin-for-the-housing), or a print service |
 | Stainless rod 3 mm | Easy | Common, but delivery can cost far more than the rod | Buy it locally |
-| Steel pins, 2 x 12 mm hardened and 2 x 6 mm | Medium | Standard sizes, but we found no shop with a confirmed price and small order. Amazon.es only has dear packs | Ask a local screw or bearing shop |
+| Steel pins, 2 x 14 mm hardened and 2 x 6 mm | Medium | Standard sizes, but we found no shop with a confirmed price and small order. Amazon.es only has dear packs | Ask a local screw or bearing shop |
 | Ball bearing MR52ZZ, 2 x 5 x 2.5 mm | Easy | Packs of ten on Amazon.es, in stock at 123Rodamiento, and listed at NoSoloRodamientos | None |
 | M2 screws | Easy | Standard | None |
 | TPU filament with skin-contact tests, for the grip | Medium | [Siraya Tech](https://siraya.tech/blogs/news/siraya-tech-flex-tpu-filaments-achieve-iso-biocompatibility-certification) and [Ultrafuse](https://forward-am.com/gain-knowledge/blog/biocompatibility-for-ultrafuse-filaments/) state them. The one EU shop we opened had the Siraya one out of stock | Another TPU whose maker shows the tests |
