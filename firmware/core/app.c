@@ -107,11 +107,12 @@ static fault_t run_check(app_t *a, const in_t *in)
     if (in->guard_trip) return FAULT_INTERNAL;
     if (a->sense_lost >= CFG_SENSE_LOST_MS || a->batt_mv == 0) return FAULT_SENSOR;
 
-    uint16_t hard = a->start_t < CFG_START_MS ? c->i_start_ma : c->i_hard_ma;
+    bool starting = a->start_t < CFG_START_MS;
+    uint16_t hard = starting ? c->i_start_ma : c->i_hard_ma;
     if (in->i_fresh && held(&a->hard_n, a->i_ma > hard, CFG_HARD_OC_SAMPLES))
         return FAULT_OVERCURRENT;
     uint32_t avg = a->i_avg / 16u;
-    if (held(&a->stall_t, avg > c->i_stall_ma, c->stall_ms)) return FAULT_OVERCURRENT;
+    if (held(&a->stall_t, avg > c->i_stall_ma, starting ? c->start_stall_ms : c->stall_ms)) return FAULT_OVERCURRENT;
     if (held(&a->open_t, a->ramp >= CFG_RAMP_MS && avg < c->i_min_ma, CFG_OPEN_MS))
         return FAULT_MOTOR_OPEN;
 

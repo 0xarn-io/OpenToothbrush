@@ -69,12 +69,8 @@ void store_load_calibration(calibration_t *c)
 }
 void store_save_calibration(const calibration_t *c) { save("gauge", c, sizeof *c); }
 
-uint32_t store_load_trim(void)
-{
-    uint32_t v;
-    return load("trim", &v, sizeof v) ? v : 0;
-}
-void store_save_trim(uint32_t per_mille) { save("trim", &per_mille, sizeof per_mille); }
+void store_load_motor(motor_store_t *m) { if (!load("motor", m, sizeof *m)) *m = (motor_store_t){ 0 }; }
+void store_save_motor(const motor_store_t *m) { save("motor", m, sizeof *m); }
 
 void store_load_touch(touch_store_t *t) { if (!load("touch", t, sizeof *t)) *t = (touch_store_t){ 0 }; }
 void store_save_touch(const touch_store_t *t) { save("touch", t, sizeof *t); }

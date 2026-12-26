@@ -177,6 +177,9 @@ values, a 13,000 rpm motor would brush at about 58 swings a second in our PC mod
 - **Never tried on a real motor.** In the PC model the ripple has to be about 3 % of the motor's voltage or more. If real ones are weaker, the simplest other way is a
   small magnet on the printed ring gear and a Hall sensor. That needs one more part and a free pin, and the chip has none left.
 - If the force gauge is calibrated, the new motor's current in the air is stored as well. So the gauge doesn't have to be calibrated again.
+- **"Gear slips":** in a hard jam the small gear is meant to slip on the motor's shaft, to protect the crank. The motor then turns without the brush. Once "Set motor"
+  has run, the firmware knows the current in the air. If it stays more than a quarter below that for 1.5 seconds, the screen says "Gear slips". Before that there is no warning. It
+  only warns and doesn't stop the motor. A gear that slips but still rubs may go unnoticed.
 - Only motors with the 9:22 gears are handled. Another ratio needs other values in `core/cartridge.c`.
 
 ## Bluetooth
@@ -198,12 +201,15 @@ A paired phone can **read** the last session, the battery and problems. It can't
   0.3 seconds or more, so the first tap may be missed. Never used on a charging pad. In light sleep the chip looks at the cell once an hour, and moves to
   deep sleep when it is nearly empty (below 3.1 V), if the setting allows it.
 - **Motor guard:** the same guard, in a timer interrupt that keeps running while flash is written.
-- **Motor current:** read with averaging instead of in step with the PWM. The board's 100 us filter makes that possible.
+- **Motor current:** read with averaging instead of in step with the PWM. The board's 100 us filter makes that possible. While "Set motor" measures, the samples
+  sit on a fixed 250 us grid, which is exactly 5 PWM cycles, so the PWM's own ripple stays out of them.
+- **The 100 nF capacitor across the motor** adds a short pulse at each PWM edge. Calculated, it reads as about 10 mA more motor current, which changes neither the
+  1.2 A rule nor the motor's ripple near 1 kHz. Check that the driver doesn't take the pulse for a short.
 - **"Full":** worked out from the cell voltage, because the charger's own signal isn't wired to the chip. The 5 hour limit stays.
 - **Temperature:** the firmware reads the chip's own sensor, which measures **the chip, not the board or the cell**. After a failed or impossible
   reading the motor doesn't start, and a running motor or a charge stops. The chip sits at the head end, far from the motor bridge, so the 50 °C
-  stop is a check that the whole handle isn't too warm. **It doesn't protect the bridge.** The current limits do that: above 1.0 A for 0.3 seconds, or
-  above 1.2 A for 5 ms, the motor stops. Just after a start 1.5 A is allowed.
+  stop is a check that the whole handle isn't too warm. **It doesn't protect the bridge.** The current limits do that: above 0.95 A for 0.3 seconds, or
+  above 1.2 A for 5 ms, the motor stops. In the first second after a start, 0.95 A is allowed for 0.5 seconds, and up to 1.8 A at once.
 - **Charging too hot or cold:** the charger's own thermistor sits on the cell and comes first, without the chip. As a second check the firmware pauses
   charging below 5 °C or above 45 °C on the chip. While charging, the chip is usually warmer than the cell. So the upper limit acts early and may pause a
   charge that was fine, and the lower one is only a rough check once the chip has warmed up. To be measured.
@@ -218,7 +224,7 @@ A paired phone can **read** the last session, the battery and problems. It can't
 5. How far the chip's temperature reads above the board and above the cell, right after waking, brushing, charging and with Bluetooth on. Then set
    `CHIP_WARMER_C` in `plus/readings.c`, which is 0 until then: the upper limits act early and the lower ones late.
 6. The cell voltage at the end of a charge, which decides when the screen says "full".
-7. Speed at each level, with a phone's slow motion video or a sound spectrum app. How strong the motor's ripple is and whether "Set motor" finds it, with two or three
+7. Whether a current of 1.8 A can be read before the driver limits, which it may do from 2.0 A. Speed at each level, with a phone's slow motion video or a sound spectrum app. How strong the motor's ripple is and whether "Set motor" finds it, with two or three
    motors from different sellers. Whether one step of the main loop stays below 0.25 ms while it measures: it needs the rest for the samples.
 8. How long the radio takes to switch off when the motor starts, and whether the supply holds up meanwhile.
 9. The dips: whether they can be felt with each drive and at each speed, and whether the motor speeds up again without coming near a current limit. Depth and
@@ -237,4 +243,4 @@ A paired phone can **read** the last session, the battery and problems. It can't
     What a resting thumb, toothpaste foam, a wet case and running water do. Noise with the motor running at every speed, and with Bluetooth and charging on.
     Whether both sleep modes end on a touch, whether the chip keeps its settings, whether its unused channels are really outputs (the datasheet contradicts itself), and its standby current (about 26 uA by its datasheet, probably more with the charge delay).
     Whether its supply stays above 3.0 V when the motor starts: below that it restarts, which stops the motor.
-15. How warm the motor bridge, the motor and the cell get: a full session pressed just below the 1.0 A limit, and several jams in a row.
+15. How warm the motor bridge, the motor and the cell get: a full session pressed just below the 0.95 A limit, and several jams in a row.

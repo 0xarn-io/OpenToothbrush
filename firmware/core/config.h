@@ -19,7 +19,7 @@
 #define CFG_DIP_DOWN              10u  /* per mille in a ms */
 #define CFG_DIP_UP                 3u  /* slower, to limit the current */
 #define CFG_DIP_SETTLE_MS        200u  /* after a dip, until current and pressure can be trusted */
-#define CFG_START_MS             800u  /* i_start_ma applies this long after each start or pause */
+#define CFG_START_MS            1000u  /* the limits for starting apply this long after each start or pause */
 #define CFG_IDLE_SLEEP_MS       2000u
 #define CFG_READY_TIMEOUT_MS     300u  /* sensors must answer by then */
 

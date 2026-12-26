@@ -18,7 +18,8 @@ typedef struct {
     uint16_t before;      /* the one to go back to */
     uint8_t round, level;
     uint16_t hz;          /* of the ripple, last measured */
-    uint16_t air_ma;      /* motor current in the air */
+    uint16_t air_ma;      /* motor current in the air; 0 = not known */
+    uint16_t light_ms;    /* it has been well below that */
     uint32_t wait_ms, round_ms, i_sum;
     /* one narrow filter (Goertzel) for each frequency */
     uint16_t first, bins; /* in steps of 20 Hz */
@@ -29,13 +30,16 @@ typedef struct {
 } speed_t;
 
 bool speed_trim_valid(uint32_t trim);
-void speed_init(speed_t *s, uint32_t trim); /* an impossible trim counts as none */
+void speed_init(speed_t *s, uint32_t trim, uint32_t air_ma); /* impossible values count as none */
 /* The user starts it, then starts the motor with the brush in the air. */
 void speed_push(speed_t *s);
 void speed_cancel(speed_t *s);
 bool speed_busy(const speed_t *s);          /* wants evenly spaced samples, and no dips */
 /* Every ms, after app_step(). `uv`: the shunt's voltage. `even`: the samples were taken in time.
- * True: the trim is new and should be saved once the motor is off. Give `trim` to
+ * True: the trim and air_ma are new and should be saved once the motor is off. Give `trim` to
  * app_set_trim() in every step. */
+/* The motor runs with less load than the drive alone gives it, so its gear probably slips and the
+ * brush stands still. Only known after the speed has been set once. */
+bool speed_slips(const speed_t *s);
 bool speed_step(speed_t *s, const app_t *a, const uint32_t uv[SPEED_SAMPLES], bool even);
 #endif

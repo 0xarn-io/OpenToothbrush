@@ -224,6 +224,7 @@ static bool run(wake_t *wake, bool *press)
         u.coach = coach.state;
         u.cal = coach.step;
         u.speed = speed.step;
+        u.slips = speed_slips(&speed);
         u.touch = touch.state;
         unsaved |= ui_step(&ui, &app, &settings, &u);
         if (ui.locked != locked) {
@@ -245,7 +246,7 @@ static bool run(wake_t *wake, bool *press)
             new_calibration = false;
         }
         if (new_trim && app.state != ST_RUN) {
-            store_save_trim(speed.trim);
+            store_save_motor(&(motor_store_t){ .trim = speed.trim, .air_ma = speed.air_ma });
             new_trim = false;
         }
         if (!out.sleep) {
@@ -276,7 +277,9 @@ static void control(void *arg)
     calibration_t c;
     store_load_calibration(&c);
     coach_init(&coach, &c);
-    speed_init(&speed, store_load_trim());
+    motor_store_t m;
+    store_load_motor(&m);
+    speed_init(&speed, m.trim, m.air_ma);
     radio_init();
     analog_init();
     temperature_init();

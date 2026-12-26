@@ -38,6 +38,7 @@ typedef struct {
     coach_state_t coach;
     cal_step_t cal;
     speed_step_t speed;
+    bool slips;       /* the motor turns, but probably not the brush */
     touch_state_t touch;
 } ui_in_t;
 

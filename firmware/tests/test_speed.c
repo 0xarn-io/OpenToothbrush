@@ -62,7 +62,7 @@ static void run(const motor_t *m, int ms) { while (ms--) one(m, late == 0 || ran
 static void begin(const motor_t *m, uint16_t trim)
 {
     sim_init(&s, WAKE_BUTTON);
-    speed_init(&sp, trim);
+    speed_init(&sp, trim, 0);
     w = angle = amps = late = 0;
     saves = 0;
     run(m, 100);
@@ -73,7 +73,7 @@ static void begin(const motor_t *m, uint16_t trim)
 static void calibrate(const motor_t *m, uint16_t trim, uint8_t level)
 {
     sim_init(&s, WAKE_BUTTON);
-    speed_init(&sp, trim);
+    speed_init(&sp, trim, 0);
     app_set_level(&s.app, level);
     w = angle = amps = 0;
     saves = 0;
@@ -157,7 +157,7 @@ static void doubt_changes_nothing(void)
     calibrate(&usual, 900, 2);
     CHECK_EQ(sp.step, SPEED_DONE);
     sim_init(&s, WAKE_BUTTON);
-    speed_init(&sp, 900);
+    speed_init(&sp, 900, 0);
     speed_push(&sp);
     CHECK(!speed_busy(&sp));
     w = 0;
@@ -182,16 +182,44 @@ static void doubt_changes_nothing(void)
     /* The other drive has no such ripple. */
     sim_init(&s, WAKE_BUTTON);
     s.in.id_code = ID_SONIC;
-    speed_init(&sp, 1000);
+    speed_init(&sp, 1000, 0);
     speed_push(&sp);
     CHECK(sim_start(&s));
     speed_step(&sp, &s.app, (uint32_t[SPEED_SAMPLES]){ 0 }, true);
     CHECK_EQ(sp.step, SPEED_FAILED);
     /* Nonsense in storage */
     static const uint32_t odd[] = { 0, 100, CFG_TRIM_MIN - 1, CFG_TRIM_MAX + 1, 65536 + 1000, UINT32_MAX };
-    for (unsigned i = 0; i < sizeof odd / sizeof odd[0]; i++) { speed_init(&sp, odd[i]); CHECK_EQ(sp.trim, 1000); }
+    for (unsigned i = 0; i < sizeof odd / sizeof odd[0]; i++) { speed_init(&sp, odd[i], 0); CHECK_EQ(sp.trim, 1000); }
     app_init(&s.app, WAKE_BUTTON);
     CHECK(!app_set_trim(&s.app, 0) && !app_set_trim(&s.app, 2000) && s.app.trim_pm == 1000);
+}
+
+/* The pinion slips on the motor's shaft in a hard jam. Then only the motor itself turns. */
+static void slipping_gear_is_noticed(void)
+{
+    calibrate(&usual, 1000, 2);
+    CHECK_EQ(sp.step, SPEED_DONE);
+    uint16_t trim = sp.trim, air = sp.air_ma;
+    CHECK(air > 200 && air < 350);
+    motor_t brushing = usual, light = usual, slips = usual;
+    brushing.load = 0.16;
+    light.load = -0.02;                     /* the drive has run in a little */
+    slips.load = -0.0999;
+    for (uint8_t level = 0; level < LEVELS; level++) {
+        begin(&brushing, trim);
+        sp.air_ma = air;
+        app_set_level(&s.app, level);
+        for (int i = 0; i < 6000; i++) { run(i < 3000 ? &brushing : &light, 1); CHECK(!speed_slips(&sp)); }
+        run(&slips, 2500);
+        CHECK(speed_slips(&sp) && s.app.state == ST_RUN);
+        run(&brushing, 100);
+        CHECK(!speed_slips(&sp));
+    }
+    begin(&slips, trim);                    /* nothing to compare with */
+    run(&slips, 4000);
+    CHECK(!speed_slips(&sp));
+    speed_init(&sp, 1000, 5000); CHECK_EQ(sp.air_ma, 0);
+    speed_init(&sp, 1000, 10); CHECK_EQ(sp.air_ma, 0);
 }
 
 /* How weak the ripple may be before it can't be found. */
@@ -220,5 +248,6 @@ void test_speed(void)
     RUN(finds_the_speed);
     RUN(motors_brush_alike);
     RUN(doubt_changes_nothing);
+    RUN(slipping_gear_is_noticed);
     RUN(weak_ripple);
 }

@@ -22,19 +22,22 @@ static const cartridge_t table[] = {
          r_comp must stay below the real resistance, or the motor speeds up under load, and cheap
          motors may have less than 1.1. In simulation these values give 70 swings with no brush and 66 in
          normal use. The lower levels aim at 50 and 60.
-         The slotted rocker's quick stroke takes up to 1.4 A for about 100 ms while
-         starting under heavy pressure, hence i_start_ma. The stall limit still
-         applies then, so a jam at the start is stopped as well.
+         Starting under heavy pressure takes 1.5 to 1.9 A for a moment, and more than 1 A for up to
+         0.4 s, because the slotted rocker has a quick stroke. Hence the limits for starting. A jam
+         at the start is still stopped by the stall limit. CHECK on the board that 1.8 A can be read
+         before the driver limits.
+         i_stall_ma isn't higher because the driver's own limiting makes a jam read low: 0.97 A in
+         the tests with 0.8 ohm in total.
          The current ripples 6 times in a turn of the motor, so 6 x 22 / 9 times in a swing. */
       .id_code = 2048, .mode = DRIVE_DC, .motor_mv = { 1550, 1820, 2100 },
       .r_comp_mohm = 900, .boost_max_mv = 900,
-      .i_hard_ma = 1200, .i_start_ma = 1500, .i_stall_ma = 1000, .stall_ms = 300, .i_min_ma = 40,
+      .i_hard_ma = 1200, .i_start_ma = 1800, .i_stall_ma = 950, .stall_ms = 300, .start_stall_ms = 500, .i_min_ma = 40,
       .air_hz = { 50, 60, 70 }, .ripple_x100 = 1467,
       .i_press_ma = 0 },
     { /* B: sonic motor, reversed at the head's frequency. */
       .id_code = 1016, .mode = DRIVE_AC, .motor_mv = { 2300, 2600, 2900 }, .freq_hz = 260,
       .sweep_lo_hz = 0, .sweep_hi_hz = 0, /* 220 to 360 once proven on a bench */
-      .i_hard_ma = 1200, .i_start_ma = 1200, .i_stall_ma = 800, .stall_ms = 300, .i_min_ma = 40,
+      .i_hard_ma = 1200, .i_start_ma = 1200, .i_stall_ma = 800, .stall_ms = 300, .start_stall_ms = 300, .i_min_ma = 40,
       .i_press_ma = 0 },
 };
 #define ID_TOLERANCE 200u /* 1 % resistors move the code by about 20. Don't widen:

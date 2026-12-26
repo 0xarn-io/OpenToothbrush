@@ -17,7 +17,8 @@ static adc_cali_handle_t cal_low, cal_high;
 static int low_full_mv;  /* voltage at full scale in the low range */
 static uint32_t count;
 #define APART_US 250
-#define LATE_US  20
+#define LATE_US  10
+#define EARLY_US 25 /* the main loop may start this much later than usual */
 _Static_assert(sizeof ((readings_t *)0)->fast_uv == SAMPLES * sizeof(uint32_t), "one for each sample");
 
 void analog_init(void)
@@ -46,15 +47,18 @@ bool analog_ready(void) { return count >= SETTLE_MS && cal_high && low_full_mv >
 
 bool analog_read(readings_t *r, bool spread)
 {
-    static int64_t before;
+    /* The PWM and this timer run from the same crystal, and 250 us are 5 PWM cycles. So samples on a
+     * fixed grid all see the same part of the PWM cycle, and its ripple doesn't disturb them. */
+    static int64_t grid;
     int64_t start = esp_timer_get_time();
-    r->even = spread && start - before > 1000 - LATE_US && start - before < 1000 + LATE_US;
-    before = start;
+    grid += 1000;
+    r->even = spread && start <= grid && grid - start < 2 * EARLY_US;
+    if (!r->even) grid = start + EARLY_US;
     if (!cal_high || low_full_mv <= 0) return false;
     int raw, sum = 0, mv;
     for (int i = 0; i < SAMPLES; i++) {
         if (spread) {
-            int64_t due = start + i * APART_US, now;
+            int64_t due = grid + i * APART_US, now;
             while ((now = esp_timer_get_time()) < due) {}
             if (now > due + LATE_US) r->even = false;
         }

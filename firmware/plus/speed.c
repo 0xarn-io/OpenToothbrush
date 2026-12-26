@@ -15,14 +15,20 @@
 #define HIGH_HZ   1950u  /* half the rate is the end */
 #define CLEAR     4u     /* the ripple must stand out this much from the rest. MEASURE */
 #define AIR_MA    500u   /* more isn't running in the air */
+#define AIR_LEAST_MA 60u
+#define SLIP_PC   75u    /* of the current in the air. The bare motor takes about 60. MEASURE */
+#define SLIP_MS   1500u
 
 bool speed_trim_valid(uint32_t trim) { return trim >= CFG_TRIM_MIN && trim <= CFG_TRIM_MAX; }
 
-void speed_init(speed_t *s, uint32_t trim)
+void speed_init(speed_t *s, uint32_t trim, uint32_t air_ma)
 {
     *s = (speed_t){ .trim = speed_trim_valid(trim) ? (uint16_t)trim : 1000u };
     s->before = s->trim;
+    if (air_ma >= AIR_LEAST_MA && air_ma <= AIR_MA) s->air_ma = (uint16_t)air_ma;
 }
+
+bool speed_slips(const speed_t *s) { return s->light_ms >= SLIP_MS; }
 
 bool speed_busy(const speed_t *s) { return s->step == SPEED_BUSY; }
 
@@ -113,8 +119,17 @@ static uint16_t find_ripple(const speed_t *s)
     return (uint16_t)(at * STEP_HZ / sum);
 }
 
+static void watch_for_slip(speed_t *s, const app_t *a)
+{
+    if (a->state != ST_RUN || s->step == SPEED_BUSY || !s->air_ma || a->cart->mode != DRIVE_DC) s->light_ms = 0;
+    else if (!app_steady(a)) return; /* starting, or in a dip: it says nothing */
+    else if (a->i_avg / 16u >= s->air_ma * SLIP_PC / 100u) s->light_ms = 0;
+    else if (s->light_ms < SLIP_MS) s->light_ms++;
+}
+
 bool speed_step(speed_t *s, const app_t *a, const uint32_t uv[SPEED_SAMPLES], bool even)
 {
+    watch_for_slip(s, a);
     if (s->step == SPEED_AIR && a->state == ST_RUN) {
         if (a->cart->mode != DRIVE_DC || !a->cart->ripple_x100) { leave(s, SPEED_FAILED); return false; }
         s->before = s->trim;
@@ -134,11 +149,15 @@ bool speed_step(speed_t *s, const app_t *a, const uint32_t uv[SPEED_SAMPLES], bo
     if (s->windows < WINDOWS) return false;
 
     s->hz = find_ripple(s);
-    s->air_ma = (uint16_t)(s->i_sum / (s->wait_ms - SETTLE_MS));
+    uint32_t air = s->i_sum / (s->wait_ms - SETTLE_MS);
     uint32_t want = wanted_hz(a);
-    if (!s->hz || s->air_ma > AIR_MA || ++s->round > ROUNDS) { leave(s, SPEED_FAILED); return false; }
+    if (!s->hz || air < AIR_LEAST_MA || air > AIR_MA || ++s->round > ROUNDS) { leave(s, SPEED_FAILED); return false; }
     int32_t off = (int32_t)((s->hz * 1000u + want / 2u) / want) - 1000;
-    if (off >= -GOOD_PM && off <= GOOD_PM) { s->step = SPEED_DONE; return true; }
+    if (off >= -GOOD_PM && off <= GOOD_PM) {
+        s->step = SPEED_DONE;
+        s->air_ma = (uint16_t)air;
+        return true;
+    }
     uint32_t trim = s->trim * want / s->hz;
     if (!speed_trim_valid(trim)) { leave(s, SPEED_FAILED); return false; } /* not the right kind of motor */
     s->trim = (uint16_t)trim;

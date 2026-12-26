@@ -129,6 +129,7 @@ static const char *advice(const ui_t *ui, const app_t *a, const ui_in_t *in)
     if (in->speed == SPEED_FAILED) return "Motor not set";
     if (in->cal == CAL_DONE) return "Gauge is set";
     if (in->cal == CAL_FAILED) return "Gauge failed";
+    if (in->slips) return "Gear slips";
     if (a->pressing || in->coach == COACH_HARD) return "Press softer";
     if (a->low_batt) return "Charge soon";
     return in->coach == COACH_LIGHT ? "Press more" : in->coach == COACH_GOOD ? "Just right" : "Time left";

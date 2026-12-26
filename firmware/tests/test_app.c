@@ -227,23 +227,23 @@ static void start_burst_allowed(void)
 {
     sim_init(&s, WAKE_BUTTON);
     sim_press(&s);
-    at_ma(400, 300); at_ma(1350, 80); at_ma(500, 1000);
+    at_ma(400, 200); at_ma(1700, 20); at_ma(1200, 380); at_ma(500, 1000);
     CHECK_EQ(s.app.state, ST_RUN);
 
     while (s.app.t < CFG_QUADRANT_MS + CFG_PAUSE_MS) at_ma(400, 1);
-    at_ma(400, 450); at_ma(1350, 80); at_ma(500, 1000);
+    at_ma(400, 450); at_ma(1700, 20); at_ma(1200, 380); at_ma(500, 1000);
     CHECK_EQ(s.app.state, ST_RUN);
     at_ma(1350, 20); /* the same burst later is a jam */
     CHECK_EQ(s.app.fault, FAULT_OVERCURRENT);
 
     sim_init(&s, WAKE_BUTTON); /* above the start limit */
     sim_press(&s);
-    at_ma(400, 300); at_ma(1650, 20);
+    at_ma(400, 300); at_ma(1900, 20);
     CHECK_EQ(s.app.fault, FAULT_OVERCURRENT);
 
     sim_init(&s, WAKE_BUTTON); /* a jam below the start limit */
     sim_press(&s);
-    at_ma(1350, 420);
+    at_ma(1350, 620);
     CHECK_EQ(s.app.fault, FAULT_OVERCURRENT);
 
     sim_init(&s, WAKE_BUTTON); /* other cartridges get no allowance */

@@ -16,6 +16,7 @@ static bool gauge;
 static coach_state_t verdict;
 static cal_step_t cal;
 static speed_step_t speed;
+static bool slips;
 static touch_state_t touch;
 static link_t lnk;
 static record_t rec;
@@ -56,7 +57,7 @@ static bool one(direction_t d)
     s.in.hold_off = ui.locked; /* as control.c does */
     sim_step(&s);
     bool changed = ui_step(&ui, &s.app, &set, &(ui_in_t){ .dir = d, .moved = d != DIR_NONE, .full = full, .pair = pair, .code = 1234,
-                                                             .gauge = gauge, .coach = verdict, .cal = cal, .speed = speed, .touch = touch });
+                                                             .gauge = gauge, .coach = verdict, .cal = cal, .speed = speed, .slips = slips, .touch = touch });
     saves += link_step(&lnk, &s.app, &rec);
     if (ui.ask_pair) link_pair(&lnk);
     if (s.out.drive.mode != DRIVE_OFF) CHECK_EQ(link_radio(&lnk, &s.app, &set), RADIO_OFF);
@@ -441,6 +442,14 @@ static void setting_the_motor(void)
     one(DIR_NONE);
     CHECK(!strcmp(ui.view.title, "Motor not set"));
     wait(200);
+    speed = SPEED_OFF;
+    slips = true;
+    one(DIR_NONE);
+    CHECK(!strcmp(ui.view.title, "Gear slips"));
+    slips = false;
+    one(DIR_NONE);
+    CHECK(strcmp(ui.view.title, "Gear slips"));
+    speed = SPEED_FAILED;
     press();                         /* over: it goes back to rest */
     CHECK(ui.end_speed);
     /* Leaving the page gives up. */

@@ -10,8 +10,9 @@ void store_load_record(record_t *r);   /* after store_load(). Empty if none is s
 void store_save_record(const record_t *r);
 void store_load_calibration(calibration_t *c); /* not valid if none is stored */
 void store_save_calibration(const calibration_t *c);
-uint32_t store_load_trim(void);        /* of the motor's voltage; 0 if none is stored */
-void store_save_trim(uint32_t per_mille);
+typedef struct { uint32_t trim, air_ma; } motor_store_t; /* see speed.h */
+void store_load_motor(motor_store_t *m); /* zeros if none is stored */
+void store_save_motor(const motor_store_t *m);
 typedef struct { uint8_t version; } touch_store_t; /* which settings the touch chip holds */
 void store_load_touch(touch_store_t *t);
 void store_save_touch(const touch_store_t *t);
