@@ -160,7 +160,7 @@ Nobody has tried this on our board, because it does not exist yet.
 |---|---:|---|
 | Buy the cell from [Enerprof](https://enerprof.de/en/products/enerpower-14500-aa-3-2v-600-mah-2c-iec-button-top-nuppel), €1.99 instead of €3.60 | €1.61 | Low, if its datasheet and size match. Delivery to Spain is not checked |
 
-The first build then costs **about €415** before delivery, or **about €360** if the silicone tube replaces the casting kit. That includes €139 for two full litres of resin, tough and clear. Arnau already has the tough one. A brush holds about €63 of parts.
+The first build then costs **about €417** before delivery, or **about €360** if the silicone tube replaces the casting kit. That includes €139 for two full litres of resin, tough and clear. Arnau already has the tough one. A brush holds about €63 of parts.
 
 **With the cheaper cell, a brush comes to about €61 with VAT, or $54 without.** That still misses the $25 goal. Leaving the €4.99 charger out of the price, for people who already own a suitable Qi pad, would bring it to about $50. We have not proved that any bought pad works with our coil.
 
