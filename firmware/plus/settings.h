@@ -1,11 +1,11 @@
-/* What the user can change on the display version. The joystick menu, Bluetooth and
+/* What the user can change on the display version. The menu, Bluetooth and
  * the stored copy all use this one table. Motor, temperature and charging limits
  * are not here on purpose. */
 #ifndef SETTINGS_H
 #define SETTINGS_H
 #include "app.h"
 
-typedef enum { SET_SPEED, SET_SESSION, SET_BLUETOOTH, SET_SCREEN, SET_DEEP_SLEEP, SET_LIGHT, SET_LEAST, SET_MOST, SET_COUNT } setting_t;
+typedef enum { SET_SPEED, SET_SESSION, SET_BLUETOOTH, SET_SCREEN, SET_DEEP_SLEEP, SET_DIPS, SET_LEAST, SET_MOST, SET_COUNT } setting_t;
 enum { BT_OFF, BT_AFTER_BRUSHING, BT_ALWAYS };
 enum { DEEP_NEVER, DEEP_WHEN_EMPTY, DEEP_ALWAYS };
 #define SET_OPTIONS 3u

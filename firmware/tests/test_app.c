@@ -42,11 +42,11 @@ static void soft_start(void)
         CHECK(s.out.drive.duty_pm + 2 >= last && s.out.drive.duty_pm <= last + 5 + (last == 0 ? 1000 : 0));
         last = s.out.drive.duty_pm;
     }
-    CHECK(last > 740 && last < 810); /* about 2500 mV from a 3.3 V cell under load */
+    CHECK(last > 690 && last < 760); /* about 2360 mV from a 3.3 V cell under load */
 }
 
-/* Steady speed of cartridge A's motor from the seller's figures: 2171 rpm per
- * volt left after the winding, driver and shunt, 2.07 ohm together. */
+/* Steady speed of cartridge A's motor from the sellers' figures: 5357 rpm per volt left
+ * after the winding, driver and shunt, 1.5 ohm together, through 9:22 gears. */
 static double head_hz_r(double cell_mv, double load_ma, double ohm)
 {
     sim_init(&s, WAKE_BUTTON);
@@ -59,19 +59,19 @@ static double head_hz_r(double cell_mv, double load_ma, double ohm)
         ma = s.app.i_avg / 16.0;
     }
     CHECK_EQ(s.app.state, ST_RUN);
-    return (s.out.drive.duty_pm / 1000.0 * s.app.batt_mv - ma * ohm) * 2.171 / 60.0;
+    return (s.out.drive.duty_pm / 1000.0 * s.app.batt_mv - ma * ohm) * 5.357 * 9.0 / 22.0 / 60.0;
 }
-static double head_hz(double cell_mv, double load_ma) { return head_hz_r(cell_mv, load_ma, 2.07); }
+static double head_hz(double cell_mv, double load_ma) { return head_hz_r(cell_mv, load_ma, 1.5); }
 
 static void head_speed_holds(void)
 {
-    double ref = head_hz(3300, 200);
+    double ref = head_hz(3300, 300);
     CHECK(ref > 67 && ref < 73);
-    CHECK(head_hz(3050, 200) > ref - 1.5 && head_hz(3550, 200) < ref + 1.5);
-    CHECK(head_hz(3300, 400) > 66);
+    CHECK(head_hz(3050, 300) > ref - 1.5 && head_hz(3550, 300) < ref + 1.5);
+    CHECK(head_hz(3300, 460) > 65);
     /* A motor with the least resistance we expect must not speed up under load. */
-    CHECK(head_hz_r(3300, 600, 1.65) <= head_hz_r(3300, 200, 1.65) + 0.2);
-    CHECK(head_hz(3300, 500) > 63); /* the bottom of the target range */
+    CHECK(head_hz_r(3300, 750, 0.95) <= head_hz_r(3300, 300, 0.95) + 0.2);
+    CHECK(head_hz(3300, 750) > 57); /* pressed hard */
 }
 
 static void boost_is_limited(void)
@@ -80,7 +80,7 @@ static void boost_is_limited(void)
     CHECK(sim_start(&s));
     s.motor_ma = 1100; /* just under the stall limit at this duty */
     sim_run(&s, 250);
-    CHECK((uint32_t)s.out.drive.duty_pm * s.app.batt_mv / 1000u <= 3165);
+    CHECK((uint32_t)s.out.drive.duty_pm * s.app.batt_mv / 1000u <= 3010);
 }
 
 static void press_stops(void)
@@ -227,23 +227,23 @@ static void start_burst_allowed(void)
 {
     sim_init(&s, WAKE_BUTTON);
     sim_press(&s);
-    at_ma(400, 300); at_ma(1350, 80); at_ma(500, 1000);
+    at_ma(400, 200); at_ma(1700, 20); at_ma(1200, 380); at_ma(500, 1000);
     CHECK_EQ(s.app.state, ST_RUN);
 
     while (s.app.t < CFG_QUADRANT_MS + CFG_PAUSE_MS) at_ma(400, 1);
-    at_ma(400, 450); at_ma(1350, 80); at_ma(500, 1000);
+    at_ma(400, 450); at_ma(1700, 20); at_ma(1200, 380); at_ma(500, 1000);
     CHECK_EQ(s.app.state, ST_RUN);
     at_ma(1350, 20); /* the same burst later is a jam */
     CHECK_EQ(s.app.fault, FAULT_OVERCURRENT);
 
     sim_init(&s, WAKE_BUTTON); /* above the start limit */
     sim_press(&s);
-    at_ma(400, 300); at_ma(1650, 20);
+    at_ma(400, 300); at_ma(1900, 20);
     CHECK_EQ(s.app.fault, FAULT_OVERCURRENT);
 
     sim_init(&s, WAKE_BUTTON); /* a jam below the start limit */
     sim_press(&s);
-    at_ma(1350, 420);
+    at_ma(1350, 620);
     CHECK_EQ(s.app.fault, FAULT_OVERCURRENT);
 
     sim_init(&s, WAKE_BUTTON); /* other cartridges get no allowance */

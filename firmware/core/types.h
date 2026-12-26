@@ -17,7 +17,8 @@ typedef enum { WAKE_POWER_ON = 0, WAKE_BUTTON, WAKE_DOCK, WAKE_WATCHDOG } wake_t
 /* Inputs, refreshed by the port before every 1 ms step. ADC codes are 12 bit
  * and measured against the cell voltage. */
 typedef struct {
-    bool button;      /* magnet present */
+    bool button;      /* pressed: starts, or stops */
+    bool hold_off;    /* stop, and don't start */
     bool dock;        /* dock power present */
     bool chg_active;  /* charger says charging */
     bool chg_done;    /* charger says finished */

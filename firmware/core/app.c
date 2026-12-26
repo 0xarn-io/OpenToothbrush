@@ -15,7 +15,7 @@ static void fail(app_t *a, fault_t f) { a->fault = f; a->start_req = false; ente
 void app_init(app_t *a, wake_t wake)
 {
     *a = (app_t){ .state = ST_BOOT, .wake = wake, .temp_c = TEMP_INVALID,
-                  .level = LEVELS - 1u, .next_session_ms = CFG_SESSION_MS };
+                  .level = LEVELS - 1u, .next_session_ms = CFG_SESSION_MS, .trim_pm = 1000u };
 }
 
 bool app_set_level(app_t *a, uint8_t level)
@@ -31,6 +31,17 @@ bool app_set_session(app_t *a, uint32_t ms)
     a->next_session_ms = ms;
     return true;
 }
+
+bool app_set_trim(app_t *a, uint16_t per_mille)
+{
+    if (per_mille < CFG_TRIM_MIN || per_mille > CFG_TRIM_MAX) return false;
+    a->trim_pm = per_mille;
+    return true;
+}
+
+void app_set_dip(app_t *a, bool dip) { a->dip = dip; }
+
+bool app_steady(const app_t *a) { return a->state == ST_RUN && a->start_t >= CFG_START_MS && !a->settle_t; }
 
 static void read_sensors(app_t *a, const in_t *in)
 {
@@ -74,7 +85,8 @@ static void start(app_t *a, const in_t *in)
     a->low_batt = a->batt_mv < CFG_BATT_LOW_MV;
     a->pressing = false;
     a->session_ms = a->next_session_ms;
-    a->ramp = a->start_t = 0;
+    a->ramp = a->start_t = a->dip_pm = a->settle_t = 0;
+    a->dip = false;
     a->hard_n = a->stall_t = a->open_t = a->low_t = a->crit_t = a->env_t = 0;
     a->i_avg = 0;
     tune_start(&a->tune, a->cart->sweep_lo_hz, a->cart->sweep_hi_hz, a->cart->freq_hz);
@@ -95,11 +107,12 @@ static fault_t run_check(app_t *a, const in_t *in)
     if (in->guard_trip) return FAULT_INTERNAL;
     if (a->sense_lost >= CFG_SENSE_LOST_MS || a->batt_mv == 0) return FAULT_SENSOR;
 
-    uint16_t hard = a->start_t < CFG_START_MS ? c->i_start_ma : c->i_hard_ma;
+    bool starting = a->start_t < CFG_START_MS;
+    uint16_t hard = starting ? c->i_start_ma : c->i_hard_ma;
     if (in->i_fresh && held(&a->hard_n, a->i_ma > hard, CFG_HARD_OC_SAMPLES))
         return FAULT_OVERCURRENT;
     uint32_t avg = a->i_avg / 16u;
-    if (held(&a->stall_t, avg > c->i_stall_ma, c->stall_ms)) return FAULT_OVERCURRENT;
+    if (held(&a->stall_t, avg > c->i_stall_ma, starting ? c->start_stall_ms : c->stall_ms)) return FAULT_OVERCURRENT;
     if (held(&a->open_t, a->ramp >= CFG_RAMP_MS && avg < c->i_min_ma, CFG_OPEN_MS))
         return FAULT_MOTOR_OPEN;
 
@@ -112,7 +125,7 @@ static fault_t run_check(app_t *a, const in_t *in)
     if (held(&a->env_t, bad_id || bad_t, CFG_ENV_BAD_MS))
         return bad_id ? FAULT_CARTRIDGE : a->temp_c == TEMP_INVALID ? FAULT_SENSOR : FAULT_TEMPERATURE;
 
-    if (c->i_press_ma) {
+    if (c->i_press_ma && !a->settle_t) {
         uint32_t limit = a->pressing ? c->i_press_ma * 9u / 10u : c->i_press_ma;
         a->pressing = avg > limit;
     }
@@ -122,17 +135,29 @@ static fault_t run_check(app_t *a, const in_t *in)
 static void drive(app_t *a, const in_t *in, drive_t *d)
 {
     if (a->t >= CFG_QUADRANT_MS && a->t % CFG_QUADRANT_MS < CFG_PAUSE_MS) {
-        a->ramp = a->start_t = 0;
+        a->ramp = a->start_t = a->dip_pm = a->settle_t = 0;
         return;
     }
     if (a->start_t < CFG_START_MS) a->start_t++;
     if (a->ramp < CFG_RAMP_MS) a->ramp++;
-    else if (a->cart->mode == DRIVE_AC) tune_step(&a->tune, in->i_fresh, a->i_ma);
+    else if (a->cart->mode == DRIVE_AC && !a->settle_t) tune_step(&a->tune, in->i_fresh, a->i_ma);
+
+    if (a->dip && a->start_t >= CFG_START_MS) {
+        a->dip_pm = a->dip_pm + CFG_DIP_DOWN < CFG_DIP_PM ? (uint16_t)(a->dip_pm + CFG_DIP_DOWN) : CFG_DIP_PM;
+        a->settle_t = CFG_DIP_SETTLE_MS;
+    } else if (a->dip_pm) {
+        a->dip_pm = a->dip_pm > CFG_DIP_UP ? (uint16_t)(a->dip_pm - CFG_DIP_UP) : 0;
+    } else if (a->settle_t) {
+        a->settle_t--;
+    }
 
     uint32_t boost = a->i_avg / 16u * a->cart->r_comp_mohm / 1000u;
     if (boost > a->cart->boost_max_mv) boost = a->cart->boost_max_mv;
-    uint32_t duty = (a->cart->motor_mv[a->level] + boost) * 1000u / a->batt_mv;
+    uint32_t mv = a->cart->motor_mv[a->level];
+    if (a->cart->mode == DRIVE_DC) mv = mv * a->trim_pm / 1000u;
+    uint32_t duty = (mv + boost) * 1000u / a->batt_mv;
     if (duty > 1000u) duty = 1000u;
+    duty = duty * (1000u - a->dip_pm) / 1000u;
     d->mode = a->cart->mode;
     d->duty_pm = (uint16_t)(duty * a->ramp / CFG_RAMP_MS);
     d->half_period_us = d->mode == DRIVE_AC ? (uint16_t)(500000u / a->tune.freq) : 0;
@@ -202,7 +227,8 @@ void app_step(app_t *a, const in_t *in, out_t *out)
     read_sensors(a, in);
     debounce(&a->dock, in->dock, CFG_DOCK_MS);
     bool pressed = debounce(&a->button, in->button, a->state == ST_RUN ? CFG_BTN_RUN_MS : CFG_BTN_MS)
-                   && a->button.state;
+                   && a->button.state && !in->hold_off;
+    if (in->hold_off) a->start_req = false;
 
     if (a->dock.state && (a->state == ST_BOOT || a->state == ST_IDLE || a->state == ST_RUN)
         && a->wake != WAKE_WATCHDOG) {
@@ -245,7 +271,7 @@ void app_step(app_t *a, const in_t *in, out_t *out)
         a->wake = WAKE_BUTTON;
         fault_t f = run_check(a, in);
         if (f) { fail(a, f); break; }
-        if (pressed || a->t >= a->session_ms) { enter(a, ST_IDLE); break; }
+        if (pressed || in->hold_off || a->t >= a->session_ms) { enter(a, ST_IDLE); break; }
         drive(a, in, &out->drive);
         out->led_red = a->pressing || (a->low_batt && a->t % 1000u < 500u);
         out->led_green = !out->led_red;

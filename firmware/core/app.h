@@ -29,6 +29,10 @@ typedef struct {
     uint16_t i_zero, zero_n;
     uint16_t ramp;         /* 0..CFG_RAMP_MS */
     uint16_t start_t;      /* ms since the last start or pause, up to CFG_START_MS */
+    uint16_t trim_pm;      /* for this motor; 1000 = as in the table */
+    bool dip;              /* wanted now */
+    uint16_t dip_pm;       /* 0..CFG_DIP_PM */
+    uint16_t settle_t;     /* ms left until the readings have settled after a dip */
     uint16_t hard_n, stall_t, open_t, low_t, crit_t, env_t;
     uint32_t on_ms;        /* mirrors the guard's running total */
     uint16_t off_ms;
@@ -44,5 +48,11 @@ void app_init(app_t *a, wake_t wake);
  * out of range are refused. The level acts at once, the length from the next start. */
 bool app_set_level(app_t *a, uint8_t level);
 bool app_set_session(app_t *a, uint32_t ms);
+/* Corrects the voltage of a DRIVE_DC motor. Between CFG_TRIM_MIN and CFG_TRIM_MAX per mille, else refused. */
+bool app_set_trim(app_t *a, uint16_t per_mille);
+/* While true the motor runs slower for the user to feel, but never stops. Every limit still
+ * applies. Ignored while starting. */
+void app_set_dip(app_t *a, bool dip);
+bool app_steady(const app_t *a); /* running, and neither starting, in a pause nor in a dip */
 void app_step(app_t *a, const in_t *in, out_t *out); /* every 1 ms */
 #endif

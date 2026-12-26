@@ -62,7 +62,8 @@ jobs:
           . "$IDF_PATH/export.sh" > /dev/null
           idf.py build
           idf.py size
-          idf.py -B build-bench -DBENCH_LOG=1 build
+          sed -i 's/^#define SCREEN_CHIP .*/#define SCREEN_CHIP SCREEN_SSD1312/' main/board.h
+          idf.py -B build-ssd1312 build
       - uses: actions/upload-artifact@v7
         with:
           name: firmware-display-version

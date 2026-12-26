@@ -3,6 +3,9 @@
 #include "sense.h"
 
 #define ID_SUPPLY_MV 3300u
+/* MEASURE how much warmer the chip reads than the board around it. At 0 the upper limits act
+ * early, and the lower ones late. */
+#define CHIP_WARMER_C 0
 
 #define NEAR_FULL_MV  3480u  /* MEASURE. The charger ends at 3550 to 3650 */
 #define NEAR_FULL_MS  5000u
@@ -27,10 +30,10 @@ void readings_to_inputs(const readings_t *r, in_t *in)
     in->ntc_code = sense_ntc_code(r->temp_c);
 }
 
-int16_t tmag_temp_c(uint16_t raw)
+int16_t chip_temp_c(float measured)
 {
-    int32_t c = 25 + ((int32_t)raw - 17508) / 58;
-    return c < -20 || c > 80 ? TEMP_INVALID : (int16_t)c;
+    if (!(measured >= -20.0f && measured <= 80.0f)) return TEMP_INVALID; /* also if it isn't a number */
+    return (int16_t)((int)(measured + 100.5f) - 100 - CHIP_WARMER_C);
 }
 
 void charge_watch(charge_watch_t *w, bool docked, bool inhibited, uint16_t cell_mv)

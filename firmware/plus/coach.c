@@ -13,8 +13,12 @@
 #define ZERO_GRAMS     30     /* further off than this isn't drift: the user is pressing already */
 #define AIR_PERCENT    115u   /* less load than this, compared with air, is air */
 #define TOUCH_PERCENT  125u   /* and more than this is brushing */
+#define DIP_MS         150u   /* the pause every 30 s takes 400, so the two feel different */
+#define DIP_NEXT_MS    400u   /* the second one starts here */
+#define DIP_ALL_MS     1000u
+#define DIP_AGAIN_MS   3000u
 #define SPAN_MIN       200    /* counts. Less can't be told from noise */
-#define SETTLE_MS      700u   /* after letting go of the joystick */
+#define SETTLE_MS      700u   /* after the last touch */
 #define MEASURE_MS     1500u
 #define MEASURE_MIN_N  10u
 #define AIR_MS         3000u
@@ -31,7 +35,7 @@ bool calibration_valid(const calibration_t *c)
 
 void coach_init(coach_t *c, const calibration_t *cal) 
 {
-    *c = (coach_t){ .cal = *cal, .zero = cal->zero, .stale_ms = GAUGE_LOST_MS };
+    *c = (coach_t){ .cal = *cal, .zero = cal->zero, .stale_ms = GAUGE_LOST_MS, .dip_ms = DIP_AGAIN_MS };
 }
 
 bool coach_gauge_ok(const coach_t *c) { return c->primed && c->stale_ms < GAUGE_LOST_MS && c->same_n < GAUGE_SAME_N; }
@@ -45,7 +49,8 @@ static int32_t grams(const coach_t *c, int64_t counts)
 
 int32_t coach_grams(const coach_t *c) { return grams(c, (int64_t)c->avg - c->zero); }
 
-static void listen(coach_t *c, const gauge_t *g)
+/* `hold`: the reading can't be trusted now, only that there is one. */
+static void listen(coach_t *c, const gauge_t *g, bool hold)
 {
     if (!g->ok) { c->stale_ms = GAUGE_LOST_MS; c->primed = false; return; }
     if (c->stale_ms < GAUGE_LOST_MS) c->stale_ms++;
@@ -53,8 +58,8 @@ static void listen(coach_t *c, const gauge_t *g)
     if (c->primed && g->counts == c->last_counts) { if (c->same_n < GAUGE_SAME_N) c->same_n++; }
     else c->same_n = 0;
     c->last_counts = g->counts;
-    c->avg = c->primed && c->stale_ms < GAUGE_LOST_MS
-           ? (int32_t)(c->avg + ((int64_t)g->counts - c->avg) / SMOOTH) : g->counts;
+    if (!c->primed || c->stale_ms >= GAUGE_LOST_MS) c->avg = g->counts;
+    else if (!hold) c->avg = (int32_t)(c->avg + ((int64_t)g->counts - c->avg) / SMOOTH);
     c->primed = true;
     c->stale_ms = 0;
 }
@@ -103,9 +108,17 @@ void coach_cal_push(coach_t *c)
     }
 }
 
+bool coach_set_air(coach_t *c, uint32_t ma)
+{
+    calibration_t new = c->cal;
+    new.air_ma = ma;
+    if (!calibration_valid(&new)) return false;
+    c->cal = new;
+    return true;
+}
+
 static bool calibrate(coach_t *c, const app_t *a, const gauge_t *g, bool moved)
 {
-    bool steady = a->state == ST_RUN && a->start_t >= CFG_START_MS;
     if (c->step == CAL_OFF || c->step == CAL_DONE || c->step == CAL_FAILED) return false;
     /* The motor may only run in the last step. */
     if (!coach_gauge_ok(c) || (c->step != CAL_AIR && a->state == ST_RUN)) { next(c, CAL_FAILED); return false; }
@@ -115,7 +128,7 @@ static bool calibrate(coach_t *c, const app_t *a, const gauge_t *g, bool moved)
             if (c->n) next(c, CAL_FAILED); /* stopped too early */
             return false;
         }
-        if (!steady) return false;
+        if (!app_steady(a)) return false;
         measure(c, a->i_ma);
         if (c->n < AIR_MS) return false;
         c->next.air_ma = (uint32_t)(c->sum / c->n);
@@ -162,9 +175,19 @@ static void find_zero(coach_t *c, const gauge_t *g)
     c->zeroing = false;
 }
 
+/* Two dips are always finished, and never collide with the pause every 30 s. */
+static void dips(coach_t *c, const app_t *a, const settings_t *s)
+{
+    if (a->state != ST_RUN) { c->dip_ms = DIP_AGAIN_MS; return; }
+    if (c->dip_ms < DIP_AGAIN_MS) { c->dip_ms++; return; }
+    if (c->state == COACH_HARD && settings_value(s, SET_DIPS) && app_steady(a)
+        && a->t % CFG_QUADRANT_MS < CFG_QUADRANT_MS - DIP_ALL_MS) c->dip_ms = 0;
+}
+
 bool coach_step(coach_t *c, const app_t *a, const settings_t *s, const gauge_t *g, bool moved)
 {
-    listen(c, g);
+    bool dipping = a->state == ST_RUN && a->settle_t;
+    listen(c, g, dipping);
     bool changed = calibrate(c, a, g, moved);
 
     if (a->state != ST_RUN || c->step == CAL_AIR) {
@@ -173,33 +196,28 @@ bool coach_step(coach_t *c, const app_t *a, const settings_t *s, const gauge_t *
         c->zero_ms = c->zero_n = 0;
         c->zero_sum = 0;
     }
-    if (a->state != ST_RUN || settings_value(s, SET_LIGHT) == 0 || c->step == CAL_AIR) {
+    if (a->state != ST_RUN || c->step == CAL_AIR) {
         c->state = c->candidate = COACH_NONE;
+        dips(c, a, s);
         c->load_x256 = 0;
         c->air = true;
         return changed;
     }
-    if (a->start_t >= CFG_START_MS) { /* not while starting, nor in the pause every 30 s */
+    if (app_steady(a)) {
         if (!c->load_x256) c->load_x256 = a->i_ma * 256u;
         c->load_x256 += a->i_ma - c->load_x256 / 256u;
         uint32_t limit = c->cal.air_ma * (c->air ? TOUCH_PERCENT : AIR_PERCENT) / 100u;
         c->air = c->load_x256 / 256u < limit;
         find_zero(c, g);
     }
-    coach_state_t now = judge(c, s);
+    /* A dip changes both the load and the pressure, so the verdict waits. */
+    coach_state_t now = dipping && coach_gauge_ok(c) ? c->state : judge(c, s);
     if (now != c->candidate) { c->candidate = now; c->candidate_ms = 0; }
     /* What can no longer be known goes out at once. */
     bool lost = now == COACH_NONE && !coach_gauge_ok(c);
     if (now != c->state && (lost || ++c->candidate_ms >= HOLD_MS)) c->state = now;
+    dips(c, a, s);
     return changed;
 }
 
-light_t coach_light(coach_state_t state, uint32_t ms)
-{
-    switch (state) { /* MEASURE the brightness. 255 is far too bright at arm's length */
-    case COACH_LIGHT: return (light_t){ 3, 3, 3 };
-    case COACH_GOOD: return (light_t){ 0, 40, 0 };
-    case COACH_HARD: return ms % 400u < 200u ? (light_t){ 80, 0, 0 } : (light_t){ 0, 0, 0 };
-    default: return (light_t){ 0, 0, 0 };
-    }
-}
+bool coach_dip(const coach_t *c) { return c->dip_ms < DIP_MS || (c->dip_ms >= DIP_NEXT_MS && c->dip_ms < DIP_NEXT_MS + DIP_MS); }

@@ -13,7 +13,13 @@
 #define CFG_QUADRANT_MS        30000u
 #define CFG_PAUSE_MS             400u  /* motor stops briefly at each quadrant */
 #define CFG_RAMP_MS              600u  /* 0 to full drive */
-#define CFG_START_MS             800u  /* i_start_ma applies this long after each start or pause */
+/* A speed dip takes away this part of the drive, per mille. In simulation the brush slows from 68 to 46 Hz, or from 43 to 23
+ * at the lowest level and pressed hard. At half the drive it stands still there. MEASURE */
+#define CFG_DIP_PM               250u
+#define CFG_DIP_DOWN              10u  /* per mille in a ms */
+#define CFG_DIP_UP                 3u  /* slower, to limit the current */
+#define CFG_DIP_SETTLE_MS        200u  /* after a dip, until current and pressure can be trusted */
+#define CFG_START_MS            1000u  /* the limits for starting apply this long after each start or pause */
 #define CFG_IDLE_SLEEP_MS       2000u
 #define CFG_READY_TIMEOUT_MS     300u  /* sensors must answer by then */
 
@@ -74,7 +80,10 @@
 #define CFG_SHUNT_MOHM            80u  /* low-side shunt, no amplifier */
 #define CFG_I_DUTY_MIN           150u  /* per mille; see read_sensors() */
 #define CFG_I_ZERO_MAX            40u  /* ADC codes; more means a broken sense path */
-#define CFG_HARD_OC_SAMPLES       10u  /* the driver itself limits at 2.0 to 3.0 A */
+#define CFG_HARD_OC_SAMPLES        5u  /* quick, because a jam loads the gears. The
+                                        * driver itself limits at 2.0 to 3.0 A */
+#define CFG_TRIM_MIN             750u  /* per mille, for motors that run faster or slower than usual */
+#define CFG_TRIM_MAX            1300u
 #define CFG_ENV_BAD_MS           100u  /* cartridge or temperature wrong for this long */
 #define CFG_OPEN_MS              500u
 #define CFG_SENSE_LOST_MS         20u
