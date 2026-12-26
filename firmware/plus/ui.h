@@ -14,8 +14,11 @@
 /* Everything on the display, small enough to hand from one task to another. */
 typedef struct {
     bool on;
-    char title[17];   /* small. Words of at most 6 letters, so that each fits on a line */
+    char title[17];   /* words of at most 6 letters, so that each fits on a line */
     char main[17];    /* taller, or large digits */
+    bool alarm;       /* pressing too hard: the title is taller too */
+    bool inverted;    /* dark on light. The display does this itself */
+    bool tick;        /* pressing just right */
     uint8_t bars;     /* battery, 0 to BARS, or NO_BATTERY */
     uint8_t progress; /* 0 to 100, a line at the bottom; 0 = none */
     bool menu;
@@ -42,6 +45,7 @@ typedef struct {
 typedef struct {
     view_t view;
     uint32_t quiet_ms;    /* since the user last did something */
+    uint32_t hard_ms;     /* how long the user has been pressing too hard */
     uint32_t note_ms;     /* a changed speed is shown for a moment */
     uint32_t last_run_ms; /* length of the last session, 0 = none since waking */
     state_t before;

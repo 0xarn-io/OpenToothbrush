@@ -16,7 +16,6 @@
 #include "esp_task_wdt.h"
 #include "esp_timer.h"
 #include "gauge.h"
-#include "light.h"
 #include "link.h"
 #include "motor.h"
 #include "radio.h"
@@ -101,7 +100,6 @@ static void deep_sleep(void)
 static wake_t sleep_until_wanted(void)
 {
     display_sleep();
-    light_sleep();
     gauge_sleep();
     temperature_sleep();
     motor_asleep();
@@ -131,7 +129,6 @@ static wake_t sleep_until_wanted(void)
     touch_init(&touch, false);
     temperature_wake();
     gauge_wake();
-    light_wake();
     watchdog_start();
     motor_awake();
     return dock_changed ? WAKE_DOCK : WAKE_BUTTON;
@@ -180,7 +177,7 @@ static bool run(wake_t *wake, bool *press)
     app_init(&app, *wake);
     settings_apply(&settings, &app);
     analog_restart();
-    for (uint32_t ms = 0;; ms++) {
+    for (;;) {
         ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
 
         in.adc_ok = in.i_fresh = analog_read(&r);
@@ -211,7 +208,7 @@ static bool run(wake_t *wake, bool *press)
         gauge_t g;
         gauge_read(&g);
         new_calibration |= coach_step(&coach, &app, &settings, &g, touch.active);
-        light_show(coach_light(coach.state, ms));
+        app_set_dip(&app, coach_dip(&coach));
 
         ui_in_t u = { .dir = touch.dir, .moved = touch.active, .full = in.chg_done };
         u.pair = radio_pairing(&u.code);
@@ -296,7 +293,6 @@ static void control(void *arg)
 void app_main(void)
 {
     motor_pins_safe();
-    light_init(); /* first, because the chip's start-up text may have lit it */
     pins_init();
     BaseType_t made = xTaskCreate(control, "control", 4096, NULL, configMAX_PRIORITIES - 2, NULL);
     assert(made == pdPASS);

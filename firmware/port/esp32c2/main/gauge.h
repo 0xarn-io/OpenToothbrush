@@ -1,5 +1,5 @@
 /* The strain gauge's amplifier, a NAU7802 on the shared I2C bus. Without one, or with a broken
- * one, everything else works as before and the light stays dark.
+ * one, everything else works as before and pressure is never judged.
  * Another part only needs another gauge.c. */
 #ifndef GAUGE_H
 #define GAUGE_H

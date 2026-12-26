@@ -15,10 +15,11 @@
 #define PIN_SCL        GPIO_NUM_9
 #define PIN_AWAKE      GPIO_NUM_10 /* high: motor bridge and cartridge ID powered */
 #define PIN_CHG_OFF    GPIO_NUM_18 /* high: charger off */
-#define PIN_LIGHT      GPIO_NUM_20 /* also TXD, for flashing */
-#define LIGHTS         2           /* in a chain behind the light bar */
 
-/* 1 turns the picture by 180 degrees. At 0 the end of the glass with the flexible tail is at the bottom, towards the
- * thumb. CHECK on the first panel. */
-#define SCREEN_TURNED 0
+/* The 1.3 inch, 64 x 128 display has one of two chips, which look the same from outside. */
+#define SCREEN_SH1107  1
+#define SCREEN_SSD1312 2
+#define SCREEN_CHIP    SCREEN_SH1107
+/* 1 turns the picture by 180 degrees. CHECK on the first panel. */
+#define SCREEN_TURNED  0
 #endif

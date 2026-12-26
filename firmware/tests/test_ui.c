@@ -51,6 +51,7 @@ static bool fits(const char *text)
 
 static bool one(direction_t d)
 {
+    s.in.hold_off = ui.locked; /* as control.c does */
     sim_step(&s);
     bool changed = ui_step(&ui, &s.app, &set, &(ui_in_t){ .dir = d, .moved = d != DIR_NONE, .full = full, .pair = pair, .code = 1234,
                                                              .gauge = gauge, .coach = verdict, .cal = cal, .touch = touch });
@@ -84,6 +85,7 @@ static void picture(const char *name)
 {
     static screen_t scr;
     ui_draw(&ui.view, &scr);
+    if (ui.view.inverted) for (size_t i = 0; i < sizeof scr.dots; i++) scr.dots[i] ^= 0xFF;
     if (!folder) return;
     char path[300];
     snprintf(path, sizeof path, "%s/%s.pbm", folder, name);
@@ -109,25 +111,43 @@ static void letters(void)
     screen_clear(&scr);
     screen_text(&scr, 0, 0, false, "L", 1);
     int lit = 0;
-    for (int y = 0; y < 8; y++) for (int x = 0; x < 5; x++) lit += screen_dot(&scr, x, y);
-    CHECK(lit == 9);
-    CHECK(!screen_dot(&scr, 3, 1) && screen_dot(&scr, 0, 1)); /* not mirrored, not upside down */
-    CHECK(screen_dot(&scr, 3, 6));
-    /* Turned a quarter: the top right corner is the panel's first dot, the bottom its last column. */
-    screen_clear(&scr);
-    screen_fill(&scr, SCREEN_W - 1, 0, 1, 1);
-    CHECK_EQ(scr.dots[0], 1);
-    screen_fill(&scr, 0, SCREEN_H - 1, 1, 1);
-    CHECK_EQ(scr.dots[SCREEN_BYTES - 1], 0x80);
+    for (int y = 0; y < 16; y++) for (int x = 0; x < 10; x++) lit += screen_dot(&scr, x, y);
+    CHECK(lit == 9 * 4);
+    CHECK(!screen_dot(&scr, 6, 2) && screen_dot(&scr, 0, 2)); /* not mirrored, not upside down */
+    CHECK(screen_dot(&scr, 6, 12));
     /* Drawing outside must not touch other memory. */
     struct { uint8_t a[64]; screen_t s; uint8_t b[64]; } m;
     memset(&m, 0, sizeof m);
     screen_text(&m.s, -20, -5, true, "ABCDEFGHIJKLMNOP\x7f\x80\n", 19);
-    screen_text(&m.s, 25, 120, true, "XYZ", 3);
-    screen_digit(&m.s, 25, 120, 8);
+    screen_text(&m.s, 55, 120, true, "XYZ", 3);
+    screen_digit(&m.s, 55, 120, 8);
+    screen_tick(&m.s, 55, 120);
     CHECK_EQ(screen_words(&m.s, 100, true, "One two three four"), 4);
     screen_fill(&m.s, -100, -100, 1000, 1000);
     for (int i = 0; i < 64; i++) CHECK(m.a[i] == 0 && m.b[i] == 0);
+}
+
+/* What the display gets, read back the way its datasheet says that it shows it. */
+static void pieces_for_the_display(void)
+{
+    static screen_t scr;
+    static uint8_t p[PIECES][PIECE];
+    for (size_t i = 0; i < sizeof scr.dots; i++) scr.dots[i] = (uint8_t)rand();
+    for (int turned = 0; turned < 2; turned++) {
+        int wrong = 0;
+        for (int i = 0; i < PIECES; i++) screen_piece(p[i], &scr, i, SCREEN_TALL, turned);
+        for (int y = 0; y < 128; y++) for (int x = 0; x < 64; x++) {
+            bool dot = p[y / 8][x] >> y % 8 & 1;
+            wrong += dot != screen_dot(&scr, turned ? 63 - x : x, turned ? 127 - y : y);
+        }
+        CHECK_EQ(wrong, 0);
+        for (int i = 0; i < PIECES; i++) screen_piece(p[i], &scr, i, SCREEN_LYING, turned);
+        for (int row = 0; row < 64; row++) for (int col = 0; col < 128; col++) {
+            bool dot = p[row / 8 * 2 + col / 64][col % 64] >> row % 8 & 1;
+            wrong += dot != screen_dot(&scr, turned ? row : 63 - row, turned ? 127 - col : col);
+        }
+        CHECK_EQ(wrong, 0);
+    }
 }
 
 static void a_normal_session(void)
@@ -197,11 +217,9 @@ static void the_menu(void)
     CHECK(shows("Travel lock", "Swipe up"));
     one(DIR_RIGHT);
     CHECK(shows("Deep sleep", "Nearly empty"));
-    one(DIR_RIGHT);
-    CHECK(shows("Light", "On"));
     one(DIR_RIGHT);                  /* round to the start; the rest needs a strain gauge */
     CHECK(shows("Speed", "Normal"));
-    for (int i = 0; i < 6; i++) one(DIR_LEFT);
+    for (int i = 0; i < 5; i++) one(DIR_LEFT);
     CHECK(shows("Screen stays on", "5 s"));
     wait(4900);
     CHECK(ui.view.on);
@@ -324,7 +342,7 @@ static void pairing(void)
     CHECK(shows("Pair phone", "Wait"));   /* the screen stays on */
     pair = PAIR_CODE;
     one(DIR_NONE);
-    CHECK(shows("Type on phone", "001234"));
+    CHECK(shows("Phone code", "001234"));
     picture("pairing");
     press();                                 /* brushing always wins */
     until_running();
@@ -377,8 +395,23 @@ static void coaching(void)
     for (verdict = COACH_NONE; verdict <= COACH_HARD; verdict++) {
         one(DIR_NONE);
         CHECK(!strcmp(ui.view.title, say[verdict]));
+        CHECK_EQ(ui.view.tick, verdict == COACH_GOOD);
+        CHECK_EQ(ui.view.alarm, verdict == COACH_HARD);
         if (verdict == COACH_GOOD) picture("just-right");
+        if (verdict == COACH_HARD) picture("too-hard");
     }
+    /* The whole screen blinks twice a second, and only while it lasts. */
+    verdict = COACH_HARD;
+    int changes = 0, inverted = 0;
+    for (int i = 0; i < 4000; i++) {
+        bool was = ui.view.inverted;
+        one(DIR_NONE);
+        changes += was != ui.view.inverted;
+        inverted += ui.view.inverted;
+    }
+    CHECK(changes >= 15 && changes <= 17 && inverted == 2000);
+    verdict = COACH_GOOD;
+    for (int i = 0; i < 1000; i++) { one(DIR_NONE); CHECK(!ui.view.inverted && !ui.view.alarm); }
 }
 
 /* Touches must not be able to disturb anything that matters. */
@@ -399,6 +432,7 @@ void test_ui(const char *pictures)
 {
     folder = pictures;
     RUN(letters);
+    RUN(pieces_for_the_display);
     RUN(a_normal_session);
     RUN(stopped_early);
     RUN(the_menu);

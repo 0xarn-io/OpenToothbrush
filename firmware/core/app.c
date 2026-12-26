@@ -32,6 +32,10 @@ bool app_set_session(app_t *a, uint32_t ms)
     return true;
 }
 
+void app_set_dip(app_t *a, bool dip) { a->dip = dip; }
+
+bool app_steady(const app_t *a) { return a->state == ST_RUN && a->start_t >= CFG_START_MS && !a->settle_t; }
+
 static void read_sensors(app_t *a, const in_t *in)
 {
     if (!in->adc_ready) return;
@@ -74,7 +78,8 @@ static void start(app_t *a, const in_t *in)
     a->low_batt = a->batt_mv < CFG_BATT_LOW_MV;
     a->pressing = false;
     a->session_ms = a->next_session_ms;
-    a->ramp = a->start_t = 0;
+    a->ramp = a->start_t = a->dip_pm = a->settle_t = 0;
+    a->dip = false;
     a->hard_n = a->stall_t = a->open_t = a->low_t = a->crit_t = a->env_t = 0;
     a->i_avg = 0;
     tune_start(&a->tune, a->cart->sweep_lo_hz, a->cart->sweep_hi_hz, a->cart->freq_hz);
@@ -112,7 +117,7 @@ static fault_t run_check(app_t *a, const in_t *in)
     if (held(&a->env_t, bad_id || bad_t, CFG_ENV_BAD_MS))
         return bad_id ? FAULT_CARTRIDGE : a->temp_c == TEMP_INVALID ? FAULT_SENSOR : FAULT_TEMPERATURE;
 
-    if (c->i_press_ma) {
+    if (c->i_press_ma && !a->settle_t) {
         uint32_t limit = a->pressing ? c->i_press_ma * 9u / 10u : c->i_press_ma;
         a->pressing = avg > limit;
     }
@@ -122,17 +127,27 @@ static fault_t run_check(app_t *a, const in_t *in)
 static void drive(app_t *a, const in_t *in, drive_t *d)
 {
     if (a->t >= CFG_QUADRANT_MS && a->t % CFG_QUADRANT_MS < CFG_PAUSE_MS) {
-        a->ramp = a->start_t = 0;
+        a->ramp = a->start_t = a->dip_pm = a->settle_t = 0;
         return;
     }
     if (a->start_t < CFG_START_MS) a->start_t++;
     if (a->ramp < CFG_RAMP_MS) a->ramp++;
-    else if (a->cart->mode == DRIVE_AC) tune_step(&a->tune, in->i_fresh, a->i_ma);
+    else if (a->cart->mode == DRIVE_AC && !a->settle_t) tune_step(&a->tune, in->i_fresh, a->i_ma);
+
+    if (a->dip && a->start_t >= CFG_START_MS) {
+        a->dip_pm = a->dip_pm + CFG_DIP_DOWN < CFG_DIP_PM ? (uint16_t)(a->dip_pm + CFG_DIP_DOWN) : CFG_DIP_PM;
+        a->settle_t = CFG_DIP_SETTLE_MS;
+    } else if (a->dip_pm) {
+        a->dip_pm = a->dip_pm > CFG_DIP_UP ? (uint16_t)(a->dip_pm - CFG_DIP_UP) : 0;
+    } else if (a->settle_t) {
+        a->settle_t--;
+    }
 
     uint32_t boost = a->i_avg / 16u * a->cart->r_comp_mohm / 1000u;
     if (boost > a->cart->boost_max_mv) boost = a->cart->boost_max_mv;
     uint32_t duty = (a->cart->motor_mv[a->level] + boost) * 1000u / a->batt_mv;
     if (duty > 1000u) duty = 1000u;
+    duty = duty * (1000u - a->dip_pm) / 1000u;
     d->mode = a->cart->mode;
     d->duty_pm = (uint16_t)(duty * a->ramp / CFG_RAMP_MS);
     d->half_period_us = d->mode == DRIVE_AC ? (uint16_t)(500000u / a->tune.freq) : 0;

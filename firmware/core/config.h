@@ -13,6 +13,10 @@
 #define CFG_QUADRANT_MS        30000u
 #define CFG_PAUSE_MS             400u  /* motor stops briefly at each quadrant */
 #define CFG_RAMP_MS              600u  /* 0 to full drive */
+#define CFG_DIP_PM               500u  /* a speed dip takes away this part of the drive, per mille. MEASURE */
+#define CFG_DIP_DOWN              10u  /* per mille in a ms */
+#define CFG_DIP_UP                 5u  /* slower, to limit the current */
+#define CFG_DIP_SETTLE_MS        200u  /* after a dip, until current and pressure can be trusted */
 #define CFG_START_MS             800u  /* i_start_ma applies this long after each start or pause */
 #define CFG_IDLE_SLEEP_MS       2000u
 #define CFG_READY_TIMEOUT_MS     300u  /* sensors must answer by then */

@@ -38,6 +38,7 @@ typedef struct {
     bool primed;
     int32_t last_counts;
     uint32_t stale_ms, same_n;
+    uint32_t dip_ms;      /* since the last two dips began */
     uint32_t load_x256;   /* motor current, filtered */
     bool air;
     int32_t zero;         /* for this session */
@@ -61,8 +62,7 @@ int32_t coach_grams(const coach_t *c); /* pressure now; needs a valid calibratio
 void coach_cal_push(coach_t *c);       /* the user starts it, or is ready for the next step */
 void coach_cal_cancel(coach_t *c);
 
-/* The light. It never depends on colour alone:
- * right = steady green, too hard = blinking red, too light = steady and very dim white. */
-typedef struct { uint8_t r, g, b; } light_t;
-light_t coach_light(coach_state_t state, uint32_t ms);
+/* Too hard: two short dips in the motor's speed, which the hand feels, again and again while it lasts.
+ * True: the speed should be low now. Ask once in every step. */
+bool coach_dip(const coach_t *c);
 #endif

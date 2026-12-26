@@ -6,13 +6,14 @@
 #define NOTE_MS 1500u
 #define LOCKING_MS 2000u /* how long the screen says that it is locked now */
 #define UNLOCK_MS 3000u
+#define BLINK_MS 500u /* a whole blink. Not faster: more than 3 flashes a second can trigger seizures */
 #define CAL_PATIENCE_MS 60000u /* for finding the kitchen scale */
 
 enum { PAIR_PHONE = SET_COUNT, TRAVEL_LOCK, CALIBRATE }; /* actions, not settings */
 /* The last ones are only there with a strain gauge. */
-static const uint8_t menu[] = { SET_SPEED, SET_SESSION, SET_SCREEN, SET_BLUETOOTH, PAIR_PHONE, TRAVEL_LOCK, SET_DEEP_SLEEP, SET_LIGHT,
-                                SET_LEAST, SET_MOST, CALIBRATE };
-#define GAUGE_ITEMS 3
+static const uint8_t menu[] = { SET_SPEED, SET_SESSION, SET_SCREEN, SET_BLUETOOTH, PAIR_PHONE, TRAVEL_LOCK, SET_DEEP_SLEEP,
+                                SET_DIPS, SET_LEAST, SET_MOST, CALIBRATE };
+#define GAUGE_ITEMS 4
 #define PAIR_TITLE "Pair phone"
 #define LOCK_TITLE "Travel lock"
 #define CAL_TITLE "Set gauge"
@@ -85,7 +86,7 @@ static void show_pairing(view_t *v, const settings_t *s, const ui_in_t *in)
     switch (in->pair) {
     case PAIR_WAITING: put(v->main, "Wait"); break;
     case PAIR_CODE:
-        put(v->title, "Type on phone");
+        put(v->title, "Phone code");
         snprintf(v->main, sizeof v->main, "%06u", (unsigned)(in->code % 1000000u));
         break;
     case PAIR_DONE: put(v->main, "Paired"); break;
@@ -108,7 +109,7 @@ static void show_calibration(view_t *v, const ui_in_t *in)
     }
 }
 
-/* While brushing. In words too, because not everybody can tell the light's colours apart. */
+/* While brushing. */
 static const char *advice(const ui_t *ui, const app_t *a, const ui_in_t *in)
 {
     if (in->touch == TOUCH_LIFT) return "Lift thumb";
@@ -144,6 +145,9 @@ static void show(ui_t *ui, const app_t *a, const settings_t *s, const ui_in_t *i
         put(v->title, advice(ui, a, in));
         if (ui->note_ms) put(v->main, setting_defs[SET_SPEED].option[a->level]);
         else put_time(v->main, a->session_ms - a->t + 999u);
+        v->tick = in->coach == COACH_GOOD;
+        v->alarm = ui->hard_ms && !ui->note_ms && in->touch != TOUCH_LIFT;
+        v->inverted = v->alarm && ui->hard_ms % BLINK_MS < BLINK_MS / 2;
         v->progress = (uint8_t)(a->t * 100u / a->session_ms);
         break;
     case ST_CHARGE:
@@ -236,6 +240,7 @@ bool ui_step(ui_t *ui, app_t *a, settings_t *s, const ui_in_t *in)
 
     bool on = a->state == ST_RUN || a->state == ST_FAULT
            || ui->quiet_ms < (calibrating ? CAL_PATIENCE_MS : settings_value(s, SET_SCREEN));
+    ui->hard_ms = a->state == ST_RUN && in->coach == COACH_HARD ? ui->hard_ms + 1u : 0;
     if (on) {
         show(ui, a, s, in);
     } else {
@@ -247,45 +252,50 @@ bool ui_step(ui_t *ui, app_t *a, settings_t *s, const ui_in_t *in)
 
 static void battery(screen_t *s, int x, int y, uint8_t bars)
 {
-    screen_fill(s, x, y, 21, 1);
-    screen_fill(s, x, y + 8, 21, 1);
-    screen_fill(s, x, y, 1, 9);
-    screen_fill(s, x + 20, y, 1, 9);
-    screen_fill(s, x + 21, y + 3, 2, 3);
-    for (int i = 0; i < bars; i++) screen_fill(s, x + 2 + 4 * i + i / 2, y + 2, 4, 5);
+    screen_fill(s, x, y, 31, 1);
+    screen_fill(s, x, y + 12, 31, 1);
+    screen_fill(s, x, y, 1, 13);
+    screen_fill(s, x + 30, y, 1, 13);
+    screen_fill(s, x + 31, y + 4, 2, 5);
+    for (int i = 0; i < bars; i++) screen_fill(s, x + 2 + 7 * i, y + 2, 6, 9);
 }
 
-/* A time has minutes above seconds. The pairing code has three pairs of digits. */
+/* A time, or the pairing code in two rows of three. */
 static void digits(screen_t *s, int y, const char *text)
 {
-    while (*text) {
-        int n = text[1] >= '0' && text[1] <= '9' ? 2 : 1;
-        for (int i = 0; i < n; i++)
-            screen_digit(s, n == 2 ? i * (SCREEN_W - DIGIT_W) : (SCREEN_W - DIGIT_W) / 2, y, text[i] - '0');
-        y += DIGIT_H + 4;
-        text += n;
-        if (*text == ':') {
-            screen_fill(s, 11, y, 3, 3);
-            screen_fill(s, 18, y, 3, 3);
-            y += 7;
-            text++;
+    enum { GAP = 3, COLON = 4, STEP = DIGIT_W + GAP };
+    if (strchr(text, ':')) {
+        int x = (SCREEN_W - ((int)strlen(text) - 1) * STEP - COLON) / 2;
+        for (; *text; text++) {
+            if (*text == ':') {
+                screen_fill(s, x, y + 9, COLON, 4);
+                screen_fill(s, x, y + DIGIT_H - 13, COLON, 4);
+                x += COLON + GAP;
+            } else {
+                screen_digit(s, x, y, *text - '0');
+                x += STEP;
+            }
         }
+        return;
     }
+    for (int i = 0; text[i]; i++) screen_digit(s, 3 + i % 3 * STEP, y + i / 3 * (DIGIT_H + 5), text[i] - '0');
 }
 
 void ui_draw(const view_t *v, screen_t *s)
 {
     screen_clear(s);
     if (!v->on) return;
-    if (v->bars != NO_BATTERY && !v->menu) battery(s, 4, 0, v->bars);
-    int y = v->menu ? 0 : 16;
-    y += 10 * screen_words(s, y, false, v->title) + 6;
+    bool brushing = v->progress || strchr(v->main, ':');
+    int y = 0;
+    if (v->bars != NO_BATTERY && !v->menu) { battery(s, 0, 0, v->bars); y = 18; }
+    if (v->tick) screen_tick(s, SCREEN_W - 17, 0);
+    y += (v->alarm ? 25 : 17) * screen_words(s, y, v->alarm, v->title) + 4;
     if (v->main[strspn(v->main, "0123456789:")]) screen_words(s, y, true, v->main);
-    else digits(s, y, v->main);
+    else digits(s, brushing ? 78 : y, v->main);
     if (v->menu) {
         for (int i = 0; i < v->items; i++) /* which of the settings this is */
-            screen_fill(s, i * 3, i == v->item ? 124 : 126, 2, i == v->item ? 4 : 1);
+            screen_fill(s, i * 5, i == v->item ? 123 : 126, 4, i == v->item ? 5 : 2);
     } else if (v->progress) {
-        screen_fill(s, 0, 125, SCREEN_W * v->progress / 100, 3);
+        screen_fill(s, 0, 123, SCREEN_W * v->progress / 100, 5);
     }
 }

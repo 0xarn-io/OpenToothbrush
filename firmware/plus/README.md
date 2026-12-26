@@ -1,16 +1,16 @@
 # Display version
 
-One **ESP8684H4X** (ESP32-C2, 4 MB flash) runs the motor, charging, touch pads, display, light and Bluetooth.
+One **ESP8684H4X** (ESP32-C2, 4 MB flash) runs the motor, charging, touch pads, display and Bluetooth.
 The board is described in `hardware/plus.md`. This is the only version still being developed.
 
-**State on 2026-12-25:** everything below is written, except changing settings and updates over Bluetooth,
+**State on 2026-12-26:** everything below is written, except changing settings and updates over Bluetooth,
 and the Bluetooth choice "Always". The shared code, settings, menu and
 touch gestures are tested on a PC. The chip layer compiles on GitHub. **Nothing has run on a chip.**
 
 ![What the display shows](screens.png)
 
-These pictures come from the tests (`tests <folder>` writes them), not from a real display. The screen stands upright: 32 dots wide and 128 tall,
-about 5.6 x 22 mm. Only six small letters fit side by side, so every word on it has at most six and the times are large digits.
+These pictures come from the tests (`tests <folder>` writes them), not from a real display. The screen stands upright: 64 dots wide and 128 tall,
+about 15 x 29 mm. Six letters fit side by side, about 3.7 mm tall, so every word on it has at most six. The digits of the time are about 8 mm tall.
 
 ## Touch
 
@@ -80,7 +80,7 @@ Changed from the menu, and later over Bluetooth. Standard choices are in bold.
 | Brush time | 1 min, **2 min**, 2.5 min | Brushing uses about 6 mAh a minute |
 | Bluetooth | Off, **After use**, Always | "After use" means a few minutes, about 1 to 2 mAh a day. "Always" adds about 60 mAh a day: a charge then lasts about 6 days instead of 20 |
 | Screen stays on | 5 s, **10 s**, 20 s after the last touch | Under 1 mAh a day |
-| Light | Off, **On** | Small. Only lit while brushing |
+| Motor dips | Off, **On** | None. Only shown with a strain gauge |
 | Least press | 50 g, **80 g**, 110 g | None. Only shown with a strain gauge |
 | Most press | 150 g, 200 g, **250 g** | None. Only shown with a strain gauge |
 | Deep sleep | Never, **Nearly empty**, Always | "Always" saves about 3 to 4 mAh a day, so about 23 days instead of 20. A touch still wakes it, but it starts a little slower, so it may need a third tap |
@@ -110,35 +110,44 @@ Bluetooth can't start the motor. Pairing has to be opened by touch.
 Build it with ESP-IDF 6.1.1: `idf.py build` in `port/esp32c2`. GitHub also builds it for every pull request.
 Bluetooth uses the NimBLE library that comes with it.
 
-**Display:** the Waveshare 0.91 inch OLED module, 128 x 32, SSD1306, on four wires. It has no reset line, so the firmware switches it off and sets it
+**Display:** a 1.3 inch OLED module, 64 x 128, on four wires (I2C, address 0x3C). These modules come with one of two chips. `SCREEN_CHIP` in `board.h` chooses:
+
+| Chip | State |
+|---|---|
+| **SH1107** (standard) | Set up with the values of [Adafruit's](https://github.com/adafruit/Adafruit_SH110x) and [u8g2's](https://github.com/olikraus/u8g2) drivers for 64 x 128 panels |
+| SSD1312 | Set up from its datasheet. Less certain: the picture may be mirrored or dim on the first try |
+
+A module without its picture, or with one that is shifted, probably has the other chip or another row offset (`0xD3, 0x60` in `display.c`).
+The module has no reset line, so the firmware switches it off and sets it
 up from the start after every restart. While it is on, everything is sent again every 2 seconds, so it also comes back after a short dip of its supply.
-The panel's own supply is limited to 7.5 V and is switched off whenever the display is.
+The supply for the dots is switched off whenever the display is.
 To turn the picture by 180 degrees, change `SCREEN_TURNED` in `board.h`.
 The brush works the same if the display is missing or fails.
 
-**First bench test:** a development board with an ESP32-C2, the Waveshare display module and an MTCH2120 with five pads and a shield, wired to the pins in
+**First bench test:** a development board with an ESP32-C2, the display module and an MTCH2120 with five pads and a shield, wired to the pins in
 `port/esp32c2/main/board.h`. Many C2 boards have a 26 MHz crystal. For those, set `CONFIG_XTAL_FREQ_26=y` instead of 40.
-For serial output, build with `idf.py -DBENCH_LOG=1 build`. The light shares that pin and stays dark then.
+Serial output is on the TXD pin that is also used for flashing.
 
-## The light: are you brushing well?
+## Are you pressing right?
 
-A light bar above the screen, lit by two small RGB LEDs (NeoPixels), shows how hard you press. The screen says the same in words.
+The screen and the motor tell how hard you press. There is no separate light.
 
-| Light | Screen | Meaning |
+| Pressure | Screen | Motor |
 |---|---|---|
-| Steady green | Just right | Pressure between the two limits |
-| **Blinking** red | Press softer | Too hard |
-| Steady, very dim white | Press more | Touching the teeth too lightly |
-| Dark | Time left | In the air, switched off, or **not known** |
+| Right | "Just right", with a tick and the time left | Steady |
+| **Too hard** | "Press softer" in larger letters. The whole screen **blinks** twice a second | **Two short dips** in speed, again every 3 seconds or so |
+| Too light | "Press more" | Steady |
+| In the air, or **not known** | Only the time left | Steady |
 
-Colour is never the only sign: only "too hard" blinks, and "too light" is much dimmer than "right".
-
+- **The dips** last 0.15 s each and take away about half the drive, so the motor slows down but never stops. The pause every 30 seconds is one longer
+  stop, so the two feel different. "Motor dips" in the menu switches them off. The screen still warns then.
+- **During a dip the pressure isn't judged,** because the slower motor changes both the gauge's reading and the motor's load. All motor limits stay active.
 - **The strain gauge decides.** The motor's load only tells brushing from running in the air. In our simulation it shows how slippery the bristles are at least
   as much as how hard you press.
-- **It never says "right" without a reason.** It stays dark if there is no gauge, if the gauge fails, stands still or was never calibrated, or if
+- **It never says "right" without a reason.** Only the time is shown if there is no gauge, if the gauge fails, stands still or was never calibrated, or if
   the gauge feels pressure while the motor runs as if in the air.
 - **It judges pressure only,** not where or how well you brush.
-- The limits, 80 to 250 g (0.8 to 2.5 N), are close to those of Oral-B's iO brushes. A change has to last half a second, so that the light doesn't flicker.
+- The limits, 80 to 250 g (0.8 to 2.5 N), are close to those of Oral-B's iO brushes. A change has to last half a second, so that the words don't flicker.
 
 **Calibration,** once for each brush, with a kitchen scale. Choose the speed you brush at first, then "Set gauge" at the end of the menu:
 
@@ -150,12 +159,7 @@ Swiping down, or leaving the page, gives up and keeps the old calibration. So do
 At each start the zero is corrected by up to 30 g if the brush runs in the air for the first two seconds or so. A larger difference is ignored, because
 then you are probably pressing already.
 
-The first LED in the chain is on your left when the screen faces you, the second on your right. Both always show the same colour.
-
-**Parts:** two WS2812B-2020-**V6** in a chain and a NAU7802 amplifier. Older WS2812B types don't work well from 3.3 V and use too much current when dark.
-The LEDs share the pin that is used for flashing (TXD), so they flicker while flashing. At power-on the chip prints a few lines there, which can light them for
-a moment, until the firmware clears them as its first step. Waking from the normal light sleep doesn't print anything. The text can be switched off for good
-with the chip's one-time UART_PRINT_CONTROL eFuse. The firmware doesn't do that by itself, because it can't be undone.
+**Part:** a NAU7802 amplifier for the strain gauge.
 
 ## Bluetooth
 
@@ -198,12 +202,13 @@ A paired phone can **read** the last session, the battery and problems. It can't
 6. The cell voltage at the end of a charge, which decides when the screen says "full".
 7. Speed at each level.
 8. How long the radio takes to switch off when the motor starts, and whether the supply holds up meanwhile.
-9. The light at 3.3 V, the lowest its datasheet allows, how bright it should be through the case, and whether two LEDs light the bar evenly.
+9. The dips: whether they can be felt with each drive and at each speed, and whether the motor speeds up again without coming near a current limit. Depth and
+   slopes are `CFG_DIP_...` in `core/config.h`, lengths `DIP_...` in `plus/coach.c`.
 10. The strain gauge: counts for 200 g, noise with the motor running, drift with temperature, and whether 3.0 V for the bridge is stable from a 3.3 V supply.
     At that voltage the amplifier's inputs must sit in the middle, at 1.5 V, with no room to spare.
 11. Motor current in the air and on teeth, at every speed. One calibration has to fit them all, or it needs one for each speed.
-12. Standby current of the light and the amplifier. Their datasheets say at most 1 uA each.
-13. The display module: its supply behind its own regulator with every dot lit, its standby current, and whether it comes back after a short dip.
+12. Standby current of the amplifier. Its datasheet says at most 1 uA.
+13. The display module: its supply behind its own regulator with every dot lit and while it blinks between normal and inverted, its standby current, and whether it comes back after a short dip.
 14. The touch pads. First the charge delay, `CHARGE_DELAY` in `touchpad.c`: compare the signal of a finger at 30, 25, 20, 15, 10, 5 and 0, take the lowest
     that loses almost nothing, and add 20 %. It is 15 until then, a guess for the 100k resistors. Above about 25, raise the 20 ms between measurements too.
     Then, through the real case: the signal of a finger on each pad, then `touch_scale` and `TOUCH_LEVEL`. Taps and swipes with large and small thumbs, and with wet hands.
