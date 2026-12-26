@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const args = process.argv.slice(2), at = args.indexOf("--in");
 const dir = at >= 0 ? resolve(args.splice(at, 2)[1]) : dirname(fileURLToPath(import.meta.url));
-const names = args.length ? args : readdirSync(join(dir, "stl")).map((f) => f.replace(".stl", "")).filter((n) => n !== "first-print");
+const names = args.length ? args : readdirSync(join(dir, "stl")).map((f) => f.replace(".stl", "")).filter((n) => !/^(first-print|resin-)/.test(n));
 const LAYER = 0.2, THIN = 0.8, STEEP = Math.cos(Math.PI / 4) + 0.01;
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];

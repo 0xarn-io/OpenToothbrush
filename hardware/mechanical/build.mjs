@@ -948,8 +948,15 @@ export function chargerRing(G = "Charger ring", own = {}) {
 
 // ---------- printing ----------
 // Joins finished STL files side by side on one plate.
-const plate = { name: "first-print", bed: 170, gap: 5, parts: ["gauge-a", "gauge-b", "rig-stand", "cartridge-plus", "neck-plus", "fit-block", "bearing-block", "shaft-stop", "shaft-stop", "slotted-rocker-plus", "slotted-rocker-plus", "slot-crank-plus", "slot-crank-plus"] };
-function writePlate() {
+// first-print is for a filament printer. The resin plates fit the 200 x 125 mm platform of a Formlabs Form Studio 1.
+const drive = ["bearing-block", "shaft-stop", "shaft-stop", "slotted-rocker-plus", "slotted-rocker-plus", "slot-crank-plus", "slot-crank-plus"];
+const plates = [
+  { name: "first-print", bed: 170, gap: 5, parts: ["gauge-a", "gauge-b", "rig-stand", "cartridge-plus", "neck-plus", "fit-block", ...drive] },
+  { name: "resin-1-gear-test", bed: 180, gap: 5, parts: ["gear-cup-1", "gear-cup-2", "gear-cup-3", "test-ring", "slip-arm"] },
+  { name: "resin-2-bench-rig", bed: 185, gap: 5, parts: ["rig-stand", "cartridge-plus", "neck-plus", "ring-gear", "ring-gear", ...drive] },
+  { name: "resin-3-gauges", bed: 185, gap: 5, parts: ["gauge-a", "gauge-b", "fit-block"] },
+];
+function writePlate(plate) {
   let x = 0, y = 0, row = 0;
   const all = plate.parts.map((part) => {
     const t = readFileSync(join(out, "stl", `${part}.stl`)).subarray(80), n = t.readUInt32LE(0), tri = Buffer.from(t.subarray(4, 4 + n * 50));
@@ -964,7 +971,7 @@ function writePlate() {
     return tri;
   });
   const head = Buffer.alloc(84), body = Buffer.concat(all);
-  head.write("OpenToothbrush first print, millimetres"); head.writeUInt32LE(body.length / 50, 80);
+  head.write(`OpenToothbrush ${plate.name}, millimetres`); head.writeUInt32LE(body.length / 50, 80);
   writeFileSync(join(out, "stl", `${plate.name}.stl`), Buffer.concat([head, body]));
   console.log(`built ${plate.name} plate, ${plate.bed} x ${Math.ceil(y + row)} mm`);
 }
@@ -1021,5 +1028,5 @@ if (isMain) {
     await solidcraft(["run", "-", "--in", design, "--quiet"], JSON.stringify({ commands: steps }));
     console.log("built", file);
   }));
-  if (!only.length) writePlate();
+  if (!only.length) plates.forEach(writePlate);
 }

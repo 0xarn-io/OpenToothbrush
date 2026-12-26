@@ -1,20 +1,28 @@
 # First print
 
-One plate to try before building a handle. **No circuit board, cell or charger needed.**
+A few plates to try before building a handle. **No circuit board, cell or charger needed.**
 It tells you which head sizes fit, whether bearings and screws fit, and how much current
 the Oral-B drive really takes.
 
-Print [`mechanical/stl/first-print.stl`](mechanical/stl/first-print.stl) in PETG, 0.2 mm layers, on a bed of at least 175 x 195 mm. The motor holder
-may need support, so look at it in the slicer. If your slicer allows it, split the plate into objects first, so that one bad part does not spoil the rest.
-**The time and weight have not been worked out for this plate yet.**
+Print either on a resin printer or on a filament printer. Nobody has printed any of these plates yet.
 
-| On the plate | For |
-|---|---|
-| 5 + 9 gauge pins | Head sizes, Oral-B classic and Sonicare-type |
-| 1 fit block | Bearings, shaft seal and screws |
-| Rig stand, motor holder, neck, bearing block, and two each of shaft stop, slotted rocker and crank | Running the Oral-B drive in the open |
+### Resin printer
 
-**In Tough 1500 resin, separately:** `test-ring`, `gear-cup-1`, `gear-cup-2`, `gear-cup-3` and `slip-arm`. If the gear test goes well, two `ring-gear`.
+These three plates fit the 200 x 125 x 235 mm of a Formlabs Form Studio 1. Print them in Tough 1500, one after the other.
+
+| Plate | Size | On it |
+|---|---|---|
+| 1. [`resin-1-gear-test`](mechanical/stl/resin-1-gear-test.stl) | 147 x 18 x 6 mm | Test ring, three gear cups and slip arm. **Print this first:** the ring gears on plate 2 depend on it |
+| 2. [`resin-2-bench-rig`](mechanical/stl/resin-2-bench-rig.stl) | 177 x 99 x 81 mm | Rig stand, motor holder, neck, two ring gears, bearing block, and two each of shaft stop, slotted rocker and crank |
+| 3. [`resin-3-gauges`](mechanical/stl/resin-3-gauges.stl) | 178 x 81 x 8 mm | 5 + 9 gauge pins for head sizes, and a fit block for bearings, shaft seal and screws |
+
+Let the printer's software add the supports. Keep them off teeth, bearing seats and slots. If you want to turn parts one by one, load their single files from
+[`mechanical/stl`](mechanical/stl) instead. The holes were sized for filament, so try the bearings in the fit block before plate 2 if you can.
+
+### Filament printer
+
+[`first-print`](mechanical/stl/first-print.stl) has everything from plates 2 and 3 except the ring gears. Print it in PETG, 0.2 mm layers, on a bed of at least 175 x 195 mm. The motor
+holder may need support. The gear test and the ring gears still need a resin printer.
 
 You can do parts 1 and 2 today with a head, a caliper and two bearings. Part 3 needs the motor and the pinion.
 
