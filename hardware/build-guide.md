@@ -52,11 +52,12 @@ One path from an empty table to a sealed, tested handle for Oral-B classic heads
 
 | Measure | Set in `params.json`, unless another file is named |
 |---|---|
-| Motor body width, thickness, length | `motor_a_w`, `motor_a_t`, `motor_a_len` |
+| Motor body width, thickness, length | `m130_w`, `m130_t`, `m130_len` in `params-plus.json` |
+| Motor's raised ring around the shaft, width and height | `m130_front_d` in `params-plus.json`. Height at most 1.7 mm |
+| End of the motor's shaft, from the front face | `m130_shaft` in `params-plus.json` is 9.4 mm. File a longer shaft shorter, with the opening around it covered |
 | Display module: width, length of its board, thickness | `oled_w`, `oled_l`, `oled_t` in `params-plus.json`. **It has only 0.2 to 0.3 mm to spare.** For more than 19 mm width, `win_x` and the shape must grow too |
 | Thermistor bead | `ntc_t` in `params-plus.json` |
 | Parts on the back of the display module, height | At most about 1.5 mm. Check this on a real module before ordering boards |
-| Motor's raised ring around the shaft, height | At most 1.6 mm, or raise `crank_gap` |
 | Bearing outside diameter, and the length of two together | `bush_od`, `bush_l` |
 
 ```bash
@@ -67,7 +68,19 @@ node build.mjs && node check.mjs
 ## 4. Print
 
 1. Print the test cup first and check the window joint with water.
-2. Then print the [parts of the handle](plus.md#printing).
+2. Do the gear test below.
+3. Then print the [parts of the handle](plus.md#printing).
+
+### Try the gears first
+
+Print `test-ring` and the three `gear-cup` parts in Tough 1500.
+
+1. Push the pinion onto the motor's shaft. Its far end sits 2 mm behind the end of the shaft.
+2. Put a cup on the motor's front, over the raised ring, and lay the test ring in it, around the pinion.
+3. Turn it by hand, then run the motor slowly at about 1 V. Start with **two notches**, the planned distance. One notch is 0.1 mm closer, three notches 0.1 mm wider.
+
+If it turns freely in cup two, print `ring-gear`. If it runs only in another cup, or binds, stop and tell us: the tooth shape or the distance must change. The cup rubs on
+the ring, so use a little grease and keep it short.
 
 ## 5. Make the shaft, the force strip and the boot
 
@@ -85,18 +98,27 @@ because some plastics stop it curing. Make several and look for bubbles.
 
 This follows the drawing. Nobody has tried the order yet, so first put everything together **without glue**.
 
-1. Make the crank as for the [bench rig](first-print.md#3-bench-rig), but from `slot-crank-plus`, which is shorter.
+1. Glue a 2 x 6 mm dowel pin into the off-centre hole of `slot-crank-plus`, so that 2.8 mm sticks out of its flat face. Let it set, then slide an MR52ZZ ball bearing onto it.
+   Push two more MR52ZZ into the plate in the middle of the motor holder.
 2. Push two **MR63ZZ ball bearings** into the bearing block. Push the force strip into the block's slot and glue it.
 3. Glue the front 5.5 mm of the strip into the motor holder, from behind. The rest must move freely.
 4. Push two more bearings into the motor holder from the front. Slide the shaft in from the front, through these bearings, the shaft stop and the
    bearing block. Glue the rocker on behind the block, flat against flat, and the stop in front of it. Keep glue out of the bearings.
 5. Put a greased 3 x 1 mm O-ring into the seal bush, and glue the bush into the front.
-6. Slide in the motor with its crank from behind and put the two shims behind it. Turn the crank by hand. It must go right round.
-7. Turn an M2 screw into the hole above the bearing block until it touches, then back an eighth of a turn. It stops the strip when someone presses too hard.
-8. Find both ends of the swing. File the head flat so that it faces the way your head needs **at the middle of the swing**.
-9. Stick the vent patch on the front face. Pull the boot over the shaft and clamp its flange under the neck with four M2 screws. Check that the
+6. **Gears.** Do this after the brush shaft's bearings but before the shaft itself, first without glue:
+   - Lay the ring gear in the rear pocket, open side to the motor.
+   - Push the 2 x 12 mm **hardened** dowel pin from the front pocket through the two small bearings and into the ring gear, further than it will stay.
+   - Lay the crank, with its bearing already in the rocker's slot, into the front pocket. Push the pin forward again, until it is level with the crank's face.
+   - Slide the brush shaft in from the front, into the rocker, as in point 4.
+   - Turn it by hand. If it runs well, take it apart and repeat it with very little epoxy in ring gear, crank and rocker. **Keep glue out of the bearings.** The ring gear must
+     run true, so turn it and watch its edge while the glue sets.
+7. **Motor.** Cut the pinion to 3 mm and push it onto the shaft, 2 mm back from the end. Solder two wires of about 50 mm. Bend the holder's arm down about 1.5 mm, lower the motor in,
+   and let the arm close. The raised ring on its front centres it. Turn the pinion by hand. The drive must go right round.
+8. Turn an M2 screw into the hole above the bearing block until it touches, then back an eighth of a turn. It stops the strip when someone presses too hard.
+9. Find both ends of the swing. File the head flat so that it faces the way your head needs **at the middle of the swing**.
+10. Stick the vent patch on the front face. Pull the boot over the shaft and clamp its flange under the neck with four M2 screws. Check that the
    drain slots are open.
-10. Glue the window into the body. For this test, also close the hole for the coil's wires with epoxy, and let it cure.
+11. Glue the window into the body. For this test, also close the hole for the coil's wires with epoxy, and let it cure.
 
 **Now run [test stage 1](../docs/04-safety-and-waterproofing.md#stage-1-parts-alone-no-cell).**
 Then grease the two 23 x 1.5 mm O-rings, close a body with a dummy cell weight and no electronics, and run
@@ -136,7 +158,8 @@ little room to spare. **Try them first with an unglued body and no cell.**
 3. Join chassis and motor holder with one M2 x 5 screw from below.
 4. Slide in the board. **The insulating film between it and the cell is mandatory**, at least 0.1 mm thick. The cell's metal can is its
    negative side.
-5. Solder the motor and the force gauge. Solder two 60 mm wires to J6 for the coil, and four 80 mm wires to J9 for the display.
+5. Solder the motor's two wires and the gauge's four thin wires to the pads at the board's head end. Leave the gauge's wires about 90 mm long and fold them beside the
+   board, so that the holder can come out later. Solder two 60 mm wires to J6 for the coil, and four 80 mm wires to J9 for the display.
 6. Fit the cell with its button at the + mark.
 7. Check that the tape covers all parts of the touch board. Keep every wire away from U9 and U5: there is only about 0.65 mm above them.
    Lay the touch board flat on the main board, pads up and about 5 mm further forward than its final place. Grease the O-rings. Slide everything into the body together. Guide the

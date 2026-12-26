@@ -258,5 +258,101 @@
   "touch_up": [
     "10.75 mm",
     "Touch board: from the middle of its pads to its edge at the head end"
+  ],
+  "motor_y": [
+    "-1.6 mm",
+    "Motor axis, height"
+  ],
+  "m130_w": [
+    "20.1 mm",
+    "130 motor, width (Mabuchi FA-130RA drawing). Copies vary"
+  ],
+  "m130_t": [
+    "15.1 mm",
+    "130 motor, thickness"
+  ],
+  "m130_len": [
+    "25 mm",
+    "130 motor, body length"
+  ],
+  "m130_shaft": [
+    "9.4 mm",
+    "130 motor, end of the shaft from the front face. File a longer one shorter"
+  ],
+  "m130_front_d": [
+    "6.15 mm",
+    "130 motor, bump around the shaft. It centres the motor"
+  ],
+  "m130_rear": [
+    "3.6 mm",
+    "130 motor, rear bump and shaft end behind the body"
+  ],
+  "gear_m": [
+    "0.5 mm",
+    "Gears, module"
+  ],
+  "pinion_z": [
+    "9",
+    "Pinion on the motor, teeth"
+  ],
+  "ring_z": [
+    "22",
+    "Ring gear, teeth on the inside. 9 to 22 is 2.44 to 1. Another number needs another outline in ring-22t.json"
+  ],
+  "ring_od": [
+    "14.25 mm",
+    "Ring gear, outside. More does not fit"
+  ],
+  "z_foot": [
+    "z_rocker-slot_floor-slot_t",
+    "Open side of the rocker"
+  ],
+  "z_face": [
+    "z_foot-0.5 mm",
+    "Front face of the crank"
+  ],
+  "z_plate_f": [
+    "z_face-3.8 mm",
+    "Plate with the gear's bearings, front"
+  ],
+  "z_plate_r": [
+    "z_plate_f-5 mm",
+    "Plate with the gear's bearings, rear"
+  ],
+  "z_motor_r": [
+    "z_motor_a-m130_len",
+    "Motor's rear face"
+  ],
+  "gear_c": [
+    "gear_m*(ring_z-pinion_z)/(2 mm)",
+    "Distance between motor shaft and gear shaft"
+  ],
+  "gear_h": [
+    "motor_y-shaft_y",
+    "Motor axis above the brush shaft"
+  ],
+  "gear_u": [
+    "(5.5 mm*5.5 mm-gear_c*gear_c+gear_h*gear_h)/(2*gear_h)",
+    "Gear shaft above the brush shaft"
+  ],
+  "gear_x": [
+    "sqrt(5.5 mm*5.5 mm-gear_u*gear_u)",
+    "Gear shaft, sideways. Keeps the rocker's 5.5 mm to the brush shaft"
+  ],
+  "gear_y": [
+    "shaft_y+gear_u",
+    "Gear shaft, height"
+  ],
+  "pinion_t": [
+    "3 mm",
+    "Pinion, cut to this length"
+  ],
+  "pinion_back": [
+    "2 mm",
+    "From the end of the motor's shaft to the pinion"
+  ],
+  "hub_d": [
+    "4 mm",
+    "Hub inside the ring gear. The motor's shaft passes beside it"
   ]
 }

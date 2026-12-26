@@ -37,17 +37,20 @@ angles, and factories often count from another start position. A
 - **AE1, the antenna:** its marked end goes to the red pad, the one with the track. Its size drawing is symmetrical, so the preview may not show a mistake.
 - **C17, C41 and C42 stay empty.** C17 is for tuning the charging coil, the other two are for the antenna.
 
+**To review first:** J1 and J10 now sit on both sides of the antenna, about 4 mm from it, and their wires pass it. That can shorten the Bluetooth range.
+The gauge's thin signal lines run most of the board's length, past the motor's lines.
+
 ## Soldered by hand afterwards
 
 | Pads | What | |
 |---|---|---|
-| J1 | Motor | Either way round. It only changes the direction |
+| J1 | Motor | At the head end, left. Either way round. It only changes the direction |
 | J2, J3 | Cell + and - | **Marked on the board.** Only after the [first power-up](../../../firmware/bring-up.md) passes |
 | J4, J5 | Cell thermistor | |
 | J6 | Charging coil | Either way round. **C16, C17 and C19 belong to the coil.** The order files have 82 nF, empty and 1.0 nF, for the TDK WR222230-26M8-G that fits the case. All are calculated, so trim them on the bench |
 | J9 | Display module: clock, data, ground, 3.3 V | **Pin 1 is at the right**, with the battery end up as in `assembly.png`. From right to left: SCL, SDA, GND, 3V3. The names are printed on the board. **Swapping 3V3 and GND can destroy the display.** Check the names on your module too, because its order may differ. The module lies on the board |
 | J11 | Touch board, 6 wires | The names are printed on the board. **They are not in the same order as on the [touch board](../touch/ORDER.md)**, so go by the names |
-| J10 | Force gauge, 4 wires | **Pin 1 is at the right**, same view. From right to left: 3V (supply), S- (minus signal), S+ (plus signal), G (ground). The names are printed on the board |
+| J10 | Force gauge, 4 wires | At the head end, right, one above the other. **Pin 1 is nearest the end of the board**, same view. From bottom to top: 3V (supply), S- (minus signal), S+ (plus signal), G (ground). The names are printed on the board |
 
 **R51 tells the firmware which drive is fitted:** 10k is drive A (Oral-B classic), 3.3k is drive B (Sonicare-type). The board comes
 with 10k. The drive is soldered in, so the board cannot notice a change by itself: swap R51 when you swap the drive.

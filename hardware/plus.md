@@ -11,11 +11,12 @@ the shape can still change.
 
 | Item | Choice |
 |---|---|
-| Size | 143 mm long without the neck, 29.4 mm wide, 32.3 mm thick |
+| Size | 144.8 mm long without the neck, 29.4 mm wide, 32.3 mm thick |
 | Body and neck | Printed in resin. The colour in the pictures is Formlabs Tough 1500 |
 | Window | One clear resin part, 21.6 x 61.2 x 2 mm, over display and touch surface. Black from behind, except over the display |
 | Grip | Printed in TPU and pushed on from the rear. Choose one whose maker shows skin contact tests |
 | Inside parts | Motor holder ("cartridge") and chassis in PETG |
+| Motor and gears | Common 130 toy motor, a bought 9-tooth pinion and a printed ring gear with 22 teeth on the inside |
 | Main seal | Two 23 x 1.5 mm O-rings between body and motor holder |
 
 The body is one closed cup. It is open at the head end, under the window, and at one small hole for the charging coil's wires. The window
@@ -28,8 +29,8 @@ and that hole are glued shut.
 - The body is a deep cup, so check in the slicer that it does not trap resin or stick by suction.
 - Tough 1500 and the clear resin have maker's tests for skin, not for the mouth. The neck needs its own check.
 - The Sonicare-type cartridge does not fit this handle yet.
-- **The motor will change** to a common 130 toy motor with one pair of gears, so that it is easy to replace. The drawings still show the FF-180SH. Do not buy a motor yet.
-- Our print check still finds thin spots: 0.4 to 0.5 mm in two small places of the motor holder, and 0.7 mm at the lips that hold the board in the chassis. The motor holder may also need support.
+- **A hard jam can damage the gear drive.** See [Motor and gears](#motor-and-gears).
+- Our print check still finds thin spots: 0.4 to 0.5 mm in small places of the motor holder, crank and rocker, 0.4 mm at the tips of the ring gear's teeth, and 0.7 mm at the lips that hold the board in the chassis. The motor holder may also need support.
 
 ## Charging
 
@@ -91,6 +92,29 @@ NAU7802 amplifier on the board reads it. The display can show when you press too
 Motor current alone would not do: in the [simulation](../simulation/drive) the same 2.4 N reads 0.32, 0.56 or 0.80 A, depending
 on how slippery the bristles are (figures for the earlier linkage).
 
+## Motor and gears
+
+The motor is a common **130 toy motor**, 20 x 15 x 25 mm with a 2 mm shaft, so that it is easy to replace. It runs too fast to turn the crank
+directly, so a gear pair slows it down 2.44 times.
+
+![The gears, seen from the motor's side](img/plus-gears.png)
+
+| Part | What |
+|---|---|
+| Pinion, on the motor | Bought: 9 teeth, module 0.5, 2 mm hole. Cut to 3 mm long |
+| Ring gear | Printed in resin, 22 teeth on the inside, 14.25 mm outside. Its tooth shape is calculated for this small pinion, so a standard ring gear does not fit |
+| Gear shaft | 2 x 12 mm steel dowel pin in two MR52ZZ ball bearings, 2 x 5 x 2.5 mm. The crank uses a third one |
+
+**To change the motor:** undo the two side screws, pull the holder out of the head end, unsolder the two motor wires, bend the holder's arm down about 1.5 mm and
+lift the motor out. The neck, boot and gears stay in place. In the model all of this slides out without touching anything. The pinion comes with the motor, so fit a new one.
+
+Copies of this motor differ. The holder's arm bends to take small differences. **You can buy the motor and the pinion now to measure them.** Print the
+ring gear only after the [gear test](build-guide.md#try-the-gears-first) turns freely.
+
+**Not tested, and weak on paper:** if the brush shaft is stopped hard at full speed, we expect 100 to 200 N on the crank pin. This is a rough estimate. It would put
+several times more on the small gear bearings than they are rated for, and enough on the glue of ring gear and crank to break it. In normal brushing the pin sees
+2 to 3 N, which they can take. So use a **hardened** dowel pin, and jam the drive on purpose on the bench before trusting it.
+
 ## Motor speed
 
 The bridge controls the motor by PWM.
@@ -109,7 +133,7 @@ ready for that review.
 
 ![The main board, front and back](img/plus-board.png)
 
-**For the reviewer:** the layout was made by scripts, not by a person. Look first at the radio trace from U7 to AE1 and the ground below it, the motor and cell copper, the
+**For the reviewer:** the layout was made by scripts, not by a person. Look first at the radio trace from U7 to AE1 and the ground below it, the wire pads on both sides of the antenna, the motor and cell copper, the
 supply around U8 and L1, and the charging part around U5 and U6. The antenna has not been tuned. The clock lines run on the front, and one short 3.3 V
 track crosses below them on the back.
 
@@ -184,7 +208,9 @@ Files are in [`mechanical/stl`](mechanical/stl). Nobody has printed them yet, so
 | `test-cup`, `test-window-0.1`, `test-window-0.2` | Same resins as body and window | The real window joint with two gaps. Glue it, fill the cup with water and look for leaks |
 | `body`, `neck-plus`, `seal-bush` | Tough resin | |
 | `window` | Clear resin | |
-| `cartridge-plus`, `chassis-plus`, `bearing-block`, `shaft-stop`, `slotted-rocker`, `slot-crank-plus`, `motor-shim`, `motor-shim-2` | PETG | The crank is 1.5 mm shorter than the one for the bench rig |
+| `cartridge-plus`, `chassis-plus`, `bearing-block`, `shaft-stop`, `slotted-rocker-plus`, `slot-crank-plus` | PETG | The crank and rocker differ from the ones for the bench rig |
+| `test-ring`, `gear-cup-1`, `gear-cup-2`, `gear-cup-3` | Tough 1500 | [Gear test](build-guide.md#try-the-gears-first). Print these before the ring gear |
+| `ring-gear` | Tough 1500 | Too fine for a normal 0.4 mm nozzle |
 | `grip-plus`, `thermistor-plug` | TPU | |
 
 **Idea for the window, untested:** wash and dry both parts, join them with a little liquid clear resin and cure them together. The black colour behind it goes on last, because it stops the

@@ -38,6 +38,7 @@ space every cartridge must fit is in [interface.md](../interface.md#cartridge-sp
 | `check.mjs` | Checks fits, sizes, overhangs, and cartridge A through a full motor turn |
 | `params-plus.json` | Extra sizes for the [handle we are building](../plus.md) |
 | `shape.json` | Its outside, as a row of cross-sections |
+| `ring-22t.json` | Tooth outline of its ring gear, for a bought 9-tooth pinion. Calculated, not measured |
 | `drive-check.mjs` | Calculates the crank drive's forces, current and wear. Results in [drive-check.md](drive-check.md) |
 | `pictures.mjs` | Draws the pictures in `hardware/img` and the sections above |
 | `design/*.sc` | SolidCraft designs, parameters included |
